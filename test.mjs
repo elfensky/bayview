@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart, positions, onBoard } from './web/map.js';
+import { configuration, matchPart, positions, onBoard, marks } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
-import { driveHealth, placeDrives, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
+import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -468,6 +468,44 @@ test('without a current reading nothing looks healthy or lost', () => {
   const {placed,loose} = place({live:false});
   assert.deepEqual(placed.map(p=>p.state),['unknown','unknown','empty']);
   assert.ok(loose.every(d=>d.state === 'unknown' && d.note === 'No reading'));
+});
+test('faults name every bad drive first, placed or not', () => {
+  const list = [{key:'a',state:'warn'},{key:'b',state:'ok'},{key:'c',state:'bad'},{key:'d',state:'unknown'},{key:'e',state:'bad'}];
+  assert.deepEqual(faults(list).map(f=>f.key),['c','e','a']);
+  const {placed,loose} = placeDrives({slots:[],bindings:{},occupied:[],live:true,drives:driveHealth(nas({a:{status:'FAULTED'}}))});
+  assert.deepEqual(faults([...placed,...loose]).map(f=>f.serial),['TEST-A']);
+});
+test('the drive fact counts only what is known', () => {
+  const items = (...all) => all.map(state=>({state}));
+  const fact = (placed,loose = []) => driveFact(placed,loose);
+  assert.deepEqual(fact(items('ok','ok','empty')),{state:'ok',text:'2 of 2 online, no errors'});
+  assert.deepEqual(fact(items('ok'),items('unused')),{state:'ok',text:'1 of 2 online, no errors. 1 not in a pool. 1 not placed.'});
+  assert.deepEqual(fact(items('ok','bad','warn')),{state:'bad',text:'1 of 3 has a problem'});
+  assert.deepEqual(fact(items('ok','warn','warn')),{state:'warn',text:'2 of 3 have a warning'});
+  assert.deepEqual(fact(items('ok','unknown')),{state:'unknown',text:'1 of 2 has no reading'});
+  assert.deepEqual(fact(items('unused')),{state:'unused',text:'0 of 1 online, no errors. 1 not in a pool.'},'not green without a pool drive');
+  assert.deepEqual(fact([]),{state:'unknown',text:'No drives found'});
+});
+test('memory and processor are found, never healthy', () => {
+  const info = {physmem:134_900_000_000,ecc_memory:true,model:'Demo CPU',physical_cores:12};
+  assert.deepEqual(machineFacts(info),{memory:{state:'found',text:'126 GiB found, ECC',note:'No health reading'},
+    cpu:{state:'found',text:'Demo CPU, 12 cores',note:'No health reading'}});
+  assert.deepEqual(machineFacts({physmem:2**33,ecc_memory:false,model:'Demo CPU'}),{memory:{state:'found',text:'8 GiB found',note:'No health reading'},
+    cpu:{state:'found',text:'Demo CPU',note:'No health reading'}});
+  for (const fact of Object.values(machineFacts({})).concat(Object.values(machineFacts(null)))) assert.deepEqual(fact,{state:'unknown',text:'No reading',note:''});
+});
+test('marks follow the board into a rack case and a turned tower', () => {
+  const part = id => library.find(p=>p.id === id);
+  const board = part('gigabyte-x399-aorus-pro');
+  const find = (chassis,key) => marks(part(chassis),board,'PCIEX16_2').filter(m=>m.key === key);
+  assert.deepEqual(find('sliger-cx4150a','part:cpu'),[{key:'part:cpu',x:247,y:158.5,w:120,h:77}]);
+  assert.deepEqual(find('antec-p100','part:cpu'),[{key:'part:cpu',x:156.5,y:152,w:77,h:120}]);
+  assert.equal(find('sliger-cx4150a','part:memory').length,2);
+  assert.deepEqual(find('sliger-cx4150a','part:card'),[{key:'part:card',x:92,y:140,w:20,h:244}]);
+});
+test('a board without processor or memory positions has no marks', () => {
+  const board = {size:[305,244],connectors:[]};
+  assert.deepEqual(marks({mount:[0,0,305,244]},board,null),[]);
 });
 
 test('live readings use the open TrueNAS connection and never reuse an old answer', async () => {

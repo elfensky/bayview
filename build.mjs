@@ -23,6 +23,10 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     if ('y' in s) assert(Number.isFinite(s.y) && s.y >= 0 && s.y <= p.size[1]);
   }
   if (p.sockets?.length) assert(p.drive?.length === 2 && p.drive.every(n => Number.isFinite(n) && n > 0));
+  for (const r of [...(p.cpu ? [p.cpu] : []), ...(p.memory ?? [])]) {
+    assert(r.length === 4 && r.every(Number.isFinite) && r[2] > 0 && r[3] > 0);
+    assert(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= p.size[0] && r[1] + r[3] <= p.size[1]);
+  }
   const svg = read(path + 'view.svg');
   assert(svg.includes('viewBox="0 0 ' + p.size.join(' ') + '"'));
   assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));

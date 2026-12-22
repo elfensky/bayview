@@ -238,3 +238,31 @@ export function placeDrives({slots,bindings,occupied,drives,live}) {
   });
   return {placed,loose:known.filter(d => !d.serial || !Object.values(bindings).includes(d.serial))};
 }
+
+export function faults(items) {
+  return ['bad','warn'].flatMap(state => items.filter(i => i.state === state));
+}
+
+export function driveFact(placed, loose) {
+  const all = [...placed.filter(p => p.state !== 'empty'),...loose];
+  if (!all.length) return {state:'unknown',text:'No drives found'};
+  const count = state => all.filter(d => d.state === state).length;
+  const [ok,unused] = ['ok','unused'].map(count);
+  const worst = ['bad','warn','unknown'].find(count);
+  if (worst) {
+    const n = count(worst);
+    return {state:worst,text:n + ' of ' + all.length + (n === 1 ? ' has ' : ' have ') +
+      {bad:'a problem',warn:'a warning',unknown:'no reading'}[worst]};
+  }
+  return {state:ok ? 'ok' : 'unused',text:[ok + ' of ' + all.length + ' online, no errors',
+    unused && '. ' + unused + ' not in a pool',loose.length && '. ' + loose.length + ' not placed'].filter(Boolean).join('') +
+    (unused || loose.length ? '.' : '')};
+}
+
+// TrueNAS reports no health for memory and processor, so `found` never looks healthy.
+export function machineFacts(info) {
+  const fact = text => text ? {state:'found',text,note:'No health reading'} : {state:'unknown',text:'No reading',note:''};
+  const {physmem,ecc_memory,model,physical_cores} = info ?? {};
+  return {memory:fact(physmem > 0 && Math.round(physmem / 1024**3) + ' GiB found' + (ecc_memory ? ', ECC' : '')),
+    cpu:fact(model && model + (physical_cores > 0 ? ', ' + physical_cores + ' cores' : ''))};
+}

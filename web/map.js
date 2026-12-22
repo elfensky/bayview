@@ -15,6 +15,17 @@ export function onBoard({mount:[x,y,w,h],turned}, [width,height], s) {
   return turned ? {x:x + s.y*w/height, y:y + (width-s.x)*h/width} : {x:x + s.x*w/width, y:y + s.y*h/height};
 }
 
+// Where memory, processor and card sit in a drawing of the case. The card strip shows the slot, not the size of the card.
+export function marks(chassis, board, connector) {
+  const slot = board.connectors.find(c => c.id === connector);
+  const parts = [...(board.memory ?? []).map(r => ['part:memory',r]),...(board.cpu ? [['part:cpu',board.cpu]] : []),
+    ...(slot ? [['part:card',[slot.x-10,0,20,board.size[1]]]] : [])];
+  return parts.map(([key,[x,y,w,h]]) => {
+    const [a,b] = [{x,y},{x:x+w,y:y+h}].map(p => onBoard(chassis,board.size,p));
+    return {key,x:(a.x+b.x)/2,y:(a.y+b.y)/2,w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)};
+  });
+}
+
 export function configuration(library, input) {
   const { version, chassis, board, carrier, connector, occupied } = input;
   const c = find(library, 'case', chassis);
