@@ -1,0 +1,63 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { strict as assert } from 'node:assert';
+import { validId } from './web/map.js';
+
+const read = file => readFileSync(file, 'utf8');
+const data = file => JSON.parse(read(file));
+const ids = new Set();
+const library = data('hardware/index.json').components.map(({id, name, kind}) => {
+  assert(validId(id) && !ids.has(id));
+  ids.add(id);
+  const path = 'hardware/' + id + '/';
+  const p = data(path + 'profile.json');
+  assert.equal(p.id, id);
+  assert.equal(p.kind, kind);
+  assert.equal(p.name, name);
+  assert(['case','board','carrier'].includes(kind));
+  assert(p.size.length === 2 && p.size.every(n => Number.isFinite(n) && n > 0));
+  const slots = new Set();
+  for (const s of [...(p.sockets ?? []), ...(p.connectors ?? [])]) {
+    assert(/^[A-Za-z0-9_-]+$/.test(s.id) && !slots.has(s.id));
+    slots.add(s.id);
+    assert(Number.isFinite(s.x) && s.x >= 0 && s.x <= p.size[0]);
+    if ('y' in s) assert(Number.isFinite(s.y) && s.y >= 0 && s.y <= p.size[1]);
+  }
+  const svg = read(path + 'view.svg');
+  assert(svg.includes('viewBox="0 0 ' + p.size.join(' ') + '"'));
+  assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
+  return {...p,image:'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')};
+});
+const boards = library.filter(p => p.kind === 'board');
+for (const c of library.filter(p => p.kind === 'case')) {
+  assert(boards.some(b => c.formFactors.includes(b.formFactor)));
+  assert(c.mount.length === 4 && c.mount.every(Number.isFinite));
+}
+for (const b of boards) {
+  for (const a of library.filter(p => p.kind === 'carrier')) {
+    assert(!b.sockets.some(s => a.sockets.some(t => s.id === t.id)));
+  }
+}
+const slug = 'truenas-enclosure-map';
+const url = 'https://raw.githubusercontent.com/elfensky/bayframe/main/' + slug + '.user.js';
+const header = `// ==UserScript==
+// @name         TrueNAS Enclosure Map
+// @namespace    https://github.com/elfensky/bayframe
+// @version      0.1.0
+// @description  Configure a physical drive map inside TrueNAS SCALE.
+// @author       elfensky
+// @license      LicenseRef-MITNC-1.0
+// @match        https://*/ui/*
+// @noframes
+// @run-at       document-idle
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @updateURL    ${url}
+// @downloadURL  ${url}
+// ==/UserScript==`;
+const license = read('LICENSE').trim().split('\n').map(line => line ? '// ' + line : '//').join('\n');
+const code = read('web/map.js').replace(/^export /gm, '');
+const script = [header,license,"(() => {\n'use strict';",code,
+  'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
+const target = slug + '.user.js';
+if (process.argv.includes('--check')) assert(read(target) === script, 'Run node build.mjs');
+else writeFileSync(target, script);

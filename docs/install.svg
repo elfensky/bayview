@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="302" height="40" viewBox="0 0 302 40">
+  <rect width="302" height="40" rx="4" fill="#087e59"/>
+  <path d="M22 10v14m-6-6 6 6 6-6m-15 9v3h18v-3" stroke="white" fill="none" stroke-width="2"/>
+  <text x="44" y="25" fill="white" font-family="sans-serif" font-size="15" font-weight="bold">Install with Tampermonkey</text>
+</svg>
