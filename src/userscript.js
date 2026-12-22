@@ -112,6 +112,36 @@ function showMonitor(container, config, slots) {
   update();
 }
 
+const bayIcon = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
+  '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M3 12h18M6 8h6m-6 8h6"/>' +
+  '<path d="M17.5 8h.1m-.1 8h.1" stroke-width="2.6"/></svg>';
+
+function placeLauncher(root, button) {
+  const menu = root.querySelector('ix-navigation mat-nav-list');
+  const drawer = menu?.closest('mat-sidenav') ?? menu;
+  const rect = menu && visible(menu) && drawer.getBoundingClientRect();
+  if (!rect || rect.right <= 0 || rect.width <= 0 || rect.left >= window.innerWidth) {
+    if (button.parentElement !== document.body) document.body.append(button);
+    if (button.className === 'bayview-floating') return;
+    button.className = 'bayview-floating';
+    button.textContent = 'Bayview';
+    button.style.cssText = 'position:fixed;bottom:18px;right:22px;z-index:1100;padding:9px 14px;font:14px system-ui;color:white;background:#007da8;border:1px solid #00aadd;border-radius:3px;cursor:pointer';
+    return;
+  }
+  const storage = menu.querySelector('a[name="Storage-menu"],a[href="/ui/storage"],a[href="/ui/storage/"]');
+  const row = storage?.closest('mat-nav-list > div');
+  if (row && row.nextElementSibling !== button) row.after(button);
+  else if (!row && button.parentElement !== menu) menu.append(button);
+  const compact = rect.width < 120;
+  const mode = compact ? 'bayview-compact' : 'bayview-expanded';
+  if (button.className === mode) return;
+  button.className = mode;
+  button.innerHTML = compact ? bayIcon : bayIcon + '<span>Bayview</span>';
+  button.style.cssText = 'display:flex;align-items:center;gap:16px;width:100%;height:48px;box-sizing:border-box;' +
+    'border:0;border-radius:4px;cursor:pointer;background:transparent;color:inherit;font:inherit;text-align:left;' +
+    (compact ? 'justify-content:center;padding:0' : 'padding:0 16px');
+}
+
 function launcher() {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
@@ -124,8 +154,15 @@ function launcher() {
   close.onclick = () => dialog.close();
   const launch = document.createElement('button');
   launch.type = 'button';
-  launch.textContent = 'Bayview';
-  launch.style.cssText = 'position:fixed;bottom:18px;right:22px;z-index:1100;padding:9px 14px;font:14px system-ui;color:white;background:#007da8;border:1px solid #00aadd;border-radius:3px;cursor:pointer';
+  launch.title = 'Bayview';
+  launch.setAttribute('aria-label','Bayview');
+  launch.setAttribute('aria-haspopup','dialog');
+  launch.onmouseenter = () => {
+    if (launch.className !== 'bayview-floating') launch.style.background = 'var(--hover-bg, #8883)';
+  };
+  launch.onmouseleave = () => {
+    if (launch.className !== 'bayview-floating') launch.style.background = 'transparent';
+  };
   launch.onclick = () => {
     if (!active()) return;
     scan();
@@ -166,6 +203,7 @@ function scan() {
     return;
   }
   controls ??= launcher();
+  placeLauncher(root, controls.launch);
   const page = readPage(root, location.pathname);
   if (page) {
     const [source,data] = page;

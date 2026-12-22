@@ -2,13 +2,15 @@
 
 [![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-Add a **Bayview** button to the TrueNAS SCALE web interface. Mark occupied M.2 sockets manually or assign drives by serial. Bayview reads visible information from pages you visit while signed in.
+Open **Bayview** from the TrueNAS SCALE sidebar. Mark occupied M.2 sockets manually or assign drives by serial. Bayview reads visible information from pages you visit while signed in.
 
 ## Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) and enable userscripts in your browser.
 2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Tampermonkey.
-3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** in the lower right.
+3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** below **Storage** in the sidebar.
+
+The collapsed sidebar shows a drive-bay icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right. The map opens over the current page. Select **Close map** or press **Esc** to return.
 
 The launcher and page readers were tested on TrueNAS SCALE 25.10.8 with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
