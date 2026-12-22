@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { configuration } from './web/map.js';
-import { inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage } from './src/monitor.js';
+import { inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -11,7 +11,19 @@ const sample = { version:1, chassis:'sliger-cx4150a', board:'gigabyte-x399-aorus
   carrier:'asus-hyper-m2-x16-v2',connector:'PCIEX16_1',occupied:['M2M_32G','M2_1'] };
 
 test('export contains hardware selections only', () => {
-  assert.deepEqual(configuration(library,{...sample,extra:'ignored'}),sample);
+  assert.deepEqual(configuration(library,{...sample,assignments:{M2_1:'TEST-A'},extra:'ignored'}),sample);
+});
+test('private backup accepts distinct assignments independent of manual occupancy', () => {
+  const bindings = {M2_1:'TEST-A',M2_2:'TEST-B'};
+  assert.deepEqual(checkedAssignments(bindings,['M2_1','M2_2']),bindings);
+});
+test('private restore rejects malformed assignments and ambiguous drive identities', () => {
+  const slots = ['M2_1','M2_2'];
+  for (const invalid of [null, [], 42, 'abc', {unknown:'TEST-A'}, {M2_1:'A',M2_2:'A'},
+    {M2_1:null}, {M2_1:[]}, {M2_1:' '}, {M2_1:'N/A'}, {M2_1:'ABC...'}, {M2_1:'A\nB'},
+    {M2_1:' A'}, {M2_1:'x'.repeat(257)}, JSON.parse('{"__proto__":"A"}')]) {
+    assert.throws(()=>checkedAssignments(invalid,slots));
+  }
 });
 test('a board can be used without a carrier', () => {
   configuration(library,{...sample,carrier:null,connector:null,occupied:['M2Q_32G']});
@@ -91,6 +103,50 @@ test('installer follows SPA sign-in and clears the monitor on logout', () => {
   location.pathname = '/ui/sessions/signin';
   tick();
   assert.equal(nodes.size,0);
+});
+
+test('private restore requires confirmation, writes both values and respects the NAS origin', () => {
+  let launch, storage, approve = false, writes = 0;
+  const saved = new Map();
+  const location = {pathname:'/ui/dashboard',origin:'https://one.invalid',host:'one.invalid'};
+  const document = {
+    querySelector:()=>({}),
+    createElement:()=>({style:{},setAttribute(){},replaceChildren(){},showModal(){}}),
+    body:{append(dialog,button){launch = button;}},
+  };
+  const start = () => runInNewContext(readFileSync('src/userscript.js','utf8'),{
+    checkedAssignments,document,location,library,setInterval(){},readPage(){},
+    isSignedIn:()=>location.pathname === '/ui/dashboard',
+    mount(panel,parts,local){storage = local;},
+    confirm:()=>approve,
+    GM_getValue:(key,fallback)=>saved.get(key) ?? fallback,
+    GM_setValues(values){
+      writes++;
+      for (const [key,value] of Object.entries(values)) saved.set(key,value);
+    },
+  });
+  start();
+  launch.onclick();
+  const slots = ['M2_1','M2_2'];
+  const assignment = {M2_1:'TEST-A'};
+  assert.equal(storage.restore(sample,slots,assignment),false);
+  assert.equal(writes,0);
+  approve = true;
+  assert.equal(storage.restore(sample,slots,assignment),true);
+  assert.equal(writes,1);
+  assert.deepEqual(JSON.parse(storage.get()),sample);
+  assert.equal(storage.assignments(sample,slots).M2_1,'TEST-A');
+  location.pathname = '/ui/signin';
+  assert.equal(storage.restore(sample,slots,assignment),false);
+  assert.throws(()=>storage.assignments(sample,slots));
+  assert.equal(writes,1);
+  location.pathname = '/ui/dashboard';
+  location.origin = 'https://two.invalid';
+  location.host = 'two.invalid';
+  start();
+  launch.onclick();
+  assert.equal(storage.get(),'');
+  assert.equal(Object.keys(storage.assignments(sample,slots)).length,0);
 });
 
 test('report cards keep headings and ignore hidden tables', () => {

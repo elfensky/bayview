@@ -18,9 +18,24 @@ export function inventory(headers, rows) {
   });
 }
 
+function validSerial(serial) {
+  return typeof serial === 'string' && serial.length > 0 && serial.length <= 256 && serial.trim() === serial
+    && !/^(?:[-–—?]+|0+|n\/?a|none|null|unknown|unavailable|not available)$/i.test(serial)
+    && !/[\x00-\x1f\x7f]|…|\.\.\./.test(serial);
+}
+
+export function checkedAssignments(bindings, slots) {
+  if (!bindings || typeof bindings !== 'object' || Array.isArray(bindings)) throw new Error('Invalid assignments');
+  const serials = new Set();
+  for (const [slot,serial] of Object.entries(bindings)) {
+    if (!slots.includes(slot) || !validSerial(serial) || serials.has(serial)) throw new Error('Invalid assignment');
+    serials.add(serial);
+  }
+  return bindings;
+}
+
 export function resolveDisk(disks, serial) {
-  if (!serial || /^(?:[-–—?]+|0+|n\/?a|none|null|unknown|unavailable|not available)$/i.test(serial)
-      || /[\r\n]|…|\.\.\./.test(serial)) return;
+  if (!validSerial(serial)) return;
   const matches = disks.filter(d => d.serial === serial);
   const disk = matches[0];
   if (matches.length === 1 && disk.name && disks.filter(d => d.name === disk.name).length === 1) return disk;

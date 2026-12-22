@@ -11,9 +11,12 @@ function saveLocal(key, value) {
   GM_setValue(key, value);
 }
 
+function bindingKey({chassis,board,carrier,connector}) {
+  return 'bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]);
+}
+
 function showMonitor(container, config, slots) {
-  const {chassis,board,carrier,connector} = config;
-  const key = 'bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]);
+  const key = bindingKey(config);
   const slot = document.createElement('select');
   const drive = document.createElement('select');
   const bind = document.createElement('button');
@@ -131,6 +134,20 @@ function launcher() {
     mount(panel, library, {
       get: () => GM_getValue(key, ''),
       set: value => saveLocal(key, value),
+      assignments(config, slots) {
+        if (!active()) throw new Error('Signed out');
+        return checkedAssignments(JSON.parse(GM_getValue(bindingKey(config),'{}')), slots);
+      },
+      restore(config, slots, input) {
+        const bindings = checkedAssignments(input, slots);
+        const count = Object.keys(bindings).length;
+        if (!count) throw new Error('Empty assignments');
+        if (!active() || !confirm('Restore ' + count + ' drive assignments on ' + location.host +
+            '? This replaces the layout and all assignments for the imported hardware.')) return false;
+        if (!active()) return false;
+        GM_setValues({[key]:JSON.stringify(config), [bindingKey(config)]:JSON.stringify(bindings)});
+        return true;
+      },
     }, showMonitor);
     dialog.showModal();
   };
