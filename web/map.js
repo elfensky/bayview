@@ -198,22 +198,23 @@ function setupFields(get, library, hints) {
     const byKind = kind => library.filter(p => p.kind === kind);
     options('chassis', byKind('case'), data.chassis, 'Choose case');
     const chassis = find(library,'case',fields.chassis.value);
-    options('board',byKind('board').filter(p => !chassis || chassis.formFactors.includes(p.formFactor)),
-      data.board, 'Choose motherboard');
+    const fits = byKind('board').filter(p => !chassis || chassis.formFactors.includes(p.formFactor));
     // A complete machine has one board of its own, so there is nothing to choose.
-    if (chassis && fields.board.length === 2) fields.board.selectedIndex = 1;
+    options('board', fits, fits.length === 1 ? fits[0].id : data.board, 'Choose motherboard');
     const board = find(library,'board',fields.board.value);
     options('carrier',byKind('carrier').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)),
       data.carrier, 'No card');
     const card = find(library,'carrier',fields.carrier.value);
+    // The same slot name on another board is another slot.
+    const slots = board?.id === data.board ? data : {};
     fields.connector.parentElement.hidden = !card;
     options('connector',card && board ? board.connectors.filter(s => s.lanes >= card.lanes) : [],
-      data.connector, 'Choose physical slot');
+      slots.connector, 'Choose physical slot');
     options('kvm',byKind('kvm').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)), data.kvm, 'No KVM card');
     const kvm = find(library,'kvm',fields.kvm.value);
     fields.kvmSlot.parentElement.hidden = !kvm;
     options('kvmSlot',kvm && board ? board.connectors.filter(s => s.lanes >= kvm.lanes && s.id !== fields.connector.value) : [],
-      data.kvmSlot, 'Choose physical slot');
+      slots.kvmSlot, 'Choose physical slot');
     return values();
   }
   return {populate,values};
@@ -472,9 +473,10 @@ function draw(figure, view, parts, config, select, buttons) {
   // A front view has no mount: the board is not visible there.
   const mounted = view === 'Case' && chassis.mount;
   if (mounted && board) placeImage(figure,base.size,board,seat(chassis,board.size),chassis.turned);
-  function marker(slot, text, id, name) {
+  function marker(slot, text, id, name, upright) {
     const el = document.createElement('button');
     el.textContent = text;
+    if (upright) Object.assign(el.style, {writingMode:'vertical-rl',padding:'6px 1px'});
     el.style.left = percent(slot.x,width);
     el.style.top = percent(slot.y,height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
@@ -486,9 +488,13 @@ function draw(figure, view, parts, config, select, buttons) {
     figure.append(el);
   }
   const place = s => mounted ? onBoard(chassis,board.size,s) : s;
-  const pin = (s,at) => marker(at, s.id.replace('_32G','').replace(/^.+-USB-/,''), s.id);
-  base.sockets?.forEach(s => pin(s,s));
-  if (mounted) board?.sockets.forEach(s => pin(s,place(s)));
+  // The name follows the long side of an upright drive. Else the names in a row of trays cover each other.
+  const pin = (s,at,[w,h] = [1,1]) => marker(at, s.id.replace('_32G','').replace(/^.+-USB-/,''), s.id, undefined, h > 2*w);
+  base.sockets?.forEach(s => pin(s,s,s.drive ?? base.drive));
+  if (mounted) board?.sockets.forEach(s => {
+    const drive = s.drive ?? board.drive;
+    pin(s,place(s),chassis.turned ? [drive[1],drive[0]] : drive);
+  });
   for (const [name,id] of [['Card',config.connector],['KVM',config.kvmSlot]]) {
     if (!parts[name] || !id || !(mounted || view === 'Board')) continue;
     const connector = board.connectors.find(c => c.id === id);
