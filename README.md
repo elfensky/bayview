@@ -111,7 +111,7 @@ Build a physical map of a PC or NAS from reusable case, motherboard and expansio
 - [Antec P100](hardware/antec-p100) · side view with seven drive trays, numbered from top to bottom
 - [Gigabyte X399 AORUS PRO](hardware/gigabyte-x399-aorus-pro) · five PCIe connectors and three M.2 sockets
 - [ASUS Hyper M.2 X16 V2](hardware/asus-hyper-m2-x16-v2) · four M.2 positions
-- [Sipeed NanoKVM PCIe](hardware/sipeed-nanokvm-pcie) · KVM card, rear side with the microSD card
+- [Sipeed NanoKVM PCIe](hardware/sipeed-nanokvm-pcie) · KVM card, front side with the microSD card behind it
 
 The diagrams are approximate. Confirm physical labels and drive serials before removing hardware. A profile describes possible positions. It cannot determine which socket holds a particular drive.
 
@@ -127,7 +127,7 @@ Exclude hostnames, serial numbers, WWNs, user configurations, credentials and li
 
 ### Drawing rules
 
-1. Draw a flat, true top or side view. Show only what is visible from that side.
+1. Draw a flat, true top or side view. Show only what is visible from that side. One exception: storage behind the board gets a dashed outline.
 2. Take each position, size and count from an official drawing or a measured photo. Name the source in the pull request. If there is no source, leave the object out.
 3. Keep a detail only if it answers "what is this?" or "which way round?" and no label already does.
 4. Give each object one detail and repeat it on identical objects. Examples are fan blades, memory clips and the slots in a cable bar.

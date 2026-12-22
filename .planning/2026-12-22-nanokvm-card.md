@@ -33,7 +33,7 @@ State: **approved** by the owner on 2026-12-22, for step 1.
 ### Sources for the drawing
 - Size 66 x 57 x 18 mm without bracket: [Sipeed wiki, parameter table](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/introduction.html).
 - Positions: [Sipeed straight-on photo](https://wiki.sipeed.com/hardware/assets/NanoKVM/unbox/PCIe_new_interface.jpg), scaled to the 57 mm board length. Three units are one mm.
-- The drawing shows the rear side, because the microSD card is there. The owner supplied a product photo of that side on 2026-12-22. The positions come from that photo with a perspective correction on seven known board corners. The largest corner error was 14 px of about 700 px. Check: the microSD card measures 15 x 10 mm, and a real one is 15 x 11 mm.
+- The drawing shows the front side, which is easier to recognize (owner, 2026-12-22). The microSD card is on the rear side, so it is a dashed overlay. The owner supplied a product photo of the rear side. The microSD position comes from that photo with a perspective correction on seven known board corners. The largest corner error was 14 px of about 700 px. Check: the microSD card measures 15 x 10 mm, and a real one is 15 x 11 mm.
 - The owner said that the exact microSD position does not matter: the whole card is the position.
 - The antenna and small parts are left out.
 - In the slot, the circuit board sits 3.5 mm from the side near the processor. This comes from the usual PCIe card layout, not from a measurement.

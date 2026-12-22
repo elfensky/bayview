@@ -1,30 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 202" font-family="sans-serif">
+<path d="M12 4H183V181H150V160H140V184H118V160H12Z" fill="#1f282c" stroke="#81888a"/>
 <g>
-<title>USB and display board</title>
-<rect x="136" y="150" width="47" height="40" fill="#30373b" stroke="#6d7579" rx="1"/>
+<title>USB interface board</title>
+<rect x="12" y="70" width="47" height="120" fill="#30373b" stroke="#6d7579" rx="1"/>
 </g>
-<path d="M183 4H12V181H45V160H55V184H77V160H183Z" fill="#1f282c" stroke="#81888a"/>
 <g>
 <title>Bracket</title>
-<rect x="183" y="1" width="6" height="200" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="6" y="1" width="6" height="200" fill="#525b60" stroke="#6d7579" rx="1"/>
 </g>
 <g>
-<title>Network transformer</title>
-<rect x="90" y="19" width="22" height="38" fill="#30373b" stroke="#6d7579" rx="1"/>
+<title>Ethernet port</title>
+<rect x="12" y="20" width="66" height="48" fill="#525b60" stroke="#6d7579" rx="1"/>
+<text x="45" y="48" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">LAN</text>
 </g>
 <g>
-<title>Processor</title>
-<rect x="147" y="96" width="27" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
+<title>USB-C ports</title>
+<rect x="12" y="97" width="23" height="28" fill="#525b60" stroke="#6d7579" rx="3"/>
+<rect x="12" y="152" width="23" height="28" fill="#525b60" stroke="#6d7579" rx="3"/>
 </g>
 <g>
-<title>microSD card in its slot</title>
-<rect x="91" y="127" width="45" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
-<rect x="118" y="125" width="19" height="35" fill="#525b60" stroke="#6d7579" rx="1"/>
-<text x="104.5" y="147.5" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">SD</text>
+<title>Power button headers</title>
+<rect x="157" y="5" width="26" height="39" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="157" y="54" width="26" height="30" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Wireless module</title>
+<rect x="108" y="104" width="34" height="35" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>microSD card, behind the board</title>
+<rect x="59" y="127" width="45" height="33" fill="#3d4a51" stroke="#93a1a8" stroke-width="2" stroke-dasharray="4 4" rx="2"/>
+<text x="81.5" y="147.5" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">SD</text>
 </g>
 <g>
 <title>PCIe power contact</title>
-<rect x="12" y="181" width="33" height="16" fill="#b0986a" stroke="none" rx="1"/>
+<rect x="150" y="181" width="33" height="16" fill="#b0986a" stroke="none" rx="1"/>
 </g>
-<text x="50" y="22" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">NANOKVM</text>
+<text x="118" y="22" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">NANOKVM</text>
 </svg>
