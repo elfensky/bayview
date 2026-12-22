@@ -49,6 +49,7 @@ img {position:absolute;display:block}
 figure button {position:absolute;transform:translate(-50%,-50%);border-radius:16px;padding:4px 7px;font-size:12px;white-space:nowrap;box-shadow:0 1px 5px #000;background:#181818}
 figure button[aria-pressed=true] {border-color:#82e0ff}
 footer {border-top:1px solid #444;padding-top:12px}
+footer label {display:flex;align-items:center;font-size:14px}
 p {color:#ccc;margin:10px 0}
 output {color:#82dcff}
 @media (max-width:480px) {
@@ -70,9 +71,15 @@ export function mount(root, library, storage, monitor) {
     '<input type="file" accept=".json" hidden><output aria-live="polite"></output></footer></section>';
   const get = selector => ui.querySelector(selector);
   const observations = document.createElement('div');
+  const include = document.createElement('input');
   if (monitor) {
-    get('p').textContent = 'Blue marks manual occupancy. Drive assignments are separate and stay on this NAS origin.';
+    get('p').textContent = 'Blue marks manual occupancy. Drive assignments are separate. Keep backups with serials private.';
     get('footer').before(observations);
+    include.type = 'checkbox';
+    include.autocomplete = 'off';
+    const label = document.createElement('label');
+    label.append(include, 'Include serials (plain text)');
+    get('footer').prepend(label);
   }
   const fields = {};
   for (const [key, title] of Object.entries({chassis:'Case',board:'Board',carrier:'Expansion card',connector:'PCIe slot'})) {
@@ -97,6 +104,7 @@ export function mount(root, library, storage, monitor) {
     occupied: [...occupied],
   });
   function populate(saved = {}) {
+    include.checked = false;
     options(fields.chassis, byKind('case'), saved.chassis);
     const chassis = find(library, 'case', fields.chassis.value);
     options(fields.board, byKind('board').filter(p => chassis.formFactors.includes(p.formFactor)), saved.board);
@@ -160,12 +168,27 @@ export function mount(root, library, storage, monitor) {
     save();
   };
   const [download, open] = ui.querySelectorAll('footer button');
-  const file = get('footer input');
+  const file = get('footer input[type=file]');
+  const message = get('footer output');
+  const sockets = config => positions(find(library,'board',config.board), find(library,'carrier',config.carrier));
   download.onclick = () => {
+    const layout = state();
+    let data = layout;
+    if (monitor && include.checked) {
+      include.checked = false;
+      try {
+        const assignments = storage.assignments(layout, sockets(layout));
+        if (Object.keys(assignments).length) data = {...layout, assignments};
+      } catch {
+        message.textContent = 'Could not read assignments. No file downloaded.';
+        return;
+      }
+    }
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([JSON.stringify(state(), null, 2)], {type:'application/json'}));
-    link.download = 'enclosure.json';
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
+    link.download = data.assignments ? 'bayview-private.json' : 'enclosure.json';
     link.click();
+    message.textContent = data.assignments ? 'Includes assigned serials in plain text.' : 'Layout only. No serials included.';
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   };
   open.onclick = () => file.click();
@@ -175,7 +198,27 @@ export function mount(root, library, storage, monitor) {
     if (!selected) return;
     try {
       if (selected.size > 65536) throw new Error('Oversized file');
-      populate(configuration(library, JSON.parse(await selected.text())));
+      const input = JSON.parse(await selected.text());
+      const layout = configuration(library, input);
+      if (Object.hasOwn(input,'assignments')) {
+        if (!monitor) {
+          message.textContent = 'Open this private backup in Bayview on your NAS.';
+          return;
+        }
+        try {
+          if (!storage.restore(layout, sockets(layout), input.assignments)) {
+            message.textContent = 'Restore cancelled.';
+            return;
+          }
+        } catch {
+          message.textContent = 'Restore failed. Check assignments and Tampermonkey storage support.';
+          return;
+        }
+        populate(layout);
+        message.textContent = 'Layout and assignments restored. Verify the drives on Disks.';
+        return;
+      }
+      populate(layout);
       save();
     } catch { get('footer output').textContent = 'Invalid layout or missing hardware. Check your script version.'; }
   };

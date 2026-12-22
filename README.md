@@ -12,7 +12,17 @@ Add a **Bayview** button to the TrueNAS SCALE web interface. Mark occupied M.2 s
 
 The launcher and page readers were tested on TrueNAS SCALE 25.10.8 with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
-Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. **Download JSON** exports the selected parts, PCIe slot and occupied socket IDs. **Import JSON** replaces this browser's map for the current origin. The default card and slot are examples. Verify card clearance and PCIe bifurcation separately.
+Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. The default card and slot are examples. Verify card clearance and PCIe bifurcation separately.
+
+## Back up and restore
+
+Select **Download JSON** for one file with the parts, PCIe slot and manually occupied sockets. **Include serials** is off by default. It resets after each download or hardware change.
+
+To back up drive assignments, select **Include serials** before downloading. The same file includes the serials assigned to sockets in the current hardware configuration. Keep this file private. The serials are plain text. If no drives are assigned, Bayview saves only the layout. Reports, temperatures and unassigned drives stay out of both exports.
+
+Select **Import JSON** on the destination NAS. A layout-only file leaves existing assignments intact. For a backup with serials, check the destination and confirm replacement of all assignments for the imported hardware. Cancel to leave both the layout and assignments unchanged. Verify the physical labels before servicing any drive.
+
+Use Bayview 0.3.0 or later with a current Tampermonkey version for assignment restores. Allow the Tampermonkey storage permission when prompted. Older Bayview versions read only the layout. The public configurator accepts layout-only files.
 
 ## Monitor drives
 
@@ -25,7 +35,7 @@ The script checks rendered pages every two seconds. Each source shows the latest
 
 A filter, pagination, a collapsed row or an unsupported page can hide data. Absence does not indicate drive loss or failure. Only fresh, visible Disks rows with distinct names and serials support assignment. Bayview cannot detect duplicates outside the visible subset. A new device name with the same serial retains the assignment. A different serial requires manual verification. Bayview never matches reports to sockets by device name.
 
-Tampermonkey stores assignments separately for each HTTPS origin and hardware configuration. Use a distinct origin for each NAS. Accounts in the same browser profile share these local settings. Imports and exports exclude assignments, identifiers and observations. Manual occupancy remains independent. The public configurator has no monitor.
+Tampermonkey stores assignments separately for each HTTPS origin and hardware configuration. Use a distinct origin for each NAS. Accounts in the same browser profile share these local settings. Manual occupancy remains independent. The public configurator has no monitor.
 
 The readers target English TrueNAS SCALE 25.10 pages. Hidden columns, different labels or custom chart markup can leave readings unavailable. Verify the source page and physical drive label before servicing hardware.
 
