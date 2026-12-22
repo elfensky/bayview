@@ -24,7 +24,29 @@ Added for storage: Define 7 XL, Define 7, Define R6, Meshify 2, Enthoo Pro, Ante
 
 TUF X570-Plus 244 · B450 Tomahawk MAX 230 · Strix B450-F 156 · Z77 Extreme4 150 · MAG B650 Tomahawk 149 · M5A97 R2.0 149 · B550M PRO-VDH WiFi 148 · MAG B550 Tomahawk 136 · B450M Pro4 136 · GA-990FXA-UD3 133 · Z87-G45 Gaming 128 · B550-A PRO 121 · Strix B550-F 182 · Z170-A 110 · Maximus VI Hero 107 · Z97-Gaming 5 105 · Z97-A 102 · Maximus VII Hero 99 · MAG X570 Tomahawk 97 · B650 Aorus Elite AX 97 · B450 Gaming Pro Carbon 96 · MPG X570 Gaming Edge 95 · B550I Aorus Pro AX 94 · MPG B550 Gaming Plus 92 · Strix B350-F 89.
 
+## Result
+
+130 cases and complete systems, 76 motherboards, one carrier card, one KVM and 67 sockets, with the unlisted placeholders.
+
+| Planned | Drawn | Reason |
+| --- | --- | --- |
+| Montech XR | Phanteks Enthoo Primo | No flat source |
+| Jonsbo N1 | SilverStone CS381 | No flat source |
+| SilverStone RM41-506 | Rosewill RSV-L4412U | No flat source |
+| Beelink ME mini | UGREEN DXP2800 | No flat source |
+| NUC7i5BNH | NUC 11 Pro | No flat source |
+| HP Z2 Mini G4 | Lenovo ThinkCentre M710q | No flat source |
+| Lenovo M720s | Lenovo ThinkCentre M75q Gen 2 | No flat source |
+| Fractal Node 202, OptiPlex 9020 MT | None | No flat source |
+| AMD socket SP7 | None | No proof of a release |
+
 ## Limits
 
 - One view per part. Drives on two faces get two true views in one drawing.
+- Tray levels that a 5.25 inch bay blocks are left out in the Define 7, Define 7 XL and Define R6.
+- The M.2 places of the TerraMaster, ZimaCube, QNAP, AOOSTAR and DXP2800 are not drawn.
+- The rear M.2 of the B550I Aorus Pro AX is beside its true place, with the label BACK.
+- The depth of Tray-3 and Tray-4 in the TS140 and the place of M.2 slot 0 in the MS-01 are inferred.
+- An E-ATX board can cover some trays in the case view.
+- The new parts have no view of their USB ports.
 - The research files list what was found at the start. `sources.json` lists what each drawing uses.

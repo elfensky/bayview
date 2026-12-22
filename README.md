@@ -59,7 +59,7 @@ If you pull out a stick, its position becomes grey and does not count as a probl
 
 Open **Dashboard**. Bayview is the first tile between the TrueNAS widgets and has their size. It shows the case with the board, the card and the drives in their sockets. TrueNAS keeps its own widget list, so you cannot move this tile or remove it with **Configure**.
 
-Select **Case**, **Card** or **KVM** for another drawing. Drives have the same colours as on the Storage page.
+Select **Case**, **Board**, **Card** or **KVM** for another drawing. **Board** is there only if the case drawing shows the front. Drives have the same colours as on the Storage page.
 
 - Blue memory and CPU marks mean "found". TrueNAS gives no health reading for them, so they are never green.
 - The memory size is the size that the system can use. It is a little less than the installed modules.
@@ -84,7 +84,7 @@ Bayview opens your saved layout first. The website stores one layout per browser
 
 On the first visit, open the TrueNAS dashboard before Bayview. Bayview checks visible English chassis, motherboard and expansion card model fields. Only a single exact catalog name can prefill a choice. Some dashboards show none of these fields. The website cannot inspect your NAS. Choose any missing parts manually. Select the PCIe slot from its printed label. A KVM card has its own slot, next to an expansion card with drives. Assignments stay when you add or remove the KVM card.
 
-Choose **Unlisted case** for an unknown enclosure. Choose **Unlisted ATX motherboard** to map only the drive trays of a listed case. Cases with trays show them in the **Case** view. For unknown hardware, select **Use numbered positions**. Assign your own numbers to up to eight physical positions. Keep the numbering consistent for that NAS. Select **Use layout** to save. **Change hardware** previews edits until you confirm replacement. Assignments stay with the original hardware combination.
+Choose **Unlisted case** for an unknown enclosure. Choose the unlisted motherboard with the size of your board to map only the drive trays of a listed case. A complete system, such as a NUC or a NAS with a fixed board, needs no motherboard. Cases with trays show them in the **Case** view. If the trays are behind the front panel, this view shows the front, and the board has its own view. For unknown hardware, select **Use numbered positions**. Assign your own numbers to up to eight physical positions. Keep the numbering consistent for that NAS. Select **Use layout** to save. **Change hardware** previews edits until you confirm replacement. Assignments stay with the original hardware combination.
 
 Select **Case**, **Board**, **Card**, **KVM**, **Rear** or **Front**. Blue markers indicate manually selected positions. **Focus** dims the drawing. Select a socket or its button below the drawing to toggle occupancy and select that socket in the assignment form. Verify card clearance and PCIe bifurcation separately.
 
@@ -133,11 +133,17 @@ Build a physical map of a PC or NAS from reusable case, motherboard and expansio
 
 ## Hardware library
 
-- [Sliger CX4150a](hardware/sliger-cx4150a) · top view, ATX mounting area and three front USB ports
-- [Antec P100](hardware/antec-p100) · side view with seven drive trays, numbered from top to bottom, and four front USB ports
-- [Gigabyte X399 AORUS PRO](hardware/gigabyte-x399-aorus-pro) · five PCIe connectors, three M.2 sockets and ten rear USB ports
-- [ASUS Hyper M.2 X16 V2](hardware/asus-hyper-m2-x16-v2) · four M.2 positions
-- [Sipeed NanoKVM PCIe](hardware/sipeed-nanokvm-pcie) · KVM card, front side with the microSD card behind it
+The configurator lists every part. [The catalog](hardware/index.json) has the same list with the ID of each part, and each part has a folder under [hardware](hardware).
+
+- **Desktop cases**: Fractal Design, NZXT, Corsair, Lian Li, Cooler Master, Phanteks, Antec, be quiet!, ASUS and Thermaltake
+- **NAS chassis**: Jonsbo N2 to N6, SilverStone DS380 and CS38x, U-NAS, 45HomeLab, and the complete systems of UGREEN, TerraMaster, QNAP, ASUSTOR, AOOSTAR and ZimaCube
+- **Rack cases and servers**: Supermicro, Rosewill, Norco, Inter-Tech, Sliger, Dell PowerEdge, HPE ProLiant, Lenovo System x, and the NetApp DS4246 and Dell MD1200 shelves
+- **Small and used systems**: Intel NUC, Raspberry Pi, ROCK 5B+, ODROID-H4, ZimaBoard, Protectli, Minisforum, Dell OptiPlex, HP EliteDesk, HPE MicroServer and Lenovo ThinkCentre
+- **Motherboards**: consumer boards of ASUS, ASRock, Gigabyte and MSI, and server boards of Supermicro, ASRock Rack and Gigabyte
+- **Cards**: [ASUS Hyper M.2 X16 V2](hardware/asus-hyper-m2-x16-v2) and [Sipeed NanoKVM PCIe](hardware/sipeed-nanokvm-pcie)
+- **Sockets**: CPU, memory, PCIe and M.2. They are drawings for reference. The configurator does not show them.
+
+[The plan](.planning/parts-catalog/PLAN.md) tells how the parts were selected and what is missing.
 
 The diagrams are approximate. Confirm physical labels and drive serials before removing hardware. A profile describes possible positions. It cannot determine which socket holds a particular drive.
 
@@ -147,16 +153,22 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 2. Draw an original SVG with the origin at the top left. Follow the drawing rules below. Use the SVG viewBox coordinates in the profile.
 3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left. A `kvm` part has one socket with the ID `KVM`. Set `installed` to its width and length in the PCIe slot, in mm. A board can have `cpu`, one rectangle, and `memory`, a list of rectangles, each as `[x, y, width, height]` in SVG units. The Dashboard marks these places.
 
+   Use one SVG unit per mm for a board and for a case that shows its board. Set `mount` to the place of the board in the case. Leave `mount` out if the drawing shows the front of the case. Then the board has its own view. A socket can have its own `drive` if its size differs.
+
+   A complete system is a `case` without `mount`. Set `formFactors` to `["built-in"]` if all its drives are in the case drawing. Otherwise add a board with the ID `<system>-board`, and use the ID of the system as the form factor of both. The app then selects this board. A part of the kind `socket` is a drawing for reference.
+
+   Name a socket after the label on the hardware, such as `M2_1` on a board. For drive bays, use `Tray-1` for a numbered bay, `R1C1` for a row and column, `SSD-1` for a 2.5 inch place and `Rear-1` for a bay at the rear.
+
    A board or case can have a `panel` with USB ports. Draw it in `panel.svg` with three units per mm. Set `side` to `Rear` for a board or `Front` for a case. Start each socket ID with `Rear-USB-` or `Front-USB-`. Set `along` to the place of the port in the main view: `x`, or `y` for the front of a turned case. Set `upright` to true for vertical ports.
-4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
+4. Run `node rules.mjs hardware/<id>` to check the drawing rules. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
 Exclude hostnames, serial numbers, WWNs, user configurations, credentials and live telemetry. Keep SVGs self-contained. Do not include scripts, links, event handlers or embedded HTML.
 
 ### Drawing rules
 
-1. Draw a flat, true top or side view, and a true front or rear view for a panel. Show only what is visible from that side. One exception: storage behind the board gets a dashed outline.
-2. Take each position, size and count from an official drawing or a measured photo. Name the source in the pull request. If there is no source, leave the object out.
+1. Draw a flat, true top or side view, and a true front or rear view for a panel. Use a front view for a case if its drives are behind the front panel. If drives are on two sides, draw two true views next to each other and name each view. Show only what is visible from that side. One exception: storage behind the board gets a dashed outline.
+2. Take each position, size and count from an official drawing or a measured photo. Name the source in the pull request and in [the source list](.planning/parts-catalog/sources.json). If there is no source, leave the object out.
 3. Keep a detail only if it answers "what is this?" or "which way round?" and no label already does.
 4. Give each object one detail and repeat it on identical objects. Examples are fan blades, memory clips and the slots in a cable bar.
 5. Each drawing may have one flourish that fails rule 3, such as four plain corner screws on a case.
@@ -168,6 +180,6 @@ Check the drawing in the **Case** view at phone width with **Focus** on. The [de
 
 ## Sources and licence
 
-The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and the top view in its user guide, the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). The rear ports use page 21 of that manual. The front ports use the [Sliger user guide](https://sliger-part-documents.s3.amazonaws.com/document-batches/1247b65a-b0e1-4eaa-9f9c-c899539e5bc4/30/CX4150a-en-v1.2.pdf) and an [Antec product photo](https://antec.com/images/product-gallery-p110-8.jpg). The NanoKVM drawing uses the [Sipeed size table](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/introduction.html), its [front photo](https://wiki.sipeed.com/hardware/assets/NanoKVM/unbox/PCIe_new_interface.jpg) and a product photo of the rear side. Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
+[The source list](.planning/parts-catalog/sources.json) names the official drawing or photo for each part, except the first five. The project contains no copy of these files. The first five drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and the top view in its user guide, the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). The rear ports use page 21 of that manual. The front ports use the [Sliger user guide](https://sliger-part-documents.s3.amazonaws.com/document-batches/1247b65a-b0e1-4eaa-9f9c-c899539e5bc4/30/CX4150a-en-v1.2.pdf) and an [Antec product photo](https://antec.com/images/product-gallery-p110-8.jpg). The NanoKVM drawing uses the [Sipeed size table](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/introduction.html), its [front photo](https://wiki.sipeed.com/hardware/assets/NanoKVM/unbox/PCIe_new_interface.jpg) and a product photo of the rear side. Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
 
 Bayview is source-available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The licence excludes Anthropic and related parties as defined in the text.
