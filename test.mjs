@@ -531,6 +531,11 @@ test('the drive fact counts only what is known', () => {
   assert.deepEqual(fact(items('unused')),{state:'unused',text:'0 of 1 online, no errors. 1 not in a pool.'},'not green without a pool drive');
   assert.deepEqual(fact([]),{state:'unknown',text:'No drives found'});
 });
+test('a USB disk outside a pool and an absent one do not count as drives of the NAS', () => {
+  const ok = {state:'ok'}, stick = {state:'unused',usb:true};
+  assert.deepEqual(driveFact([ok,{state:'away'},stick],[stick]),{state:'ok',text:'1 of 1 online, no errors'});
+  assert.deepEqual(driveFact([ok],[{state:'bad',usb:true}]),{state:'bad',text:'1 of 2 has a problem'},'a USB disk in a pool counts');
+});
 test('memory and processor are found, never healthy', () => {
   const info = {physmem:134_900_000_000,ecc_memory:true,model:'Demo CPU',physical_cores:12};
   assert.deepEqual(machineFacts(info),{memory:{state:'found',text:'126 GiB found, ECC',note:'No health reading'},
@@ -667,6 +672,9 @@ function dashboardPanel(layout, bindings = {}) {
     append(...nodes) { for (const n of nodes) n.parent = this; this.kids.push(...nodes); }
     insertBefore(node,next) { node.parent = this; this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
     replaceChildren() { this.kids = []; }
+    get lastChild() { return this.kids.at(-1); }
+    remove() { this.parent.kids = this.parent.kids.filter(k=>k !== this); }
+    insertAdjacentHTML() {}
     setAttribute(name,value) { this.attributes[name] = value; }
     focus() { active = this; }
     scrollIntoView() {}
@@ -737,6 +745,25 @@ test('the side view of the card opens for the card and for a drive on it', () =>
   assert.match(failed.detail(),/c in M2_2 Offline/);
   assert.equal(failed.view.all.filter(n=>n.tag === 'figure').length,2);
   assert.match(failed.view.all.find(n=>n.dataset.key === 'part:card').text,/⚠/);
+});
+test('the KVM has its own row and side view, and its disk may be absent', () => {
+  const panel = dashboardPanel(withKvm,{...bound,KVM:'TEST-U'});
+  const row = () => panel.view.all.find(n=>n.dataset.row && n.dataset.key === 'KVM');
+  panel.answer(nas());
+  assert.match(row().text,/KVM Virtual disk not connected/);
+  assert.equal(panel.list(),undefined,'not a problem');
+  assert.match(panel.title(),/3 of 4 online/);
+  panel.press('KVM');
+  assert.match(panel.view.text,/Sipeed NanoKVM PCIe in /);
+  const data = nas();
+  data.disks.push({name:'u',serial:'TEST-U',bus:'USB',size:2**35,pool:null});
+  panel.answer(data);
+  assert.match(row().text,/Virtual disk connected/);
+  assert.match(panel.title(),/3 of 4 online/);
+  const empty = dashboardPanel(withKvm,bound);
+  empty.answer(nas());
+  assert.match(empty.view.text,/KVM No disk assigned/);
+  assert.doesNotMatch(dashboardPanel(sample,bound).view.text,/KVM/);
 });
 test('a fault is named without a layout, and a board without marks still has its facts', () => {
   const bare = dashboardPanel();

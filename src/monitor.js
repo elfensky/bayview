@@ -247,8 +247,11 @@ export function faults(items) {
   return ['bad','warn'].flatMap(state => items.filter(i => i.state === state));
 }
 
+// A USB disk outside a pool, such as an installer stick, is not a drive of the NAS.
 export function driveFact(placed, loose) {
-  const all = [...placed.filter(p => p.state !== 'empty'),...loose];
+  const counts = d => !['empty','away'].includes(d.state) && !(d.usb && d.state === 'unused');
+  loose = loose.filter(counts);
+  const all = [...placed.filter(counts),...loose];
   if (!all.length) return {state:'unknown',text:'No drives found'};
   const count = state => all.filter(d => d.state === state).length;
   const [ok,unused] = ['ok','unused'].map(count);

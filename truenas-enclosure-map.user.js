@@ -847,8 +847,11 @@ function faults(items) {
   return ['bad','warn'].flatMap(state => items.filter(i => i.state === state));
 }
 
+// A USB disk outside a pool, such as an installer stick, is not a drive of the NAS.
 function driveFact(placed, loose) {
-  const all = [...placed.filter(p => p.state !== 'empty'),...loose];
+  const counts = d => !['empty','away'].includes(d.state) && !(d.usb && d.state === 'unused');
+  loose = loose.filter(counts);
+  const all = [...placed.filter(counts),...loose];
   if (!all.length) return {state:'unknown',text:'No drives found'};
   const count = state => all.filter(d => d.state === state).length;
   const [ok,unused] = ['ok','unused'].map(count);
@@ -1614,7 +1617,7 @@ button.row:hover {background:#8882}
 `;
 
 // The drawing of the case has no room for words, so each state has a sign besides its colour.
-const signs = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– '};
+const signs = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– ',away:'– '};
 const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']};
 
 function dashboardMap(host, storage, configure) {
@@ -1708,6 +1711,9 @@ function dashboardMap(host, storage, configure) {
     }
     row(list,null,selected,drives,'Drives');
     if (card) row(list,'part:card',selected,cardFact,'Card');
+    const disk = placed.find(p => p.socket === 'KVM');
+    if (disk) row(list,'KVM',selected,{state:disk.state,text:{empty:'No disk assigned',away:'Virtual disk not connected',
+      unused:'Virtual disk connected'}[disk.state] ?? disk.note},'KVM');
     for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,selected,facts[fact],name);
     if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,cardFact);
     [...view.querySelectorAll('[data-key]')].find(b => place(b) === focused)?.focus({preventScroll:true});
