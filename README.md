@@ -2,7 +2,7 @@
 
 [![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-Add a **Bayview** button to the TrueNAS SCALE web interface. Select hardware, mark occupied M.2 sockets and keep one layout per NAS. This is a manual map. It does not read drive health, serials or activity.
+Add a **Bayview** button to the TrueNAS SCALE web interface. Mark occupied M.2 sockets manually or assign drives by serial. Bayview reads visible information from pages you visit while signed in.
 
 ## Install
 
@@ -13,6 +13,21 @@ Add a **Bayview** button to the TrueNAS SCALE web interface. Select hardware, ma
 The script targets the TrueNAS 25.10 web UI. The release has been tested with a simulated page, not a live appliance. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
 Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. **Download JSON** exports the selected parts, PCIe slot and occupied socket IDs. **Import JSON** replaces this browser's map for the current origin. The default card and slot are examples. Verify card clearance and PCIe bifurcation separately.
+
+## Monitor drives
+
+1. Visit **Storage → Disks**. Show Name, Serial, Disk Size and Pool. Model is optional. Clear filters and expand the list before assignment.
+2. Open **Bayview**. Select the physical socket and the serial from the drive label. Select **Assign drive**. Use **Unassign** before changing a binding.
+3. Visit **Storage** for pool health and aggregate temperatures. Expand **View VDEVs** for device status and ZFS errors. Select a device for details. Bayview shows excerpts in page order.
+4. Visit **Reporting → Disk** for interval statistics. Read Max, Mean and Min with the displayed range and units. These values describe the interval. They do not measure current activity.
+
+The script checks rendered pages every two seconds. Each source shows the latest visible subset in this tab. The timestamp records when that subset changed. Unchanged observations become stale after five minutes. Reloading or signing out clears observations. Revisit the source to collect them again.
+
+A filter, pagination, a collapsed row or an unsupported page can hide data. Absence does not indicate drive loss or failure. Only fresh, visible Disks rows with distinct names and serials support assignment. Bayview cannot detect duplicates outside the visible subset. A new device name with the same serial retains the assignment. A different serial requires manual verification. Bayview never matches reports to sockets by device name.
+
+Tampermonkey stores assignments separately for each HTTPS origin and hardware configuration. Use a distinct origin for each NAS. Accounts in the same browser profile share these local settings. Imports and exports exclude assignments, identifiers and observations. Manual occupancy remains independent. The public configurator has no monitor.
+
+The readers target English TrueNAS SCALE 25.10 pages. Hidden columns, different labels or custom chart markup can leave readings unavailable. Verify the source page and physical drive label before servicing hardware.
 
 ## Host the configurator
 
