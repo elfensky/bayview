@@ -188,3 +188,41 @@ export function hardwareLabels(root) {
   }
   return hints;
 }
+
+const badStates = ['DEGRADED','FAULTED','OFFLINE','UNAVAIL','REMOVED'];
+
+// Input is what TrueNAS answers. A missing answer (null) must never look healthy.
+export function driveHealth({disks,pools,boot,temps,alerts}) {
+  const leaves = [...pools,...(boot ? [boot] : [])].flatMap(pool => {
+    const flat = item => item.children?.length ? item.children.flatMap(flat) : [{...item,pool:pool.name}];
+    return Object.values(pool.topology ?? {}).flat().flatMap(flat);
+  });
+  const used = new Set();
+  function drive(disk, found) {
+    const serial = validSerial(disk.serial) && disks.filter(d => d.serial === disk.serial).length < 2 ? disk.serial : '';
+    const counts = found.map(l => l.stats && [l.stats.read_errors,l.stats.write_errors,l.stats.checksum_errors]);
+    const errors = counts.length && counts.every(c => c?.every(Number.isFinite)) ?
+      counts.reduce((sum,c) => sum.map((n,i) => n + c[i])) : null;
+    const total = errors?.reduce((a,b) => a + b);
+    const failed = found.find(l => badStates.includes(l.status));
+    const alert = serial && alerts?.find(a => ['WARNING','ERROR','CRITICAL','ALERT','EMERGENCY'].includes(a.level) && a.args?.serial === serial);
+    const pool = found[0]?.pool ?? disk.pool ?? '';
+    const [state,note] = failed ? ['bad',failed.status[0] + failed.status.slice(1).toLowerCase()] :
+      total ? ['bad',total + (total === 1 ? ' error' : ' errors')] :
+      alert ? ['warn',(alert.formatted || 'TrueNAS alert').replace(/<[^>]*>/g,'')] :
+      !pool ? ['unused','Not in a pool'] :
+      errors && found.every(l => ['ONLINE','AVAIL','INUSE'].includes(l.status)) ? ['ok','Online, no errors'] : ['unknown','No reading'];
+    const temp = temps?.[disk.name];
+    const unit = Math.min(4,Math.floor(Math.log2(disk.size || 1) / 10));
+    return {name:disk.name || 'Unidentified drive',serial,model:disk.model || '',pool,state,note,errors,
+      size:disk.size ? (disk.size / 1024**unit).toFixed(1) + ' ' + ['B','KiB','MiB','GiB','TiB'][unit] : '',
+      temp:Number.isFinite(temp) ? Math.round(temp) : null};
+  }
+  const byName = (a,b) => String(a.name).localeCompare(b.name,undefined,{numeric:true});
+  const drives = [...disks].sort(byName).map(disk => {
+    const found = leaves.filter(l => l.disk ? l.disk === disk.name : l.unavail_disk?.serial && l.unavail_disk.serial === disk.serial);
+    for (const l of found) used.add(l);
+    return drive(disk,found);
+  });
+  return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
+}

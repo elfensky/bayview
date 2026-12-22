@@ -34,6 +34,7 @@
       "lanes": 8
     }
   ],
+  "drive": [22, 80],
   "sockets": [
     {
       "id": "M2M_32G",

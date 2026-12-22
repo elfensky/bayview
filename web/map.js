@@ -397,22 +397,24 @@ function backups({get,include,message,monitor,library,storage,sockets,replace,st
   };
 }
 
+const percent = (v, max) => (100*v/max) + '%';
+
+function placeImage(figure, [width,height], profile, [x,y,w,h], turned) {
+  if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];
+  const img = document.createElement('img');
+  img.src = profile.image;
+  img.alt = profile.name;
+  Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height),
+    transform:turned ? 'rotate(-90deg)' : ''});
+  figure.append(img);
+}
+
 function draw(figure, view, chassis, board, card, config, select, buttons) {
   const base = view === 'Case' ? chassis : view === 'Board' ? board : card;
   const [width,height] = base.size;
   figure.style.aspectRatio = width + '/' + height;
-  const percent = (v, max) => (100*v/max) + '%';
-  function image(profile, [x,y,w,h], turned) {
-    if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];
-    const img = document.createElement('img');
-    img.src = profile.image;
-    img.alt = profile.name;
-    Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height),
-      transform:turned ? 'rotate(-90deg)' : ''});
-    figure.append(img);
-  }
-  image(base,[0,0,width,height]);
-  if (view === 'Case' && board) image(board,chassis.mount,chassis.turned);
+  placeImage(figure,base.size,base,[0,0,width,height]);
+  if (view === 'Case' && board) placeImage(figure,base.size,board,chassis.mount,chassis.turned);
   function marker(slot, text, id) {
     const el = document.createElement('button');
     el.textContent = text;

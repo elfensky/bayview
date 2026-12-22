@@ -22,6 +22,7 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     assert(Number.isFinite(s.x) && s.x >= 0 && s.x <= p.size[0]);
     if ('y' in s) assert(Number.isFinite(s.y) && s.y >= 0 && s.y <= p.size[1]);
   }
+  if (p.sockets?.length) assert(p.drive?.length === 2 && p.drive.every(n => Number.isFinite(n) && n > 0));
   const svg = read(path + 'view.svg');
   assert(svg.includes('viewBox="0 0 ' + p.size.join(' ') + '"'));
   assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
@@ -42,7 +43,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.5.2
+// @version      0.6.0
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -52,11 +53,12 @@ const header = `// ==UserScript==
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_setValues
+// @grant        unsafeWindow
 // @updateURL    ${url}
 // @downloadURL  ${url}
 // ==/UserScript==`;
 const license = read('LICENSE').trim().split('\n').map(line => line ? '// ' + line : '//').join('\n');
-const code = ['web/map.js','src/monitor.js','src/overview.js'].map(file => read(file).replace(/^export /gm, '')).join('\n');
+const code = ['web/map.js','src/monitor.js','src/overview.js','src/storage.js'].map(file => read(file).replace(/^export /gm, '')).join('\n');
 const script = [header,license,"(() => {\n'use strict';",code,
   'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
 const target = slug + '.user.js';

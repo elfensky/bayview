@@ -217,6 +217,14 @@ function launcher() {
       if (!active()) throw new Error('Signed out');
       return checkedAssignments(JSON.parse(GM_getValue(bindingKey(config),'{}')), slots);
     },
+    assign(config, slots, slot, serial) {
+      const bindings = storage.assignments(config,slots);
+      if (serial && bindings[slot]) throw new Error('This socket already has a drive.');
+      if (serial && Object.values(bindings).includes(serial)) throw new Error('This drive is already in another socket.');
+      if (serial) bindings[slot] = serial;
+      else delete bindings[slot];
+      saveLocal(bindingKey(config),JSON.stringify(checkedAssignments(bindings,slots)));
+    },
     restore(config, slots, input) {
       const bindings = checkedAssignments(input, slots);
       const count = Object.keys(bindings).length;
@@ -261,6 +269,7 @@ function launcher() {
   dialog.onclose = () => {
     refresh = undefined;
     if (active()) page?.view.render();
+    drives?.render();
   };
   launch.onclick = () => {
     const root = active();
@@ -297,12 +306,29 @@ function launcher() {
       ?.closest('mat-sidenav-container')?.querySelector('.mat-drawer-backdrop.mat-drawer-shown')?.click();
   };
   document.body.append(dialog, launch);
-  return {dialog,launch,leave,sync};
+  return {dialog,launch,leave,sync,storage,configure};
+}
+
+let drives;
+function storagePanel(root) {
+  const page = root && /^\/ui\/storage\/?$/.test(location.pathname) && root.querySelector('ix-pools-dashboard');
+  if (drives && drives.host.parentElement !== page) {
+    drives.stop();
+    drives.host.remove();
+    drives = undefined;
+  }
+  if (!page || drives) return;
+  const host = document.createElement('section');
+  const header = page.querySelector(':scope > ix-page-header');
+  if (header) header.after(host);
+  else page.prepend(host);
+  drives = storageMap(host,controls.storage,controls.configure);
 }
 
 function scan() {
   const root = active();
   if (!root) {
+    storagePanel();
     current = undefined;
     controls?.leave();
     controls?.dialog.remove();
@@ -315,6 +341,7 @@ function scan() {
   }
   controls ??= launcher();
   placeLauncher(root, controls.launch);
+  storagePanel(root);
   if (controls.sync()) {
     if (controls.dialog.open) refresh?.();
     return;
@@ -344,6 +371,7 @@ function scan() {
 }
 
 if (document.querySelector('ix-root')) {
+  shareConnection(typeof unsafeWindow === 'undefined' ? globalThis : unsafeWindow);
   scan();
   setInterval(scan, 2000);
 }
