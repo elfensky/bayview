@@ -34,8 +34,10 @@ function showMonitor(container, config, slots) {
     catch { return null; }
   }
   let choices = [];
+  let displayed;
   function update() {
     const bindings = assignments();
+    displayed = bindings;
     const sample = samples.get('Disks');
     const disks = sample?.data ?? [];
     const stale = observation => Date.now() - observation.at >= staleAfter;
@@ -87,7 +89,14 @@ function showMonitor(container, config, slots) {
         return;
       }
       bindings[slot.value] = serial;
-    } else delete bindings[slot.value];
+    } else {
+      if (!displayed?.[slot.value] || displayed[slot.value] !== bindings[slot.value]) {
+        status.textContent = ' Assignment changed. Verify the serial again.';
+        update();
+        return;
+      }
+      delete bindings[slot.value];
+    }
     try {
       saveLocal(key,JSON.stringify(bindings));
       status.textContent = ' Saved locally.';

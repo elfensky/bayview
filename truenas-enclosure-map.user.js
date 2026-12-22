@@ -243,12 +243,12 @@ function mount(root, library, storage, monitor) {
   }
 
   function save() {
-    get('output').textContent = 'Layout updated';
+    get('footer output').textContent = 'Layout updated';
     if (!storage) return;
     try {
       storage.set(JSON.stringify(state()));
-      get('output').textContent = 'Saved for this NAS';
-    } catch { get('output').textContent = 'Storage unavailable. Download a copy.'; }
+      get('footer output').textContent = 'Saved for this NAS';
+    } catch { get('footer output').textContent = 'Storage unavailable. Download a copy.'; }
   }
   get('.parts').onchange = e => {
     const values = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
@@ -275,14 +275,14 @@ function mount(root, library, storage, monitor) {
       if (selected.size > 65536) throw new Error('Oversized file');
       populate(configuration(library, JSON.parse(await selected.text())));
       save();
-    } catch { get('output').textContent = 'Invalid layout or missing hardware. Check your script version.'; }
+    } catch { get('footer output').textContent = 'Invalid layout or missing hardware. Check your script version.'; }
   };
   try {
     const saved = storage?.get();
     populate(saved ? configuration(library, JSON.parse(saved)) : {});
   } catch {
     populate();
-    get('output').textContent = 'Could not load a saved map. Showing defaults.';
+    get('footer output').textContent = 'Could not load a saved map. Showing defaults.';
   }
 }
 
@@ -377,14 +377,24 @@ function readReports(root) {
   const tables = shown(root,'table, [role=table], mat-table');
   const reports = [];
   for (const table of tables) {
-    let heading = '';
-    for (let box = table.parentElement; box && box !== root; box = box.parentElement) {
-      if (tables.some(other => other !== table && box.contains(other))) break;
-      const title = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title')[0];
-      if (title) heading = title.innerText + '\n' + heading;
-      if (/\b(sd[a-z]+|nvme\d+n\d+)\b/i.test(heading)) break;
+    const headings = new Set();
+    for (let box = table.parentElement; box; box = box.parentElement) {
+      const titles = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title');
+      const devices = titles.filter(title => /\b(sd[a-z]+|nvme\d+n\d+)\b/i.test(title.innerText));
+      if (devices.length > 1) break;
+      if (devices.length === 1) {
+        const title = devices[0];
+        if (title.parentElement === box || !tables.some(other => other !== table && box.contains(other))) {
+          headings.add(title.innerText);
+        }
+        break;
+      }
+      if (titles.length === 1 && !tables.some(other => other !== table && box.contains(other))) {
+        headings.add(titles[0].innerText);
+      }
+      if (box === root) break;
     }
-    const entry = report(heading.trim(), table.innerText, range);
+    const entry = report([...headings].reverse().join('\n'), table.innerText, range);
     if (entry) reports.push(entry);
   }
   return reports.join('\n\n');
@@ -455,8 +465,10 @@ function showMonitor(container, config, slots) {
     catch { return null; }
   }
   let choices = [];
+  let displayed;
   function update() {
     const bindings = assignments();
+    displayed = bindings;
     const sample = samples.get('Disks');
     const disks = sample?.data ?? [];
     const stale = observation => Date.now() - observation.at >= staleAfter;
@@ -508,7 +520,14 @@ function showMonitor(container, config, slots) {
         return;
       }
       bindings[slot.value] = serial;
-    } else delete bindings[slot.value];
+    } else {
+      if (!displayed?.[slot.value] || displayed[slot.value] !== bindings[slot.value]) {
+        status.textContent = ' Assignment changed. Verify the serial again.';
+        update();
+        return;
+      }
+      delete bindings[slot.value];
+    }
     try {
       saveLocal(key,JSON.stringify(bindings));
       status.textContent = ' Saved locally.';

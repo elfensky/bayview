@@ -54,14 +54,24 @@ function readReports(root) {
   const tables = shown(root,'table, [role=table], mat-table');
   const reports = [];
   for (const table of tables) {
-    let heading = '';
-    for (let box = table.parentElement; box && box !== root; box = box.parentElement) {
-      if (tables.some(other => other !== table && box.contains(other))) break;
-      const title = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title')[0];
-      if (title) heading = title.innerText + '\n' + heading;
-      if (/\b(sd[a-z]+|nvme\d+n\d+)\b/i.test(heading)) break;
+    const headings = new Set();
+    for (let box = table.parentElement; box; box = box.parentElement) {
+      const titles = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title');
+      const devices = titles.filter(title => /\b(sd[a-z]+|nvme\d+n\d+)\b/i.test(title.innerText));
+      if (devices.length > 1) break;
+      if (devices.length === 1) {
+        const title = devices[0];
+        if (title.parentElement === box || !tables.some(other => other !== table && box.contains(other))) {
+          headings.add(title.innerText);
+        }
+        break;
+      }
+      if (titles.length === 1 && !tables.some(other => other !== table && box.contains(other))) {
+        headings.add(titles[0].innerText);
+      }
+      if (box === root) break;
     }
-    const entry = report(heading.trim(), table.innerText, range);
+    const entry = report([...headings].reverse().join('\n'), table.innerText, range);
     if (entry) reports.push(entry);
   }
   return reports.join('\n\n');

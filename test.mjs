@@ -96,7 +96,7 @@ test('report cards keep headings and ignore hidden tables', () => {
   const shown = innerText => ({innerText,checkVisibility:()=>true});
   const table = shown('Max Mean Min\nTemperature 40 °C 35 °C 30 °C');
   const hidden = {checkVisibility:()=>false};
-  const card = {querySelectorAll:()=>[shown('Disk sda')],contains:()=>true};
+  const card = {querySelectorAll:()=>[{...shown('Disk sda'),parentElement:card}],contains:()=>true};
   const root = {...shown('Last hour'),querySelector:()=>null,
     querySelectorAll:s=>s.startsWith('table') ? [table,hidden] : []};
   table.parentElement = card;
@@ -104,4 +104,7 @@ test('report cards keep headings and ignore hidden tables', () => {
   assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1],'Last hour\nDisk sda\n'+table.innerText);
   root.innerText = 'Reads 12.34 MiB/s 11.22 MiB/s';
   assert.match(readPage(root,'/ui/reportsdashboard/disk')[1],/^Range unavailable/);
+  const second = {...shown('Max Mean Min\nReads 5 4 3'),parentElement:card};
+  root.querySelectorAll = s=>s.startsWith('table') ? [table,second] : [];
+  assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1].match(/Disk sda/g).length,2);
 });
