@@ -1,0 +1,19 @@
+{
+  "kind": "case",
+  "name": "Unlisted case",
+  "id": "manual-case",
+  "size": [
+    360,
+    300
+  ],
+  "mount": [
+    27,
+    26,
+    305,
+    244
+  ],
+  "formFactors": [
+    "ATX",
+    "manual"
+  ]
+}

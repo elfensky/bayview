@@ -1,7 +1,7 @@
 const samples = new Map();
 const vdevSamples = new Map();
 const staleAfter = 5 * 60 * 1000;
-let current, refresh, controls;
+let current, refresh, controls, hints;
 const active = () => {
   const root = document.querySelector('ix-root');
   return root && isSignedIn(root, location.pathname) ? root : null;
@@ -30,8 +30,26 @@ function showMonitor(container, config, slots) {
   drive.setAttribute('aria-label','Observed drive');
   bind.textContent = 'Assign drive';
   clear.textContent = 'Unassign';
-  slot.append(...slots.map(id => new Option(id,id)));
-  container.replaceChildren(slot,' ',drive,' ',bind,' ',clear,status,details);
+  slot.append(new Option('Choose a socket',''),...slots.map(id => new Option(id,id)));
+  const heading = document.createElement('h3');
+  heading.textContent = 'Drive assignments';
+  const help = document.createElement('p');
+  help.textContent = 'Open Storage > Disks. Check the physical socket and serial on the drive label. Manual marks are separate.';
+  const bar = document.createElement('div');
+  bar.className = 'assign';
+  for (const field of [slot,drive]) {
+    const label = document.createElement('label');
+    label.append(field.getAttribute('aria-label'),field);
+    bar.append(label);
+  }
+  bar.append(bind,clear);
+  const observations = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = 'Visible TrueNAS data';
+  const assigned = document.createElement('div');
+  assigned.style.whiteSpace = 'pre-line';
+  observations.append(summary,details);
+  container.replaceChildren(heading,help,bar,status,assigned,observations);
 
   function assignments() {
     try { return checkedAssignments(JSON.parse(GM_getValue(key,'{}')),slots); }
@@ -51,7 +69,7 @@ function showMonitor(container, config, slots) {
       drive.replaceChildren(new Option('Select a serial',''),
         ...choices.map(d => new Option(d.name + ' · ' + d.serial,d.serial)));
     }
-    bind.disabled = !bindings || !drive.value || !!bindings[slot.value];
+    bind.disabled = !bindings || !slot.value || !drive.value || !!bindings[slot.value];
     clear.disabled = !bindings?.[slot.value];
     const lines = ['Local assignments'];
     if (!bindings) lines.push('Storage unavailable');
@@ -63,8 +81,11 @@ function showMonitor(container, config, slots) {
         (stale(sample) ? 'stale' : current === 'Disks' ? 'visible' : 'last seen') + ' · ' + disk.name;
       lines.push(id + ' → ' + serial + ' · ' + note);
     }
-    if (lines.length === 1) lines.push('Visit Storage → Disks. Verify the physical label before assignment.');
-    lines.push('\nPartial views only. A filter or collapsed row can hide a healthy drive.');
+    if (lines.length === 1) lines.push('No assignments yet.');
+    const summaryText = lines.join('\n');
+    if (assigned.textContent !== summaryText) assigned.textContent = summaryText;
+    lines.length = 0;
+    lines.push('Partial views only. A filter or collapsed row can hide a healthy drive.');
     lines.push('Device names can change. Reports and storage excerpts are independent of assignments.');
     for (const [source, observation] of samples) {
       const {at,data} = observation;
@@ -80,7 +101,7 @@ function showMonitor(container, config, slots) {
   }
   function change(serial) {
     const bindings = assignments();
-    if (!bindings || !active()) return;
+    if (!bindings || !slots.includes(slot.value) || !active()) return;
     if (serial) {
       const page = readPage(active(),location.pathname);
       if (page?.[0] !== 'Disks' || !choices.some(d => d.serial === serial) ||
@@ -113,6 +134,12 @@ function showMonitor(container, config, slots) {
   clear.onclick = () => change(null);
   slot.onchange = drive.onchange = refresh = update;
   update();
+  return id => {
+    slot.value = id;
+    drive.value = '';
+    status.textContent = '';
+    update();
+  };
 }
 
 const bayIcon = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
@@ -162,7 +189,7 @@ function launcher() {
   const close = document.createElement('button');
   close.type = 'button';
   close.textContent = 'Close configurator';
-  close.style.cssText = 'background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
+  close.style.cssText = 'min-height:44px;background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
   close.onclick = () => dialog.close();
   const launch = document.createElement('button');
   launch.type = 'button';
@@ -197,7 +224,9 @@ function launcher() {
     scan();
     const panel = document.createElement('section');
     dialog.replaceChildren(close, panel);
-    mount(panel, library, storage, showMonitor);
+    const diskSummary = samples.has('Disks') ?
+      'Last Disks view: ' + samples.get('Disks').data.length + ' rows. Filters can hide drives.' : '';
+    mount(panel, library, {...storage,hints,diskSummary}, showMonitor);
     dialog.showModal();
   }
   let page;
@@ -272,6 +301,7 @@ function scan() {
     controls = refresh = undefined;
     samples.clear();
     vdevSamples.clear();
+    hints = undefined;
     return;
   }
   controls ??= launcher();
@@ -280,12 +310,16 @@ function scan() {
     if (controls.dialog.open) refresh?.();
     return;
   }
+  const previous = current;
   current = undefined;
+  if (/^\/ui\/dashboard\/?$/.test(location.pathname) && root.querySelectorAll) {
+    hints = hardwareLabels(root);
+  }
   const page = readPage(root, location.pathname);
   if (page) {
     const [source,data,cards] = page;
     current = source;
-    const observation = observe(samples.get(source),data,Date.now());
+    const observation = observe(source === 'Disks' && previous !== source ? undefined : samples.get(source),data,Date.now());
     samples.set(source,cards ? {...observation,cards} : observation);
     if (source === storageSource) {
       const devices = readVdevs(root);

@@ -42,7 +42,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.3.2
+// @version      0.4.0
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -60,5 +60,8 @@ const code = ['web/map.js','src/monitor.js','src/overview.js'].map(file => read(
 const script = [header,license,"(() => {\n'use strict';",code,
   'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
 const target = slug + '.user.js';
-if (process.argv.includes('--check')) assert(read(target) === script, 'Run node build.mjs');
-else writeFileSync(target, script);
+const catalog = JSON.stringify({version:1,components:library}, null, 2) + '\n';
+for (const [file, contents] of [[target, script], ['web/catalog.json', catalog]]) {
+  if (process.argv.includes('--check')) assert(read(file) === contents, 'Run node build.mjs');
+  else writeFileSync(file, contents);
+}

@@ -165,3 +165,26 @@ export function readPage(root, path) {
     return [storageSource,storageLines(page.innerText)];
   }
 }
+
+export function hardwareLabels(root) {
+  const hints = {case:[], board:[], carrier:[]};
+  const kinds = new Map([
+    ['chassis model','case'], ['case model','case'], ['motherboard','board'],
+    ['motherboard model','board'], ['baseboard product','board'], ['expansion card model','carrier'],
+  ]);
+  const add = (label,value) => {
+    const kind = kinds.get(label.trim().replace(/:$/, '').toLowerCase());
+    if (kind && value.trim() && value.length <= 160) hints[kind].push(value.trim());
+  };
+  for (const label of shown(root,'dt, th')) {
+    const value = label.nextElementSibling;
+    if (value?.matches(label.matches('dt') ? 'dd' : 'td') && visible(value)) add(label.innerText,value.innerText);
+  }
+  for (const card of shown(root,'ix-system-info, ix-widget-system-info, ix-system-information')) {
+    for (const line of card.innerText.split('\n')) {
+      const pair = line.split(':');
+      if (pair.length === 2) add(...pair);
+    }
+  }
+  return hints;
+}

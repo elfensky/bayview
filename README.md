@@ -20,7 +20,15 @@ Select **Configurator** to set up hardware, assign drives or import a backup. Cl
 
 The launcher and page readers were tested on TrueNAS SCALE 25.10.8 with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
-Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. The default card and slot are examples. Verify card clearance and PCIe bifurcation separately.
+## Configure hardware
+
+Bayview opens your saved layout first. The website stores one layout per browser origin. The NAS script keeps its own layout for each NAS origin. Use **Import JSON** to transfer a layout.
+
+On the first visit, open the TrueNAS dashboard before Bayview. Bayview checks visible English chassis, motherboard and expansion card model fields. Only a single exact catalog name can prefill a choice. Some dashboards show none of these fields. The website cannot inspect your NAS. Choose any missing parts manually. Select the PCIe slot from its printed label.
+
+Choose **Unlisted case** for an unknown enclosure. For unknown hardware, select **Use numbered positions**. Assign your own numbers to up to eight physical positions. Keep the numbering consistent for that NAS. Select **Use layout** to save. **Change hardware** previews edits until you confirm replacement. Assignments stay with the original hardware combination.
+
+Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. Select a socket or its button below the drawing to toggle occupancy and select that socket in the assignment form. Verify card clearance and PCIe bifurcation separately.
 
 ## Back up and restore
 
@@ -49,7 +57,7 @@ The readers target English TrueNAS SCALE 25.10 pages. Hidden columns, different 
 
 ## Host the configurator
 
-Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. No build or API key is required. Only the standalone configurator requests GitHub's public API and raw files. It resolves the current main commit once and retrieves the catalog, profiles and SVGs at that revision. GitHub receives the network requests. Selections stay in the browser. Download the JSON and import it on the NAS page.
+Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. Serve JSON as application/json. Use a current browser with JSON module support. No API key is required. Only the standalone configurator requests GitHub's public API and raw files. It resolves the current main commit once and retrieves one versioned [catalog](web/catalog.json) with all profiles and drawings at that revision. If GitHub is unavailable or validation fails, the page uses its bundled catalog. The site itself must be available. GitHub receives the network requests. Selections stay in the browser. The website requests the same files for every machine. Download the JSON and import it on the NAS page.
 
 The userscript bundles its own library and makes no network requests. If an import needs newer hardware, update the script. It does not use a TrueNAS session token or request NAS credentials.
 
@@ -74,7 +82,7 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
 2. Draw an original SVG with the origin at the top left. Use the SVG viewBox coordinates in the profile.
 3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions.
-4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript.
+4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
 Exclude hostnames, serial numbers, WWNs, user configurations, credentials and live telemetry. Keep SVGs self-contained. Do not include scripts, links, event handlers or embedded HTML.

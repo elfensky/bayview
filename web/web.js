@@ -1,31 +1,86 @@
 import { mount, validId } from './map.js';
+import bundled from './catalog.json' with {type:'json'};
 
 const root = document.querySelector('main');
+const status = document.querySelector('#source');
+const retry = document.querySelector('#retry');
 const repo = 'elfensky/bayview';
+const storage = {
+  get: () => localStorage.getItem('bayview:layout'),
+  set: value => localStorage.setItem('bayview:layout', value),
+};
 
-async function read(url, image = false) {
-  const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
-  if (!response.ok) throw new Error('GitHub returned ' + response.status);
-  if (!image) return response.json();
-  return URL.createObjectURL(new Blob([await response.text()], { type: 'image/svg+xml' }));
+async function read(url, signal) {
+  const response = await fetch(url, { signal, credentials:'omit', referrerPolicy:'no-referrer', redirect:'error' });
+  if (!response.ok) throw new Error('Catalog unavailable');
+  return response.json();
+}
+
+function safeDrawing(image) {
+  const prefix = 'data:image/svg+xml;base64,';
+  if (typeof image !== 'string' || !image.startsWith(prefix) || image.length > 500000) return false;
+  const svg = atob(image.slice(prefix.length));
+  if (/<[!?]|&|\\/i.test(svg)) return false;
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  const tags = 'svg defs linearGradient stop pattern circle rect path g title text'.split(' ');
+  const attrs = ('xmlns viewBox font-family id x2 y2 stop-color offset width height patternUnits cx cy r fill x y ' +
+    'stroke rx transform stroke-dasharray class font-size text-anchor font-weight d stroke-width').split(' ');
+  return doc.documentElement.localName === 'svg' && [...doc.querySelectorAll('*')].every(el =>
+    tags.includes(el.tagName) && [...el.attributes].every(a => attrs.includes(a.name) &&
+      (!/url|:|\/\*/i.test(a.value) || /^url\(#[\w-]+\)$/.test(a.value) ||
+       (a.name === 'xmlns' && a.value === 'http://www.w3.org/2000/svg'))));
+}
+
+function validate({version,components}) {
+  const ids = new Set();
+  const slots = new Set();
+  const positive = n => Number.isFinite(n) && n > 0;
+  if (version !== 1 || !Array.isArray(components) || components.length > 500) throw new Error('Unknown catalog');
+  for (const p of components) {
+    if (!validId(p.id) || ids.has(p.id) || typeof p.name !== 'string' || !p.name.trim() ||
+        !Array.isArray(p.size) || p.size.length !== 2 || !p.size.every(positive) || !safeDrawing(p.image)) {
+      throw new Error('Invalid profile');
+    }
+    ids.add(p.id);
+    if (p.kind === 'case' && Array.isArray(p.formFactors) && Array.isArray(p.mount) &&
+        p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive)) continue;
+    if (!(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
+        !(p.kind === 'carrier' && positive(p.lanes))) throw new Error('Invalid part');
+    const names = new Set();
+    if (!Array.isArray(p.sockets)) throw new Error('Missing sockets');
+    for (const s of [...p.sockets, ...(p.connectors ?? [])]) {
+      if (typeof s.id !== 'string' || !/^[\w-]+$/.test(s.id) || s.id in Object.prototype || names.has(s.id) ||
+          !Number.isFinite(s.x) || s.x < 0 || s.x > p.size[0] ||
+          (p.sockets.includes(s) ? !Number.isFinite(s.y) || s.y < 0 || s.y > p.size[1] : !positive(s.lanes))) {
+        throw new Error('Invalid position');
+      }
+      names.add(s.id);
+      if (p.sockets.includes(s)) {
+        if (slots.has(s.id + (p.kind === 'board' ? 'carrier' : 'board'))) throw new Error('Duplicate socket');
+        slots.add(s.id + p.kind);
+      }
+    }
+  }
+  if (!bundled.components.every(b => components.some(p => p.id === b.id && p.kind === b.kind))) {
+    throw new Error('Missing built-in profiles');
+  }
+  return components;
 }
 
 async function start() {
-  const { sha } = await read('https://api.github.com/repos/' + repo + '/commits/main');
-  if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Unknown revision');
-  const base = 'https://raw.githubusercontent.com/' + repo + '/' + sha + '/hardware/';
-  const { components } = await read(base + 'index.json');
-  const library = await Promise.all(components.map(async ({ id }) => {
-    if (!validId(id)) throw new Error('Invalid component identifier');
-    const url = base + id + '/';
-    const profile = await read(url + 'profile.json');
-    if (profile.id !== id) throw new Error('Mismatched component');
-    return { ...profile, image: await read(url + 'view.svg', true) };
-  }));
+  let library = bundled.components;
+  try {
+    const signal = AbortSignal.timeout(4500);
+    const {sha} = await read('https://api.github.com/repos/' + repo + '/commits/main', signal);
+    if (!/^[a-f0-9]{40}$/.test(sha)) throw new Error('Unknown revision');
+    library = validate(await read('https://raw.githubusercontent.com/' + repo + '/' + sha + '/web/catalog.json', signal));
+    status.textContent = 'GitHub catalog · ' + sha.slice(0,7);
+  } catch {
+    status.textContent = 'Using the built-in catalog. GitHub update unavailable.';
+    retry.hidden = false;
+    retry.onclick = () => location.reload();
+  }
   root.replaceChildren();
-  mount(root, library);
+  mount(root, library, storage);
 }
-
-start().catch(() => {
-  root.textContent = 'The GitHub library is unavailable. Retry later or use the bundled Tampermonkey version.';
-});
+start();
