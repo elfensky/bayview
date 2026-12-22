@@ -16,6 +16,7 @@
   "formFactors": [
     "ATX"
   ],
+  "drive": [116, 30],
   "sockets": [
     {
       "id": "Tray-1",

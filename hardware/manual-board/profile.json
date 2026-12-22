@@ -8,6 +8,7 @@
   ],
   "formFactor": "manual",
   "connectors": [],
+  "drive": [132, 44],
   "sockets": [
     {
       "id": "Bay-1",

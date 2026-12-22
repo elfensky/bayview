@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { configuration, matchPart, positions, onBoard } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
-import { hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
+import { driveHealth, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -163,11 +163,12 @@ test('private restore requires confirmation, writes both values and respects the
     body:{append(...nodes){launch = nodes.at(-1); launch.parentElement = this;}},
   };
   const start = () => runInNewContext(readFileSync('src/userscript.js','utf8'),{
-    checkedAssignments,document,location,library,setInterval(){},readPage(){},
+    shareConnection(){},checkedAssignments,document,location,library,setInterval(){},readPage(){},
     isSignedIn:()=>location.pathname === '/ui/dashboard',
     mount(panel,parts,local){storage = local;},
     confirm:()=>approve,
     GM_getValue:(key,fallback)=>saved.get(key) ?? fallback,
+    GM_setValue:(key,value)=>saved.set(key,value),
     GM_setValues(values){
       writes++;
       for (const [key,value] of Object.entries(values)) saved.set(key,value);
@@ -184,6 +185,13 @@ test('private restore requires confirmation, writes both values and respects the
   assert.equal(writes,1);
   assert.deepEqual(JSON.parse(storage.get()),sample);
   assert.equal(storage.assignments(sample,slots).M2_1,'TEST-A');
+  assert.throws(()=>storage.assign(sample,slots,'M2_1','TEST-B'),/already has a drive/);
+  assert.throws(()=>storage.assign(sample,slots,'M2_2','TEST-A'),/already in another socket/);
+  assert.throws(()=>storage.assign(sample,slots,'unknown','TEST-B'));
+  storage.assign(sample,slots,'M2_2','TEST-B');
+  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A',M2_2:'TEST-B'});
+  storage.assign(sample,slots,'M2_2',null);
+  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'});
   location.pathname = '/ui/signin';
   assert.equal(storage.restore(sample,slots,assignment),false);
   assert.throws(()=>storage.assignments(sample,slots));
@@ -280,7 +288,7 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
     }),
   };
   runInNewContext(readFileSync('src/userscript.js','utf8'),{
-    document,location,library,AbortController,window:{addEventListener(){}},
+    shareConnection(){},document,location,library,AbortController,window:{addEventListener(){}},
     setInterval:fn=>{tick=fn;},isSignedIn:()=>true,readPage(){},mount(){},
     overview(host,storage,configure,back){
       page={host,configure,back};
@@ -342,7 +350,13 @@ test('numbered fallback works offline and retains the original layout format', (
   assert.deepEqual(configuration(data.components,input),input);
   assert.throws(()=>configuration(data.components,{...input,occupied:['Bay-9']}));
   assert.deepEqual(configuration(data.components,sample),sample);
-  assert.doesNotMatch(readFileSync('truenas-enclosure-map.user.js','utf8'),/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|WebSocket)\b/);
+});
+
+test('the script talks only to this NAS and only with fixed read calls', () => {
+  const script = readFileSync('truenas-enclosure-map.user.js','utf8');
+  assert.doesNotMatch(script,/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|EventSource|sendBeacon|new WebSocket|localStorage|sessionStorage|login_ex)\b/);
+  const calls = readFileSync('src/storage.js','utf8').match(/'[a-z_]+\.[a-z_]+'/g);
+  assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'"]);
 });
 
 test('Disks stays stale on the same page and refreshes on a return visit', () => {
@@ -350,7 +364,7 @@ test('Disks stays stale on the same page and refreshes on a return visit', () =>
   const location = {pathname:'/ui/storage/disks'};
   const root = {querySelector:()=>null};
   const context = {
-    location, observe, storageSource:'Storage', isSignedIn:()=>true, Date:{now:()=>now},
+    shareConnection(){}, location, observe, storageSource:'Storage', isSignedIn:()=>true, Date:{now:()=>now},
     readPage:()=>location.pathname.endsWith('disks') ? ['Disks',[{serial:'TEST-A'}]] : undefined,
     setInterval:fn=>{tick=fn;},
     document:{
@@ -386,4 +400,136 @@ test('a turned board puts its rear edge left and its processor edge up', () => {
   assert.deepEqual(at(305,0,true),{x:16,y:67});
   assert.deepEqual(at(0,244,true),{x:260,y:372});
   assert.deepEqual(onBoard({mount:[27,18,305,244]},[305,244],{x:124,y:105}),{x:151,y:123});
+});
+
+const nas = (patch = {}) => {
+  const leaf = (disk,extra) => ({disk,status:'ONLINE',stats:{read_errors:0,write_errors:0,checksum_errors:0},children:[],...extra});
+  return {
+    disks:[['a','A','tank'],['b','B','tank'],['c','C','boot-pool'],['d','D',null]]
+      .map(([name,id,pool])=>({name,serial:'TEST-'+id,model:'Demo',size:1024**4,pool})),
+    pools:[{name:'tank',topology:{data:[{type:'RAIDZ1',status:'ONLINE',children:[leaf('a',patch.a),leaf('b')]}],spare:[]}}],
+    boot:{name:'boot-pool',topology:{data:[leaf('c')]}},temps:{a:33.85,b:null},alerts:[],...patch.nas,
+  };
+};
+const states = data => driveHealth(data).map(d=>d.state).join();
+test('a drive is healthy only with an online reading and zero errors', () => {
+  assert.equal(states(nas()),'ok,ok,ok,unused');
+  const [a] = driveHealth(nas());
+  assert.deepEqual([a.name,a.serial,a.pool,a.temp,a.size,a.note],['a','TEST-A','tank',34,'1.0 TiB','Online, no errors']);
+  assert.equal(states(nas({nas:{boot:null}})),'ok,ok,unknown,unused','a pool without a reading is not healthy');
+  assert.equal(states(nas({a:{stats:null}})),'unknown,ok,ok,unused');
+  assert.equal(states(nas({a:{status:'NEW'}})),'unknown,ok,ok,unused');
+});
+test('errors, bad states and lost drives are problems', () => {
+  for (const status of ['DEGRADED','FAULTED','OFFLINE','UNAVAIL','REMOVED']) assert.equal(states(nas({a:{status}})),'bad,ok,ok,unused');
+  const [a] = driveHealth(nas({a:{stats:{read_errors:0,write_errors:1,checksum_errors:2}}}));
+  assert.deepEqual([a.state,a.note,a.errors],['bad','3 errors',[0,1,2]]);
+  const lost = nas({a:{disk:null,status:'UNAVAIL',unavail_disk:{serial:'TEST-A',name:'a'}}});
+  assert.equal(states(lost),'bad,ok,ok,unused');
+  lost.disks.shift();
+  const gone = driveHealth(lost).at(-1);
+  assert.deepEqual([gone.state,gone.serial,gone.pool],['bad','TEST-A','tank']);
+  const nameless = driveHealth(nas({a:{disk:null,status:'UNAVAIL'}}));
+  assert.equal(nameless.at(-1).name,'Unidentified drive');
+  assert.equal(nameless[0].state,'unknown');
+});
+test('an alert warns only for the drive with that exact serial and never hides a problem', () => {
+  const alerts = [{level:'WARNING',formatted:'a (TEST-A) failed a <b>SMART</b> selftest.',args:{serial:'TEST-A'}},
+    {level:'INFO',formatted:'TEST-B',args:{serial:'TEST-B'}},{level:'CRITICAL',formatted:'TEST-DD',args:{serial:'TEST-DD'}}];
+  assert.equal(states(nas({nas:{alerts}})),'warn,ok,ok,unused');
+  assert.equal(driveHealth(nas({nas:{alerts}}))[0].note,'a (TEST-A) failed a SMART selftest.');
+  assert.equal(states(nas({a:{status:'FAULTED'},nas:{alerts}})),'bad,ok,ok,unused');
+  alerts[0].formatted = null;
+  assert.equal(driveHealth(nas({nas:{alerts}}))[0].note,'TrueNAS alert');
+});
+test('drives keep a natural order', () => {
+  const data = nas();
+  data.disks[0].name = 'nvme10n1';
+  data.disks[1].name = 'nvme2n1';
+  assert.deepEqual(driveHealth(data).map(d=>d.name).slice(0,4),['c','d','nvme2n1','nvme10n1']);
+});
+test('repeated or placeholder serials cannot identify a drive', () => {
+  const data = nas();
+  data.disks[0].serial = data.disks[1].serial;
+  data.disks[2].serial = 'N/A';
+  assert.deepEqual(driveHealth(data).map(d=>d.serial),['','','','TEST-D']);
+  assert.equal(states(data),'ok,ok,ok,unused');
+});
+
+test('live readings use the open TrueNAS connection and never reuse an old answer', async () => {
+  const timers = [], answers = [], refused = new Set(['alert.list']);
+  class WebSocket {
+    constructor(url) { this.url = url; this.readyState = 1; this.sent = []; this.listeners = new Set(); }
+    addEventListener(type,run) { this.listeners.add(run); }
+    removeEventListener(type,run) { this.listeners.delete(run); }
+    send(text) {
+      const {id,method} = JSON.parse(text);
+      this.sent.push(method);
+      const say = data => { for (const run of this.listeners) run({data:JSON.stringify(data)}); };
+      queueMicrotask(()=>{ say({id:id + '0',result:'other'}); say(refused.has(method) ? {id,error:{}} : {id,result:[]}); });
+    }
+  }
+  const {shareConnection,watchDrives} = runInNewContext(readFileSync('src/storage.js','utf8') + ';({shareConnection,watchDrives})',{
+    location:{host:'nas.invalid'},driveHealth:data=>data,clearTimeout(){},
+    setTimeout:(run,delay)=>timers.push({run,delay}),
+  });
+  shareConnection({WebSocket});
+  const settle = () => new Promise(resolve => setImmediate(resolve));
+  const again = async () => { timers.findLast(t=>t.delay !== 8000).run(); await settle(); };
+  const stop = watchDrives(answer => answers.push(answer));
+  await settle();
+  assert.equal(answers[0],null,'waits until TrueNAS uses its connection');
+  new WebSocket('wss://nas.invalid/websocket/shell').send('{}');
+  await again();
+  assert.equal(answers[1],null,'ignores other connections');
+  const main = new WebSocket('wss://nas.invalid/api/current');
+  main.send('{"id":"page","method":"core.ping"}');
+  await again();
+  assert.deepEqual(main.sent,['core.ping','disk.query','pool.query','boot.get_state','disk.temperatures','alert.list']);
+  assert.equal(answers[2].alerts,false);
+  assert.equal(answers[2].drives.disks.length,0,'an answer for another id is not used');
+  assert.equal(main.listeners.size,0);
+  refused.add('pool.query');
+  await again();
+  assert.equal(answers[3],null);
+  refused.clear();
+  await again();
+  assert.equal(answers[4].alerts,true);
+  main.readyState = 3;
+  await again();
+  assert.equal(answers[5],null);
+  const pending = timers.length;
+  stop();
+  await settle();
+  assert.equal(timers.length,pending);
+});
+
+test('the drive panel lives only on the Storage page and stops when it leaves', () => {
+  let tick, dashboard, made = 0, stopped = 0;
+  const location = {pathname:'/ui/storage',origin:'https://nas.invalid'};
+  const page = () => ({prepend(host){host.parentElement=this;},querySelector:()=>null});
+  const document = {
+    querySelector:()=>({querySelector:s=>s === 'ix-pools-dashboard' ? dashboard : null}),
+    createElement:()=>({style:{},setAttribute(){},remove(){this.parentElement=null;}}),
+    body:{append(...nodes){for (const n of nodes) n.parentElement=this;}},
+  };
+  runInNewContext(readFileSync('src/userscript.js','utf8'),{shareConnection(){},document,location,library,readPage(){},
+    isSignedIn:()=>location.pathname !== '/ui/signin',setInterval:run=>{tick=run;},
+    storageMap:host=>{made++;return {host,render(){},stop(){stopped++;}};}});
+  assert.equal(made,0,'waits for the page');
+  dashboard = page();
+  tick();
+  tick();
+  assert.deepEqual([made,stopped],[1,0]);
+  dashboard = page();
+  tick();
+  assert.deepEqual([made,stopped],[2,1],'follows a redrawn page');
+  location.pathname = '/ui/storage/disks';
+  tick();
+  assert.deepEqual([made,stopped],[2,2]);
+  location.pathname = '/ui/storage';
+  tick();
+  location.pathname = '/ui/signin';
+  tick();
+  assert.deepEqual([made,stopped],[3,3],'stops at sign-out');
 });

@@ -39,6 +39,10 @@
       "formFactors": [
         "ATX"
       ],
+      "drive": [
+        116,
+        30
+      ],
       "sockets": [
         {
           "id": "Tray-1",
@@ -114,6 +118,10 @@
           "lanes": 8
         }
       ],
+      "drive": [
+        22,
+        80
+      ],
       "sockets": [
         {
           "id": "M2M_32G",
@@ -142,6 +150,10 @@
         212
       ],
       "lanes": 16,
+      "drive": [
+        120,
+        33
+      ],
       "sockets": [
         {
           "id": "M2_1",
@@ -196,6 +208,10 @@
       ],
       "formFactor": "manual",
       "connectors": [],
+      "drive": [
+        132,
+        44
+      ],
       "sockets": [
         {
           "id": "Bay-1",

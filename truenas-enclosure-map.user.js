@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.5.2
+// @version      0.6.0
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -11,6 +11,7 @@
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_setValues
+// @grant        unsafeWindow
 // @updateURL    https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js
 // @downloadURL  https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js
 // ==/UserScript==
@@ -503,22 +504,24 @@ function backups({get,include,message,monitor,library,storage,sockets,replace,st
   };
 }
 
+const percent = (v, max) => (100*v/max) + '%';
+
+function placeImage(figure, [width,height], profile, [x,y,w,h], turned) {
+  if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];
+  const img = document.createElement('img');
+  img.src = profile.image;
+  img.alt = profile.name;
+  Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height),
+    transform:turned ? 'rotate(-90deg)' : ''});
+  figure.append(img);
+}
+
 function draw(figure, view, chassis, board, card, config, select, buttons) {
   const base = view === 'Case' ? chassis : view === 'Board' ? board : card;
   const [width,height] = base.size;
   figure.style.aspectRatio = width + '/' + height;
-  const percent = (v, max) => (100*v/max) + '%';
-  function image(profile, [x,y,w,h], turned) {
-    if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];
-    const img = document.createElement('img');
-    img.src = profile.image;
-    img.alt = profile.name;
-    Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height),
-      transform:turned ? 'rotate(-90deg)' : ''});
-    figure.append(img);
-  }
-  image(base,[0,0,width,height]);
-  if (view === 'Case' && board) image(board,chassis.mount,chassis.turned);
+  placeImage(figure,base.size,base,[0,0,width,height]);
+  if (view === 'Case' && board) placeImage(figure,base.size,board,chassis.mount,chassis.turned);
   function marker(slot, text, id) {
     const el = document.createElement('button');
     el.textContent = text;
@@ -728,6 +731,44 @@ function hardwareLabels(root) {
     }
   }
   return hints;
+}
+
+const badStates = ['DEGRADED','FAULTED','OFFLINE','UNAVAIL','REMOVED'];
+
+// Input is what TrueNAS answers. A missing answer (null) must never look healthy.
+function driveHealth({disks,pools,boot,temps,alerts}) {
+  const leaves = [...pools,...(boot ? [boot] : [])].flatMap(pool => {
+    const flat = item => item.children?.length ? item.children.flatMap(flat) : [{...item,pool:pool.name}];
+    return Object.values(pool.topology ?? {}).flat().flatMap(flat);
+  });
+  const used = new Set();
+  function drive(disk, found) {
+    const serial = validSerial(disk.serial) && disks.filter(d => d.serial === disk.serial).length < 2 ? disk.serial : '';
+    const counts = found.map(l => l.stats && [l.stats.read_errors,l.stats.write_errors,l.stats.checksum_errors]);
+    const errors = counts.length && counts.every(c => c?.every(Number.isFinite)) ?
+      counts.reduce((sum,c) => sum.map((n,i) => n + c[i])) : null;
+    const total = errors?.reduce((a,b) => a + b);
+    const failed = found.find(l => badStates.includes(l.status));
+    const alert = serial && alerts?.find(a => ['WARNING','ERROR','CRITICAL','ALERT','EMERGENCY'].includes(a.level) && a.args?.serial === serial);
+    const pool = found[0]?.pool ?? disk.pool ?? '';
+    const [state,note] = failed ? ['bad',failed.status[0] + failed.status.slice(1).toLowerCase()] :
+      total ? ['bad',total + (total === 1 ? ' error' : ' errors')] :
+      alert ? ['warn',(alert.formatted || 'TrueNAS alert').replace(/<[^>]*>/g,'')] :
+      !pool ? ['unused','Not in a pool'] :
+      errors && found.every(l => ['ONLINE','AVAIL','INUSE'].includes(l.status)) ? ['ok','Online, no errors'] : ['unknown','No reading'];
+    const temp = temps?.[disk.name];
+    const unit = Math.min(4,Math.floor(Math.log2(disk.size || 1) / 10));
+    return {name:disk.name || 'Unidentified drive',serial,model:disk.model || '',pool,state,note,errors,
+      size:disk.size ? (disk.size / 1024**unit).toFixed(1) + ' ' + ['B','KiB','MiB','GiB','TiB'][unit] : '',
+      temp:Number.isFinite(temp) ? Math.round(temp) : null};
+  }
+  const byName = (a,b) => String(a.name).localeCompare(b.name,undefined,{numeric:true});
+  const drives = [...disks].sort(byName).map(disk => {
+    const found = leaves.filter(l => l.disk ? l.disk === disk.name : l.unavail_disk?.serial && l.unavail_disk.serial === disk.serial);
+    for (const l of found) used.add(l);
+    return drive(disk,found);
+  });
+  return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
 }
 
 const overviewStyle = `
@@ -985,7 +1026,313 @@ function overview(host, storage, configure, leave) {
   return {render,age};
 }
 
-const library = [{"id":"sliger-cx4150a","kind":"case","name":"Sliger CX4150a","size":[432,381],"mount":[27,18,305,244],"formFactors":["ATX","manual"],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzIgMzgxIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0MzAiIGhlaWdodD0iMzY2IiBmaWxsPSIjMmMzMDMzIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIzIi8+CjxyZWN0IHg9IjEwIiB5PSIxNCIgd2lkdGg9IjQxMiIgaGVpZ2h0PSIzNTIiIGZpbGw9IiMxNTE5MWMiIHN0cm9rZT0iIzBmMTIxMyIgcng9IjEiLz4KPGc+Cjx0aXRsZT5FeHBhbnNpb24gc2xvdHM8L3RpdGxlPgo8cmVjdCB4PSIyMS41IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNDEuOCIgeT0iMyIgd2lkdGg9IjE3IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiMxNTE5MWMiIHJ4PSIxIi8+CjxyZWN0IHg9IjYyLjEiIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSI4Mi40IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iMTAyLjciIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSIxMjMiIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSIxNDMuMyIgeT0iMyIgd2lkdGg9IjE3IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiMxNTE5MWMiIHJ4PSIxIi8+CjxyZWN0IHg9IjE2My42IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPC9nPgo8cmVjdCB4PSIyNyIgeT0iMTgiIHdpZHRoPSIzMDUiIGhlaWdodD0iMjQ0IiBmaWxsPSIjMWIyMDI0IiBzdHJva2U9IiM1MzViNjAiIHJ4PSIyIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPGc+Cjx0aXRsZT5BVFggcG93ZXIgc3VwcGx5PC90aXRsZT4KPHJlY3QgeD0iMzQwIiB5PSIxNSIgd2lkdGg9IjgyIiBoZWlnaHQ9IjE0MiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMiIvPgo8dGV4dCB4PSIzODEiIHk9IjkwIiBmb250LXNpemU9IjEwIiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5BVFggUFNVPC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+Q2FibGUgYmFyPC90aXRsZT4KPHJlY3QgeD0iMTAiIHk9IjI5OCIgd2lkdGg9IjQxMiIgaGVpZ2h0PSIxNSIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIzMSIgeT0iMzAzIiB3aWR0aD0iMjYiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9Ijc0IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTE3IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTYwIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjAzIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjQ2IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjg5IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMzMyIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMzc1IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPC9nPgo8Zz4KPHRpdGxlPkZyb250IGZhbnM8L3RpdGxlPgo8cmVjdCB4PSIyMi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iNjQiIHk9IjM0NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE3IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjxyZWN0IHg9IjIyLjUiIHk9IjM0MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjIyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjE0Mi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMTg0IiB5PSIzNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIxNDIuNSIgeT0iMzQxIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMTQyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjI2Mi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMzA0IiB5PSIzNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIyNjIuNSIgeT0iMzQxIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMjYyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjgyIiB5PSIzNTYuNSIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5GQU48L3RleHQ+Cjx0ZXh0IHg9IjIwMiIgeT0iMzU2LjUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+RkFOPC90ZXh0Pgo8dGV4dCB4PSIzMjIiIHk9IjM1Ni41IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPkZBTjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPkZyb250IHBhbmVsPC90aXRsZT4KPHJlY3QgeD0iMSIgeT0iMzY2IiB3aWR0aD0iNDMwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjMjIyNzJhIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjIxNiIgeT0iMzc2LjUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+U0xJR0VSIENYNDE1MGE8L3RleHQ+CjwvZz4KPC9zdmc+Cg=="},{"id":"antec-p100","kind":"case","name":"Antec P100","size":[523,484],"mount":[16,67,244,305],"turned":true,"formFactors":["ATX"],"sockets":[{"id":"Tray-1","x":402,"y":174},{"id":"Tray-2","x":402,"y":215},{"id":"Tray-3","x":402,"y":256},{"id":"Tray-4","x":402,"y":297},{"id":"Tray-5","x":402,"y":338},{"id":"Tray-6","x":402,"y":379},{"id":"Tray-7","x":402,"y":420}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjMgNDg0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxnPgo8dGl0bGU+VG9wIGZhbiBncmlsbGU8L3RpdGxlPgo8cmVjdCB4PSIyOSIgeT0iMSIgd2lkdGg9IjMwMyIgaGVpZ2h0PSIxMiIgZmlsbD0iIzNhNDE0NSIgc3Ryb2tlPSIjODE4ODhhIiByeD0iMSIvPgo8cmVjdCB4PSI0MyIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSI3MSIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSI5OSIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSIxMjciIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTU1IiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9IjE4MyIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSIyMTEiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjM5IiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9IjI2NyIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSIyOTUiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPC9nPgo8cmVjdCB4PSIyNCIgeT0iNDY2IiB3aWR0aD0iMzQiIGhlaWdodD0iMTYiIGZpbGw9IiMxYjFmMjIiIHN0cm9rZT0iIzRlNTY1YSIgcng9IjIiLz4KPHJlY3QgeD0iNDI0IiB5PSI0NjYiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzFiMWYyMiIgc3Ryb2tlPSIjNGU1NjVhIiByeD0iMiIvPgo8cmVjdCB4PSIxIiB5PSIxMSIgd2lkdGg9IjQ4MiIgaGVpZ2h0PSI0NTciIGZpbGw9IiMyYzMwMzMiIHN0cm9rZT0iIzgxODg4YSIgcng9IjMiLz4KPHJlY3QgeD0iMTUiIHk9IjMzIiB3aWR0aD0iNDU0IiBoZWlnaHQ9IjQyOCIgZmlsbD0iIzE1MTkxYyIgc3Ryb2tlPSIjMGYxMjEzIiByeD0iMSIvPgo8Zz4KPHRpdGxlPlJlYXIgZmFuIHZlbnQ8L3RpdGxlPgo8cmVjdCB4PSI0IiB5PSI3NyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEyNiIgZmlsbD0iIzQ1NGI1MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+RXhwYW5zaW9uIHNsb3RzPC90aXRsZT4KPHJlY3QgeD0iNCIgeT0iMjIyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMjQyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMjYyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMjgyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMzAyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMzIyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMzQyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPC9nPgo8cmVjdCB4PSIxNiIgeT0iNjciIHdpZHRoPSIyNDQiIGhlaWdodD0iMzA1IiBmaWxsPSIjMWIyMDI0IiBzdHJva2U9IiM1MzViNjAiIHJ4PSIyIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPGc+Cjx0aXRsZT5DYWJsZSBvcGVuaW5nczwvdGl0bGU+CjxyZWN0IHg9IjI4OCIgeT0iNTciIHdpZHRoPSIzOSIgaGVpZ2h0PSI5NiIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNGI1MzU3IiByeD0iOSIvPgo8cmVjdCB4PSIyODgiIHk9IjE4OSIgd2lkdGg9IjM5IiBoZWlnaHQ9IjkxIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM0YjUzNTciIHJ4PSI5Ii8+CjxyZWN0IHg9IjI4OCIgeT0iMzE1IiB3aWR0aD0iMzkiIGhlaWdodD0iOTAiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzRiNTM1NyIgcng9IjkiLz4KPC9nPgo8Zz4KPHRpdGxlPkFUWCBwb3dlciBzdXBwbHk8L3RpdGxlPgo8cmVjdCB4PSIxNiIgeT0iMzc2IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjgzIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjkxIiB5PSI0MjEiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPkFUWCBQU1U8L3RleHQ+CjwvZz4KPGc+Cjx0aXRsZT41LjI1IGluY2ggYmF5czwvdGl0bGU+CjxyZWN0IHg9IjMzNSIgeT0iMzkiIHdpZHRoPSIxMzIiIGhlaWdodD0iOTUiIGZpbGw9IiMyYTJmMzMiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMzcyIiB5PSI2NCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjE4IiBmaWxsPSIjMTcxYjFlIiBzdHJva2U9IiM1ZTY2NmEiIHJ4PSIyIi8+CjxyZWN0IHg9IjQwNCIgeT0iNjkiIHdpZHRoPSIxNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjxyZWN0IHg9IjM3MiIgeT0iMTA3IiB3aWR0aD0iNzkiIGhlaWdodD0iMTgiIGZpbGw9IiMxNzFiMWUiIHN0cm9rZT0iIzVlNjY2YSIgcng9IjIiLz4KPHJlY3QgeD0iNDA0IiB5PSIxMTIiIHdpZHRoPSIxNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5TZXZlbiBkcml2ZSB0cmF5czwvdGl0bGU+CjxyZWN0IHg9IjMzNyIgeT0iMTM0IiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjMxNiIgZmlsbD0iIzBmMTMxNSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjE1OSIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjE2NSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMTY1IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIxNjMiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjIwMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjIwNiIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMjA2IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIyMDQiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjI0MSIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjI0NyIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMjQ3IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIyNDUiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjI4MiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjI4OCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMjg4IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIyODYiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjMyMyIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjMyOSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMzI5IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIzMjciIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjM2NCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjM3MCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMzcwIiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIzNjgiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjQwNSIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjQxMSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iNDExIiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSI0MDkiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8L2c+CjxnPgo8dGl0bGU+RnJvbnQgZG9vcjwvdGl0bGU+CjxyZWN0IHg9IjQ4MyIgeT0iMTEiIHdpZHRoPSIzOSIgaGVpZ2h0PSI0NTciIGZpbGw9IiMyMjI3MmEiIHN0cm9rZT0iIzgxODg4YSIgcng9IjQiLz4KPHJlY3QgeD0iNTA1IiB5PSIzOCIgd2lkdGg9IjkiIGhlaWdodD0iNDAyIiBmaWxsPSIjMTIxNjE4IiBzdHJva2U9IiM0YjUzNTciIHJ4PSIzIi8+CjwvZz4KPHRleHQgeD0iMjUwIiB5PSIyNyIgZm9udC1zaXplPSIxMCIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+QU5URUMgUDEwMDwvdGV4dD4KPGNpcmNsZSBjeD0iOCIgY3k9IjE4IiByPSIzIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiLz4KPGNpcmNsZSBjeD0iNDc2IiBjeT0iMTgiIHI9IjMiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIvPgo8Y2lyY2xlIGN4PSI4IiBjeT0iNDYxIiByPSIzIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiLz4KPGNpcmNsZSBjeD0iNDc2IiBjeT0iNDYxIiByPSIzIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiLz4KPC9zdmc+Cg=="},{"id":"gigabyte-x399-aorus-pro","kind":"board","name":"Gigabyte X399 AORUS PRO","size":[305,244],"formFactor":"ATX","connectors":[{"id":"PCIEX16_1","x":141,"lanes":16},{"id":"PCIEX8_1","x":104,"lanes":8},{"id":"PCIEX4","x":85,"lanes":4},{"id":"PCIEX16_2","x":65,"lanes":16},{"id":"PCIEX8_2","x":24,"lanes":8}],"sockets":[{"id":"M2M_32G","x":124,"y":105},{"id":"M2Q_32G","x":45,"y":105},{"id":"M2P_32G","x":38,"y":198}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzMDMiIGhlaWdodD0iMjQyIiBmaWxsPSIjMWYyODJjIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIyIi8+CjxnPgo8dGl0bGU+UmVhciBwb3J0czwvdGl0bGU+CjxyZWN0IHg9IjE0OSIgeT0iMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjIwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE3OCIgeT0iMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjIwNyIgeT0iMSIgd2lkdGg9IjIxIiBoZWlnaHQ9IjI3IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjIzNiIgeT0iMSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI1OCIgeT0iMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4MSIgeT0iMSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjIwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5NZW1vcnkgc2xvdHM8L3RpdGxlPgo8cmVjdCB4PSIxNTAiIHk9IjYyIiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI2MiIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9IjYyIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iNzEiIHdpZHRoPSIxNDIiIGhlaWdodD0iNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjcxIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4NCIgeT0iNzEiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI4MCIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI2IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iODAiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSI4MCIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9Ijg5IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI4OSIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9Ijg5IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTg4IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxODgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSIxODgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxOTciIHdpZHRoPSIxNDIiIGhlaWdodD0iNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjE5NyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9IjE5NyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjIwNSIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI2IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMjA1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4NCIgeT0iMjA1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMjE0IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIyMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSIyMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlByb2Nlc3NvciBzb2NrZXQ8L3RpdGxlPgo8cmVjdCB4PSIxNjAiIHk9IjEwMiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3NyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIxODUiIHk9IjExNSIgd2lkdGg9IjY5IiBoZWlnaHQ9IjUxIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjIxOS41IiB5PSIxNDQuNSIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+VFI0PC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+UENJZSBzbG90czwvdGl0bGU+CjxyZWN0IHg9IjEzNi41IiB5PSI0MiIgd2lkdGg9IjkiIGhlaWdodD0iODgiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTM2LjUiIHk9IjEzMCIgd2lkdGg9IjkiIGhlaWdodD0iMTAiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iMTM3LjkiIHk9Ijg2IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEzNy45IDg2KSI+WDE2XzE8L3RleHQ+CjxyZWN0IHg9Ijk5LjUiIHk9IjQyIiB3aWR0aD0iOSIgaGVpZ2h0PSI4OCIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI5OS41IiB5PSIxMzAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjEwMC45IiB5PSI4NiIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAxMDAuOSA4NikiPlg4XzE8L3RleHQ+CjxyZWN0IHg9IjgwLjUiIHk9IjQyIiB3aWR0aD0iOSIgaGVpZ2h0PSI4OCIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI4MC41IiB5PSIxMzAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjgxLjkiIHk9Ijg2IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRyYW5zZm9ybT0icm90YXRlKDkwIDgxLjkgODYpIj5YNDwvdGV4dD4KPHJlY3QgeD0iNjAuNSIgeT0iNDIiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg4IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjYwLjUiIHk9IjEzMCIgd2lkdGg9IjkiIGhlaWdodD0iMTAiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iNjEuOSIgeT0iODYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgNjEuOSA4NikiPlgxNl8yPC90ZXh0Pgo8cmVjdCB4PSIxOS41IiB5PSI0MiIgd2lkdGg9IjkiIGhlaWdodD0iODgiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTkuNSIgeT0iMTMwIiB3aWR0aD0iOSIgaGVpZ2h0PSIxMCIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8dGV4dCB4PSIyMC45IiB5PSI4NiIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAyMC45IDg2KSI+WDhfMjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPk0uMiBzb2NrZXRzPC90aXRsZT4KPHJlY3QgeD0iMTEzIiB5PSI2OC40IiB3aWR0aD0iMjIiIGhlaWdodD0iNzcuNiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIxMTIiIHk9IjE0MyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjciIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPGNpcmNsZSBjeD0iMTI0IiBjeT0iNjguNCIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPHJlY3QgeD0iMzQiIHk9IjY4LjQiIHdpZHRoPSIyMiIgaGVpZ2h0PSI3Ny42IiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxyZWN0IHg9IjMzIiB5PSIxNDMiIHdpZHRoPSIyNCIgaGVpZ2h0PSI3IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxjaXJjbGUgY3g9IjQ1IiBjeT0iNjguNCIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPHJlY3QgeD0iMjciIHk9IjE1NiIgd2lkdGg9IjIyIiBoZWlnaHQ9Ijc4LjUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPHJlY3QgeD0iMjYiIHk9IjE1MyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjciIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIyMzQuNSIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPC9nPgo8Zz4KPHRpdGxlPkNoaXBzZXQ8L3RpdGxlPgo8cmVjdCB4PSI3MCIgeT0iMTc0IiB3aWR0aD0iMjUiIGhlaWdodD0iMjciIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHRleHQgeD0iODIuNSIgeT0iMTkwIiBmb250LXNpemU9IjgiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPlgzOTk8L3RleHQ+CjwvZz4KPGc+Cjx0aXRsZT5TQVRBIHBvcnRzPC90aXRsZT4KPHJlY3QgeD0iNTguNSIgeT0iMjI4IiB3aWR0aD0iMTEuNyIgaGVpZ2h0PSIxNC41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjczLjIiIHk9IjIyOCIgd2lkdGg9IjExLjciIGhlaWdodD0iMTQuNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI4Ny45IiB5PSIyMjgiIHdpZHRoPSIxMS43IiBoZWlnaHQ9IjE0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTAyLjYiIHk9IjIyOCIgd2lkdGg9IjExLjciIGhlaWdodD0iMTQuNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+QVRYIHBvd2VyIGNvbm5lY3RvcjwvdGl0bGU+CjxyZWN0IHg9IjE2NiIgeT0iMjMxIiB3aWR0aD0iNTMiIGhlaWdodD0iMTEiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8dGV4dCB4PSIyNjIiIHk9IjIzOCIgZm9udC1zaXplPSI4IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5YMzk5IEFPUlVTIFBSTzwvdGV4dD4KPC9zdmc+Cg=="},{"id":"asus-hyper-m2-x16-v2","kind":"carrier","name":"ASUS Hyper M.2 X16 V2","size":[430,212],"lanes":16,"sockets":[{"id":"M2_1","x":180,"y":33},{"id":"M2_2","x":180,"y":77},{"id":"M2_3","x":180,"y":121},{"id":"M2_4","x":180,"y":165}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzAgMjEyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjE0IiB5PSI2IiB3aWR0aD0iNDA0IiBoZWlnaHQ9IjE4OSIgZmlsbD0iIzFmMjgyYyIgc3Ryb2tlPSIjODE4ODhhIiByeD0iMiIvPgo8Zz4KPHRpdGxlPkJyYWNrZXQ8L3RpdGxlPgo8cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iNiIgaGVpZ2h0PSIyMDYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlBDSWUgY29ubmVjdG9yPC90aXRsZT4KPHJlY3QgeD0iMTIwIiB5PSIxOTUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIxNDAiIHk9IjE5NSIgd2lkdGg9IjExNCIgaGVpZ2h0PSIxMSIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+TS4yIHNvY2tldHM8L3RpdGxlPgo8cmVjdCB4PSIxMDgiIHk9IjE1IiB3aWR0aD0iMTIiIGhlaWdodD0iMzYiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTIwIiB5PSIxNi41IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxjaXJjbGUgY3g9IjI0MCIgY3k9IjMzIiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjU5IiB3aWR0aD0iMTIiIGhlaWdodD0iMzYiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTIwIiB5PSI2MC41IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxjaXJjbGUgY3g9IjI0MCIgY3k9Ijc3IiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjEwMyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjEyMCIgeT0iMTA0LjUiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTIxIiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjE0NyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjEyMCIgeT0iMTQ4LjUiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTY1IiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8L2c+CjxnPgo8dGl0bGU+RmFuPC90aXRsZT4KPGNpcmNsZSBjeD0iMzYyIiBjeT0iOTAiIHI9IjQwIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiLz4KPHBhdGggZD0iTTM3NSA5MFEzODguOCA5My4yIDM5My40IDExMS41TTM3MC4xIDEwMC4yUTM3Ni4yIDExMyAzNjQuOCAxMjcuOU0zNTkuMSAxMDIuN1EzNTIuOSAxMTUuNCAzMzQuMSAxMTUuOE0zNTAuMyA5NS42UTMzNi40IDk4LjcgMzI0LjQgODQuM00zNTAuMyA4NC40UTMzOS4zIDc1LjUgMzQzLjEgNTcuMU0zNTkuMSA3Ny4zUTM1OS4yIDYzLjEgMzc1LjkgNTQuNk0zNzAuMSA3OS44UTM4MS4yIDcxLjEgMzk4LjMgNzguOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ3NTc5IiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzYyIiBjeT0iOTAiIHI9IjEzIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiLz4KPC9nPgo8dGV4dCB4PSIzNDAiIHk9IjE4MiIgZm9udC1zaXplPSI4IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5BU1VTIEhZUEVSIE0uMiBYMTYgVjI8L3RleHQ+Cjwvc3ZnPgo="},{"kind":"case","name":"Unlisted case","id":"manual-case","size":[360,300],"mount":[27,26,305,244],"formFactors":["ATX","manual"],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzAwIj4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjM1NiIgaGVpZ2h0PSIyOTYiIHJ4PSI4IiBmaWxsPSIjMTkyZDNiIiBzdHJva2U9IiM3OTkyYTQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8L3N2Zz4K"},{"kind":"board","name":"Numbered positions","id":"manual-board","size":[305,244],"formFactor":"manual","connectors":[],"sockets":[{"id":"Bay-1","x":80,"y":38},{"id":"Bay-2","x":225,"y":38},{"id":"Bay-3","x":80,"y":94},{"id":"Bay-4","x":225,"y":94},{"id":"Bay-5","x":80,"y":150},{"id":"Bay-6","x":225,"y":150},{"id":"Bay-7","x":80,"y":206},{"id":"Bay-8","x":225,"y":206}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjMwMSIgaGVpZ2h0PSIyNDAiIHJ4PSI4IiBmaWxsPSIjMTkyZDNiIiBzdHJva2U9IiM3OTkyYTQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxNCIgeT0iMTYiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjM4IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+CjxyZWN0IHg9IjE1OSIgeT0iMTYiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2FlYzVjZiIvPgo8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIyNiIgY3k9Ijk0IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+CjxyZWN0IHg9IjE1OSIgeT0iNzIiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSI5NCIgcj0iMyIgZmlsbD0iI2FlYzVjZiIvPgo8cmVjdCB4PSIxNCIgeT0iMTI4IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2Ii8+PGNpcmNsZSBjeD0iMjYiIGN5PSIxNTAiIHI9IjMiIGZpbGw9IiNhZWM1Y2YiLz4KPHJlY3QgeD0iMTU5IiB5PSIxMjgiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSIxNTAiIHI9IjMiIGZpbGw9IiNhZWM1Y2YiLz4KPHJlY3QgeD0iMTQiIHk9IjE4NCIgd2lkdGg9IjEzMiIgaGVpZ2h0PSI0NCIgcng9IjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMjA2IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+CjxyZWN0IHg9IjE1OSIgeT0iMTg0IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2Ii8+PGNpcmNsZSBjeD0iMTcxIiBjeT0iMjA2IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+Cjwvc3ZnPgo="},{"id":"manual-atx-board","kind":"board","name":"Unlisted ATX motherboard","size":[305,244],"formFactor":"ATX","connectors":[],"sockets":[],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjMwMSIgaGVpZ2h0PSIyNDAiIGZpbGw9IiMxOTJkM2IiIHN0cm9rZT0iIzc5OTJhNCIgcng9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxNzYiIHk9IjYiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjIiLz4KPHJlY3QgeD0iMTkwIiB5PSI2NCIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIzIi8+CjxyZWN0IHg9IjIwMyIgeT0iNzciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iIzQ2NjM3NSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMiIvPgo8cmVjdCB4PSIxNTAiIHk9IjE1OCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTcwIiB3aWR0aD0iMTM4IiBoZWlnaHQ9IjYiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxODIiIHdpZHRoPSIxMzgiIGhlaWdodD0iNiIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjE5NCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIxIi8+Cjwvc3ZnPgo="}];
+const reads = {
+  disks:['disk.query',[[],{extra:{pools:true}}]], pools:['pool.query',[]],
+  boot:['boot.get_state',[]], temps:['disk.temperatures',[]], alerts:['alert.list',[]],
+};
+
+// Reads travel over the connection that TrueNAS already has open. Opening a second one with the page's
+// token would sign the user out: TrueNAS destroys a token when a connection that used it closes.
+let connection, asked = 0;
+function shareConnection(page) {
+  const socket = page.WebSocket?.prototype;
+  if (!socket) return;
+  const send = socket.send;
+  socket.send = function (...data) {
+    if (this.url === 'wss://' + location.host + '/api/current') connection = this;
+    return send.apply(this,data);
+  };
+}
+
+// Gives null without an answer. A rejection would fill the console, because TrueNAS logs each one.
+function ask([method,params]) {
+  return new Promise(resolve => {
+    const socket = connection;
+    if (socket?.readyState !== 1) return resolve(null);
+    const id = 'bayview-' + ++asked;
+    const late = setTimeout(() => done(null),8000);
+    function done(value) {
+      clearTimeout(late);
+      socket.removeEventListener('message',hear);
+      resolve(value);
+    }
+    function hear({data}) {
+      if (typeof data !== 'string' || !data.includes(id)) return;
+      const answer = JSON.parse(data);
+      if (answer.id === id) done(answer.result ?? null);
+    }
+    socket.addEventListener('message',hear);
+    socket.send(JSON.stringify({jsonrpc:'2.0',id,method,params}));
+  });
+}
+
+function watchDrives(answer) {
+  let timer, stopped;
+  async function read() {
+    let result = null;
+    try {
+      const data = {};
+      // One at a time: the page shares a limit on simultaneous calls.
+      for (const key of Object.keys(reads)) {
+        data[key] = await ask(reads[key]);
+        if (!data.disks || key === 'pools' && !data.pools) throw new Error('No reading');
+      }
+      result = {drives:driveHealth(data),at:Date.now(),alerts:!!data.alerts};
+    } catch { /* The panel shows that there is no reading. */ }
+    if (stopped) return;
+    answer(result);
+    timer = setTimeout(read,result ? 10000 : 2000);
+  }
+  read();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+  };
+}
+
+const storageStyle = `
+:host {display:block;margin-bottom:30px;container-type:inline-size;color:var(--fg1,#fff);
+  --ok:var(--green,#71bf44);--warn:var(--orange,#e68d37);--bad:var(--red,#ce2929);--unused:var(--blue,#0095d5)}
+* {box-sizing:border-box}
+section {background:var(--bg2,#282828);padding:20px 24px 24px}
+header {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:20px}
+h2,h3,p,dl,dd,figure {margin:0}
+h2 {font-size:20px;font-weight:500}
+h2::before {content:'';display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:11px;background:var(--led,#8a9094)}
+h3 {font-size:16px;font-weight:500}
+header small {flex:1;font-variant-numeric:tabular-nums}
+small,p,dt,figcaption {font-size:13px;opacity:.8}
+button,a {font:inherit;color:inherit}
+.plain {display:inline-block;min-height:36px;padding:7px 14px;border:1px solid var(--lines,#8886);border-radius:3px;
+  background:transparent;cursor:pointer;text-decoration:none;font-size:14px}
+.plain:hover {background:#8882}
+:focus-visible {outline:2px solid var(--fg1,#fff);outline-offset:2px}
+.ok {--led:var(--ok)} .warn {--led:var(--warn)} .bad {--led:var(--bad)} .unused {--led:var(--unused)}
+.view {display:flex;flex-wrap:wrap;gap:24px 40px}
+.map {display:grid;gap:22px;align-content:start;min-width:0;width:980px;max-width:100%}
+.parts {display:flex;gap:28px}
+figure {min-width:0}
+.art {position:relative;container-type:inline-size}
+.art img {position:absolute;display:block;filter:saturate(.5) brightness(.82)}
+figcaption {margin-top:9px}
+.port {position:absolute;transform:translate(-50%,-100%);font-size:11px;line-height:1.3;color:#7fd0f2;border-bottom:2px solid #7fd0f2}
+.drive {position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow:hidden;padding:0 4px 0 8px;border:0;border-radius:3px;cursor:pointer;color:#fff;line-height:1.25;white-space:nowrap;
+  font-size:clamp(9.5px,3.3cqw,14px);
+  background:linear-gradient(90deg,var(--led,#8a9094) 5px,transparent 5px),color-mix(in srgb,var(--led,#8a9094) 34%,#14191c)}
+.drive small {font-size:.86em;opacity:.9}
+.drive.tall {writing-mode:vertical-rl;padding:0 0 6px;font-size:clamp(9px,3cqw,12px);
+  background:linear-gradient(0deg,var(--led,#8a9094) 5px,transparent 5px),color-mix(in srgb,var(--led,#8a9094) 34%,#14191c)}
+.drive.tall span {transform:rotate(180deg)}
+.drive.tall small {display:none}
+.drive:hover {filter:brightness(1.2)}
+.drive.empty {background:#14191ccc;color:#c3cacd;box-shadow:inset 0 0 0 1px #6d777c}
+.drive.warn {background:var(--warn);color:#1c1206;font-weight:600}
+.drive.bad {background:var(--bad);font-weight:600;overflow:visible;z-index:1}
+.drive.bad::after {content:'';position:absolute;inset:0;border-radius:3px;box-shadow:0 0 0 3px var(--bad),0 0 20px 6px var(--bad);
+  animation:alarm 1.6s ease-in-out infinite}
+@keyframes alarm {50% {opacity:.12}}
+@media(prefers-reduced-motion:reduce) {.drive.bad::after {animation:none}}
+.art .drive:focus-visible,.drive[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
+.loose {display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
+.loose .drive {position:relative;transform:none;font-size:14px;min-height:46px;padding:5px 14px 5px 18px;align-items:flex-start;outline-color:var(--fg1,#fff)}
+.detail {flex:1 1 320px;min-width:0;display:grid;gap:14px;align-content:start}
+.detail:focus {outline:none}
+dl {display:flex;flex-wrap:wrap;gap:12px 34px}
+dd {font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.actions {display:flex;flex-wrap:wrap;gap:10px}
+@container(max-width:640px) {
+  section {padding:16px}
+  .parts {flex-direction:column}
+  header small {flex-basis:100%;order:1}
+  h2 {flex:1}
+}
+`;
+
+function storageMap(host, storage, configure) {
+  const ui = host.attachShadow({mode:'closed'});
+  ui.innerHTML = '<style>' + storageStyle + '</style><section aria-label="Drives in this NAS"><header><h2 role="status"></h2>' +
+    '<small></small><button class="plain"></button></header><div class="view"></div></section>';
+  const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
+  setup.onclick = configure;
+  let latest, failed = false, selected, message = '', drawn;
+
+  function add(parent, tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  }
+  function choose(key) {
+    selected = key;
+    message = '';
+    render();
+    ui.querySelector('.detail').focus({preventScroll:true});
+    ui.querySelector('.detail').scrollIntoView({block:'nearest'});
+  }
+  function drive(parent, item) {
+    const {key,socket,state,name,note,temp} = item;
+    const button = add(parent,'button',null,'drive ' + state);
+    button.dataset.key = key;
+    button.setAttribute('aria-pressed',String(selected === key));
+    button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
+    const label = add(button,'span',(state === 'bad' ? '⚠ ' : '') + (state === 'empty' ? socket : name));
+    label.title = socket || name;
+    add(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
+    button.onclick = () => choose(key);
+    return button;
+  }
+
+  function render() {
+    let config, bindings = {}, problem = '';
+    try {
+      const saved = storage.get();
+      if (saved) config = configuration(library,JSON.parse(saved));
+    } catch { problem = 'The saved hardware could not be read.'; }
+    const part = id => library.find(p => p.id === id);
+    const [chassis,board,card] = [config?.chassis,config?.board,config?.carrier].map(part);
+    const slots = positions(chassis,board,card);
+    if (config) {
+      try { bindings = storage.assignments(config,slots); }
+      catch { problem = 'The saved drive positions could not be read.'; }
+    }
+    const drives = (latest?.drives ?? []).map((d,i) => ({...d,key:d.serial || d.name + i,...failed && {state:'unknown',note:'No reading'}}));
+    const placed = slots.map(socket => {
+      const serial = bindings[socket];
+      if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,
+        note:config.occupied.includes(socket) ? 'Choose drive' : 'Empty'};
+      return {...drives.find(d => d.serial === serial) ?? {serial,name:latest && !failed ? 'Missing' : 'Drive',temp:null,errors:null,
+        state:latest && !failed ? 'bad' : 'unknown',note:latest && !failed ? 'Not detected' : 'No reading'},key:socket,socket};
+    });
+    const loose = drives.filter(d => !d.serial || !Object.values(bindings).includes(d.serial));
+    const all = [...placed.filter(p => p.state !== 'empty'),...loose];
+    const count = state => all.filter(d => d.state === state).length;
+    const worst = ['bad','warn','unknown'].find(count) ?? 'ok';
+    const n = count(worst);
+    const text = !latest ? 'Waiting for TrueNAS' : failed ? 'No current reading' :
+      !all.length ? 'No drives found' : worst === 'ok' ? 'All pool drives are healthy' :
+      n + (n === 1 ? ' drive ' : ' drives ') + {bad:n === 1 ? 'has a problem' : 'have a problem',
+        warn:n === 1 ? 'has a warning' : 'have a warning',unknown:n === 1 ? 'has no reading' : 'have no reading'}[worst];
+    if (title.textContent !== text) title.textContent = text;
+    title.className = latest && !failed && all.length ? worst : '';
+    seen.textContent = [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
+      latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+    setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
+
+    selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
+    const next = JSON.stringify([config,placed,loose,selected,message]);
+    if (next === drawn) return;
+    drawn = next;
+    const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
+    view.replaceChildren();
+    const map = add(view,'div',null,'map');
+
+    if (config) {
+      const parts = add(map,'div',null,'parts');
+      const inCase = !!chassis.sockets?.length;
+      const shown = [inCase ? chassis : board.sockets.length && board,card].filter(Boolean);
+      if (shown.length) map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * (inCase ? 480 : 300) + 'px';
+      for (const base of shown) {
+        const [width,height] = base.size;
+        const figure = add(parts,'figure');
+        figure.style.flex = width / height + ' 1 0';
+        const art = add(figure,'div',null,'art');
+        art.style.aspectRatio = width + '/' + height;
+        placeImage(art,base.size,base,[0,0,width,height]);
+        if (base === chassis) placeImage(art,base.size,board,chassis.mount,chassis.turned);
+        const at = (node,{x,y}) => Object.assign(node.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
+        const spots = base.sockets.map(s => [s,s,base.drive]);
+        if (base === chassis) {
+          const scale = chassis.mount[2] / board.size[chassis.turned ? 1 : 0];
+          for (const s of board.sockets) spots.push([s,onBoard(chassis,board.size,s),
+            (chassis.turned ? [...board.drive].reverse() : board.drive).map(n => n * scale)]);
+        }
+        for (const [socket,spot,[w,h]] of spots) {
+          const button = drive(art,placed.find(p => p.socket === socket.id));
+          at(button,spot);
+          button.style.width = 100 * w / width + '%';
+          button.style.height = 100 * h / height + '%';
+          if (h > w) button.classList.add('tall');
+        }
+        if (card && base !== card) {
+          const spot = {x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165};
+          at(add(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
+        }
+        add(figure,'figcaption',base.name + (base === card ? ' in ' + config.connector : ''));
+      }
+    }
+    if (loose.length) {
+      const rest = add(map,'div');
+      add(rest,'p',config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
+        'Set up your hardware to see where each drive sits.');
+      const row = add(rest,'div',null,'loose');
+      for (const item of loose) drive(row,item);
+    }
+    details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
+    [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
+  }
+
+  function details(item, loose, config, slots) {
+    const box = add(view,'div',null,'detail');
+    box.tabIndex = -1;
+    if (message) add(box,'p',message).setAttribute('role','alert');
+    if (!item) return void add(box,'p','Select a drive to see its readings.');
+    function place(serial) {
+      try {
+        storage.assign(config,slots,item.socket,serial);
+        message = '';
+      } catch (error) { message = error.message; }
+      render();
+      ui.querySelector('.detail').focus({preventScroll:true});
+    }
+    if (item.state === 'empty') {
+      const known = loose.filter(d => d.serial && !failed);
+      add(box,'h3','Which drive is in ' + item.socket + '?');
+      add(box,'p',known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
+      const row = add(box,'div',null,'actions');
+      for (const d of known) {
+        const button = add(row,'button',d.name + ', ' + d.serial,'plain');
+        button.title = [d.model,d.size].filter(Boolean).join(', ');
+        button.onclick = () => place(d.serial);
+      }
+      return;
+    }
+    add(box,'h3',item.name + (item.socket ? ' in ' + item.socket : ''));
+    add(box,'p',item.note);
+    const list = add(box,'dl');
+    const [read,write,checksum] = item.errors ?? [];
+    for (const [label,value] of [['Pool',item.pool],['Temperature',item.temp !== null && item.temp + ' °C'],
+      ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
+      if (value === undefined || value === '' || value === false) continue;
+      const pair = add(list,'div');
+      add(pair,'dt',label);
+      add(pair,'dd',String(value));
+    }
+    const actions = add(box,'div',null,'actions');
+    if (item.state !== 'bad' || item.pool) {
+      const link = add(actions,'a','Open disk report','plain');
+      link.href = '/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name);
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        history.pushState(null,'',link.href);
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      };
+    }
+    if (item.socket) add(actions,'button','Remove from ' + item.socket,'plain').onclick = () => place(null);
+  }
+
+  render();
+  const stop = watchDrives(result => {
+    failed = !result;
+    if (result) latest = result;
+    render();
+  });
+  return {host,render,stop};
+}
+
+const library = [{"id":"sliger-cx4150a","kind":"case","name":"Sliger CX4150a","size":[432,381],"mount":[27,18,305,244],"formFactors":["ATX","manual"],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzIgMzgxIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0MzAiIGhlaWdodD0iMzY2IiBmaWxsPSIjMmMzMDMzIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIzIi8+CjxyZWN0IHg9IjEwIiB5PSIxNCIgd2lkdGg9IjQxMiIgaGVpZ2h0PSIzNTIiIGZpbGw9IiMxNTE5MWMiIHN0cm9rZT0iIzBmMTIxMyIgcng9IjEiLz4KPGc+Cjx0aXRsZT5FeHBhbnNpb24gc2xvdHM8L3RpdGxlPgo8cmVjdCB4PSIyMS41IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNDEuOCIgeT0iMyIgd2lkdGg9IjE3IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiMxNTE5MWMiIHJ4PSIxIi8+CjxyZWN0IHg9IjYyLjEiIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSI4Mi40IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iMTAyLjciIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSIxMjMiIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSIxNDMuMyIgeT0iMyIgd2lkdGg9IjE3IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiMxNTE5MWMiIHJ4PSIxIi8+CjxyZWN0IHg9IjE2My42IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPC9nPgo8cmVjdCB4PSIyNyIgeT0iMTgiIHdpZHRoPSIzMDUiIGhlaWdodD0iMjQ0IiBmaWxsPSIjMWIyMDI0IiBzdHJva2U9IiM1MzViNjAiIHJ4PSIyIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPGc+Cjx0aXRsZT5BVFggcG93ZXIgc3VwcGx5PC90aXRsZT4KPHJlY3QgeD0iMzQwIiB5PSIxNSIgd2lkdGg9IjgyIiBoZWlnaHQ9IjE0MiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMiIvPgo8dGV4dCB4PSIzODEiIHk9IjkwIiBmb250LXNpemU9IjEwIiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5BVFggUFNVPC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+Q2FibGUgYmFyPC90aXRsZT4KPHJlY3QgeD0iMTAiIHk9IjI5OCIgd2lkdGg9IjQxMiIgaGVpZ2h0PSIxNSIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIzMSIgeT0iMzAzIiB3aWR0aD0iMjYiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9Ijc0IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTE3IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTYwIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjAzIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjQ2IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjg5IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMzMyIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMzc1IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPC9nPgo8Zz4KPHRpdGxlPkZyb250IGZhbnM8L3RpdGxlPgo8cmVjdCB4PSIyMi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iNjQiIHk9IjM0NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE3IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjxyZWN0IHg9IjIyLjUiIHk9IjM0MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjIyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjE0Mi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMTg0IiB5PSIzNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIxNDIuNSIgeT0iMzQxIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMTQyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjI2Mi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMzA0IiB5PSIzNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIyNjIuNSIgeT0iMzQxIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMjYyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjgyIiB5PSIzNTYuNSIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5GQU48L3RleHQ+Cjx0ZXh0IHg9IjIwMiIgeT0iMzU2LjUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+RkFOPC90ZXh0Pgo8dGV4dCB4PSIzMjIiIHk9IjM1Ni41IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPkZBTjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPkZyb250IHBhbmVsPC90aXRsZT4KPHJlY3QgeD0iMSIgeT0iMzY2IiB3aWR0aD0iNDMwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjMjIyNzJhIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjIxNiIgeT0iMzc2LjUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+U0xJR0VSIENYNDE1MGE8L3RleHQ+CjwvZz4KPC9zdmc+Cg=="},{"id":"antec-p100","kind":"case","name":"Antec P100","size":[523,484],"mount":[16,67,244,305],"turned":true,"formFactors":["ATX"],"drive":[116,30],"sockets":[{"id":"Tray-1","x":402,"y":174},{"id":"Tray-2","x":402,"y":215},{"id":"Tray-3","x":402,"y":256},{"id":"Tray-4","x":402,"y":297},{"id":"Tray-5","x":402,"y":338},{"id":"Tray-6","x":402,"y":379},{"id":"Tray-7","x":402,"y":420}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MjMgNDg0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxnPgo8dGl0bGU+VG9wIGZhbiBncmlsbGU8L3RpdGxlPgo8cmVjdCB4PSIyOSIgeT0iMSIgd2lkdGg9IjMwMyIgaGVpZ2h0PSIxMiIgZmlsbD0iIzNhNDE0NSIgc3Ryb2tlPSIjODE4ODhhIiByeD0iMSIvPgo8cmVjdCB4PSI0MyIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSI3MSIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSI5OSIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSIxMjciIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTU1IiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9IjE4MyIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSIyMTEiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjM5IiB5PSI0IiB3aWR0aD0iMjAiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9IjI2NyIgeT0iNCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0ibm9uZSIgcng9IjIuNSIvPgo8cmVjdCB4PSIyOTUiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPC9nPgo8cmVjdCB4PSIyNCIgeT0iNDY2IiB3aWR0aD0iMzQiIGhlaWdodD0iMTYiIGZpbGw9IiMxYjFmMjIiIHN0cm9rZT0iIzRlNTY1YSIgcng9IjIiLz4KPHJlY3QgeD0iNDI0IiB5PSI0NjYiIHdpZHRoPSIzNCIgaGVpZ2h0PSIxNiIgZmlsbD0iIzFiMWYyMiIgc3Ryb2tlPSIjNGU1NjVhIiByeD0iMiIvPgo8cmVjdCB4PSIxIiB5PSIxMSIgd2lkdGg9IjQ4MiIgaGVpZ2h0PSI0NTciIGZpbGw9IiMyYzMwMzMiIHN0cm9rZT0iIzgxODg4YSIgcng9IjMiLz4KPHJlY3QgeD0iMTUiIHk9IjMzIiB3aWR0aD0iNDU0IiBoZWlnaHQ9IjQyOCIgZmlsbD0iIzE1MTkxYyIgc3Ryb2tlPSIjMGYxMjEzIiByeD0iMSIvPgo8Zz4KPHRpdGxlPlJlYXIgZmFuIHZlbnQ8L3RpdGxlPgo8cmVjdCB4PSI0IiB5PSI3NyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEyNiIgZmlsbD0iIzQ1NGI1MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+RXhwYW5zaW9uIHNsb3RzPC90aXRsZT4KPHJlY3QgeD0iNCIgeT0iMjIyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMjQyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMjYyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMjgyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMzAyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMzIyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNCIgeT0iMzQyIiB3aWR0aD0iMTAiIGhlaWdodD0iMTYiIGZpbGw9IiM1YTYyNjYiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPC9nPgo8cmVjdCB4PSIxNiIgeT0iNjciIHdpZHRoPSIyNDQiIGhlaWdodD0iMzA1IiBmaWxsPSIjMWIyMDI0IiBzdHJva2U9IiM1MzViNjAiIHJ4PSIyIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPGc+Cjx0aXRsZT5DYWJsZSBvcGVuaW5nczwvdGl0bGU+CjxyZWN0IHg9IjI4OCIgeT0iNTciIHdpZHRoPSIzOSIgaGVpZ2h0PSI5NiIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNGI1MzU3IiByeD0iOSIvPgo8cmVjdCB4PSIyODgiIHk9IjE4OSIgd2lkdGg9IjM5IiBoZWlnaHQ9IjkxIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM0YjUzNTciIHJ4PSI5Ii8+CjxyZWN0IHg9IjI4OCIgeT0iMzE1IiB3aWR0aD0iMzkiIGhlaWdodD0iOTAiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzRiNTM1NyIgcng9IjkiLz4KPC9nPgo8Zz4KPHRpdGxlPkFUWCBwb3dlciBzdXBwbHk8L3RpdGxlPgo8cmVjdCB4PSIxNiIgeT0iMzc2IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjgzIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjkxIiB5PSI0MjEiIGZvbnQtc2l6ZT0iMTAiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPkFUWCBQU1U8L3RleHQ+CjwvZz4KPGc+Cjx0aXRsZT41LjI1IGluY2ggYmF5czwvdGl0bGU+CjxyZWN0IHg9IjMzNSIgeT0iMzkiIHdpZHRoPSIxMzIiIGhlaWdodD0iOTUiIGZpbGw9IiMyYTJmMzMiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMzcyIiB5PSI2NCIgd2lkdGg9Ijc5IiBoZWlnaHQ9IjE4IiBmaWxsPSIjMTcxYjFlIiBzdHJva2U9IiM1ZTY2NmEiIHJ4PSIyIi8+CjxyZWN0IHg9IjQwNCIgeT0iNjkiIHdpZHRoPSIxNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjxyZWN0IHg9IjM3MiIgeT0iMTA3IiB3aWR0aD0iNzkiIGhlaWdodD0iMTgiIGZpbGw9IiMxNzFiMWUiIHN0cm9rZT0iIzVlNjY2YSIgcng9IjIiLz4KPHJlY3QgeD0iNDA0IiB5PSIxMTIiIHdpZHRoPSIxNCIgaGVpZ2h0PSI4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5TZXZlbiBkcml2ZSB0cmF5czwvdGl0bGU+CjxyZWN0IHg9IjMzNyIgeT0iMTM0IiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjMxNiIgZmlsbD0iIzBmMTMxNSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjE1OSIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjE2NSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMTY1IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIxNjMiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjIwMCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjIwNiIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMjA2IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIyMDQiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjI0MSIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjI0NyIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMjQ3IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIyNDUiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjI4MiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjI4OCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMjg4IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIyODYiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjMyMyIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjMyOSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMzI5IiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIzMjciIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjM2NCIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjM3MCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iMzcwIiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSIzNjgiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIzNDQiIHk9IjQwNSIgd2lkdGg9IjExNiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIzNDYiIHk9IjQxMSIgd2lkdGg9IjExIiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjQ0NyIgeT0iNDExIiB3aWR0aD0iMTEiIGhlaWdodD0iMTgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjMiLz4KPHJlY3QgeD0iMzYyIiB5PSI0MDkiIHdpZHRoPSI4MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8L2c+CjxnPgo8dGl0bGU+RnJvbnQgZG9vcjwvdGl0bGU+CjxyZWN0IHg9IjQ4MyIgeT0iMTEiIHdpZHRoPSIzOSIgaGVpZ2h0PSI0NTciIGZpbGw9IiMyMjI3MmEiIHN0cm9rZT0iIzgxODg4YSIgcng9IjQiLz4KPHJlY3QgeD0iNTA1IiB5PSIzOCIgd2lkdGg9IjkiIGhlaWdodD0iNDAyIiBmaWxsPSIjMTIxNjE4IiBzdHJva2U9IiM0YjUzNTciIHJ4PSIzIi8+CjwvZz4KPHRleHQgeD0iMjUwIiB5PSIyNyIgZm9udC1zaXplPSIxMCIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+QU5URUMgUDEwMDwvdGV4dD4KPGNpcmNsZSBjeD0iOCIgY3k9IjE4IiByPSIzIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiLz4KPGNpcmNsZSBjeD0iNDc2IiBjeT0iMTgiIHI9IjMiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIvPgo8Y2lyY2xlIGN4PSI4IiBjeT0iNDYxIiByPSIzIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiLz4KPGNpcmNsZSBjeD0iNDc2IiBjeT0iNDYxIiByPSIzIiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiLz4KPC9zdmc+Cg=="},{"id":"gigabyte-x399-aorus-pro","kind":"board","name":"Gigabyte X399 AORUS PRO","size":[305,244],"formFactor":"ATX","connectors":[{"id":"PCIEX16_1","x":141,"lanes":16},{"id":"PCIEX8_1","x":104,"lanes":8},{"id":"PCIEX4","x":85,"lanes":4},{"id":"PCIEX16_2","x":65,"lanes":16},{"id":"PCIEX8_2","x":24,"lanes":8}],"drive":[22,80],"sockets":[{"id":"M2M_32G","x":124,"y":105},{"id":"M2Q_32G","x":45,"y":105},{"id":"M2P_32G","x":38,"y":198}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzMDMiIGhlaWdodD0iMjQyIiBmaWxsPSIjMWYyODJjIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIyIi8+CjxnPgo8dGl0bGU+UmVhciBwb3J0czwvdGl0bGU+CjxyZWN0IHg9IjE0OSIgeT0iMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjIwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE3OCIgeT0iMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjIwNyIgeT0iMSIgd2lkdGg9IjIxIiBoZWlnaHQ9IjI3IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjIzNiIgeT0iMSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI1OCIgeT0iMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4MSIgeT0iMSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjIwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5NZW1vcnkgc2xvdHM8L3RpdGxlPgo8cmVjdCB4PSIxNTAiIHk9IjYyIiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI2MiIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9IjYyIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iNzEiIHdpZHRoPSIxNDIiIGhlaWdodD0iNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjcxIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4NCIgeT0iNzEiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI4MCIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI2IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iODAiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSI4MCIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9Ijg5IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI4OSIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9Ijg5IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTg4IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxODgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSIxODgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxOTciIHdpZHRoPSIxNDIiIGhlaWdodD0iNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjE5NyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9IjE5NyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjIwNSIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI2IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMjA1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4NCIgeT0iMjA1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMjE0IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIyMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSIyMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlByb2Nlc3NvciBzb2NrZXQ8L3RpdGxlPgo8cmVjdCB4PSIxNjAiIHk9IjEwMiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3NyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIxODUiIHk9IjExNSIgd2lkdGg9IjY5IiBoZWlnaHQ9IjUxIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjIxOS41IiB5PSIxNDQuNSIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+VFI0PC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+UENJZSBzbG90czwvdGl0bGU+CjxyZWN0IHg9IjEzNi41IiB5PSI0MiIgd2lkdGg9IjkiIGhlaWdodD0iODgiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTM2LjUiIHk9IjEzMCIgd2lkdGg9IjkiIGhlaWdodD0iMTAiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iMTM3LjkiIHk9Ijg2IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEzNy45IDg2KSI+WDE2XzE8L3RleHQ+CjxyZWN0IHg9Ijk5LjUiIHk9IjQyIiB3aWR0aD0iOSIgaGVpZ2h0PSI4OCIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI5OS41IiB5PSIxMzAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjEwMC45IiB5PSI4NiIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAxMDAuOSA4NikiPlg4XzE8L3RleHQ+CjxyZWN0IHg9IjgwLjUiIHk9IjQyIiB3aWR0aD0iOSIgaGVpZ2h0PSI4OCIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI4MC41IiB5PSIxMzAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjgxLjkiIHk9Ijg2IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRyYW5zZm9ybT0icm90YXRlKDkwIDgxLjkgODYpIj5YNDwvdGV4dD4KPHJlY3QgeD0iNjAuNSIgeT0iNDIiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg4IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjYwLjUiIHk9IjEzMCIgd2lkdGg9IjkiIGhlaWdodD0iMTAiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iNjEuOSIgeT0iODYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgNjEuOSA4NikiPlgxNl8yPC90ZXh0Pgo8cmVjdCB4PSIxOS41IiB5PSI0MiIgd2lkdGg9IjkiIGhlaWdodD0iODgiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTkuNSIgeT0iMTMwIiB3aWR0aD0iOSIgaGVpZ2h0PSIxMCIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8dGV4dCB4PSIyMC45IiB5PSI4NiIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAyMC45IDg2KSI+WDhfMjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPk0uMiBzb2NrZXRzPC90aXRsZT4KPHJlY3QgeD0iMTEzIiB5PSI2OC40IiB3aWR0aD0iMjIiIGhlaWdodD0iNzcuNiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIxMTIiIHk9IjE0MyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjciIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPGNpcmNsZSBjeD0iMTI0IiBjeT0iNjguNCIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPHJlY3QgeD0iMzQiIHk9IjY4LjQiIHdpZHRoPSIyMiIgaGVpZ2h0PSI3Ny42IiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxyZWN0IHg9IjMzIiB5PSIxNDMiIHdpZHRoPSIyNCIgaGVpZ2h0PSI3IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxjaXJjbGUgY3g9IjQ1IiBjeT0iNjguNCIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPHJlY3QgeD0iMjciIHk9IjE1NiIgd2lkdGg9IjIyIiBoZWlnaHQ9Ijc4LjUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPHJlY3QgeD0iMjYiIHk9IjE1MyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjciIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIyMzQuNSIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPC9nPgo8Zz4KPHRpdGxlPkNoaXBzZXQ8L3RpdGxlPgo8cmVjdCB4PSI3MCIgeT0iMTc0IiB3aWR0aD0iMjUiIGhlaWdodD0iMjciIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHRleHQgeD0iODIuNSIgeT0iMTkwIiBmb250LXNpemU9IjgiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPlgzOTk8L3RleHQ+CjwvZz4KPGc+Cjx0aXRsZT5TQVRBIHBvcnRzPC90aXRsZT4KPHJlY3QgeD0iNTguNSIgeT0iMjI4IiB3aWR0aD0iMTEuNyIgaGVpZ2h0PSIxNC41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjczLjIiIHk9IjIyOCIgd2lkdGg9IjExLjciIGhlaWdodD0iMTQuNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI4Ny45IiB5PSIyMjgiIHdpZHRoPSIxMS43IiBoZWlnaHQ9IjE0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTAyLjYiIHk9IjIyOCIgd2lkdGg9IjExLjciIGhlaWdodD0iMTQuNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+QVRYIHBvd2VyIGNvbm5lY3RvcjwvdGl0bGU+CjxyZWN0IHg9IjE2NiIgeT0iMjMxIiB3aWR0aD0iNTMiIGhlaWdodD0iMTEiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8dGV4dCB4PSIyNjIiIHk9IjIzOCIgZm9udC1zaXplPSI4IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5YMzk5IEFPUlVTIFBSTzwvdGV4dD4KPC9zdmc+Cg=="},{"id":"asus-hyper-m2-x16-v2","kind":"carrier","name":"ASUS Hyper M.2 X16 V2","size":[430,212],"lanes":16,"drive":[120,33],"sockets":[{"id":"M2_1","x":180,"y":33},{"id":"M2_2","x":180,"y":77},{"id":"M2_3","x":180,"y":121},{"id":"M2_4","x":180,"y":165}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzAgMjEyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjE0IiB5PSI2IiB3aWR0aD0iNDA0IiBoZWlnaHQ9IjE4OSIgZmlsbD0iIzFmMjgyYyIgc3Ryb2tlPSIjODE4ODhhIiByeD0iMiIvPgo8Zz4KPHRpdGxlPkJyYWNrZXQ8L3RpdGxlPgo8cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iNiIgaGVpZ2h0PSIyMDYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlBDSWUgY29ubmVjdG9yPC90aXRsZT4KPHJlY3QgeD0iMTIwIiB5PSIxOTUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIxNDAiIHk9IjE5NSIgd2lkdGg9IjExNCIgaGVpZ2h0PSIxMSIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+TS4yIHNvY2tldHM8L3RpdGxlPgo8cmVjdCB4PSIxMDgiIHk9IjE1IiB3aWR0aD0iMTIiIGhlaWdodD0iMzYiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTIwIiB5PSIxNi41IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxjaXJjbGUgY3g9IjI0MCIgY3k9IjMzIiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjU5IiB3aWR0aD0iMTIiIGhlaWdodD0iMzYiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTIwIiB5PSI2MC41IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxjaXJjbGUgY3g9IjI0MCIgY3k9Ijc3IiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjEwMyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjEyMCIgeT0iMTA0LjUiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTIxIiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjE0NyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjEyMCIgeT0iMTQ4LjUiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTY1IiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8L2c+CjxnPgo8dGl0bGU+RmFuPC90aXRsZT4KPGNpcmNsZSBjeD0iMzYyIiBjeT0iOTAiIHI9IjQwIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiLz4KPHBhdGggZD0iTTM3NSA5MFEzODguOCA5My4yIDM5My40IDExMS41TTM3MC4xIDEwMC4yUTM3Ni4yIDExMyAzNjQuOCAxMjcuOU0zNTkuMSAxMDIuN1EzNTIuOSAxMTUuNCAzMzQuMSAxMTUuOE0zNTAuMyA5NS42UTMzNi40IDk4LjcgMzI0LjQgODQuM00zNTAuMyA4NC40UTMzOS4zIDc1LjUgMzQzLjEgNTcuMU0zNTkuMSA3Ny4zUTM1OS4yIDYzLjEgMzc1LjkgNTQuNk0zNzAuMSA3OS44UTM4MS4yIDcxLjEgMzk4LjMgNzguOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ3NTc5IiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzYyIiBjeT0iOTAiIHI9IjEzIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiLz4KPC9nPgo8dGV4dCB4PSIzNDAiIHk9IjE4MiIgZm9udC1zaXplPSI4IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5BU1VTIEhZUEVSIE0uMiBYMTYgVjI8L3RleHQ+Cjwvc3ZnPgo="},{"kind":"case","name":"Unlisted case","id":"manual-case","size":[360,300],"mount":[27,26,305,244],"formFactors":["ATX","manual"],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzAwIj4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjM1NiIgaGVpZ2h0PSIyOTYiIHJ4PSI4IiBmaWxsPSIjMTkyZDNiIiBzdHJva2U9IiM3OTkyYTQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8L3N2Zz4K"},{"kind":"board","name":"Numbered positions","id":"manual-board","size":[305,244],"formFactor":"manual","connectors":[],"drive":[132,44],"sockets":[{"id":"Bay-1","x":80,"y":38},{"id":"Bay-2","x":225,"y":38},{"id":"Bay-3","x":80,"y":94},{"id":"Bay-4","x":225,"y":94},{"id":"Bay-5","x":80,"y":150},{"id":"Bay-6","x":225,"y":150},{"id":"Bay-7","x":80,"y":206},{"id":"Bay-8","x":225,"y":206}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjMwMSIgaGVpZ2h0PSIyNDAiIHJ4PSI4IiBmaWxsPSIjMTkyZDNiIiBzdHJva2U9IiM3OTkyYTQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxNCIgeT0iMTYiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIyNiIgY3k9IjM4IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+CjxyZWN0IHg9IjE1OSIgeT0iMTYiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSIzOCIgcj0iMyIgZmlsbD0iI2FlYzVjZiIvPgo8cmVjdCB4PSIxNCIgeT0iNzIiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIyNiIgY3k9Ijk0IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+CjxyZWN0IHg9IjE1OSIgeT0iNzIiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSI5NCIgcj0iMyIgZmlsbD0iI2FlYzVjZiIvPgo8cmVjdCB4PSIxNCIgeT0iMTI4IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2Ii8+PGNpcmNsZSBjeD0iMjYiIGN5PSIxNTAiIHI9IjMiIGZpbGw9IiNhZWM1Y2YiLz4KPHJlY3QgeD0iMTU5IiB5PSIxMjgiIHdpZHRoPSIxMzIiIGhlaWdodD0iNDQiIHJ4PSI0IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiLz48Y2lyY2xlIGN4PSIxNzEiIGN5PSIxNTAiIHI9IjMiIGZpbGw9IiNhZWM1Y2YiLz4KPHJlY3QgeD0iMTQiIHk9IjE4NCIgd2lkdGg9IjEzMiIgaGVpZ2h0PSI0NCIgcng9IjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMjA2IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+CjxyZWN0IHg9IjE1OSIgeT0iMTg0IiB3aWR0aD0iMTMyIiBoZWlnaHQ9IjQ0IiByeD0iNCIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2Ii8+PGNpcmNsZSBjeD0iMTcxIiBjeT0iMjA2IiByPSIzIiBmaWxsPSIjYWVjNWNmIi8+Cjwvc3ZnPgo="},{"id":"manual-atx-board","kind":"board","name":"Unlisted ATX motherboard","size":[305,244],"formFactor":"ATX","connectors":[],"sockets":[],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjMwMSIgaGVpZ2h0PSIyNDAiIGZpbGw9IiMxOTJkM2IiIHN0cm9rZT0iIzc5OTJhNCIgcng9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxNzYiIHk9IjYiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjIiLz4KPHJlY3QgeD0iMTkwIiB5PSI2NCIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIzIi8+CjxyZWN0IHg9IjIwMyIgeT0iNzciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iIzQ2NjM3NSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMiIvPgo8cmVjdCB4PSIxNTAiIHk9IjE1OCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTcwIiB3aWR0aD0iMTM4IiBoZWlnaHQ9IjYiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxODIiIHdpZHRoPSIxMzgiIGhlaWdodD0iNiIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjE5NCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIxIi8+Cjwvc3ZnPgo="}];
 const samples = new Map();
 const vdevSamples = new Map();
 const staleAfter = 5 * 60 * 1000;
@@ -1205,6 +1552,14 @@ function launcher() {
       if (!active()) throw new Error('Signed out');
       return checkedAssignments(JSON.parse(GM_getValue(bindingKey(config),'{}')), slots);
     },
+    assign(config, slots, slot, serial) {
+      const bindings = storage.assignments(config,slots);
+      if (serial && bindings[slot]) throw new Error('This socket already has a drive.');
+      if (serial && Object.values(bindings).includes(serial)) throw new Error('This drive is already in another socket.');
+      if (serial) bindings[slot] = serial;
+      else delete bindings[slot];
+      saveLocal(bindingKey(config),JSON.stringify(checkedAssignments(bindings,slots)));
+    },
     restore(config, slots, input) {
       const bindings = checkedAssignments(input, slots);
       const count = Object.keys(bindings).length;
@@ -1249,6 +1604,7 @@ function launcher() {
   dialog.onclose = () => {
     refresh = undefined;
     if (active()) page?.view.render();
+    drives?.render();
   };
   launch.onclick = () => {
     const root = active();
@@ -1285,12 +1641,29 @@ function launcher() {
       ?.closest('mat-sidenav-container')?.querySelector('.mat-drawer-backdrop.mat-drawer-shown')?.click();
   };
   document.body.append(dialog, launch);
-  return {dialog,launch,leave,sync};
+  return {dialog,launch,leave,sync,storage,configure};
+}
+
+let drives;
+function storagePanel(root) {
+  const page = root && /^\/ui\/storage\/?$/.test(location.pathname) && root.querySelector('ix-pools-dashboard');
+  if (drives && drives.host.parentElement !== page) {
+    drives.stop();
+    drives.host.remove();
+    drives = undefined;
+  }
+  if (!page || drives) return;
+  const host = document.createElement('section');
+  const header = page.querySelector(':scope > ix-page-header');
+  if (header) header.after(host);
+  else page.prepend(host);
+  drives = storageMap(host,controls.storage,controls.configure);
 }
 
 function scan() {
   const root = active();
   if (!root) {
+    storagePanel();
     current = undefined;
     controls?.leave();
     controls?.dialog.remove();
@@ -1303,6 +1676,7 @@ function scan() {
   }
   controls ??= launcher();
   placeLauncher(root, controls.launch);
+  storagePanel(root);
   if (controls.sync()) {
     if (controls.dialog.open) refresh?.();
     return;
@@ -1332,6 +1706,7 @@ function scan() {
 }
 
 if (document.querySelector('ix-root')) {
+  shareConnection(typeof unsafeWindow === 'undefined' ? globalThis : unsafeWindow);
   scan();
   setInterval(scan, 2000);
 }

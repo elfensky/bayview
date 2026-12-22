@@ -2,7 +2,7 @@
 
 [![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-Open **Bayview** from the TrueNAS SCALE sidebar. Mark occupied M.2 sockets manually or assign drives by serial. Bayview reads visible information from pages you visit while signed in.
+See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. Open **Bayview** from the sidebar for the full system.
 
 ## Install
 
@@ -12,13 +12,33 @@ Open **Bayview** from the TrueNAS SCALE sidebar. Mark occupied M.2 sockets manua
 
 The collapsed sidebar shows a server icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right.
 
+## See drive health on the Storage page
+
+Open **Storage**. The Bayview panel is below the page title. It shows each part that holds drives.
+
+| Colour | Meaning |
+| --- | --- |
+| Green | The pool reports the drive as online, a spare or in use, without errors |
+| Orange | TrueNAS lists an alert for this drive, also after you dismiss it, such as a SMART or temperature alert |
+| Red | The drive is degraded, faulted, offline, removed or missing, or it has read, write or checksum errors |
+| Blue | The drive is not in a pool |
+| Grey | There is no current reading |
+
+1. Select **Set up hardware** if you have no saved layout.
+2. Select an empty socket. Select the serial from the drive label.
+3. Select a drive for its pool, temperature, errors, model and serial. **Open disk report** shows its TrueNAS report.
+
+A drive without a socket stays below the drawing and keeps its colour. The panel uses the same assignments as the configurator. It reads new values about every ten seconds while the Storage page is open.
+
+A drive is orange only if TrueNAS raises an alert with its serial. Bayview does not run SMART tests. If your account cannot read alerts, the panel says so.
+
 ## View your system
 
 Bayview opens a read-only page in the TrueNAS content area. Select a hardware item for socket counts. Select a socket or drive for its identity, capacity, pool and available statistics. Only exact serial matches connect a report or selected VDEV to a drive. The report list also shows charts without usable serials.
 
 Select **Configurator** to set up hardware, assign drives or import a backup. Close the configurator to see your changes. Select **Back to TrueNAS**, press **Esc** or choose another sidebar destination to leave Bayview. The page uses the current TrueNAS URL and keeps the original page in place.
 
-The launcher and page readers were tested on TrueNAS SCALE 25.10.8 with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
+The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage panel on 25.10.10, with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
 ## Configure hardware
 
@@ -42,6 +62,8 @@ Use Bayview 0.3.0 or later with a current Tampermonkey version for assignment re
 
 ## Monitor drives
 
+The Bayview page collects its readings from the TrueNAS pages you visit. The panel on the Storage page does not need these steps.
+
 1. Visit **Storage → Disks**. Show Name, Serial, Disk Size and Pool. Model is optional. Clear filters and expand the list before assignment.
 2. Open **Bayview → Configurator**. Select the physical socket and the serial from the drive label. Select **Assign drive**. Use **Unassign** before changing a binding.
 3. Visit **Storage** for pool health and aggregate temperatures. Expand **View VDEVs** for device status and ZFS errors. Select a device for details. Bayview shows excerpts in page order.
@@ -59,7 +81,9 @@ The readers target English TrueNAS SCALE 25.10 pages. Hidden columns, different 
 
 Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. Serve JSON as application/json. Use a current browser with JSON module support. No API key is required. Only the standalone configurator requests GitHub's public API and raw files. It resolves the current main commit once and retrieves one versioned [catalog](web/catalog.json) with all profiles and drawings at that revision. If GitHub is unavailable or validation fails, the page uses its bundled catalog. The site itself must be available. GitHub receives the network requests. Selections stay in the browser. The website requests the same files for every machine. Download the JSON and import it on the NAS page.
 
-The userscript bundles its own library and makes no network requests. If an import needs newer hardware, update the script. It does not use a TrueNAS session token or request NAS credentials.
+The userscript bundles its own library and contacts no other server. If an import needs newer hardware, update the script.
+
+On the Storage page, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. It opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the Tampermonkey permission `unsafeWindow`.
 
 If you installed version 0.1.0, export your layout before updating. If Tampermonkey lists both names, disable the old script and import the layout into Bayview.
 
@@ -82,7 +106,7 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
 2. Draw an original SVG with the origin at the top left. Follow the drawing rules below. Use the SVG viewBox coordinates in the profile.
-3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. Set `turned` to true for a tower side view with the rear on the left.
+3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left.
 4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
