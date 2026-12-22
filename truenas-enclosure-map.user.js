@@ -232,7 +232,7 @@ function mount(root, library, storage) {
       if (id === null) { view = 'Card'; render(); return; }
       if (!occupied.delete(id)) occupied.add(id);
       save();
-      render();
+      return occupied.has(id);
     });
   }
 
@@ -301,7 +301,10 @@ function draw(figure, view, chassis, board, card, config, select) {
     el.style.left = percent(x+slot.x*w/(view === 'Case' ? board : base).size[0],width);
     el.style.top = percent(y+slot.y*h/(view === 'Case' ? board : base).size[1],height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
-    el.onclick = () => select(id);
+    el.onclick = () => {
+      const pressed = select(id);
+      if (id !== null) el.setAttribute('aria-pressed', String(pressed));
+    };
     figure.append(el);
   }
   const component = view === 'Card' ? card : board;
@@ -323,14 +326,15 @@ if (document.querySelector('ix-root') && document.querySelector('#main-page-titl
   close.textContent = 'Close map';
   close.style.cssText = 'background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
   close.onclick = () => dialog.close();
-  const panel = document.createElement('section');
-  dialog.append(close, panel);
+  dialog.append(close);
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.textContent = 'Enclosure Map';
   launch.style.cssText = 'position:fixed;bottom:18px;right:22px;z-index:1100;padding:9px 14px;font:14px system-ui;color:white;background:#007da8;border:1px solid #00aadd;border-radius:3px;cursor:pointer';
   launch.onclick = () => {
-    if (!panel.shadowRoot) mount(panel, library, {
+    const panel = document.createElement('section');
+    dialog.replaceChildren(close, panel);
+    mount(panel, library, {
       get: () => GM_getValue(key, ''),
       set: value => GM_setValue(key, value),
     });
