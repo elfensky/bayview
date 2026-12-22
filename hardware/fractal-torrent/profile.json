@@ -1,0 +1,76 @@
+{
+  "id": "fractal-torrent",
+  "kind": "case",
+  "name": "Fractal Design Torrent",
+  "size": [
+    548,
+    534
+  ],
+  "mount": [
+    38,
+    134,
+    330,
+    305
+  ],
+  "turned": true,
+  "formFactors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "Mini-ITX",
+    "SSI-CEB",
+    "SSI-EEB"
+  ],
+  "drive": [
+    101.6,
+    147
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 98.2,
+      "y": 353
+    },
+    {
+      "id": "Tray-2",
+      "x": 227.9,
+      "y": 353
+    },
+    {
+      "id": "SSD-1",
+      "x": 435.6,
+      "y": 123.5,
+      "drive": [
+        100,
+        70
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 435.6,
+      "y": 217.2,
+      "drive": [
+        100,
+        70
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 435.6,
+      "y": 311.2,
+      "drive": [
+        100,
+        70
+      ]
+    },
+    {
+      "id": "SSD-4",
+      "x": 435.6,
+      "y": 405.3,
+      "drive": [
+        100,
+        70
+      ]
+    }
+  ]
+}

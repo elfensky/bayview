@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 43" font-family="sans-serif">
+<g>
+<title>Socket body</title>
+<rect x="2" y="2" width="65.4" height="22.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Module opening, 20.15 mm</title>
+<rect x="4.5" y="18.2" width="60.4" height="6.2" fill="#0c0f11" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Key</title>
+<rect x="51.4" y="18.2" width="3.3" height="6.2" fill="#6d7579" stroke="none" rx="0"/>
+</g>
+<text x="35" y="37.9" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">M.2 key M</text>
+</svg>

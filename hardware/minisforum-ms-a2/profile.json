@@ -1,0 +1,41 @@
+{
+  "id": "minisforum-ms-a2",
+  "kind": "case",
+  "name": "Minisforum MS-A2",
+  "size": [
+    189,
+    196
+  ],
+  "formFactors": [
+    "minisforum-ms-a2"
+  ],
+  "drive": [
+    18,
+    80.4
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 87.5,
+      "y": 67
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 110.7,
+      "y": 85,
+      "drive": [
+        18,
+        110.3
+      ]
+    },
+    {
+      "id": "Slot-M2-3",
+      "x": 133.9,
+      "y": 85,
+      "drive": [
+        18,
+        110.3
+      ]
+    }
+  ]
+}

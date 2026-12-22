@@ -1,0 +1,48 @@
+{
+  "id": "supermicro-x11spi-tf",
+  "kind": "board",
+  "name": "Supermicro X11SPi-TF",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "SLOT6",
+      "x": 122.3,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT4",
+      "x": 81.9,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT3",
+      "x": 61.5,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT2",
+      "x": 41,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT1",
+      "x": 20.5,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    109.2
+  ],
+  "sockets": [
+    {
+      "id": "M2",
+      "x": 105.6,
+      "y": 161.5
+    }
+  ]
+}

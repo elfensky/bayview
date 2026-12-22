@@ -1,0 +1,57 @@
+{
+  "id": "msi-mpg-x570-gaming-edge-wifi",
+  "kind": "board",
+  "name": "MSI MPG X570 GAMING EDGE WIFI",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 121.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 80.9,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 61.4,
+      "lanes": 4
+    },
+    {
+      "id": "PCI_E4",
+      "x": 40.3,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E5",
+      "x": 20,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    106.1
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 142.8,
+      "y": 96.9
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 40.8,
+      "y": 111.9,
+      "drive": [
+        22,
+        77.7
+      ]
+    }
+  ]
+}

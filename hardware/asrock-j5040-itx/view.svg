@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" font-family="sans-serif">
+<rect x="1" y="1" width="168" height="168" fill="#1f282c" stroke="#81888a" rx="2"/>
+<g>
+<title>Rear ports</title>
+<rect x="149.5" y="0.6" width="12.7" height="16.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="118.3" y="0.6" width="20.3" height="14.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="91.6" y="0.6" width="17.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="70.5" y="0.6" width="17.4" height="14.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="48.9" y="0.6" width="18.6" height="26.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="20.5" y="0.6" width="24" height="19.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="58.1" y="142.5" width="67.5" height="6" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="58.1" y="142.5" width="8" height="6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="117.7" y="142.5" width="8" height="6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="44.6" y="52.6" width="6" height="67.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="44.6" y="52.6" width="6" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="44.6" y="112.1" width="6" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor heatsink</title>
+<rect x="62.6" y="47.6" width="54.4" height="87.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="89.8" y="95" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">J5040</text>
+</g>
+<g>
+<title>PCIe slots</title>
+<rect x="4.3" y="42.1" width="6.8" height="25.9" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="4.9" y="55" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 4.9 55)">PCIE1</text>
+</g>
+<g>
+<title>SATA and SAS ports</title>
+<rect x="25.1" y="48.7" width="5.5" height="14.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="25.1" y="66.2" width="5.5" height="14.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="16.8" y="48.7" width="5.3" height="14.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="16.8" y="66.2" width="5.3" height="14.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power connectors</title>
+<rect x="84.6" y="157.5" width="50.7" height="8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<text x="28" y="130.8" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">J5040-ITX</text>
+</svg>

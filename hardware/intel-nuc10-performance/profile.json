@@ -1,0 +1,32 @@
+{
+  "id": "intel-nuc10-performance",
+  "kind": "case",
+  "name": "Intel NUC10i7FNH",
+  "size": [
+    492,
+    250
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    44,
+    154.8
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 195.6,
+      "y": 131.4
+    },
+    {
+      "id": "SSD-1",
+      "x": 365,
+      "y": 133.4,
+      "drive": [
+        200.4,
+        139.8
+      ]
+    }
+  ]
+}

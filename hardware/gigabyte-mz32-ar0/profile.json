@@ -1,0 +1,63 @@
+{
+  "id": "gigabyte-mz32-ar0",
+  "kind": "board",
+  "name": "Gigabyte MZ32-AR0",
+  "size": [
+    305,
+    330
+  ],
+  "formFactor": "E-ATX",
+  "connectors": [
+    {
+      "id": "PCIE_7",
+      "x": 142.6,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE_6",
+      "x": 122.3,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE_5",
+      "x": 102,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE_4",
+      "x": 81.6,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE_3",
+      "x": 61.3,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE_2",
+      "x": 41,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE_1",
+      "x": 20.7,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    22,
+    80
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 46.9,
+      "y": 223.2
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 21.9,
+      "y": 223.2
+    }
+  ]
+}

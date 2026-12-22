@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 308 266" font-family="sans-serif">
+<g>
+<title>Lever</title>
+<path d="M298.2 15.6L280.9 9.4L271.1 13.0L242.8 36.9L231.5 40.3L31.1 40.3L15.3 55.2L15.3 98.7" fill="none" stroke="#6d7579" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<title>Socket frame</title>
+<path d="M18.7 58.0L31.1 49.8L42.4 46.4L294.8 46.4L295.9 66.4L280.4 82.7L276.4 82.7L276.4 224.0L280.4 224.0L295.9 242.0L294.8 258.8L42.4 258.8L31.1 253.2L18.7 240.6Z" fill="#30373b" stroke="#81888a"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M51.2 69.2L55.1 65.3L261.2 65.3L265.4 69.2L265.4 85.2L273.0 98.7L273.0 126.8L252.4 126.8L252.4 147.9L282.4 147.9L282.4 162.7L252.4 162.7L252.4 183.5L273.0 183.5L273.0 212.5L265.4 225.1L265.4 241.7L261.2 245.6L55.1 245.6L51.2 241.7L51.2 225.1L42.4 212.5L42.4 98.7L51.2 85.2Z" fill="#525b60" stroke="#81888a"/>
+</g>
+<g>
+<title>Contacts in the window</title>
+<rect x="124.8" y="79.3" width="56.5" height="13.8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="124.8" y="218.1" width="56.5" height="13.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="76.6" y="86.6" width="153.3" height="137.4" fill="#30373b" stroke="#81888a" rx="5"/>
+</g>
+<g>
+<title>Lever hooks</title>
+<path d="M15.3 121.2L22.7 139.4L32.8 146.4L32.8 163.3L17.0 184.4" fill="none" stroke="#6d7579" stroke-width="6.2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="10.2" y="98.7" width="13" height="25" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="10.2" y="184.9" width="13" height="25" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Hinge</title>
+<rect x="276.4" y="95.3" width="5.6" height="119.9" fill="#525b60" stroke="#81888a" rx="1"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="34.8" cy="65.3" r="9.9" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="279.3" cy="65.3" r="9.9" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="34.8" cy="238.9" r="9.9" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="279.3" cy="238.9" r="9.9" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="153.1" y="160.1" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">C32</text>
+</svg>

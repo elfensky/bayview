@@ -1,0 +1,62 @@
+{
+  "id": "asus-pro-ws-w680-ace-ipmi",
+  "kind": "board",
+  "name": "ASUS Pro WS W680-ACE IPMI",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX1_G3",
+      "x": 142.7,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX16_G5_1",
+      "x": 122.4,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX16_G5_2",
+      "x": 81.7,
+      "lanes": 8
+    },
+    {
+      "id": "PCIEX16_G3_1",
+      "x": 41.1,
+      "lanes": 4
+    },
+    {
+      "id": "PCIEX16_G3_2",
+      "x": 20.5,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    79.4
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 143.1,
+      "y": 113.7
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 102,
+      "y": 115.4
+    },
+    {
+      "id": "Board-M2_3",
+      "x": 61.4,
+      "y": 91.8,
+      "drive": [
+        22,
+        109.5
+      ]
+    }
+  ]
+}

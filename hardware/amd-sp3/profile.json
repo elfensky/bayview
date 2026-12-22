@@ -1,0 +1,10 @@
+{
+  "id": "amd-sp3",
+  "kind": "socket",
+  "name": "AMD SP3",
+  "size": [
+    488,
+    325
+  ],
+  "sockets": []
+}

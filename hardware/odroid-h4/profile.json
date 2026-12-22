@@ -1,0 +1,23 @@
+{
+  "id": "odroid-h4",
+  "kind": "case",
+  "name": "Hardkernel ODROID-H4+",
+  "size": [
+    376,
+    386
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    240,
+    66
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 185.7,
+      "y": 234.9
+    }
+  ]
+}

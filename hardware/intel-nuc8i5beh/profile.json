@@ -1,0 +1,32 @@
+{
+  "id": "intel-nuc8i5beh",
+  "kind": "case",
+  "name": "Intel NUC8i5BEH",
+  "size": [
+    492,
+    250
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    44,
+    152.2
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 194.5,
+      "y": 130.6
+    },
+    {
+      "id": "SSD-1",
+      "x": 381.1,
+      "y": 144,
+      "drive": [
+        200.6,
+        139.8
+      ]
+    }
+  ]
+}

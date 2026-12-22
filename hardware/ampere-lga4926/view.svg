@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 354" font-family="sans-serif">
+<g>
+<title>Socket frame</title>
+<rect x="16.2" y="6" width="481.9" height="341.7" fill="#30373b" stroke="#81888a" rx="4"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M98.6 6.0L423.1 6.0L423.1 66.2L482.9 100.9L482.9 253.7L423.1 288.4L423.1 347.7L98.6 347.7L98.6 288.4L50.4 239.8L50.4 114.8L98.6 66.2Z" fill="#525b60" stroke="#81888a"/>
+</g>
+<g>
+<title>Dust cover</title>
+<path d="M130.1 42.6L369.9 42.6L423.1 24.5L417.1 61.6L417.1 293.0L423.1 329.1L369.9 311.1L123.1 311.1L93.0 265.3L58.3 219.0L58.3 135.6Z" fill="#30373b" stroke="#81888a"/>
+<rect x="137.9" y="67.1" width="238.9" height="219" fill="#525b60" stroke="#81888a" rx="6"/>
+<rect x="102.3" y="126.8" width="24.1" height="100" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Latch</title>
+<rect x="6" y="141.2" width="45.4" height="72.2" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="20.4" y="160.2" width="21.8" height="33.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Corner screws</title>
+<circle cx="72.2" cy="56.5" r="18.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="448.6" cy="56.5" r="18.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="72.2" cy="297.2" r="18.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="448.6" cy="297.2" r="18.5" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Load screws</title>
+<circle cx="66.2" cy="96.7" r="14.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="66.2" cy="256.9" r="14.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="455.1" cy="96.7" r="14.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="455.1" cy="256.9" r="14.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="460.6" cy="176.8" r="14.4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cooler posts</title>
+<circle cx="48.6" cy="30.1" r="9.3" fill="#525b60" stroke="#81888a"/>
+<circle cx="472.7" cy="30.1" r="9.3" fill="#525b60" stroke="#81888a"/>
+<circle cx="48.6" cy="323.6" r="9.3" fill="#525b60" stroke="#81888a"/>
+<circle cx="472.7" cy="323.6" r="9.3" fill="#525b60" stroke="#81888a"/>
+</g>
+<text x="257.4" y="181.7" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA4926</text>
+</svg>

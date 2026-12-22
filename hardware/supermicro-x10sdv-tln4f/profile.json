@@ -1,0 +1,28 @@
+{
+  "id": "supermicro-x10sdv-tln4f",
+  "kind": "board",
+  "name": "Supermicro X10SDV-TLN4F",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 7.4,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    22,
+    79.2
+  ],
+  "sockets": [
+    {
+      "id": "J21",
+      "x": 25,
+      "y": 56.4
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "asrock-b450m-pro4",
+  "kind": "board",
+  "name": "ASRock B450M Pro4",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 81.8,
+      "lanes": 1
+    },
+    {
+      "id": "PCIE2",
+      "x": 61.4,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE3",
+      "x": 20.6,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    79.9
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 81.3,
+      "y": 113.8
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 23.8,
+      "y": 195.2,
+      "drive": [
+        22,
+        79.5
+      ]
+    }
+  ]
+}

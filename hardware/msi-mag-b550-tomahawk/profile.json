@@ -1,0 +1,52 @@
+{
+  "id": "msi-mag-b550-tomahawk",
+  "kind": "board",
+  "name": "MSI MAG B550 TOMAHAWK",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 122.7,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 81,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 60.6,
+      "lanes": 4
+    },
+    {
+      "id": "PCI_E4",
+      "x": 19.9,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    108.3
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 143.4,
+      "y": 94.7
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 39,
+      "y": 114.5,
+      "drive": [
+        22,
+        78.6
+      ]
+    }
+  ]
+}

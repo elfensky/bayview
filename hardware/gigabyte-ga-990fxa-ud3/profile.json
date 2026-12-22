@@ -1,0 +1,43 @@
+{
+  "id": "gigabyte-ga-990fxa-ud3",
+  "kind": "board",
+  "name": "Gigabyte GA-990FXA-UD3",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX1_1",
+      "x": 147.4,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX16_1",
+      "x": 127,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX1_2",
+      "x": 106.5,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX4_1",
+      "x": 85.8,
+      "lanes": 4
+    },
+    {
+      "id": "PCIEX16_2",
+      "x": 65.1,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX4_2",
+      "x": 24.1,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

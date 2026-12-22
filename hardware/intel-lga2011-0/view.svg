@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 371 371" font-family="sans-serif">
+<g>
+<title>Load mechanism frame</title>
+<path d="M11.5 10.1L25.6 6.0L40.3 9.0L98.3 45.5L273.5 45.5L331.8 9.0L345.5 6.0L360.6 11.9L365.0 25.6L363.2 37.7L354.0 83.9L354.0 286.8L363.2 332.9L365.0 345.9L360.6 359.9L345.5 365.0L331.8 362.1L273.5 325.9L98.3 325.9L40.3 362.1L25.6 365.0L10.8 359.9L6.0 345.9L7.8 332.9L13.4 305.3L13.4 69.1L7.8 37.7L6.0 25.6Z" fill="#30373b" stroke="#81888a"/>
+<rect x="15.6" y="85" width="20.3" height="201.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M70.2 62.8L301.6 62.8L301.6 135.5L318.9 150.3L341.1 150.3L341.1 221.1L318.9 221.1L301.6 235.2L301.6 308.2L70.2 308.2L70.2 235.2L51.4 222.2L51.4 148.4L70.2 135.5Z" fill="#525b60" stroke="#81888a"/>
+<path d="M117.8 85.0L252.5 85.0L267.3 91.2L274.6 106.0L265.4 120.8L265.4 139.2L274.6 150.3L274.6 221.1L265.4 232.2L265.4 249.9L274.6 264.7L267.3 279.4L252.5 286.1L117.8 286.1L103.0 279.4L96.8 264.7L105.3 249.9L105.3 232.2L96.8 221.1L96.8 150.3L105.3 139.2L105.3 120.8L96.8 106.0L103.0 91.2Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Contacts</title>
+<path d="M118.9 89.0L251.4 89.0L264.3 94.6L270.2 106.0L261.4 119.7L261.4 140.7L270.6 151.8L270.6 219.7L261.4 230.7L261.4 251.0L270.2 264.7L264.3 276.1L251.4 282.0L118.9 282.0L106.0 276.1L101.2 264.7L109.3 251.0L109.3 230.7L100.8 219.7L100.8 151.8L109.3 140.7L109.3 119.7L101.2 106.0L106.0 94.6Z" fill="#30373b" stroke="#6d7579"/>
+<rect x="146.6" y="156.6" width="77.5" height="57.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<path d="M100.8 153.6L146.6 153.6" fill="none" stroke="#0c0f11" stroke-width="4"/>
+<path d="M224.1 217.1L270.6 217.1" fill="none" stroke="#0c0f11" stroke-width="4"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="47.7" cy="93.8" r="17" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="47.7" cy="277.6" r="17" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="323.7" cy="93.8" r="17" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="323.7" cy="277.6" r="17" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cooler studs</title>
+<circle cx="25.6" cy="25.6" r="8.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="345.5" cy="25.6" r="8.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="25.6" cy="345.1" r="8.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="345.5" cy="345.1" r="8.1" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Two levers</title>
+<path d="M25.6 58.0L31.1 54.3L234.0 54.3L269.1 27.0L274.6 27.0L300.5 55.1L309.7 55.1" fill="none" stroke="#6d7579" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M344.7 303.4L335.5 316.3L136.3 316.3L103.0 344.0L93.8 344.0L69.8 317.1L45.9 317.1" fill="none" stroke="#6d7579" stroke-width="9.6" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="185.3" y="78.1" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA2011-0</text>
+</svg>

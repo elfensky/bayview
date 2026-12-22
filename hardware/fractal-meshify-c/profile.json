@@ -1,0 +1,64 @@
+{
+  "id": "fractal-meshify-c",
+  "kind": "case",
+  "name": "Fractal Design Meshify C",
+  "size": [
+    399,
+    456
+  ],
+  "mount": [
+    20,
+    39,
+    244,
+    305
+  ],
+  "turned": true,
+  "formFactors": [
+    "ATX",
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    114.6,
+    29.2
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 245.5,
+      "y": 370
+    },
+    {
+      "id": "Tray-2",
+      "x": 245.5,
+      "y": 404.8
+    },
+    {
+      "id": "SSD-1",
+      "x": 57.9,
+      "y": 106.2,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 133,
+      "y": 106.2,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 207.8,
+      "y": 106.2,
+      "drive": [
+        70,
+        100
+      ]
+    }
+  ]
+}

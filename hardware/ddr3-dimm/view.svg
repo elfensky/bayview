@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 48" font-family="sans-serif">
+<g>
+<title>Memory socket body</title>
+<rect x="15.1" y="2" width="417.7" height="22.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Module opening</title>
+<rect x="28.3" y="10.3" width="391.5" height="6" fill="#0c0f11" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Key</title>
+<rect x="186.1" y="10.3" width="3.9" height="6" fill="#6d7579" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Two latches</title>
+<rect x="2" y="2" width="26.3" height="22.5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="419.7" y="2" width="26.3" height="22.5" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<text x="224" y="42.8" font-size="15" fill="#e3e7e9" text-anchor="middle" font-weight="600">DDR3 DIMM</text>
+</svg>

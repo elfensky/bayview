@@ -1,0 +1,10 @@
+{
+  "id": "intel-lga3647",
+  "kind": "socket",
+  "name": "Intel LGA3647",
+  "size": [
+    447,
+    328
+  ],
+  "sockets": []
+}

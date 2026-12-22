@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 107" font-family="sans-serif">
+<g>
+<title>Module outline</title>
+<path d="M2.0 35.5L46.1 35.5L79.4 2.0L158.4 2.0L190.6 35.5L236.0 35.5L236.0 104.5L2.0 104.5Z" fill="#1f282c" stroke="#81888a"/>
+</g>
+<g>
+<title>Four memory chips</title>
+<rect x="21.9" y="47.4" width="37.2" height="45.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="68.3" y="47.4" width="37.4" height="45.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="131.2" y="47.4" width="37.8" height="45.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="177.9" y="47.4" width="37.2" height="45.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Three screw positions</title>
+<circle cx="9.3" cy="69.8" r="6.4" fill="#525b60" stroke="#6d7579"/>
+<circle cx="9.3" cy="69.8" r="3.8" fill="#0c0f11" stroke="none"/>
+<circle cx="118.7" cy="70" r="6.4" fill="#525b60" stroke="#6d7579"/>
+<circle cx="118.7" cy="70" r="3.8" fill="#0c0f11" stroke="none"/>
+<circle cx="228.5" cy="69.8" r="6.4" fill="#525b60" stroke="#6d7579"/>
+<circle cx="228.5" cy="69.8" r="3.8" fill="#0c0f11" stroke="none"/>
+</g>
+<g>
+<title>Alignment holes</title>
+<circle cx="9.3" cy="48.2" r="3.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="228.5" cy="48.2" r="3.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="120.1" cy="91.9" r="3.4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="118.9" y="23.8" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">LPCAMM2</text>
+</svg>

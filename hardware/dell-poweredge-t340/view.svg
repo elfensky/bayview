@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 432" font-family="sans-serif">
+<g>
+<title>Front, bezel off</title>
+<rect x="0.5" y="0.5" width="218" height="430.3" fill="#2c3033" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Control panel</title>
+<rect x="27.9" y="1.3" width="162.8" height="28.2" fill="#15191c" stroke="#6d7579" rx="1"/>
+<text x="109.5" y="19.6" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">T340</text>
+</g>
+<g>
+<title>Three 5.25 inch bay covers</title>
+<rect x="35.7" y="34.8" width="149.8" height="40.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="35.7" y="78.5" width="149.8" height="39.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="35.7" y="121.4" width="149.8" height="41.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Slim optical drive</title>
+<rect x="44.2" y="39.6" width="131.4" height="11.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Air vent</title>
+<rect x="42.3" y="166.9" width="134.9" height="24" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>8 drive bays, 3.5 inch</title>
+<rect x="42.3" y="197.5" width="27.4" height="107" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="46.3" y="201.5" width="19.4" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.1" y="197.5" width="27.7" height="107" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="82.1" y="201.5" width="19.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="113.8" y="197.5" width="27.7" height="107" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="117.8" y="201.5" width="19.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="149.5" y="197.5" width="27.7" height="107" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="153.5" y="201.5" width="19.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="42.3" y="311.5" width="27.4" height="106.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="46.3" y="315.5" width="19.4" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.1" y="311.5" width="27.7" height="106.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="82.1" y="315.5" width="19.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="113.8" y="311.5" width="27.7" height="106.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="117.8" y="315.5" width="19.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="149.5" y="311.5" width="27.7" height="106.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="153.5" y="315.5" width="19.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

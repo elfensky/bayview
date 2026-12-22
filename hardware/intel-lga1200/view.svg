@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 253 312" font-family="sans-serif">
+<g>
+<title>Hinge frame</title>
+<rect x="6" y="6" width="198.9" height="46.6" fill="#30373b" stroke="#81888a" rx="3"/>
+<rect x="19.6" y="32.5" width="30.2" height="33" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="154.9" y="32.5" width="36.7" height="33" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M12.2 60.0L19.6 60.0L19.6 66.1L49.1 66.1L56.3 50.6L154.3 50.6L160.7 66.1L191.6 66.1L191.6 60.0L198.7 60.0L198.7 264.7L177.6 261.5L160.7 273.4L132.2 300.3L76.4 300.3L50.4 276.7L32.6 261.5L12.2 264.7Z" fill="#525b60" stroke="#81888a"/>
+<path d="M38.1 88.1L173.7 88.1L186.0 95.6L186.7 113.4L177.0 137.6L169.2 139.2L169.2 163.5L176.3 163.5L176.3 237.9L34.2 237.9L34.2 163.5L42.0 163.5L42.0 139.2L33.6 137.6L23.8 113.4L24.5 95.6Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Contacts</title>
+<path d="M38.1 92.0L171.8 92.0L177.0 97.2L177.0 136.0L166.6 141.2L166.6 161.9L173.7 165.7L173.7 225.2L36.8 225.2L36.8 165.7L44.6 161.9L44.6 141.2L32.9 136.0L32.9 97.2Z" fill="#30373b" stroke="#6d7579"/>
+<rect x="79.3" y="110.1" width="51.3" height="81.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M24.5 241.4L24.5 258.2L41.4 258.2Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="32.9" cy="48" r="13.6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="177" cy="48" r="13.6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="104.9" cy="292.2" r="14.3" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Lever</title>
+<path d="M6.0 29.3L63.4 29.3L78.0 43.8L126.7 43.8L138.0 29.3L207.8 29.3L215.6 37.0L215.6 208.7L224.0 216.8L237.0 220.7L242.8 234.6L209.4 280.2L196.4 280.9L186.7 292.2" fill="none" stroke="#6d7579" stroke-width="7.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="104.9" y="260.5" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA1200</text>
+</svg>

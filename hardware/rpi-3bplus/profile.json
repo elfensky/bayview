@@ -1,0 +1,23 @@
+{
+  "id": "rpi-3bplus",
+  "kind": "case",
+  "name": "Raspberry Pi 3 Model B+",
+  "size": [
+    368,
+    244
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    63.2,
+    48.4
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 34.4,
+      "y": 117
+    }
+  ]
+}

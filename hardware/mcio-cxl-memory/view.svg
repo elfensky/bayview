@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82 44" font-family="sans-serif">
+<g>
+<title>Metal shell</title>
+<rect x="2" y="2" width="77.4" height="23.3" fill="#6d7579" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Plug latch opening</title>
+<rect x="5.5" y="3.7" width="70.4" height="4.1" fill="#0c0f11" stroke="none" rx="1"/>
+</g>
+<g>
+<title>Connector, 74 contacts</title>
+<rect x="3.1" y="9.6" width="75.2" height="12.6" fill="#30373b" stroke="none" rx="1"/>
+<rect x="7" y="11.8" width="67.4" height="6.3" fill="#0c0f11" stroke="none" rx="0"/>
+</g>
+<text x="41" y="38.8" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">MCIO x8</text>
+</svg>

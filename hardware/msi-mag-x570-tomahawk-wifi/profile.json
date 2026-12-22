@@ -1,0 +1,52 @@
+{
+  "id": "msi-mag-x570-tomahawk-wifi",
+  "kind": "board",
+  "name": "MSI MAG X570 TOMAHAWK WIFI",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 121.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 80.9,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 61.4,
+      "lanes": 4
+    },
+    {
+      "id": "PCI_E4",
+      "x": 20,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    106.1
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 142.8,
+      "y": 99.2
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 39.6,
+      "y": 108.4,
+      "drive": [
+        22,
+        77.7
+      ]
+    }
+  ]
+}

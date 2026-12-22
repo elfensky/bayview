@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 274 304" font-family="sans-serif">
+<g>
+<title>Load mechanism frame</title>
+<rect x="10.1" y="7.1" width="216.3" height="291" fill="#30373b" stroke="#81888a" rx="3"/>
+<rect x="70.4" y="275" width="28.1" height="14.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="140.3" y="275" width="28.4" height="14.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="87.9" y="9" width="59.9" height="14.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M21.3 55.5L29.9 52.9L54.3 52.9L77.8 36.1L159.0 36.1L183.4 52.9L209.6 52.9L217.8 56.2L217.8 256.4L202.1 251.6L162.0 252.7L158.3 264.6L148.6 264.6L147.8 252.7L130.2 250.8L128.4 263.9L130.2 278.7L120.5 286.2L112.3 278.7L113.4 252.7L95.4 250.8L93.6 263.9L83.1 264.6L80.5 252.7L37.4 252.7L21.3 256.4Z" fill="#525b60" stroke="#81888a"/>
+<rect x="47.9" y="65.5" width="144.1" height="167.1" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Contacts</title>
+<rect x="51.7" y="69.3" width="136.6" height="159.6" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="87.2" y="116.1" width="56.1" height="76.7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<path d="M51.7 112.0L87.2 112.0" fill="none" stroke="#0c0f11" stroke-width="4"/>
+<path d="M143.3 196.9L188.2 196.9" fill="none" stroke="#0c0f11" stroke-width="4"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="47.9" cy="31.7" r="11.9" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="192" cy="31.7" r="11.9" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="46.8" cy="276.5" r="11.9" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="190.8" cy="276.5" r="11.9" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Lever</title>
+<path d="M6.0 9.7L224.5 9.7L227.1 18.3L228.3 237.8L233.9 252.7L247.0 259.0L261.9 247.1L264.2 236.0L263.8 188.7" fill="none" stroke="#6d7579" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="119.8" y="246.5" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA1366</text>
+</svg>

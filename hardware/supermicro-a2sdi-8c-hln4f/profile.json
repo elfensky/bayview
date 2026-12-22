@@ -1,0 +1,28 @@
+{
+  "id": "supermicro-a2sdi-8c-hln4f",
+  "kind": "board",
+  "name": "Supermicro A2SDi-8C-HLN4F",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 7.9,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    79.4
+  ],
+  "sockets": [
+    {
+      "id": "JMD1",
+      "x": 26.9,
+      "y": 75
+    }
+  ]
+}

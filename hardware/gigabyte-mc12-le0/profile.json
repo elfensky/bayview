@@ -1,0 +1,33 @@
+{
+  "id": "gigabyte-mc12-le0",
+  "kind": "board",
+  "name": "Gigabyte MC12-LE0",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "PCIEX16",
+      "x": 61.3,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX4",
+      "x": 20.7,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    79.5
+  ],
+  "sockets": [
+    {
+      "id": "M2M_1",
+      "x": 40.5,
+      "y": 114.4
+    }
+  ]
+}

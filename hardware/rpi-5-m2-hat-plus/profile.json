@@ -1,0 +1,32 @@
+{
+  "id": "rpi-5-m2-hat-plus",
+  "kind": "case",
+  "name": "Raspberry Pi 5 with M.2 HAT+",
+  "size": [
+    370,
+    244
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    63.4,
+    47.5
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 39,
+      "y": 119.4
+    },
+    {
+      "id": "Slot-M2-1",
+      "x": 174.3,
+      "y": 117.8,
+      "drive": [
+        168,
+        88
+      ]
+    }
+  ]
+}

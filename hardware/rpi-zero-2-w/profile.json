@@ -1,0 +1,23 @@
+{
+  "id": "rpi-zero-2-w",
+  "kind": "case",
+  "name": "Raspberry Pi Zero 2 W",
+  "size": [
+    272,
+    136
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    45.7,
+    48
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 35.5,
+      "y": 58.5
+    }
+  ]
+}

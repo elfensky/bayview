@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 286" font-family="sans-serif">
+<rect x="6" y="6" width="480" height="270" fill="#1f282c" stroke="#81888a" rx="9"/>
+<g>
+<title>Mounting holes</title>
+<circle cx="39" cy="45" r="4.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="440.6" cy="45" r="4.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="39" cy="252.1" r="4.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="440.6" cy="252.1" r="4.1" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>GPIO header</title>
+<rect x="26.1" y="110.1" width="154.4" height="18.3" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="103.3" y="122.8" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">GPIO</text>
+</g>
+<g>
+<title>Compute Module 4</title>
+<rect x="245.6" y="6" width="120.3" height="165.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="248.9" y="47.1" width="11.6" height="68.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="350.6" y="47.1" width="11.6" height="68.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<text x="305.8" y="87.2" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">CM4</text>
+</g>
+<g>
+<title>PCIe x1 slot</title>
+<rect x="384.2" y="72" width="26.6" height="75.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="394.3" y="109.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 394.3 109.5)">PCIe x1</text>
+</g>
+<g>
+<title>Battery</title>
+<circle cx="39" cy="163.7" r="31.1" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Display ports</title>
+<rect x="51" y="234.2" width="48.1" height="41.9" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="51" y="271.1" width="48.1" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="75.1" y="256.2" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">HDMI</text>
+<rect x="125.7" y="234.2" width="48.5" height="41.9" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="125.7" y="271.1" width="48.5" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="150" y="256.2" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">HDMI</text>
+</g>
+<g>
+<title>Network port</title>
+<rect x="203.3" y="215.5" width="49" height="65.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="203.3" y="275.7" width="49" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="227.8" y="249.1" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">LAN</text>
+</g>
+<g>
+<title>USB ports</title>
+<rect x="263.9" y="226.7" width="41.9" height="52.3" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="263.9" y="274" width="41.9" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="284.8" y="253.9" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">USB 2</text>
+<rect x="317.8" y="258.7" width="24.1" height="19.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="317.8" y="272.8" width="24.1" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Power input</title>
+<rect x="451.4" y="235.9" width="27.4" height="44.8" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="451.4" y="275.7" width="27.4" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="465.1" y="258.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">12V</text>
+</g>
+<g>
+<title>microSD slot</title>
+<rect x="351.4" y="230.9" width="41.5" height="50.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="357.4" y="233.9" width="29.5" height="5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<text x="123.6" y="78.2" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">CM4 IO BOARD</text>
+</svg>

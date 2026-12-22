@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 432" font-family="sans-serif">
+<g>
+<title>Front, bezel off</title>
+<rect x="0.5" y="0.5" width="218" height="430.3" fill="#2c3033" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Control panel</title>
+<rect x="27.8" y="2.4" width="162.9" height="26.3" fill="#15191c" stroke="#6d7579" rx="1"/>
+<text x="109.2" y="19.8" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">T320</text>
+</g>
+<g>
+<title>Three 5.25 inch bays</title>
+<rect x="35.3" y="36.3" width="148.5" height="38.9" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="35.3" y="78.3" width="148.5" height="38.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="35.3" y="119.7" width="148.5" height="39.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Air vent</title>
+<rect x="39.7" y="163" width="139.7" height="22.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>8 drive bays, 3.5 inch</title>
+<rect x="43.4" y="196.5" width="26.6" height="106.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="47.4" y="200.5" width="18.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.8" y="196.5" width="26.6" height="106.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="82.8" y="200.5" width="18.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="114.2" y="196.5" width="26.6" height="106.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="118.2" y="200.5" width="18.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="149.6" y="196.5" width="26.9" height="106.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="153.6" y="200.5" width="18.9" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="43.4" y="311" width="26.6" height="106" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="47.4" y="315" width="18.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.8" y="311" width="26.6" height="106" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="82.8" y="315" width="18.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="114.2" y="311" width="26.6" height="106" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="118.2" y="315" width="18.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="149.6" y="311" width="26.9" height="106" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="153.6" y="315" width="18.9" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

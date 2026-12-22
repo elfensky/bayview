@@ -1,0 +1,18 @@
+{
+  "id": "asrock-j5040-itx",
+  "kind": "board",
+  "name": "ASRock J5040-ITX",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 7.7,
+      "lanes": 1
+    }
+  ],
+  "sockets": []
+}

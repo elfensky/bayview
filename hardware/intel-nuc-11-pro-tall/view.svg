@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 250" font-family="sans-serif">
+<text x="119" y="16.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOARD</text>
+<text x="373" y="16.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">BAY</text>
+<g>
+<title>Chassis from below, lid off</title>
+<rect x="2" y="24" width="234" height="224" fill="#2c3033" stroke="#81888a" rx="16"/>
+<rect x="17.9" y="30.6" width="202.7" height="207.7" fill="#1f282c" stroke="#6d7579" rx="4"/>
+</g>
+<g>
+<title>Rear ports</title>
+<rect x="32.7" y="28.5" width="19.2" height="25.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="61.3" y="28.3" width="29.5" height="20" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="96.2" y="28.3" width="32.3" height="25.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="134.1" y="28.3" width="27.6" height="46.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="175.1" y="28.3" width="29.5" height="19.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front ports</title>
+<rect x="100.1" y="214.1" width="26.7" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="134.1" y="214.1" width="26.5" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="21.7" y="71.1" width="16.2" height="143.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="21.7" y="71.1" width="16.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="21.7" y="206.6" width="16.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="45.6" y="74.1" width="14.5" height="137.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="45.6" y="74.1" width="14.5" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="45.6" y="203.3" width="14.5" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>M.2 sockets</title>
+<rect x="167.7" y="68.7" width="36" height="152.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="165.7" y="215.6" width="40" height="12" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="185.7" cy="68.7" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="120.6" y="128.7" width="36" height="72.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="118.6" y="122.7" width="40" height="12" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="138.6" cy="201.6" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<text x="87.7" y="142.4" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 87.7 142.4)">NUC11TNH</text>
+<g>
+<title>Lid, inner side</title>
+<rect x="260.2" y="28.6" width="225.6" height="215.2" fill="#2c3033" stroke="#81888a" rx="16"/>
+</g>
+<g>
+<title>2.5 inch bay</title>
+<rect x="281.4" y="57.4" width="45.4" height="17" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="277.7" y="212.8" width="52" height="16.5" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="445.5" y="54.8" width="25.7" height="20.5" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="416.9" y="208.2" width="44.2" height="22.2" fill="#30373b" stroke="#6d7579" rx="2"/>
+<circle cx="278" cy="45.2" r="6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="468" cy="45.2" r="6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="278" cy="226.8" r="6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="468" cy="226.8" r="6" fill="#0c0f11" stroke="#6d7579"/>
+<rect x="278.4" y="73.8" width="200.4" height="139.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.2" y="78" width="14.2" height="112" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<text x="373" y="233.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+</svg>

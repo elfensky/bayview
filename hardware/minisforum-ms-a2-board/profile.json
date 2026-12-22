@@ -1,0 +1,18 @@
+{
+  "id": "minisforum-ms-a2-board",
+  "kind": "board",
+  "name": "Minisforum MS-A2 board",
+  "size": [
+    189,
+    196
+  ],
+  "formFactor": "minisforum-ms-a2",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 91,
+      "lanes": 8
+    }
+  ],
+  "sockets": []
+}

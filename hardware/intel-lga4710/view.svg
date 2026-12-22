@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 492 344" font-family="sans-serif">
+<g>
+<title>Back frame</title>
+<rect x="6" y="6" width="480.3" height="331.5" fill="#30373b" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Carrier plate</title>
+<rect x="17.6" y="31" width="456.6" height="281" fill="#525b60" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>End brackets</title>
+<rect x="22.3" y="37.1" width="50.1" height="267.8" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="420.4" y="37.1" width="49" height="267.8" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Heatsink posts</title>
+<circle cx="40.8" cy="56" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="451.5" cy="56" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="40.8" cy="286.5" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="451.5" cy="286.5" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cover over the contacts</title>
+<rect x="154.1" y="53.4" width="184" height="236.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="116.2" y="78.4" width="260.4" height="186.2" fill="#30373b" stroke="#81888a" rx="6"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M398.2 270.2L398.2 281.4L386.7 281.4Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="246.4" y="176.7" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA4710</text>
+</svg>

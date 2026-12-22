@@ -1,0 +1,10 @@
+{
+  "id": "bga-soldered",
+  "kind": "socket",
+  "name": "Soldered processor (BGA)",
+  "size": [
+    124,
+    148
+  ],
+  "sockets": []
+}

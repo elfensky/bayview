@@ -1,0 +1,41 @@
+{
+  "id": "intel-nuc-11-pro-tall",
+  "kind": "case",
+  "name": "Intel NUC 11 Pro NUC11TNH",
+  "size": [
+    492,
+    250
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    36,
+    152.9
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 185.7,
+      "y": 145.2
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 138.6,
+      "y": 165.2,
+      "drive": [
+        36,
+        72.9
+      ]
+    },
+    {
+      "id": "SSD-1",
+      "x": 378.6,
+      "y": 143.7,
+      "drive": [
+        200.4,
+        139.8
+      ]
+    }
+  ]
+}

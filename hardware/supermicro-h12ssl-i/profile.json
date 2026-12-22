@@ -1,0 +1,63 @@
+{
+  "id": "supermicro-h12ssl-i",
+  "kind": "board",
+  "name": "Supermicro H12SSL-i",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 142.6,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT6",
+      "x": 122,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT5",
+      "x": 101.9,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT4",
+      "x": 81.6,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT3",
+      "x": 61.3,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT2",
+      "x": 40.7,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT1",
+      "x": 20.5,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    109,
+    18
+  ],
+  "sockets": [
+    {
+      "id": "M2-M1",
+      "x": 80.2,
+      "y": 170.6
+    },
+    {
+      "id": "M2-M2",
+      "x": 80.2,
+      "y": 193.4
+    }
+  ]
+}

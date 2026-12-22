@@ -1,0 +1,13 @@
+{
+  "id": "zimablade",
+  "kind": "case",
+  "name": "ZimaBlade",
+  "size": [
+    326,
+    254
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "sockets": []
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 50" font-family="sans-serif">
+<g>
+<title>Rear riser connector, x1 size</title>
+<rect x="2" y="2" width="75" height="23.9" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="7.9" y="11.5" width="63.3" height="4.9" fill="#0c0f11" stroke="none" rx="0"/>
+<rect x="42.8" y="11.5" width="5.3" height="4.9" fill="#6d7579" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Middle riser connector</title>
+<rect x="147.4" y="4.8" width="259.4" height="15.4" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="151.5" y="7.9" width="251.2" height="8.5" fill="#0c0f11" stroke="none" rx="0"/>
+<rect x="317.4" y="7.9" width="3.6" height="8.5" fill="#6d7579" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Front riser connector, x1 size</title>
+<rect x="413" y="2" width="75" height="23.9" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="418.8" y="11.5" width="63.3" height="4.9" fill="#0c0f11" stroke="none" rx="0"/>
+<rect x="453.8" y="11.5" width="5.3" height="4.9" fill="#6d7579" stroke="none" rx="0"/>
+</g>
+<text x="245" y="45.1" font-size="16" fill="#e3e7e9" text-anchor="middle" font-weight="600">Supermicro WIO riser slot</text>
+</svg>

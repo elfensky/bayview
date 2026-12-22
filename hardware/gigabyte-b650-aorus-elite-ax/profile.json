@@ -1,0 +1,56 @@
+{
+  "id": "gigabyte-b650-aorus-elite-ax",
+  "kind": "board",
+  "name": "Gigabyte B650 AORUS ELITE AX",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX16",
+      "x": 124.8,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX1_1",
+      "x": 41.6,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX1_2",
+      "x": 21.8,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    109.2
+  ],
+  "sockets": [
+    {
+      "id": "M2A_CPU",
+      "x": 141.3,
+      "y": 92.2
+    },
+    {
+      "id": "M2B_CPU",
+      "x": 85.7,
+      "y": 92.6,
+      "drive": [
+        22,
+        109.9
+      ]
+    },
+    {
+      "id": "M2C_SB",
+      "x": 60.2,
+      "y": 92.6,
+      "drive": [
+        22,
+        109.9
+      ]
+    }
+  ]
+}

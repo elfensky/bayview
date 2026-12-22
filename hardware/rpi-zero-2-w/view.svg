@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 136" font-family="sans-serif">
+<rect x="6" y="6" width="260" height="120" fill="#1f282c" stroke="#81888a" rx="12"/>
+<g>
+<title>Mounting holes</title>
+<circle cx="19.7" cy="20" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="251.5" cy="20" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="19.7" cy="112.1" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="251.5" cy="112.1" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>GPIO header</title>
+<rect x="34.1" y="9.9" width="203.3" height="20.3" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="135.8" y="23.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">GPIO</text>
+</g>
+<g>
+<title>Processor</title>
+<rect x="85.2" y="40" width="59.7" height="59.7" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="94.8" y="49.5" width="40.6" height="40.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<text x="115.1" y="73.7" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">CPU</text>
+</g>
+<g>
+<title>Wireless module</title>
+<rect x="156.2" y="47" width="48.8" height="48.8" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="180.6" y="74.9" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">Wi-Fi</text>
+</g>
+<g>
+<title>Display port</title>
+<rect x="33.7" y="98.5" width="43.3" height="29.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="33.7" y="123.1" width="43.3" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="55.4" y="113.6" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">HDMI</text>
+</g>
+<g>
+<title>USB and power ports</title>
+<rect x="156.2" y="107.1" width="30" height="23.8" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="156.2" y="125.9" width="30" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="171.3" y="119.3" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">USB</text>
+<rect x="206.6" y="107.1" width="30" height="23.8" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="206.6" y="125.9" width="30" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="221.6" y="119.3" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">PWR</text>
+</g>
+<g>
+<title>microSD slot</title>
+<rect x="12.6" y="34.5" width="45.7" height="48" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="50.3" y="40.5" width="5" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

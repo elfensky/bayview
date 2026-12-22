@@ -1,0 +1,33 @@
+{
+  "id": "supermicro-x9scm-f",
+  "kind": "board",
+  "name": "Supermicro X9SCM-F",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 83.1,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT6",
+      "x": 62,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT5",
+      "x": 40.9,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT4",
+      "x": 20.9,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

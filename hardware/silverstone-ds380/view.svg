@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 594" font-family="sans-serif">
+<g>
+<title>Front, door open</title>
+<rect x="78" y="2" width="211" height="285" fill="#2c3033" stroke="#81888a" rx="4"/>
+<rect x="89.2" y="16.9" width="72.1" height="255.5" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="122.9" cy="143.8" r="10" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Eight trays</title>
+<rect x="163" y="17.6" width="111.6" height="26.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="259.7" y="21.6" width="10" height="18.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.1" y="46.9" width="111.8" height="27.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="259.9" y="50.9" width="10" height="19.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.3" y="84.4" width="112" height="28.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="260.2" y="88.4" width="10" height="20.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.4" y="122.8" width="112.1" height="26.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="260.5" y="126.8" width="10" height="18.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.5" y="152.1" width="112.3" height="26.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="260.8" y="156.1" width="10" height="18.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.6" y="181.9" width="112.4" height="26.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="261" y="185.9" width="10" height="18.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.7" y="211.7" width="112.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="261.3" y="215.7" width="10" height="18.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="163.8" y="241" width="112.7" height="25.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="261.5" y="245" width="10" height="17.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="124.9" y="63.1" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+<text x="125.2" y="211.4" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">DS380</text>
+<g>
+<title>Side, panel off</title>
+<rect x="2" y="307" width="360" height="285" fill="#2c3033" stroke="#81888a" rx="4"/>
+<rect x="42.6" y="317.2" width="302.2" height="264.4" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front door</title>
+<rect x="2" y="307" width="28.7" height="285" fill="#30373b" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Cage of the eight trays</title>
+<rect x="44.1" y="319.5" width="157.6" height="261.5" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="55.3" y="351.4" width="117.6" height="7" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="55.3" y="382.8" width="117.6" height="15.7" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="55.3" y="458.4" width="117.6" height="8.1" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="55.3" y="518.2" width="117.6" height="8.1" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="55.3" y="549" width="117.6" height="8.1" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="60.4" y="419.7" width="40.6" height="16.3" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="133.6" y="419.7" width="39.4" height="16.3" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="60.4" y="488.6" width="40.6" height="9.9" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="133.6" y="488.6" width="39.4" height="9.9" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Cage with four 2.5 inch drives</title>
+<rect x="258.9" y="323.6" width="86.5" height="64.8" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="262.7" y="325.6" width="79.4" height="11" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.7" y="328.6" width="5" height="5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="262.7" y="342.2" width="79.4" height="11" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.7" y="345.2" width="5" height="5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="262.7" y="358.4" width="79.4" height="11" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.7" y="361.4" width="5" height="5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="262.7" y="375.3" width="79.4" height="11" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.7" y="378.3" width="5" height="5" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="230.7" y="495" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">SIDE</text>
+</svg>

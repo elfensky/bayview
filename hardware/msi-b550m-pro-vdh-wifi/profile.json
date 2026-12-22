@@ -1,0 +1,43 @@
+{
+  "id": "msi-b550m-pro-vdh-wifi",
+  "kind": "board",
+  "name": "MSI B550M PRO-VDH WIFI",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 81.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 40.9,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 20.5,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    78.8
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 99.7,
+      "y": 90
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 46.1,
+      "y": 111.8
+    }
+  ]
+}
