@@ -771,6 +771,18 @@ function driveHealth({disks,pools,boot,temps,alerts}) {
   return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
 }
 
+// `live` is false without a current reading. Then nothing looks healthy, and no drive counts as missing.
+function placeDrives({slots,bindings,occupied,drives,live}) {
+  const known = drives.map((d,i) => ({...d,key:d.serial || d.name + i,...!live && {state:'unknown',note:'No reading'}}));
+  const placed = slots.map(socket => {
+    const serial = bindings[socket];
+    if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,note:occupied.includes(socket) ? 'Choose drive' : 'Empty'};
+    return {...known.find(d => d.serial === serial) ?? {serial,name:live ? 'Missing' : 'Drive',temp:null,errors:null,
+      state:live ? 'bad' : 'unknown',note:live ? 'Not detected' : 'No reading'},key:socket,socket};
+  });
+  return {placed,loose:known.filter(d => !d.serial || !Object.values(bindings).includes(d.serial))};
+}
+
 const overviewStyle = `
 :host {display:block;position:absolute;z-index:1;left:0;width:100%;overflow:auto;overscroll-behavior:contain;
   background:var(--bg1,#151515);color:var(--fg1,#eee);font:14px/1.5 system-ui;container-type:inline-size}
@@ -1026,71 +1038,8 @@ function overview(host, storage, configure, leave) {
   return {render,age};
 }
 
-const reads = {
-  disks:['disk.query',[[],{extra:{pools:true}}]], pools:['pool.query',[]],
-  boot:['boot.get_state',[]], temps:['disk.temperatures',[]], alerts:['alert.list',[]],
-};
-
-// Reads travel over the connection that TrueNAS already has open. Opening a second one with the page's
-// token would sign the user out: TrueNAS destroys a token when a connection that used it closes.
-let connection, asked = 0;
-function shareConnection(page) {
-  const socket = page.WebSocket?.prototype;
-  if (!socket) return;
-  const send = socket.send;
-  socket.send = function (...data) {
-    if (this.url === 'wss://' + location.host + '/api/current') connection = this;
-    return send.apply(this,data);
-  };
-}
-
-// Gives null without an answer. A rejection would fill the console, because TrueNAS logs each one.
-function ask([method,params]) {
-  return new Promise(resolve => {
-    const socket = connection;
-    if (socket?.readyState !== 1) return resolve(null);
-    const id = 'bayview-' + ++asked;
-    const late = setTimeout(() => done(null),8000);
-    function done(value) {
-      clearTimeout(late);
-      socket.removeEventListener('message',hear);
-      resolve(value);
-    }
-    function hear({data}) {
-      if (typeof data !== 'string' || !data.includes(id)) return;
-      const answer = JSON.parse(data);
-      if (answer.id === id) done(answer.result ?? null);
-    }
-    socket.addEventListener('message',hear);
-    socket.send(JSON.stringify({jsonrpc:'2.0',id,method,params}));
-  });
-}
-
-function watchDrives(answer) {
-  let timer, stopped;
-  async function read() {
-    let result = null;
-    try {
-      const data = {};
-      // One at a time: the page shares a limit on simultaneous calls.
-      for (const key of Object.keys(reads)) {
-        data[key] = await ask(reads[key]);
-        if (!data.disks || key === 'pools' && !data.pools) throw new Error('No reading');
-      }
-      result = {drives:driveHealth(data),at:Date.now(),alerts:!!data.alerts};
-    } catch { /* The panel shows that there is no reading. */ }
-    if (stopped) return;
-    answer(result);
-    timer = setTimeout(read,result ? 10000 : 2000);
-  }
-  read();
-  return () => {
-    stopped = true;
-    clearTimeout(timer);
-  };
-}
-
-const storageStyle = `
+// What the Storage and Dashboard panels share.
+const panelStyle = `
 :host {display:block;margin-bottom:30px;container-type:inline-size;color:var(--fg1,#fff);
   --ok:var(--green,#71bf44);--warn:var(--orange,#e68d37);--bad:var(--red,#ce2929);--unused:var(--blue,#0095d5)}
 * {box-sizing:border-box}
@@ -1149,39 +1098,166 @@ dd {font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 }
 `;
 
+function node(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function driveButton(parent, item, selected, choose) {
+  const {key,socket,state,name,note,temp} = item;
+  const button = node(parent,'button',null,'drive ' + state);
+  button.dataset.key = key;
+  button.setAttribute('aria-pressed',String(selected === key));
+  button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
+  const label = node(button,'span',(state === 'bad' ? '⚠ ' : '') + (state === 'empty' ? socket : name));
+  label.title = socket || name;
+  node(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
+  button.onclick = () => choose(key);
+  return button;
+}
+
+// One figure: the case with its board, a board, or a card, with the drives in their sockets.
+function drawPart(parent, base, {chassis,board,card,connector,items,selected,choose}) {
+  const [width,height] = base.size;
+  const figure = node(parent,'figure');
+  figure.style.flex = width / height + ' 1 0';
+  const art = node(figure,'div',null,'art');
+  art.style.aspectRatio = width + '/' + height;
+  placeImage(art,base.size,base,[0,0,width,height]);
+  if (base === chassis) placeImage(art,base.size,board,chassis.mount,chassis.turned);
+  const at = (element,{x,y}) => Object.assign(element.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
+  const spots = (base.sockets ?? []).map(s => [s,s,base.drive]);
+  if (base === chassis) {
+    const scale = chassis.mount[2] / board.size[chassis.turned ? 1 : 0];
+    for (const s of board.sockets) spots.push([s,onBoard(chassis,board.size,s),
+      (chassis.turned ? [...board.drive].reverse() : board.drive).map(n => n * scale)]);
+  }
+  for (const [socket,spot,[w,h]] of spots) {
+    const button = driveButton(art,items.find(p => p.socket === socket.id),selected,choose);
+    at(button,spot);
+    button.style.width = 100 * w / width + '%';
+    button.style.height = 100 * h / height + '%';
+    if (h > w) button.classList.add('tall');
+  }
+  if (card && base !== card) {
+    const spot = {x:board.connectors.find(c => c.id === connector).x,y:board.size[1] * .165};
+    at(node(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
+  }
+  node(figure,'figcaption',base.name + (base === card ? ' in ' + connector : ''));
+  return art;
+}
+
+function reportLink(parent, text, href) {
+  const link = node(parent,'a',text,'plain');
+  link.href = href;
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    history.pushState(null,'',link.href);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
+}
+
+function readings(box, item) {
+  node(box,'h3',item.name + (item.socket ? ' in ' + item.socket : ''));
+  node(box,'p',item.note);
+  const list = node(box,'dl');
+  const [read,write,checksum] = item.errors ?? [];
+  for (const [label,value] of [['Pool',item.pool],['Temperature',item.temp !== null && item.temp + ' °C'],
+    ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
+    if (value === undefined || value === '' || value === false) continue;
+    const pair = node(list,'div');
+    node(pair,'dt',label);
+    node(pair,'dd',String(value));
+  }
+  const actions = node(box,'div',null,'actions');
+  if (item.state !== 'bad' || item.pool) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+  return actions;
+}
+
+const reads = {
+  disks:['disk.query',[[],{extra:{pools:true}}]], pools:['pool.query',[]],
+  boot:['boot.get_state',[]], temps:['disk.temperatures',[]], alerts:['alert.list',[]],
+};
+
+// Reads travel over the connection that TrueNAS already has open. Opening a second one with the page's
+// token would sign the user out: TrueNAS destroys a token when a connection that used it closes.
+let connection, asked = 0;
+function shareConnection(page) {
+  const socket = page.WebSocket?.prototype;
+  if (!socket) return;
+  const send = socket.send;
+  socket.send = function (...data) {
+    if (this.url === 'wss://' + location.host + '/api/current') connection = this;
+    return send.apply(this,data);
+  };
+}
+
+// Gives null without an answer. A rejection would fill the console, because TrueNAS logs each one.
+function ask([method,params]) {
+  return new Promise(resolve => {
+    const socket = connection;
+    if (socket?.readyState !== 1) return resolve(null);
+    const id = 'bayview-' + ++asked;
+    const late = setTimeout(() => done(null),8000);
+    function done(value) {
+      clearTimeout(late);
+      socket.removeEventListener('message',hear);
+      resolve(value);
+    }
+    function hear({data}) {
+      if (typeof data !== 'string' || !data.includes(id)) return;
+      const answer = JSON.parse(data);
+      if (answer.id === id) done(answer.result ?? null);
+    }
+    socket.addEventListener('message',hear);
+    socket.send(JSON.stringify({jsonrpc:'2.0',id,method,params}));
+  });
+}
+
+// `once` is one more read. It follows the drives until it has an answer.
+function watchDrives(answer, once) {
+  let timer, stopped, found = null;
+  async function read() {
+    let result = null;
+    try {
+      const data = {};
+      // One at a time: the page shares a limit on simultaneous calls.
+      for (const key of Object.keys(reads)) {
+        data[key] = await ask(reads[key]);
+        if (!data.disks || key === 'pools' && !data.pools) throw new Error('No reading');
+      }
+      if (once) found ??= await ask(once);
+      result = {drives:driveHealth(data),at:Date.now(),alerts:!!data.alerts,once:found};
+    } catch { /* The panel shows that there is no reading. */ }
+    if (stopped) return;
+    answer(result);
+    timer = setTimeout(read,result ? 10000 : 2000);
+  }
+  read();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+  };
+}
+
 function storageMap(host, storage, configure) {
   const ui = host.attachShadow({mode:'closed'});
-  ui.innerHTML = '<style>' + storageStyle + '</style><section aria-label="Drives in this NAS"><header><h2 role="status"></h2>' +
+  ui.innerHTML = '<style>' + panelStyle + '</style><section aria-label="Drives in this NAS"><header><h2 role="status"></h2>' +
     '<small></small><button class="plain"></button></header><div class="view"></div></section>';
   const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
   setup.onclick = configure;
   let latest, failed = false, selected, message = '', drawn;
 
-  function add(parent, tag, text, className) {
-    const node = document.createElement(tag);
-    if (text) node.textContent = text;
-    if (className) node.className = className;
-    parent.append(node);
-    return node;
-  }
   function choose(key) {
     selected = key;
     message = '';
     render();
     ui.querySelector('.detail').focus({preventScroll:true});
     ui.querySelector('.detail').scrollIntoView({block:'nearest'});
-  }
-  function drive(parent, item) {
-    const {key,socket,state,name,note,temp} = item;
-    const button = add(parent,'button',null,'drive ' + state);
-    button.dataset.key = key;
-    button.setAttribute('aria-pressed',String(selected === key));
-    button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
-    const label = add(button,'span',(state === 'bad' ? '⚠ ' : '') + (state === 'empty' ? socket : name));
-    label.title = socket || name;
-    add(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
-    button.onclick = () => choose(key);
-    return button;
   }
 
   function render() {
@@ -1197,15 +1273,7 @@ function storageMap(host, storage, configure) {
       try { bindings = storage.assignments(config,slots); }
       catch { problem = 'The saved drive positions could not be read.'; }
     }
-    const drives = (latest?.drives ?? []).map((d,i) => ({...d,key:d.serial || d.name + i,...failed && {state:'unknown',note:'No reading'}}));
-    const placed = slots.map(socket => {
-      const serial = bindings[socket];
-      if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,
-        note:config.occupied.includes(socket) ? 'Choose drive' : 'Empty'};
-      return {...drives.find(d => d.serial === serial) ?? {serial,name:latest && !failed ? 'Missing' : 'Drive',temp:null,errors:null,
-        state:latest && !failed ? 'bad' : 'unknown',note:latest && !failed ? 'Not detected' : 'No reading'},key:socket,socket};
-    });
-    const loose = drives.filter(d => !d.serial || !Object.values(bindings).includes(d.serial));
+    const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live:!!latest && !failed});
     const all = [...placed.filter(p => p.state !== 'empty'),...loose];
     const count = state => all.filter(d => d.state === state).length;
     const worst = ['bad','warn','unknown'].find(count) ?? 'ok';
@@ -1226,58 +1294,31 @@ function storageMap(host, storage, configure) {
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
     view.replaceChildren();
-    const map = add(view,'div',null,'map');
+    const map = node(view,'div',null,'map');
 
     if (config) {
-      const parts = add(map,'div',null,'parts');
+      const parts = node(map,'div',null,'parts');
       const inCase = !!chassis.sockets?.length;
       const shown = [inCase ? chassis : board.sockets.length && board,card].filter(Boolean);
       if (shown.length) map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * (inCase ? 480 : 300) + 'px';
-      for (const base of shown) {
-        const [width,height] = base.size;
-        const figure = add(parts,'figure');
-        figure.style.flex = width / height + ' 1 0';
-        const art = add(figure,'div',null,'art');
-        art.style.aspectRatio = width + '/' + height;
-        placeImage(art,base.size,base,[0,0,width,height]);
-        if (base === chassis) placeImage(art,base.size,board,chassis.mount,chassis.turned);
-        const at = (node,{x,y}) => Object.assign(node.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
-        const spots = base.sockets.map(s => [s,s,base.drive]);
-        if (base === chassis) {
-          const scale = chassis.mount[2] / board.size[chassis.turned ? 1 : 0];
-          for (const s of board.sockets) spots.push([s,onBoard(chassis,board.size,s),
-            (chassis.turned ? [...board.drive].reverse() : board.drive).map(n => n * scale)]);
-        }
-        for (const [socket,spot,[w,h]] of spots) {
-          const button = drive(art,placed.find(p => p.socket === socket.id));
-          at(button,spot);
-          button.style.width = 100 * w / width + '%';
-          button.style.height = 100 * h / height + '%';
-          if (h > w) button.classList.add('tall');
-        }
-        if (card && base !== card) {
-          const spot = {x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165};
-          at(add(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
-        }
-        add(figure,'figcaption',base.name + (base === card ? ' in ' + config.connector : ''));
-      }
+      for (const base of shown) drawPart(parts,base,{chassis,board,card,connector:config.connector,items:placed,selected,choose});
     }
     if (loose.length) {
-      const rest = add(map,'div');
-      add(rest,'p',config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
+      const rest = node(map,'div');
+      node(rest,'p',config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
         'Set up your hardware to see where each drive sits.');
-      const row = add(rest,'div',null,'loose');
-      for (const item of loose) drive(row,item);
+      const row = node(rest,'div',null,'loose');
+      for (const item of loose) driveButton(row,item,selected,choose);
     }
     details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
     [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
   }
 
   function details(item, loose, config, slots) {
-    const box = add(view,'div',null,'detail');
+    const box = node(view,'div',null,'detail');
     box.tabIndex = -1;
-    if (message) add(box,'p',message).setAttribute('role','alert');
-    if (!item) return void add(box,'p','Select a drive to see its readings.');
+    if (message) node(box,'p',message).setAttribute('role','alert');
+    if (!item) return void node(box,'p','Select a drive to see its readings.');
     function place(serial) {
       try {
         storage.assign(config,slots,item.socket,serial);
@@ -1288,39 +1329,18 @@ function storageMap(host, storage, configure) {
     }
     if (item.state === 'empty') {
       const known = loose.filter(d => d.serial && !failed);
-      add(box,'h3','Which drive is in ' + item.socket + '?');
-      add(box,'p',known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
-      const row = add(box,'div',null,'actions');
+      node(box,'h3','Which drive is in ' + item.socket + '?');
+      node(box,'p',known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
+      const row = node(box,'div',null,'actions');
       for (const d of known) {
-        const button = add(row,'button',d.name + ', ' + d.serial,'plain');
+        const button = node(row,'button',d.name + ', ' + d.serial,'plain');
         button.title = [d.model,d.size].filter(Boolean).join(', ');
         button.onclick = () => place(d.serial);
       }
       return;
     }
-    add(box,'h3',item.name + (item.socket ? ' in ' + item.socket : ''));
-    add(box,'p',item.note);
-    const list = add(box,'dl');
-    const [read,write,checksum] = item.errors ?? [];
-    for (const [label,value] of [['Pool',item.pool],['Temperature',item.temp !== null && item.temp + ' °C'],
-      ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
-      if (value === undefined || value === '' || value === false) continue;
-      const pair = add(list,'div');
-      add(pair,'dt',label);
-      add(pair,'dd',String(value));
-    }
-    const actions = add(box,'div',null,'actions');
-    if (item.state !== 'bad' || item.pool) {
-      const link = add(actions,'a','Open disk report','plain');
-      link.href = '/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name);
-      link.onclick = event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-        event.preventDefault();
-        history.pushState(null,'',link.href);
-        window.dispatchEvent(new PopStateEvent('popstate'));
-      };
-    }
-    if (item.socket) add(actions,'button','Remove from ' + item.socket,'plain').onclick = () => place(null);
+    const actions = readings(box,item);
+    if (item.socket) node(actions,'button','Remove from ' + item.socket,'plain').onclick = () => place(null);
   }
 
   render();

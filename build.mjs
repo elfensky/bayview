@@ -58,7 +58,7 @@ const header = `// ==UserScript==
 // @downloadURL  ${url}
 // ==/UserScript==`;
 const license = read('LICENSE').trim().split('\n').map(line => line ? '// ' + line : '//').join('\n');
-const code = ['web/map.js','src/monitor.js','src/overview.js','src/storage.js'].map(file => read(file).replace(/^export /gm, '')).join('\n');
+const code = ['web/map.js','src/monitor.js','src/overview.js','src/panel.js','src/storage.js'].map(file => read(file).replace(/^export /gm, '')).join('\n');
 const script = [header,license,"(() => {\n'use strict';",code,
   'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
 const target = slug + '.user.js';

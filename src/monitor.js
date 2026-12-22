@@ -226,3 +226,15 @@ export function driveHealth({disks,pools,boot,temps,alerts}) {
   });
   return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
 }
+
+// `live` is false without a current reading. Then nothing looks healthy, and no drive counts as missing.
+export function placeDrives({slots,bindings,occupied,drives,live}) {
+  const known = drives.map((d,i) => ({...d,key:d.serial || d.name + i,...!live && {state:'unknown',note:'No reading'}}));
+  const placed = slots.map(socket => {
+    const serial = bindings[socket];
+    if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,note:occupied.includes(socket) ? 'Choose drive' : 'Empty'};
+    return {...known.find(d => d.serial === serial) ?? {serial,name:live ? 'Missing' : 'Drive',temp:null,errors:null,
+      state:live ? 'bad' : 'unknown',note:live ? 'Not detected' : 'No reading'},key:socket,socket};
+  });
+  return {placed,loose:known.filter(d => !d.serial || !Object.values(bindings).includes(d.serial))};
+}

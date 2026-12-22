@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { configuration, matchPart, positions, onBoard } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
-import { driveHealth, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
+import { driveHealth, placeDrives, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -456,6 +456,20 @@ test('repeated or placeholder serials cannot identify a drive', () => {
   assert.equal(states(data),'ok,ok,ok,unused');
 });
 
+const place = patch => placeDrives({slots:['S1','S2','S3'],bindings:{S1:'TEST-A',S2:'TEST-X'},occupied:['S3'],
+  drives:driveHealth(nas()),live:true,...patch});
+test('a placed drive keeps its reading and a lost one is a problem', () => {
+  const {placed,loose} = place();
+  assert.deepEqual(placed.map(p=>[p.socket,p.state,p.note]),
+    [['S1','ok','Online, no errors'],['S2','bad','Not detected'],['S3','empty','Choose drive']]);
+  assert.deepEqual(loose.map(d=>d.serial),['TEST-B','TEST-C','TEST-D']);
+});
+test('without a current reading nothing looks healthy or lost', () => {
+  const {placed,loose} = place({live:false});
+  assert.deepEqual(placed.map(p=>p.state),['unknown','unknown','empty']);
+  assert.ok(loose.every(d=>d.state === 'unknown' && d.note === 'No reading'));
+});
+
 test('live readings use the open TrueNAS connection and never reuse an old answer', async () => {
   const timers = [], answers = [], refused = new Set(['alert.list']);
   class WebSocket {
@@ -502,6 +516,22 @@ test('live readings use the open TrueNAS connection and never reuse an old answe
   stop();
   await settle();
   assert.equal(timers.length,pending);
+  assert.ok(!main.sent.includes('system.info'),'only a caller that wants it reads the machine');
+  main.readyState = 1;
+  const machine = [], sent = main.sent.length;
+  const stopMachine = watchDrives(answer => machine.push(answer),['system.info',[]]);
+  refused.add('system.info');
+  await settle();
+  assert.equal(main.sent.slice(sent).join(),'disk.query,pool.query,boot.get_state,disk.temperatures,alert.list,system.info');
+  assert.equal(machine[0].drives.disks.length,0,'a refused machine reading keeps the drives');
+  assert.equal(machine[0].once,null);
+  refused.clear();
+  await again();
+  assert.equal(machine[1].once.length,0);
+  await again();
+  assert.equal(machine[2].once.length,0,'keeps the answer');
+  assert.equal(main.sent.filter(m=>m === 'system.info').length,2,'and does not ask again');
+  stopMachine();
 });
 
 test('the drive panel lives only on the Storage page and stops when it leaves', () => {
