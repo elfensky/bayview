@@ -1,33 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 381" font-family="sans-serif">
-<rect x="1" y="1" width="430" height="379" fill="#2c3033" stroke="#81888a" rx="3"/>
-<rect x="10" y="14" width="412" height="318" fill="#15191c" stroke="#0f1213" rx="1"/>
+<rect x="1" y="1" width="430" height="366" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="10" y="14" width="412" height="352" fill="#15191c" stroke="#0f1213" rx="1"/>
 <g>
 <title>Expansion slots</title>
-<rect x="36" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
-<rect x="56" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
-<rect x="76" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
-<rect x="96" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
-<rect x="116" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
-<rect x="136" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
-<rect x="156" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="21.5" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="41.8" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="62.1" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="82.4" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="102.7" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="123" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="143.3" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="163.6" y="3" width="17" height="11" fill="#525b60" stroke="#15191c" rx="1"/>
 </g>
 <rect x="27" y="18" width="305" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
 <g>
 <title>ATX power supply</title>
-<rect x="337" y="18" width="82" height="150" fill="#30373b" stroke="#6d7579" rx="2"/>
-<text x="378" y="97" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+<rect x="340" y="15" width="82" height="142" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="381" y="90" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>Cable bar</title>
+<rect x="10" y="298" width="412" height="15" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="31" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="74" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="117" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="160" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="203" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="246" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="289" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="332" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
+<rect x="375" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
 </g>
 <g>
 <title>Front fans</title>
-<rect x="25" y="298" width="118" height="27" fill="#30373b" stroke="#6d7579" rx="2"/>
-<rect x="145" y="298" width="118" height="27" fill="#30373b" stroke="#6d7579" rx="2"/>
-<rect x="265" y="298" width="118" height="27" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="22.5" y="341" width="119" height="25" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<rect x="64" y="345" width="36" height="17" fill="#30373b" stroke="none" rx="1"/>
+<rect x="22.5" y="341" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="22.5" y="361" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="142.5" y="341" width="119" height="25" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<rect x="184" y="345" width="36" height="17" fill="#30373b" stroke="none" rx="1"/>
+<rect x="142.5" y="341" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="142.5" y="361" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="262.5" y="341" width="119" height="25" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<rect x="304" y="345" width="36" height="17" fill="#30373b" stroke="none" rx="1"/>
+<rect x="262.5" y="341" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="262.5" y="361" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<text x="82" y="356.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FAN</text>
+<text x="202" y="356.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FAN</text>
+<text x="322" y="356.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FAN</text>
 </g>
 <g>
 <title>Front panel</title>
-<rect x="1" y="338" width="430" height="42" fill="#22272a" stroke="#81888a" rx="3"/>
-<rect x="12" y="346" width="12" height="26" fill="#525b60" stroke="none" rx="1"/>
-<rect x="408" y="346" width="12" height="26" fill="#525b60" stroke="none" rx="1"/>
-<text x="216" y="363" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">SLIGER CX4150a</text>
+<rect x="1" y="366" width="430" height="14" fill="#22272a" stroke="#81888a" rx="2"/>
+<text x="216" y="376.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">SLIGER CX4150a</text>
 </g>
 </svg>

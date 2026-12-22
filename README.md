@@ -81,15 +81,28 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 ## Contribute a part
 
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
-2. Draw an original SVG with the origin at the top left. Use a flat, straight-on view without perspective or gradients. Show only the parts that help locate a drive. Use the SVG viewBox coordinates in the profile.
+2. Draw an original SVG with the origin at the top left. Follow the drawing rules below. Use the SVG viewBox coordinates in the profile.
 3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. Set `turned` to true for a tower side view with the rear on the left.
 4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
 Exclude hostnames, serial numbers, WWNs, user configurations, credentials and live telemetry. Keep SVGs self-contained. Do not include scripts, links, event handlers or embedded HTML.
 
+### Drawing rules
+
+1. Draw a flat, true top or side view. Show only what is visible from that side.
+2. Take each position, size and count from an official drawing or a measured photo. Name the source in the pull request. If there is no source, leave the object out.
+3. Keep a detail only if it answers "what is this?" or "which way round?" and no label already does.
+4. Give each object one detail and repeat it on identical objects. Examples are fan blades, memory clips and the slots in a cable bar.
+5. Each drawing may have one flourish that fails rule 3, such as four plain corner screws on a case.
+6. Make marks and the gaps between them at least 3 units wide. Make text at least 8 units high.
+7. Use flat greys without gradients or mesh. Inside the outline, only text and drive positions are brighter than `#6d7579`. Use muted gold only for the edge connector of a card.
+8. Use fill `#3d4a51` with outline `#93a1a8` only for drive positions. Show the socket end and the screw end of an M.2 position, and the handles of a tray.
+
+Check the drawing in the **Case** view at phone width with **Focus** on. The [design review](.planning/2026-12-22-drawing-guidelines-council.md) gives the reasons.
+
 ## Sources and licence
 
-The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/), the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
+The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and the top view in its user guide, the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
 
 Bayview is source-available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The licence excludes Anthropic and related parties as defined in the text.

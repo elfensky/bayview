@@ -13,16 +13,21 @@
 <title>M.2 sockets</title>
 <rect x="108" y="15" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
 <rect x="120" y="16.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="240" cy="33" r="4.5" fill="#0c0f11" stroke="#93a1a8"/>
 <rect x="108" y="59" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
 <rect x="120" y="60.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="240" cy="77" r="4.5" fill="#0c0f11" stroke="#93a1a8"/>
 <rect x="108" y="103" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
 <rect x="120" y="104.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="240" cy="121" r="4.5" fill="#0c0f11" stroke="#93a1a8"/>
 <rect x="108" y="147" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
 <rect x="120" y="148.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="240" cy="165" r="4.5" fill="#0c0f11" stroke="#93a1a8"/>
 </g>
 <g>
 <title>Fan</title>
 <circle cx="362" cy="90" r="40" fill="#30373b" stroke="#6d7579"/>
+<path d="M375 90Q388.8 93.2 393.4 111.5M370.1 100.2Q376.2 113 364.8 127.9M359.1 102.7Q352.9 115.4 334.1 115.8M350.3 95.6Q336.4 98.7 324.4 84.3M350.3 84.4Q339.3 75.5 343.1 57.1M359.1 77.3Q359.2 63.1 375.9 54.6M370.1 79.8Q381.2 71.1 398.3 78.9" fill="none" stroke="#6d7579" stroke-width="3"/>
 <circle cx="362" cy="90" r="13" fill="#525b60" stroke="#6d7579"/>
 </g>
 <text x="340" y="182" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">ASUS HYPER M.2 X16 V2</text>
