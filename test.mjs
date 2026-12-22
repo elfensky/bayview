@@ -243,6 +243,9 @@ test('drive statistics require an exact serial in a unique report heading', () =
     .map(heading=>({heading}));
   assert.deepEqual(serialReports(cards,'TEST-A'),cards.slice(0,2));
   assert.deepEqual(serialReports(cards,''),[]);
+  const pipe = [{heading:'Disk I/O sda | Serial: TEST-A|1'}];
+  assert.deepEqual(serialReports(pipe,'TEST-A'),[]);
+  assert.deepEqual(serialReports(pipe,'TEST-A|1'),pipe);
 });
 
 test('VDEV errors stay within their selected panel and require one visible serial', () => {

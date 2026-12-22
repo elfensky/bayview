@@ -440,8 +440,8 @@ function report(heading, table, range) {
 function serialReports(cards, serial) {
   if (!validSerial(serial)) return [];
   return cards.filter(({heading}) => {
-    const labels = heading.split('|').map(s => s.trim()).filter(s => /^serial\s*:/i.test(s));
-    return labels.length === 1 && labels[0].replace(/^serial\s*:/i,'').trim() === serial;
+    const labels = heading.split(/(?:^|\|)\s*serial\s*:/i);
+    return labels.length === 2 && labels[1].trim() === serial;
   });
 }
 
@@ -649,7 +649,10 @@ function overview(host, storage, configure, leave) {
     const slots = board ? positions(board,card) : [];
     if (config) {
       try { bindings = storage.assignments(config,slots); }
-      catch { add(content,'p','Assignments unavailable.'); }
+      catch {
+        bindings = null;
+        add(content,'p','Assignments unavailable.');
+      }
     } else add(content,'p','Open Configurator to choose your hardware or import a saved layout.');
 
     const disks = samples.get('Disks')?.data ?? [];
@@ -688,6 +691,7 @@ function overview(host, storage, configure, leave) {
         fact(facts,'Pool',disk.pool);
         stamp(detail,'Disks');
       } else if (serial) add(detail,'p','Assignment unverified. This drive is not unique in the visible inventory or is outside the current view.');
+      else if (!bindings) add(detail,'p','Assignments unavailable.');
       else add(detail,'p','No drive assigned. Use Configurator to assign a verified serial.');
       if (ambiguous) {
         add(detail,'p','Ambiguous drive identity. Statistics withheld.');
@@ -736,15 +740,16 @@ function overview(host, storage, configure, leave) {
           const facts = add(detail,'div',null,'facts');
           fact(facts,'Sockets',String(ids.length));
           fact(facts,'Marked occupied',String(ids.filter(id=>config.occupied.includes(id)).length));
-          fact(facts,'Assigned drives',String(ids.filter(id=>bindings[id]).length));
+          fact(facts,'Assigned drives',bindings ? String(ids.filter(id=>bindings[id]).length) : 'Unavailable');
           add(detail,'p','Select a socket or drive for details and available reports.');
         },part);
       }
       add(list,'h2','Sockets');
       for (const id of slots) {
-        const serial = bindings[id];
+        const serial = bindings?.[id];
         const disk = resolveDisk(disks,serial);
-        const summary = serial ? disk?.name || 'Unverified' : config.occupied.includes(id) ? 'Occupied · unassigned' : 'Unassigned';
+        const summary = !bindings ? 'Assignments unavailable' : serial ? disk?.name || 'Unverified' :
+          config.occupied.includes(id) ? 'Occupied · unassigned' : 'Unassigned';
         choice(list,id,summary,()=>inspect(id,serial,disk));
       }
     }
@@ -752,7 +757,7 @@ function overview(host, storage, configure, leave) {
     stamp(list,'Disks');
     if (!disks.length) add(list,'p','Visit Storage → Disks to collect visible drives.');
     for (const disk of disks) {
-      const socket = slots.find(id => bindings[id] && bindings[id] === disk.serial);
+      const socket = slots.find(id => bindings?.[id] && bindings[id] === disk.serial);
       const unique = resolveDisk(disks,disk.serial);
       choice(list,disk.name || 'Unknown device',[disk.size,unique ? socket : 'Ambiguous identity'].filter(Boolean).join(' · '),
         ()=>inspect(disk.name,disk.serial,disk));
@@ -893,6 +898,8 @@ function showMonitor(container, config, slots) {
       delete bindings[slot.value];
     }
     try {
+      const layoutKey = 'layout:' + location.origin;
+      if (serial && !GM_getValue(layoutKey,'')) saveLocal(layoutKey,JSON.stringify(config));
       saveLocal(key,JSON.stringify(bindings));
       status.textContent = ' Saved locally.';
     } catch { status.textContent = ' Storage unavailable.'; }
