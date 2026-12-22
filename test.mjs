@@ -106,7 +106,7 @@ test('installer follows SPA sign-in and clears the monitor on logout', () => {
 });
 
 test('one launcher follows the Storage menu, falls back and disappears at logout', () => {
-  let tick, launcher, menu, after, width = 240;
+  let tick, launcher, menu, width = 240;
   const location = {pathname:'/ui/dashboard'};
   const title = {checkVisibility:()=>true};
   const root = {querySelector:s=>s === 'ix-page-header h1' ? title : menu,querySelectorAll:()=>[]};
@@ -121,14 +121,18 @@ test('one launcher follows the Storage menu, falls back and disappears at logout
     {document,location,window:{innerWidth:1280},setInterval:fn=>{tick=fn;}});
   const button = launcher;
   function sidebar() {
-    const row = {after(node){after=row;row.nextElementSibling=node;node.parentElement=menu;node.previousElementSibling=row;}};
-    return {checkVisibility:()=>true,getBoundingClientRect:()=>({width,right:width,left:0}),
+    const row = {after(node){
+      row.nextElementSibling = node;
+      node.parentElement = menu;
+      node.previousElementSibling = row;
+    }};
+    return {storageRow:row,checkVisibility:()=>true,getBoundingClientRect:()=>({width,right:width,left:0}),
       closest:()=>null,querySelector:()=>({closest:()=>row}),append(node){node.parentElement=menu;}};
   }
   menu = sidebar();
   tick();
   assert.equal(button.parentElement,menu);
-  assert.equal(button.previousElementSibling,after);
+  assert.equal(button.previousElementSibling,menu.storageRow);
   assert.match(button.innerHTML,/<svg/);
   assert.match(button.innerHTML,/Bayview/);
   width = 60;
@@ -139,6 +143,7 @@ test('one launcher follows the Storage menu, falls back and disappears at logout
   menu = sidebar();
   tick();
   assert.equal(button.parentElement,menu);
+  assert.equal(button.previousElementSibling,menu.storageRow);
   menu.checkVisibility = ()=>false;
   tick();
   assert.equal(button.parentElement,body);
