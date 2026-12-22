@@ -10,7 +10,7 @@ Add a **Bayview** button to the TrueNAS SCALE web interface. Mark occupied M.2 s
 2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Tampermonkey.
 3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** in the lower right.
 
-The script targets the TrueNAS 25.10 web UI. The release has been tested with a simulated page, not a live appliance. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
+The launcher and page readers were tested on TrueNAS SCALE 25.10.8 with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
 Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. **Download JSON** exports the selected parts, PCIe slot and occupied socket IDs. **Import JSON** replaces this browser's map for the current origin. The default card and slot are examples. Verify card clearance and PCIe bifurcation separately.
 
