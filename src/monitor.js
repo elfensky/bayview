@@ -63,12 +63,45 @@ export function report(heading, table, range) {
   return [range || 'Range unavailable', heading || 'Heading unavailable', table].join('\n');
 }
 
+export function serialReports(cards, serial) {
+  if (!validSerial(serial)) return [];
+  return cards.filter(({heading}) => {
+    const labels = heading.split('|').map(s => s.trim()).filter(s => /^serial\s*:/i.test(s));
+    return labels.length === 1 && labels[0].replace(/^serial\s*:/i,'').trim() === serial;
+  });
+}
+
+export function readVdevs(root) {
+  const devices = [];
+  for (const panel of shown(root,'ix-disk-details-panel')) {
+    const fields = new Map();
+    for (const item of shown(panel,'ix-disk-info-card .details-item, ix-zfs-info-card .details-item')) {
+      const label = shown(item,'.label')[0]?.innerText.trim().replace(/:$/,'');
+      if (!['Serial','Model','Read Errors','Write Errors','Checksum Errors'].includes(label)) continue;
+      const value = shown(item,'.value')[0]?.innerText.trim();
+      fields.set(label,fields.has(label) ? undefined : value);
+    }
+    const serial = fields.get('Serial');
+    if (!validSerial(serial)) continue;
+    const errors = ['Read Errors','Write Errors','Checksum Errors'].map(key => fields.get(key));
+    if (errors.some(value => /^\d+$/.test(value))) devices.push({serial,model:fields.get('Model'),errors});
+  }
+  return devices;
+}
+
+const reportSource = 'Disk report · interval statistics';
+const storageSource = 'Storage · visible excerpts';
+
 function readReports(root) {
   const text = root.innerText.trim();
   const range = text.split('\n').find(line =>
     /\blast (?:\d+ )?(hour|day|week|month|year)|\b\d{1,2}:\d{2}\b.*\b\d{1,2}:\d{2}\b|\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b.*\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b/i.test(line));
   const tables = shown(root,'table, [role=table], mat-table');
   const reports = [];
+  function record(heading, table, range) {
+    const text = report(heading,table,range);
+    if (text) reports.push({heading,table,range,text});
+  }
   for (const table of tables) {
     const card = table.closest('ix-report');
     if (card) {
@@ -77,8 +110,7 @@ function readReports(root) {
       const start = lines.filter(line => /^Start:\s*\S/i.test(line));
       const end = lines.filter(line => /^End:\s*\S/i.test(line));
       const interval = start.length === 1 && end.length === 1 ? start[0] + '\n' + end[0] : '';
-      const entry = report(titles.length === 1 ? titles[0].innerText : '', table.innerText, interval);
-      if (entry) reports.push(entry);
+      record(titles.length === 1 ? titles[0].innerText : '', table.innerText, interval);
       continue;
     }
     const headings = new Set();
@@ -98,10 +130,9 @@ function readReports(root) {
       }
       if (box === root) break;
     }
-    const entry = report([...headings].reverse().join('\n'), table.innerText, range);
-    if (entry) reports.push(entry);
+    record([...headings].reverse().join('\n'), table.innerText, range);
   }
-  return reports.join('\n\n');
+  return reports;
 }
 
 export function storageLines(text) {
@@ -126,8 +157,11 @@ export function readPage(root, path) {
   const list = root.querySelector('ix-disk-list');
   if (visible(list) && /^\/ui\/storage\/disks\/?$/.test(path)) return ['Disks',readDisks(list)];
   const page = shown(root,'main, [role=main], #page-content')[0] ?? root;
-  if (/^\/ui\/reportsdashboard\/disk\/?$/.test(path)) return ['Disk report · interval statistics',readReports(page)];
+  if (/^\/ui\/reportsdashboard\/disk\/?$/.test(path)) {
+    const cards = readReports(page);
+    return [reportSource,cards.map(card => card.text).join('\n\n'),cards];
+  }
   if (/^\/ui\/storage(?:\/|$)/.test(path) && !path.includes('/disks')) {
-    return ['Storage · visible excerpts',storageLines(page.innerText)];
+    return [storageSource,storageLines(page.innerText)];
   }
 }

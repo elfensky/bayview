@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { configuration } from './web/map.js';
+import { serialReports, readVdevs } from './src/monitor.js';
 import { inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -234,4 +235,66 @@ test('each report uses its own wrapped heading and separate Start and End lines'
   const data = readPage(root,'/ui/reportsdashboard/disk')[1];
   assert.match(data,/Start:2026-01-01 00:00:00\nEnd:2026-01-01 01:00:00\nDisk I\/O sda/);
   assert.match(data,/Start:2026-01-01 01:00:00\nEnd:2026-01-01 02:00:00\nDisk I\/O sdb/);
+});
+
+test('drive statistics require an exact serial in a unique report heading', () => {
+  const cards = ['Disk I/O sda | Serial: TEST-A','Temperature sdb | Serial: TEST-A',
+    'Disk I/O sda | Serial: TEST-AB','Temperature sda','Disk I/O sda | Serial: TEST-A | Serial: TEST-B']
+    .map(heading=>({heading}));
+  assert.deepEqual(serialReports(cards,'TEST-A'),cards.slice(0,2));
+  assert.deepEqual(serialReports(cards,''),[]);
+});
+
+test('VDEV errors stay within their selected panel and require one visible serial', () => {
+  const field = (label,value) => ({
+    checkVisibility:()=>true,
+    querySelectorAll:s=>[{checkVisibility:()=>true,innerText:s === '.label' ? label : value}],
+  });
+  const panel = (...fields)=>({checkVisibility:()=>true,querySelectorAll:()=>fields});
+  const serial = field('Serial:','TEST-A');
+  const errors = field('Read Errors:','0');
+  const root = {querySelectorAll:()=>[
+    panel(serial, errors, field('Checksum Errors:','2'),field('Model:','Example')),
+    panel(field('Serial:','TEST-B')),panel(errors),panel(serial,serial,errors),
+    {checkVisibility:()=>false},
+  ]};
+  assert.deepEqual(readVdevs(root),[{serial:'TEST-A',model:'Example',errors:['0',undefined,'2']}]);
+});
+
+test('sidebar opens a read-only page and restores TrueNAS on exit or route changes', () => {
+  const location = {href:'https://demo.invalid/ui/dashboard',pathname:'/ui/dashboard'};
+  let launch, tick, page, editor = 0;
+  const main = {isConnected:true,inert:false,after(host){host.isConnected=true;}};
+  const root = {querySelector:s=>s==='mat-sidenav-content main' ? main : null,addEventListener(){}};
+  const document = {
+    querySelector:()=>root,
+    body:{append(dialog,button){launch=button;button.parentElement=this;}},
+    createElement:()=>({
+      style:{},setAttribute(){},removeAttribute(){},focus(){},replaceChildren(){},
+      addEventListener(){},showModal(){editor++;},remove(){this.isConnected=false;},
+    }),
+  };
+  runInNewContext(readFileSync('src/userscript.js','utf8'),{
+    document,location,library,AbortController,window:{addEventListener(){}},
+    setInterval:fn=>{tick=fn;},isSignedIn:()=>true,readPage(){},mount(){},
+    overview(host,storage,configure,back){
+      page={host,configure,back};
+      return {age(){}};
+    },
+  });
+  launch.onclick();
+  assert.equal(editor,0);
+  assert.equal(main.inert,true);
+  assert.equal(page.host.isConnected,true);
+  page.back();
+  assert.equal(main.inert,false);
+  assert.equal(page.host.isConnected,false);
+  launch.onclick();
+  location.href='https://demo.invalid/ui/storage';
+  tick();
+  assert.equal(main.inert,false);
+  assert.equal(page.host.isConnected,false);
+  launch.onclick();
+  page.configure();
+  assert.equal(editor,1);
 });

@@ -1,4 +1,5 @@
 const samples = new Map();
+const vdevSamples = new Map();
 const staleAfter = 5 * 60 * 1000;
 let current, refresh, controls;
 const active = () => {
@@ -112,9 +113,8 @@ function showMonitor(container, config, slots) {
   update();
 }
 
-const bayIcon = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
-  '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M3 12h18M6 8h6m-6 8h6"/>' +
-  '<path d="M17.5 8h.1m-.1 8h.1" stroke-width="2.6"/></svg>';
+const bayIcon = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
+  '<path fill-rule="evenodd" d="M3 3h18v8H3zM6 6v2h2V6zm5 0v2h7V6zM3 13h18v8H3zm3 3v2h2v-2zm5 0v2h7v-2z"/></svg>';
 
 function placeLauncher(root, button) {
   const menu = root.querySelector('ix-navigation mat-nav-list');
@@ -134,12 +134,22 @@ function placeLauncher(root, button) {
   else if (!row && button.parentElement !== menu) menu.append(button);
   const compact = rect.width < 120;
   const mode = compact ? 'bayview-compact' : 'bayview-expanded';
-  if (button.className === mode) return;
-  button.className = mode;
-  button.innerHTML = compact ? bayIcon : bayIcon + '<span>Bayview</span>';
-  button.style.cssText = 'display:flex;align-items:center;gap:16px;width:100%;height:48px;box-sizing:border-box;' +
-    'border:0;border-radius:4px;cursor:pointer;background:transparent;color:inherit;font:inherit;text-align:left;' +
-    (compact ? 'justify-content:center;padding:0' : 'padding:0 16px');
+  if (button.className !== mode) {
+    button.className = mode;
+    button.innerHTML = compact ? bayIcon : bayIcon + '<span>Bayview</span>';
+    button.style.cssText = 'display:flex;align-items:center;width:100%;height:48px;box-sizing:border-box;' +
+      'border:0;border-bottom:1px solid #8882;cursor:pointer;background:transparent;color:inherit;font:inherit;text-align:left;' +
+      (compact ? 'justify-content:center;padding:0' : 'padding:0 16px;gap:20px');
+  }
+  if (compact || !storage?.querySelector) return;
+  const icon = storage.querySelector('ix-icon')?.getBoundingClientRect();
+  const text = storage.querySelector(':scope > span');
+  const label = text?.getBoundingClientRect();
+  if (!icon?.width || !label?.width) return;
+  const left = icon.left + icon.width / 2 - 12;
+  button.style.paddingLeft = Math.max(0,left - button.getBoundingClientRect().left) + 'px';
+  button.style.gap = Math.max(0,label.left - left - 24) + 'px';
+  button.style.font = getComputedStyle(text).font;
 }
 
 function launcher() {
@@ -149,66 +159,141 @@ function launcher() {
   dialog.style.cssText = 'background:#202020;color:#eee;width:min(820px,94vw);max-height:90vh;padding:8px;border:1px solid #444';
   const close = document.createElement('button');
   close.type = 'button';
-  close.textContent = 'Close map';
+  close.textContent = 'Close configurator';
   close.style.cssText = 'background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
   close.onclick = () => dialog.close();
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.title = 'Bayview';
   launch.setAttribute('aria-label','Bayview');
-  launch.setAttribute('aria-haspopup','dialog');
   launch.onmouseenter = () => {
     if (launch.className !== 'bayview-floating') launch.style.background = 'var(--hover-bg, #8883)';
   };
   launch.onmouseleave = () => {
     if (launch.className !== 'bayview-floating') launch.style.background = 'transparent';
   };
-  launch.onclick = () => {
+  const storage = {
+    get: () => GM_getValue(key, ''),
+    set: value => saveLocal(key, value),
+    assignments(config, slots) {
+      if (!active()) throw new Error('Signed out');
+      return checkedAssignments(JSON.parse(GM_getValue(bindingKey(config),'{}')), slots);
+    },
+    restore(config, slots, input) {
+      const bindings = checkedAssignments(input, slots);
+      const count = Object.keys(bindings).length;
+      if (!count) throw new Error('Empty assignments');
+      if (!active() || !confirm('Restore ' + count + ' drive assignments on ' + location.host +
+          '? This replaces the layout and all assignments for the imported hardware.')) return false;
+      if (!active()) return false;
+      GM_setValues({[key]:JSON.stringify(config), [bindingKey(config)]:JSON.stringify(bindings)});
+      return true;
+    },
+  };
+  function configure() {
     if (!active()) return;
     scan();
     const panel = document.createElement('section');
     dialog.replaceChildren(close, panel);
-    mount(panel, library, {
-      get: () => GM_getValue(key, ''),
-      set: value => saveLocal(key, value),
-      assignments(config, slots) {
-        if (!active()) throw new Error('Signed out');
-        return checkedAssignments(JSON.parse(GM_getValue(bindingKey(config),'{}')), slots);
-      },
-      restore(config, slots, input) {
-        const bindings = checkedAssignments(input, slots);
-        const count = Object.keys(bindings).length;
-        if (!count) throw new Error('Empty assignments');
-        if (!active() || !confirm('Restore ' + count + ' drive assignments on ' + location.host +
-            '? This replaces the layout and all assignments for the imported hardware.')) return false;
-        if (!active()) return false;
-        GM_setValues({[key]:JSON.stringify(config), [bindingKey(config)]:JSON.stringify(bindings)});
-        return true;
-      },
-    }, showMonitor);
+    mount(panel, library, storage, showMonitor);
     dialog.showModal();
+  }
+  let page;
+  function leave() {
+    if (!page) return;
+    page.events.abort();
+    page.main.inert = page.inert;
+    page.host.remove();
+    launch.removeAttribute('aria-current');
+    launch.style.boxShadow = '';
+    page = undefined;
+  }
+  function sync() {
+    if (!page) return false;
+    if (location.href !== page.url || !page.main.isConnected || !page.host.isConnected) {
+      leave();
+      return false;
+    }
+    page.host.style.top = page.main.offsetTop + 'px';
+    page.host.style.height = page.main.offsetHeight + 'px';
+    page.view?.age();
+    return true;
+  }
+  dialog.onclose = () => {
+    refresh = undefined;
+    if (active()) page?.view.render();
+  };
+  launch.onclick = () => {
+    const root = active();
+    if (!root) return;
+    scan();
+    if (page) return;
+    const main = root.querySelector('mat-sidenav-content main');
+    if (!main) return configure();
+    const host = document.createElement('section');
+    host.setAttribute('aria-label','Bayview');
+    const events = new AbortController();
+    page = {main,host,events,url:location.href,inert:main.inert};
+    main.after(host);
+    main.inert = true;
+    launch.setAttribute('aria-current','page');
+    launch.style.boxShadow = 'inset 4px 0 var(--primary, #00aadd)';
+    sync();
+    const back = () => { leave(); launch.focus(); };
+    try {
+      page.view = overview(host,storage,configure,back);
+    } catch (error) {
+      leave();
+      throw error;
+    }
+    const options = {signal:events.signal};
+    root.addEventListener('click',event=>{
+      if (event.target.closest('ix-navigation a[href],ix-secondary-menu a[href]')) leave();
+    },options);
+    window.addEventListener('resize',sync,options);
+    window.addEventListener('popstate',leave,options);
+    host.addEventListener('keydown',event=>{ if (event.key === 'Escape') back(); },options);
+    root.querySelector('mat-sidenav.mat-drawer-over.mat-drawer-opened')
+      ?.closest('mat-sidenav-container')?.querySelector('.mat-drawer-backdrop.mat-drawer-shown')?.click();
   };
   document.body.append(dialog, launch);
-  return {dialog,launch};
+  return {dialog,launch,leave,sync};
 }
 
 function scan() {
   const root = active();
-  current = undefined;
   if (!root) {
+    current = undefined;
+    controls?.leave();
     controls?.dialog.remove();
     controls?.launch.remove();
     controls = refresh = undefined;
     samples.clear();
+    vdevSamples.clear();
     return;
   }
   controls ??= launcher();
   placeLauncher(root, controls.launch);
+  if (controls.sync()) {
+    if (controls.dialog.open) refresh?.();
+    return;
+  }
+  current = undefined;
   const page = readPage(root, location.pathname);
   if (page) {
-    const [source,data] = page;
+    const [source,data,cards] = page;
     current = source;
-    samples.set(source,observe(samples.get(source),data,Date.now()));
+    const observation = observe(samples.get(source),data,Date.now());
+    samples.set(source,cards ? {...observation,cards} : observation);
+    if (source === storageSource) {
+      const devices = readVdevs(root);
+      for (const device of devices) {
+        const serial = device.serial;
+        if (devices.filter(d => d.serial === serial).length === 1) {
+          vdevSamples.set(serial,observe(vdevSamples.get(serial),device,Date.now()));
+        } else vdevSamples.delete(serial);
+      }
+    }
   }
   if (controls.dialog.open) refresh?.();
 }

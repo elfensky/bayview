@@ -10,7 +10,13 @@ Open **Bayview** from the TrueNAS SCALE sidebar. Mark occupied M.2 sockets manua
 2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Tampermonkey.
 3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** below **Storage** in the sidebar.
 
-The collapsed sidebar shows a drive-bay icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right. The map opens over the current page. Select **Close map** or press **Esc** to return.
+The collapsed sidebar shows a server icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right.
+
+## View your system
+
+Bayview opens a read-only page in the TrueNAS content area. Select a hardware item for socket counts. Select a socket or drive for its identity, capacity, pool and available statistics. Only exact serial matches connect a report or selected VDEV to a drive. The report list also shows charts without usable serials.
+
+Select **Configurator** to set up hardware, assign drives or import a backup. Close the configurator to see your changes. Select **Back to TrueNAS**, press **Esc** or choose another sidebar destination to leave Bayview. The page uses the current TrueNAS URL and keeps the original page in place.
 
 The launcher and page readers were tested on TrueNAS SCALE 25.10.8 with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
@@ -29,11 +35,11 @@ Use Bayview 0.3.0 or later with a current Tampermonkey version for assignment re
 ## Monitor drives
 
 1. Visit **Storage → Disks**. Show Name, Serial, Disk Size and Pool. Model is optional. Clear filters and expand the list before assignment.
-2. Open **Bayview**. Select the physical socket and the serial from the drive label. Select **Assign drive**. Use **Unassign** before changing a binding.
+2. Open **Bayview → Configurator**. Select the physical socket and the serial from the drive label. Select **Assign drive**. Use **Unassign** before changing a binding.
 3. Visit **Storage** for pool health and aggregate temperatures. Expand **View VDEVs** for device status and ZFS errors. Select a device for details. Bayview shows excerpts in page order.
 4. Visit **Reporting → Disk** for interval statistics. Read Max, Mean and Min with the displayed range and units. These values describe the interval. They do not measure current activity.
 
-The script checks rendered pages every two seconds. Each source shows the latest visible subset in this tab. The timestamp records when that subset changed. Unchanged observations become stale after five minutes. Reloading or signing out clears observations. Revisit the source to collect them again.
+The script checks rendered TrueNAS pages every two seconds. Bayview pauses collection while the overview covers the source. Each source shows the latest visible subset in this tab. Selected VDEV error counts remain available per serial. The timestamp records when the observation changed. Unchanged observations become stale after five minutes. Reloading or signing out clears observations. Revisit the source to collect them again.
 
 A filter, pagination, a collapsed row or an unsupported page can hide data. Absence does not indicate drive loss or failure. Only fresh, visible Disks rows with distinct names and serials support assignment. Bayview cannot detect duplicates outside the visible subset. A new device name with the same serial retains the assignment. A different serial requires manual verification. Bayview never matches reports to sockets by device name.
 
