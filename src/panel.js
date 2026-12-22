@@ -66,6 +66,26 @@ function node(parent, tag, text, className) {
   return element;
 }
 
+function savedLayout(storage) {
+  let config, bindings = {}, problem = '';
+  try {
+    const saved = storage.get();
+    if (saved) config = configuration(library,JSON.parse(saved));
+  } catch { problem = 'The saved hardware could not be read.'; }
+  const [chassis,board,card] = [config?.chassis,config?.board,config?.carrier].map(id => library.find(p => p.id === id));
+  const slots = positions(chassis,board,card);
+  if (config) {
+    try { bindings = storage.assignments(config,slots); }
+    catch { problem = 'The saved drive positions could not be read.'; }
+  }
+  return {config,chassis,board,card,slots,bindings,problem};
+}
+
+function readingNote(latest, failed, problem) {
+  return [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
+    latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+}
+
 function driveButton(parent, item, selected, choose) {
   const {key,socket,state,name,note,temp} = item;
   const button = node(parent,'button',null,'drive ' + state);
@@ -106,7 +126,7 @@ function drawPart(parent, base, {chassis,board,card,connector,items,selected,cho
     const spot = {x:board.connectors.find(c => c.id === connector).x,y:board.size[1] * .165};
     at(node(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
   }
-  node(figure,'figcaption',base.name + (base === card ? ' in ' + connector : ''));
+  node(figure,'figcaption',base.name + (base.kind === 'carrier' ? ' in ' + connector : ''));
   return art;
 }
 

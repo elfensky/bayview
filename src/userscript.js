@@ -239,11 +239,11 @@ function launcher() {
   function configure() {
     if (!active()) return;
     scan();
-    const panel = document.createElement('section');
-    dialog.replaceChildren(close, panel);
+    const box = document.createElement('section');
+    dialog.replaceChildren(close, box);
     const diskSummary = samples.has('Disks') ?
       'Last Disks view: ' + samples.get('Disks').data.length + ' rows. Filters can hide drives.' : '';
-    mount(panel, library, {...storage,hints,diskSummary}, showMonitor);
+    mount(box, library, {...storage,hints,diskSummary}, showMonitor);
     dialog.showModal();
   }
   let page;
@@ -269,7 +269,7 @@ function launcher() {
   dialog.onclose = () => {
     refresh = undefined;
     if (active()) page?.view.render();
-    drives?.render();
+    panel?.render();
   };
   launch.onclick = () => {
     const root = active();
@@ -309,26 +309,28 @@ function launcher() {
   return {dialog,launch,leave,sync,storage,configure};
 }
 
-let drives;
-function storagePanel(root) {
-  const page = root && /^\/ui\/storage\/?$/.test(location.pathname) && root.querySelector('ix-pools-dashboard');
-  if (drives && drives.host.parentElement !== page) {
-    drives.stop();
-    drives.host.remove();
-    drives = undefined;
+let panel;
+function pagePanel(root) {
+  const element = {'/ui/storage':'ix-pools-dashboard','/ui/dashboard':'ix-dashboard'}[location.pathname.replace(/\/$/,'')];
+  const page = root && element && root.querySelector(element);
+  if (panel && panel.host.parentElement !== page) {
+    panel.stop();
+    panel.host.remove();
+    panel = undefined;
   }
-  if (!page || drives) return;
+  if (!page || panel) return;
   const host = document.createElement('section');
   const header = page.querySelector(':scope > ix-page-header');
   if (header) header.after(host);
   else page.prepend(host);
-  drives = storageMap(host,controls.storage,controls.configure);
+  const open = element === 'ix-dashboard' ? dashboardMap : storageMap;
+  panel = open(host,controls.storage,controls.configure);
 }
 
 function scan() {
   const root = active();
   if (!root) {
-    storagePanel();
+    pagePanel();
     current = undefined;
     controls?.leave();
     controls?.dialog.remove();
@@ -341,7 +343,7 @@ function scan() {
   }
   controls ??= launcher();
   placeLauncher(root, controls.launch);
-  storagePanel(root);
+  pagePanel(root);
   if (controls.sync()) {
     if (controls.dialog.open) refresh?.();
     return;

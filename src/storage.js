@@ -2,6 +2,7 @@ const reads = {
   disks:['disk.query',[[],{extra:{pools:true}}]], pools:['pool.query',[]],
   boot:['boot.get_state',[]], temps:['disk.temperatures',[]], alerts:['alert.list',[]],
 };
+const machine = ['system.info',[]];
 
 // Reads travel over the connection that TrueNAS already has open. Opening a second one with the page's
 // token would sign the user out: TrueNAS destroys a token when a connection that used it closes.
@@ -81,18 +82,7 @@ function storageMap(host, storage, configure) {
   }
 
   function render() {
-    let config, bindings = {}, problem = '';
-    try {
-      const saved = storage.get();
-      if (saved) config = configuration(library,JSON.parse(saved));
-    } catch { problem = 'The saved hardware could not be read.'; }
-    const part = id => library.find(p => p.id === id);
-    const [chassis,board,card] = [config?.chassis,config?.board,config?.carrier].map(part);
-    const slots = positions(chassis,board,card);
-    if (config) {
-      try { bindings = storage.assignments(config,slots); }
-      catch { problem = 'The saved drive positions could not be read.'; }
-    }
+    const {config,chassis,board,card,slots,bindings,problem} = savedLayout(storage);
     const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live:!!latest && !failed});
     const all = [...placed.filter(p => p.state !== 'empty'),...loose];
     const count = state => all.filter(d => d.state === state).length;
@@ -104,8 +94,7 @@ function storageMap(host, storage, configure) {
         warn:n === 1 ? 'has a warning' : 'have a warning',unknown:n === 1 ? 'has no reading' : 'have no reading'}[worst];
     if (title.textContent !== text) title.textContent = text;
     title.className = latest && !failed && all.length ? worst : '';
-    seen.textContent = [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
-      latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+    seen.textContent = readingNote(latest,failed,problem);
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;

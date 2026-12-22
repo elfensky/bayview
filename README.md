@@ -32,6 +32,17 @@ A drive without a socket stays below the drawing and keeps its colour. The panel
 
 A drive is orange only if TrueNAS raises an alert with its serial. Bayview does not run SMART tests. If your account cannot read alerts, the panel says so.
 
+## See the whole system on the Dashboard
+
+Open **Dashboard**. The Bayview panel is above the widgets. It shows the case with the board, the card and the drives in their sockets. Drives have the same colours as on the Storage page.
+
+- Blue memory and CPU marks mean "found". TrueNAS gives no health reading for them, so they are never green.
+- The memory size is the size that the system can use. It is a little less than the installed modules.
+- The outline of the card has the colour of its worst drive. Select the card to see its side view.
+- The card strip shows the slot, not the real size of the card.
+
+If a drive has a problem, the panel lists it and opens the worst one. The list also names drives without a socket. Select a part for its details and its TrueNAS report. Select it again to close the details. To place a drive, use the Storage page or the configurator.
+
 ## View your system
 
 Bayview opens a read-only page in the TrueNAS content area. Select a hardware item for socket counts. Select a socket or drive for its identity, capacity, pool and available statistics. Only exact serial matches connect a report or selected VDEV to a drive. The report list also shows charts without usable serials.
@@ -83,7 +94,7 @@ Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. Serve JSON
 
 The userscript bundles its own library and contacts no other server. If an import needs newer hardware, update the script.
 
-On the Storage page, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. It opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the Tampermonkey permission `unsafeWindow`.
+On the Storage page and the Dashboard, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. The Dashboard also reads `system.info` for memory and CPU, until it has one answer. The script opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the Tampermonkey permission `unsafeWindow`.
 
 If you installed version 0.1.0, export your layout before updating. If Tampermonkey lists both names, disable the old script and import the layout into Bayview.
 
@@ -106,7 +117,7 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
 2. Draw an original SVG with the origin at the top left. Follow the drawing rules below. Use the SVG viewBox coordinates in the profile.
-3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left.
+3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left. A board can have `cpu`, one rectangle, and `memory`, a list of rectangles, each as `[x, y, width, height]` in SVG units. The Dashboard marks these places.
 4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 

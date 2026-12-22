@@ -110,7 +110,7 @@ test('one launcher follows the Storage menu, falls back and disappears at logout
   let tick, launcher, menu, width = 240;
   const location = {pathname:'/ui/dashboard'};
   const title = {checkVisibility:()=>true};
-  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : menu,querySelectorAll:()=>[]};
+  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : s === 'ix-dashboard' ? null : menu,querySelectorAll:()=>[]};
   const body = {append(...nodes){
     for (const n of nodes) n.parentElement = body;
     launcher = nodes.at(-1);
@@ -356,7 +356,7 @@ test('the script talks only to this NAS and only with fixed read calls', () => {
   const script = readFileSync('truenas-enclosure-map.user.js','utf8');
   assert.doesNotMatch(script,/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|EventSource|sendBeacon|new WebSocket|localStorage|sessionStorage|login_ex)\b/);
   const calls = readFileSync('src/storage.js','utf8').match(/'[a-z_]+\.[a-z_]+'/g);
-  assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'"]);
+  assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'","'system.info'"]);
 });
 
 test('Disks stays stale on the same page and refreshes on a return visit', () => {
@@ -572,17 +572,18 @@ test('live readings use the open TrueNAS connection and never reuse an old answe
   stopMachine();
 });
 
-test('the drive panel lives only on the Storage page and stops when it leaves', () => {
-  let tick, dashboard, made = 0, stopped = 0;
+test('each panel lives only on its own page and stops when it leaves', () => {
+  let tick, dashboard, home, made = 0, stopped = 0, homes = 0, homesStopped = 0;
   const location = {pathname:'/ui/storage',origin:'https://nas.invalid'};
   const page = () => ({prepend(host){host.parentElement=this;},querySelector:()=>null});
   const document = {
-    querySelector:()=>({querySelector:s=>s === 'ix-pools-dashboard' ? dashboard : null}),
+    querySelector:()=>({querySelector:s=>s === 'ix-pools-dashboard' ? dashboard : s === 'ix-dashboard' ? home : null}),
     createElement:()=>({style:{},setAttribute(){},remove(){this.parentElement=null;}}),
     body:{append(...nodes){for (const n of nodes) n.parentElement=this;}},
   };
   runInNewContext(readFileSync('src/userscript.js','utf8'),{shareConnection(){},document,location,library,readPage(){},
     isSignedIn:()=>location.pathname !== '/ui/signin',setInterval:run=>{tick=run;},
+    dashboardMap:host=>{homes++;return {host,render(){},stop(){homesStopped++;}};},
     storageMap:host=>{made++;return {host,render(){},stop(){stopped++;}};}});
   assert.equal(made,0,'waits for the page');
   dashboard = page();
@@ -600,4 +601,97 @@ test('the drive panel lives only on the Storage page and stops when it leaves', 
   location.pathname = '/ui/signin';
   tick();
   assert.deepEqual([made,stopped],[3,3],'stops at sign-out');
+  const counts = path => { location.pathname = path; tick(); tick(); return [made,stopped,homes,homesStopped]; };
+  home = page();
+  assert.deepEqual(counts('/ui/dashboard'),[3,3,1,0],'opens once on the Dashboard');
+  assert.deepEqual(counts('/ui/storage'),[4,3,1,1]);
+  assert.deepEqual(counts('/ui/dashboard/x'),[4,4,1,1]);
+  assert.deepEqual(counts('/ui/dashboard'),[4,4,2,1]);
+  assert.deepEqual(counts('/ui/signin'),[4,4,2,2]);
+});
+
+// Runs the Dashboard panel in a page with only the parts that it uses.
+function dashboardPanel(layout, bindings = {}) {
+  class Node {
+    constructor(tag) { Object.assign(this,{tag,kids:[],style:{},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){}}}); }
+    append(...nodes) { this.kids.push(...nodes); }
+    insertBefore(node,next) { this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
+    replaceChildren() { this.kids = []; }
+    setAttribute(name,value) { this.attributes[name] = value; }
+    focus() {}
+    scrollIntoView() {}
+    get all() { return this.kids.flatMap(k=>[k,...k.all]); }
+    get text() { return [this.textContent,...this.kids.map(k=>k.text)].filter(Boolean).join(' '); }
+    querySelectorAll(selector) {
+      return this.all.filter(n=>selector === '[data-key]' ? n.dataset.key : n.className.split(' ').includes(selector.slice(1)));
+    }
+    querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  }
+  const fixed = {}, at = selector => fixed[selector] ??= new Node(selector);
+  const shadow = {set innerHTML(value) {},querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
+  let answer;
+  const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
+    .map(file=>readFileSync(file,'utf8').replace(/^export /gm,'')).join('\n');
+  runInNewContext(source + '\nwatchDrives = hook; dashboardMap(host,storage,()=>{});',{library,
+    document:{createElement:tag=>new Node(tag)},host:{attachShadow:()=>shadow},hook:run=>{ answer = run; },
+    storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings})}});
+  const view = at('.view');
+  return {view,title:()=>at('h2').textContent,detail:()=>view.querySelector('.detail')?.text,list:()=>view.querySelector('.faults')?.text,
+    answer:(data,once = null)=>answer(data && {drives:driveHealth(data),at:0,alerts:true,once}),
+    press:key=>view.querySelectorAll('[data-key]').find(n=>n.dataset.key === key).onclick()};
+}
+const bound = {M2M_32G:'TEST-A',M2_1:'TEST-B',M2_2:'TEST-C'};
+test('the Dashboard panel waits, fills and turns grey without calling a drive missing', () => {
+  const panel = dashboardPanel(sample,bound);
+  assert.equal(panel.title(),'Waiting for TrueNAS');
+  assert.doesNotMatch(panel.view.text,/online|Not detected|No drives found/);
+  panel.answer(nas(),{physmem:2**36,model:'Demo CPU'});
+  assert.equal(panel.title(),'Drives: 3 of 4 online, no errors. 1 not in a pool. 1 not placed.');
+  assert.match(panel.view.text,/64 GiB found/);
+  assert.equal(panel.detail(),undefined,'stays short on a normal day');
+  panel.answer(null);
+  assert.equal(panel.title(),'No current reading');
+  assert.doesNotMatch(panel.view.text,/online|Not detected/);
+  assert.equal(panel.list(),undefined);
+});
+test('the worst fault opens by itself, and a later one never moves the choice of the user', () => {
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(nas());
+  panel.answer(nas({a:{status:'FAULTED'}}));
+  assert.match(panel.detail(),/a in M2M_32G Faulted/);
+  panel.press('part:memory');
+  assert.match(panel.detail(),/Memory/);
+  const both = nas({a:{status:'FAULTED'}});
+  both.boot.topology.data[0].status = 'OFFLINE';
+  panel.answer(both);
+  assert.match(panel.detail(),/Memory/);
+  assert.match(panel.list(),/M2M_32G.*M2_2/);
+  assert.match(panel.title(),/2 of 4 have a problem/);
+  panel.press('part:memory');
+  assert.match(panel.detail(),/a in M2M_32G/,'a second press gives the choice back');
+});
+test('the side view of the card opens for the card and for a drive on it', () => {
+  const panel = dashboardPanel(sample,bound);
+  const figures = () => panel.view.all.filter(n=>n.tag === 'figure').length;
+  panel.answer(nas());
+  assert.equal(figures(),1);
+  panel.press('part:card');
+  assert.equal(figures(),2);
+  assert.match(panel.view.text,/ASUS Hyper M\.2 X16 V2 in PCIEX16_1/);
+  const failed = dashboardPanel(sample,bound);
+  failed.answer({...nas(),boot:{name:'boot-pool',topology:{data:[{disk:'c',status:'OFFLINE',children:[]}]}}});
+  assert.match(failed.detail(),/c in M2_2 Offline/);
+  assert.equal(failed.view.all.filter(n=>n.tag === 'figure').length,2);
+  assert.match(failed.view.all.find(n=>n.dataset.key === 'part:card').text,/⚠/);
+});
+test('a fault is named without a layout, and a board without marks still has its facts', () => {
+  const bare = dashboardPanel();
+  bare.answer(nas({a:{status:'FAULTED'}}),{physmem:2**33});
+  assert.match(bare.list(),/a.*Faulted/);
+  assert.match(bare.view.text,/8 GiB found/);
+  const plain = dashboardPanel({version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:[]});
+  plain.answer(nas(),{physmem:2**33});
+  assert.match(plain.view.text,/8 GiB found/);
+  plain.press('part:memory');
+  assert.match(plain.detail(),/No health reading/);
 });

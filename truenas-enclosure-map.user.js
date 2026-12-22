@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.6.0
+// @version      0.7.0
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -1145,6 +1145,26 @@ function node(parent, tag, text, className) {
   return element;
 }
 
+function savedLayout(storage) {
+  let config, bindings = {}, problem = '';
+  try {
+    const saved = storage.get();
+    if (saved) config = configuration(library,JSON.parse(saved));
+  } catch { problem = 'The saved hardware could not be read.'; }
+  const [chassis,board,card] = [config?.chassis,config?.board,config?.carrier].map(id => library.find(p => p.id === id));
+  const slots = positions(chassis,board,card);
+  if (config) {
+    try { bindings = storage.assignments(config,slots); }
+    catch { problem = 'The saved drive positions could not be read.'; }
+  }
+  return {config,chassis,board,card,slots,bindings,problem};
+}
+
+function readingNote(latest, failed, problem) {
+  return [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
+    latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+}
+
 function driveButton(parent, item, selected, choose) {
   const {key,socket,state,name,note,temp} = item;
   const button = node(parent,'button',null,'drive ' + state);
@@ -1185,7 +1205,7 @@ function drawPart(parent, base, {chassis,board,card,connector,items,selected,cho
     const spot = {x:board.connectors.find(c => c.id === connector).x,y:board.size[1] * .165};
     at(node(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
   }
-  node(figure,'figcaption',base.name + (base === card ? ' in ' + connector : ''));
+  node(figure,'figcaption',base.name + (base.kind === 'carrier' ? ' in ' + connector : ''));
   return art;
 }
 
@@ -1221,6 +1241,7 @@ const reads = {
   disks:['disk.query',[[],{extra:{pools:true}}]], pools:['pool.query',[]],
   boot:['boot.get_state',[]], temps:['disk.temperatures',[]], alerts:['alert.list',[]],
 };
+const machine = ['system.info',[]];
 
 // Reads travel over the connection that TrueNAS already has open. Opening a second one with the page's
 // token would sign the user out: TrueNAS destroys a token when a connection that used it closes.
@@ -1300,18 +1321,7 @@ function storageMap(host, storage, configure) {
   }
 
   function render() {
-    let config, bindings = {}, problem = '';
-    try {
-      const saved = storage.get();
-      if (saved) config = configuration(library,JSON.parse(saved));
-    } catch { problem = 'The saved hardware could not be read.'; }
-    const part = id => library.find(p => p.id === id);
-    const [chassis,board,card] = [config?.chassis,config?.board,config?.carrier].map(part);
-    const slots = positions(chassis,board,card);
-    if (config) {
-      try { bindings = storage.assignments(config,slots); }
-      catch { problem = 'The saved drive positions could not be read.'; }
-    }
+    const {config,chassis,board,card,slots,bindings,problem} = savedLayout(storage);
     const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live:!!latest && !failed});
     const all = [...placed.filter(p => p.state !== 'empty'),...loose];
     const count = state => all.filter(d => d.state === state).length;
@@ -1323,8 +1333,7 @@ function storageMap(host, storage, configure) {
         warn:n === 1 ? 'has a warning' : 'have a warning',unknown:n === 1 ? 'has no reading' : 'have no reading'}[worst];
     if (title.textContent !== text) title.textContent = text;
     title.className = latest && !failed && all.length ? worst : '';
-    seen.textContent = [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
-      latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+    seen.textContent = readingNote(latest,failed,problem);
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
@@ -1388,6 +1397,151 @@ function storageMap(host, storage, configure) {
     if (result) latest = result;
     render();
   });
+  return {host,render,stop};
+}
+
+const dashboardStyle = `
+.found {--led:var(--unused)}
+.map {width:auto;flex:0 1 auto}
+figure:first-child .drive {line-height:1}
+figure:first-child .drive small {display:none}
+.facts {flex:1 1 220px;min-width:0;display:grid;gap:4px;align-content:start}
+.faults {display:grid;gap:4px;margin-bottom:8px}
+.row {display:grid;grid-template-columns:11px minmax(0,1fr);gap:0 11px;align-items:center;width:100%;min-height:44px;padding:6px 10px;
+  border:0;border-radius:3px;background:transparent;text-align:left;line-height:1.35}
+button.row {cursor:pointer}
+button.row:hover {background:#8882}
+.row::before {content:'';width:11px;height:11px;border-radius:50%;background:var(--led,#8a9094)}
+.row b {font-size:14px;font-weight:500}
+.row span,.row small {grid-column:2;font-size:13px;opacity:.8;overflow-wrap:anywhere}
+.faults .row {background:color-mix(in srgb,var(--led) 22%,transparent)}
+.faults .row::before {content:'⚠';width:auto;height:auto;border-radius:0;background:none;line-height:1}
+.mark {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;overflow:hidden;border-radius:3px;cursor:pointer;
+  border:1.5px solid var(--led,#8a9094);background:color-mix(in srgb,var(--led,#8a9094) 20%,#14191c);color:#fff;
+  font-size:clamp(9px,3cqw,12px);line-height:1.1;white-space:nowrap}
+.mark.card {background:#14191c}
+.mark.bad,.mark.warn {border-width:3px;font-weight:600}
+.mark.tall {writing-mode:vertical-rl}
+.mark:hover {filter:brightness(1.2)}
+.art .mark:focus-visible,.mark[aria-pressed=true],.row[aria-pressed=true] {outline:2px solid var(--fg1,#fff);outline-offset:2px}
+.art .mark:focus-visible,.mark[aria-pressed=true] {outline-color:#fff}
+@container(max-width:640px) {.map {width:100%!important}}
+`;
+
+const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']};
+
+function dashboardMap(host, storage, configure) {
+  const ui = host.attachShadow({mode:'closed'});
+  ui.innerHTML = '<style>' + panelStyle + dashboardStyle + '</style><section aria-label="Hardware in this NAS"><header><h2 role="status"></h2>' +
+    '<small></small><button class="plain"></button></header><div class="view"></div></section>';
+  const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
+  setup.onclick = configure;
+  let latest, failed = false, chosen, drawn;
+
+  // A second press closes the details, or gives the choice back to the worst fault.
+  function choose(key) {
+    chosen = chosen === key ? undefined : key;
+    render();
+    const box = ui.querySelector('.detail');
+    box?.focus({preventScroll:true});
+    box?.scrollIntoView({block:'nearest'});
+  }
+  function row(parent, key, selected, {state,text,note}, name) {
+    const line = node(parent,key ? 'button' : 'div',null,'row ' + state);
+    if (key) {
+      line.dataset.key = key;
+      line.dataset.row = parent.className;
+      line.setAttribute('aria-pressed',String(selected === key));
+      line.onclick = () => choose(key);
+    }
+    node(line,'b',name);
+    node(line,'span',text);
+    if (note) node(line,'small',note);
+  }
+
+  function render() {
+    const {config,chassis,board,card,slots,bindings,problem} = savedLayout(storage);
+    const live = !!latest && !failed;
+    const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live});
+    const all = [...placed,...loose];
+    const wrong = faults(all);
+    const drives = live ? driveFact(placed,loose) : {state:'unknown',text:'No reading'};
+    const facts = machineFacts(latest?.once);
+    const text = !latest ? 'Waiting for TrueNAS' : failed ? 'No current reading' : 'Drives: ' + drives.text;
+    if (title.textContent !== text) title.textContent = text;
+    title.className = drives.state;
+    seen.textContent = readingNote(latest,failed,problem);
+    setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
+
+    const keys = [...all.map(d => d.key),...Object.keys(machineParts),card && 'part:card'];
+    if (!keys.includes(chosen)) chosen = undefined;
+    const selected = chosen ?? wrong[0]?.key;
+    const next = JSON.stringify([config,placed,loose,facts,drives,selected]);
+    if (next === drawn) return;
+    drawn = next;
+    const place = element => element && element.dataset.key + ' ' + element.dataset.row;
+    const focused = place(ui.activeElement?.closest('[data-key]'));
+    view.replaceChildren();
+
+    const onCard = placed.filter(p => card?.sockets.some(s => s.id === p.socket));
+    if (config) {
+      const map = node(view,'div',null,'map');
+      const parts = node(map,'div',null,'parts');
+      const shown = [chassis,(selected === 'part:card' || onCard.some(p => p.key === selected)) && card].filter(Boolean);
+      map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * 300 + 'px';
+      const [art] = shown.map(base => drawPart(parts,base,{chassis,board,connector:config.connector,items:placed,selected,choose}));
+      const [width,height] = chassis.size;
+      const drive = art.querySelector('.drive');
+      for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
+        const {state,text,note} = key === 'part:card' ? driveFact(onCard,[]) : facts[machineParts[key][1]];
+        const name = machineParts[key]?.[0] ?? 'Card';
+        const button = document.createElement('button');
+        button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
+        button.textContent = (state === 'bad' ? '⚠ ' : '') + name;
+        button.dataset.key = key;
+        button.setAttribute('aria-pressed',String(selected === key));
+        button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
+        Object.assign(button.style,{left:100 * x / width + '%',top:100 * y / height + '%',width:100 * w / width + '%',height:100 * h / height + '%'});
+        button.onclick = () => choose(key);
+        art.insertBefore(button,drive);
+      }
+    }
+    const list = node(view,'div',null,'facts');
+    if (wrong.length) {
+      const box = node(list,'div',null,'faults');
+      for (const d of wrong) row(box,d.key,selected,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
+    }
+    row(list,null,selected,drives,'Drives');
+    for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,selected,facts[fact],name);
+    if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,onCard);
+    [...view.querySelectorAll('[data-key]')].find(b => place(b) === focused)?.focus({preventScroll:true});
+  }
+
+  function details(key, item, facts, config, card, onCard) {
+    const box = node(view,'div',null,'detail');
+    box.tabIndex = -1;
+    if (item && item.state !== 'empty') return void readings(box,item);
+    if (item) {
+      node(box,'h3',item.socket);
+      node(box,'p',item.note === 'Empty' ? 'This socket has no drive.' : 'This socket is in use, but Bayview does not know the drive.');
+      return void reportLink(node(box,'div',null,'actions'),'Open Storage to place a drive','/ui/storage');
+    }
+    if (key === 'part:card') {
+      node(box,'h3',card.name + ' in ' + config.connector);
+      return void node(box,'p',driveFact(onCard,[]).text);
+    }
+    const [name,fact] = machineParts[key];
+    node(box,'h3',name);
+    for (const line of [facts[fact].text,facts[fact].note]) if (line) node(box,'p',line);
+    reportLink(node(box,'div',null,'actions'),'Open ' + name + ' report','/ui/reportsdashboard/' + fact);
+  }
+
+  render();
+  const stop = watchDrives(result => {
+    failed = !result;
+    if (result) latest = result;
+    render();
+  },machine);
   return {host,render,stop};
 }
 
@@ -1633,11 +1787,11 @@ function launcher() {
   function configure() {
     if (!active()) return;
     scan();
-    const panel = document.createElement('section');
-    dialog.replaceChildren(close, panel);
+    const box = document.createElement('section');
+    dialog.replaceChildren(close, box);
     const diskSummary = samples.has('Disks') ?
       'Last Disks view: ' + samples.get('Disks').data.length + ' rows. Filters can hide drives.' : '';
-    mount(panel, library, {...storage,hints,diskSummary}, showMonitor);
+    mount(box, library, {...storage,hints,diskSummary}, showMonitor);
     dialog.showModal();
   }
   let page;
@@ -1663,7 +1817,7 @@ function launcher() {
   dialog.onclose = () => {
     refresh = undefined;
     if (active()) page?.view.render();
-    drives?.render();
+    panel?.render();
   };
   launch.onclick = () => {
     const root = active();
@@ -1703,26 +1857,28 @@ function launcher() {
   return {dialog,launch,leave,sync,storage,configure};
 }
 
-let drives;
-function storagePanel(root) {
-  const page = root && /^\/ui\/storage\/?$/.test(location.pathname) && root.querySelector('ix-pools-dashboard');
-  if (drives && drives.host.parentElement !== page) {
-    drives.stop();
-    drives.host.remove();
-    drives = undefined;
+let panel;
+function pagePanel(root) {
+  const element = {'/ui/storage':'ix-pools-dashboard','/ui/dashboard':'ix-dashboard'}[location.pathname.replace(/\/$/,'')];
+  const page = root && element && root.querySelector(element);
+  if (panel && panel.host.parentElement !== page) {
+    panel.stop();
+    panel.host.remove();
+    panel = undefined;
   }
-  if (!page || drives) return;
+  if (!page || panel) return;
   const host = document.createElement('section');
   const header = page.querySelector(':scope > ix-page-header');
   if (header) header.after(host);
   else page.prepend(host);
-  drives = storageMap(host,controls.storage,controls.configure);
+  const open = element === 'ix-dashboard' ? dashboardMap : storageMap;
+  panel = open(host,controls.storage,controls.configure);
 }
 
 function scan() {
   const root = active();
   if (!root) {
-    storagePanel();
+    pagePanel();
     current = undefined;
     controls?.leave();
     controls?.dialog.remove();
@@ -1735,7 +1891,7 @@ function scan() {
   }
   controls ??= launcher();
   placeLauncher(root, controls.launch);
-  storagePanel(root);
+  pagePanel(root);
   if (controls.sync()) {
     if (controls.dialog.open) refresh?.();
     return;
