@@ -6,8 +6,13 @@ function find(library, kind, id) {
   return library.find(p => p.kind === kind && p.id === id);
 }
 
-function positions(board, card) {
-  return [...board.sockets, ...(card?.sockets ?? [])].map(s => s.id);
+export function positions(...parts) {
+  return parts.flatMap(p => p?.sockets ?? []).map(s => s.id);
+}
+
+// Board drawings have the rear edge at the top. A turned mount puts it on the left, for tower side views.
+export function onBoard({mount:[x,y,w,h],turned}, [width,height], s) {
+  return turned ? {x:x + s.y*w/height, y:y + (width-s.x)*h/width} : {x:x + s.x*w/width, y:y + s.y*h/height};
 }
 
 export function configuration(library, input) {
@@ -23,7 +28,7 @@ export function configuration(library, input) {
       !a || !b.connectors.some(s => s.id === connector && s.lanes >= a.lanes)) {
     throw new Error('Unsupported card or connector');
   }
-  const slots = positions(b, a);
+  const slots = positions(c, b, a);
   if (!Array.isArray(occupied) || new Set(occupied).size !== occupied.length ||
       !occupied.every(id => slots.includes(id))) throw new Error('Unknown or repeated socket');
   return { version, chassis, board, carrier, connector, occupied };
@@ -177,12 +182,14 @@ function mapView(get, library) {
     chips.replaceChildren();
     figure.replaceChildren();
     const parts = {Case:chassis,Board:board,Card:card};
-    view = parts[view] ? view : board ? 'Board' : chassis ? 'Case' : 'Card';
+    const shown = name => name === 'Case' ? [chassis,board] : [parts[name]];
+    view = parts[view] ? view : board?.sockets.length ? 'Board' : chassis ? 'Case' : board ? 'Board' : 'Card';
     const example = !parts[view];
     const part = parts[view] ?? library.find(p => p.kind === 'board');
     get('.caption').textContent = (example ? 'Example · ' : toggle ? '' : 'Preview · ') + part.name;
     get('.guide').textContent = example ? 'Choose a part to see its drawing here.' :
       board?.id === 'manual-board' ? 'Use your own numbering. The drawing does not show real locations.' :
+      toggle && !positions(...shown(view)).length ? 'This drawing has no drive positions.' :
       toggle ? 'Select a socket to mark it occupied. Blue indicates a manual mark.' : 'Check the drawing before you use this layout.';
     for (const [name,profile] of Object.entries(parts)) {
       if (!profile) continue;
@@ -204,7 +211,6 @@ function mapView(get, library) {
     tabs.append(label);
     input.onchange = () => figure.classList.toggle('dim', (focus = input.checked) && !!toggle);
     input.onchange();
-    const component = view === 'Card' ? card : board;
     const buttons = new Map();
     function select(id) {
       if (id === null) {
@@ -225,14 +231,14 @@ function mapView(get, library) {
       return;
     }
     draw(figure,view,chassis,board,card,config,select,buttons);
-    for (const s of component?.sockets ?? []) {
-      const pin = buttons.get(s.id)[0];
+    for (const id of positions(...shown(view))) {
+      const pin = buttons.get(id)[0];
       if (!toggle) { pin.disabled = true; continue; }
       const chip = document.createElement('button');
-      chip.textContent = s.id;
-      chip.setAttribute('aria-pressed',String(config.occupied.includes(s.id)));
-      chip.onclick = () => select(s.id);
-      buttons.get(s.id).push(chip);
+      chip.textContent = id;
+      chip.setAttribute('aria-pressed',String(config.occupied.includes(id)));
+      chip.onclick = () => select(id);
+      buttons.get(id).push(chip);
       chips.append(chip);
     }
   }
@@ -246,7 +252,8 @@ export function mount(root, library, storage, monitor) {
   if (monitor) get('.intro').textContent += ' ' + (storage.diskSummary || 'Visit Storage > Disks to see drives.');
   const include = get('footer input[type=checkbox]');
   const observations = get('.monitor');
-  const sockets = config => positions(find(library,'board',config.board), find(library,'carrier',config.carrier));
+  const sockets = config => positions(find(library,'case',config.chassis), find(library,'board',config.board),
+    find(library,'carrier',config.carrier));
   let layout, draft, protectedSave = false;
   function save() {
     try {
@@ -308,8 +315,9 @@ export function mount(root, library, storage, monitor) {
   get('.apply').onclick = () => {
     if (!get('.workspace').classList.contains('editing')) return display(true);
     if (!replace()) return;
-    const occupied = layout?.board === draft.board ? layout.occupied.filter(id => sockets(draft).includes(id) &&
-      (layout.carrier === draft.carrier || find(library,'board',draft.board).sockets.some(s => s.id === id))) : [];
+    const same = key => layout?.[key] === draft[key] ? draft[key] : null;
+    const kept = sockets({chassis:same('chassis'),board:same('board'),carrier:same('board') && same('carrier')});
+    const occupied = layout?.occupied.filter(id => kept.includes(id)) ?? [];
     layout = configuration(library,{version:1,...draft,occupied});
     display(false);
     save();
@@ -394,30 +402,33 @@ function draw(figure, view, chassis, board, card, config, select, buttons) {
   const [width,height] = base.size;
   figure.style.aspectRatio = width + '/' + height;
   const percent = (v, max) => (100*v/max) + '%';
-  function image(profile, [x,y,w,h]) {
+  function image(profile, [x,y,w,h], turned) {
+    if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];
     const img = document.createElement('img');
     img.src = profile.image;
     img.alt = profile.name;
-    Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height)});
+    Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height),
+      transform:turned ? 'rotate(-90deg)' : ''});
     figure.append(img);
   }
   image(base,[0,0,width,height]);
-  if (view === 'Case' && board) image(board,chassis.mount);
-  const [x,y,w,h] = view === 'Case' ? chassis.mount : [0,0,width,height];
+  if (view === 'Case' && board) image(board,chassis.mount,chassis.turned);
   function marker(slot, text, id) {
     const el = document.createElement('button');
     el.textContent = text;
-    el.style.left = percent(x+slot.x*w/(view === 'Case' ? board : base).size[0],width);
-    el.style.top = percent(y+slot.y*h/(view === 'Case' ? board : base).size[1],height);
+    el.style.left = percent(slot.x,width);
+    el.style.top = percent(slot.y,height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
     if (id !== null) buttons.set(id,[el]);
     el.onclick = () => select(id);
     figure.append(el);
   }
-  const component = view === 'Card' ? card : board;
-  component?.sockets.forEach(s => marker(s, s.id.replace('_32G',''), s.id));
+  const place = s => view === 'Case' ? onBoard(chassis,board.size,s) : s;
+  const pin = (s,at) => marker(at, s.id.replace('_32G',''), s.id);
+  base.sockets?.forEach(s => pin(s,s));
+  if (view === 'Case') board?.sockets.forEach(s => pin(s,place(s)));
   if (card && config.connector && view !== 'Card') {
     const connector = board.connectors.find(c => c.id === config.connector);
-    marker({x:connector.x,y:board.size[1]*0.1}, 'Card ›', null);
+    marker(place({x:connector.x,y:board.size[1]*0.1}), 'Card ›', null);
   }
 }

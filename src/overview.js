@@ -104,7 +104,8 @@ function overview(host, storage, configure, leave) {
     } catch { add(content,'p','Saved layout unavailable.'); }
     const board = library.find(p => p.id === config?.board);
     const card = library.find(p => p.id === config?.carrier);
-    const slots = board ? positions(board,card) : [];
+    const chassis = library.find(p => p.id === config?.chassis);
+    const slots = positions(chassis,board,card);
     if (config) {
       try { bindings = storage.assignments(config,slots); }
       catch {
@@ -189,7 +190,6 @@ function overview(host, storage, configure, leave) {
       initial ??= () => select(button,show,false);
     }
     if (config) {
-      const chassis = library.find(p => p.id === config.chassis);
       for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],[card,config.connector]]) {
         if (!part) continue;
         const ids = part === chassis ? slots : part.sockets.map(s => s.id);

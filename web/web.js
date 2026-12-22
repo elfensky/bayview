@@ -42,9 +42,10 @@ function validate({version,components}) {
       throw new Error('Invalid profile');
     }
     ids.add(p.id);
-    if (p.kind === 'case' && Array.isArray(p.formFactors) && Array.isArray(p.mount) &&
-        p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive)) continue;
-    if (!(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
+    const isCase = p.kind === 'case' && Array.isArray(p.formFactors) && Array.isArray(p.mount) &&
+        p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive);
+    if (isCase && !p.sockets) continue;
+    if (!isCase && !(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
         !(p.kind === 'carrier' && positive(p.lanes))) throw new Error('Invalid part');
     const names = new Set();
     if (!Array.isArray(p.sockets)) throw new Error('Missing sockets');
@@ -56,7 +57,7 @@ function validate({version,components}) {
       }
       names.add(s.id);
       if (p.sockets.includes(s)) {
-        if (slots.has(s.id + (p.kind === 'board' ? 'carrier' : 'board'))) throw new Error('Duplicate socket');
+        if (['case','board','carrier'].some(kind => kind !== p.kind && slots.has(s.id + kind))) throw new Error('Duplicate socket');
         slots.add(s.id + p.kind);
       }
     }

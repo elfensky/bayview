@@ -32,9 +32,9 @@ for (const c of library.filter(p => p.kind === 'case')) {
   assert(boards.some(b => c.formFactors.includes(b.formFactor)));
   assert(c.mount.length === 4 && c.mount.every(Number.isFinite));
 }
-for (const b of boards) {
-  for (const a of library.filter(p => p.kind === 'carrier')) {
-    assert(!b.sockets.some(s => a.sockets.some(t => s.id === t.id)));
+for (const a of library) {
+  for (const b of library.filter(p => p.kind !== a.kind)) {
+    assert(!a.sockets?.some(s => b.sockets?.some(t => s.id === t.id)));
   }
 }
 const slug = 'truenas-enclosure-map';
@@ -42,7 +42,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.4.0
+// @version      0.5.0
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0

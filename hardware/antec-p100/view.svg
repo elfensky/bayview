@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 523 484" font-family="sans-serif">
+<g>
+<title>Top fan grille</title>
+<rect x="29" y="1" width="303" height="12" fill="#3a4145" stroke="#81888a" rx="1"/>
+</g>
+<rect x="24" y="466" width="34" height="16" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="424" y="466" width="34" height="16" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="1" y="11" width="482" height="457" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="15" y="33" width="454" height="428" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Rear fan</title>
+<rect x="4" y="77" width="10" height="126" fill="#454b50" stroke="#7a8286" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="4" y="222" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="242" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="262" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="282" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="302" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="322" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="342" width="10" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<rect x="16" y="67" width="244" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+<g>
+<title>Cable openings</title>
+<rect x="288" y="57" width="39" height="96" fill="#0c0f11" stroke="#4b5357" rx="9"/>
+<rect x="288" y="189" width="39" height="91" fill="#0c0f11" stroke="#4b5357" rx="9"/>
+<rect x="288" y="315" width="39" height="90" fill="#0c0f11" stroke="#4b5357" rx="9"/>
+</g>
+<g>
+<title>ATX power supply</title>
+<rect x="16" y="376" width="150" height="83" fill="#30373b" stroke="#7a8286" rx="2"/>
+<text x="91" y="421" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>5.25 inch bays</title>
+<rect x="335" y="39" width="132" height="95" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<rect x="372" y="64" width="79" height="18" fill="#171b1e" stroke="#5e666a" rx="2"/>
+<rect x="404" y="69" width="14" height="8" fill="#8b9397" stroke="none" rx="1"/>
+<rect x="372" y="107" width="79" height="18" fill="#171b1e" stroke="#5e666a" rx="2"/>
+<rect x="404" y="112" width="14" height="8" fill="#8b9397" stroke="none" rx="1"/>
+</g>
+<g>
+<title>Seven drive trays</title>
+<rect x="337" y="134" width="130" height="316" fill="#0f1315" stroke="#6d7579" rx="2"/>
+<rect x="344" y="159" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="165" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="165" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="163" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+<rect x="344" y="200" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="206" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="206" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="204" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+<rect x="344" y="241" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="247" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="247" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="245" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+<rect x="344" y="282" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="288" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="288" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="286" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+<rect x="344" y="323" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="329" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="329" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="327" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+<rect x="344" y="364" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="370" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="370" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="368" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+<rect x="344" y="405" width="116" height="30" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="346" y="411" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="447" y="411" width="11" height="18" fill="#525b60" stroke="#81888a" rx="3"/>
+<rect x="362" y="409" width="80" height="22" fill="#3d4a51" stroke="#454d51" rx="2"/>
+</g>
+<g>
+<title>Front fans and door</title>
+<rect x="469" y="140" width="11" height="120" fill="#454b50" stroke="#7a8286" rx="1"/>
+<rect x="469" y="266" width="11" height="120" fill="#454b50" stroke="#7a8286" rx="1"/>
+<rect x="483" y="11" width="39" height="457" fill="#22272a" stroke="#81888a" rx="4"/>
+<rect x="505" y="38" width="9" height="402" fill="#121618" stroke="#4b5357" rx="3"/>
+</g>
+<text x="250" y="27" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ANTEC P100</text>
+</svg>

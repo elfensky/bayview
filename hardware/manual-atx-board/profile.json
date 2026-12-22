@@ -1,0 +1,12 @@
+{
+  "id": "manual-atx-board",
+  "kind": "board",
+  "name": "Unlisted ATX motherboard",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [],
+  "sockets": []
+}

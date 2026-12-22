@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart } from './web/map.js';
+import { configuration, matchPart, positions, onBoard } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
 import { hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
@@ -309,7 +309,7 @@ test('only unique exact model labels suggest parts and never a physical slot', (
   for (const hints of [[],['ASUS Hyper'],['PCIEX16_1'],[name,'Another card'],['sda']]) {
     assert.equal(match(hints).id,undefined);
   }
-  assert.equal(matchPart([...library,{...library[2],id:'alternative'}],'carrier',[name]).id,undefined);
+  assert.equal(matchPart([...library,{...library.find(p => p.id === sample.carrier),id:'alternative'}],'carrier',[name]).id,undefined);
   assert.equal(matchPart(library,'case',['Unlisted case']).id,undefined);
   assert.equal(match([name]).connector,undefined);
 });
@@ -360,4 +360,22 @@ test('Disks stays stale on the same page and refreshes on a return visit', () =>
   location.pathname = '/ui/storage/disks';
   tick();
   assert.equal(context.sample().at,now);
+});
+
+const tower = {version:1,chassis:'antec-p100',board:'manual-atx-board',carrier:null,connector:null,occupied:['Tray-1','Tray-7']};
+test('case trays are positions and stay tied to that case', () => {
+  assert.deepEqual(configuration(library,tower),tower);
+  assert.throws(()=>configuration(library,{...tower,occupied:['Tray-8']}));
+  assert.throws(()=>configuration(library,{...tower,chassis:'sliger-cx4150a'}));
+  const part = id => library.find(p => p.id === id);
+  assert.equal(positions(part('antec-p100'),part('manual-atx-board'),undefined).length,7);
+  assert.deepEqual(positions(part('sliger-cx4150a'),undefined,false),[]);
+  const trays = part('antec-p100').sockets;
+  assert.ok(trays.every((s,i) => s.id === 'Tray-' + (i+1) && (!i || s.y > trays[i-1].y)));
+});
+test('a turned board puts its rear edge left and its processor edge up', () => {
+  const at = (x,y,turned) => onBoard({mount:[16,67,244,305],turned},[305,244],{x,y});
+  assert.deepEqual(at(305,0,true),{x:16,y:67});
+  assert.deepEqual(at(0,244,true),{x:260,y:372});
+  assert.deepEqual(onBoard({mount:[27,18,305,244]},[305,244],{x:124,y:105}),{x:151,y:123});
 });
