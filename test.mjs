@@ -266,9 +266,11 @@ test('VDEV errors stay within their selected panel and require one visible seria
 
 test('sidebar opens a read-only page and restores TrueNAS on exit or route changes', () => {
   const location = {href:'https://demo.invalid/ui/dashboard',pathname:'/ui/dashboard'};
-  let launch, tick, page, editor = 0;
+  let launch, tick, page, navigate, editor = 0, submenu = true;
   const main = {isConnected:true,inert:false,after(host){host.isConnected=true;}};
-  const root = {querySelector:s=>s==='mat-sidenav-content main' ? main : null,addEventListener(){}};
+  const root = {querySelector:s=>s==='mat-sidenav-content main' ? main :
+    s==='.overlay.isdark' && submenu ? {click(){submenu=false;}} : null,
+    addEventListener(type,run,options){ if (type === 'click' && options.capture) navigate=run; }};
   const document = {
     querySelector:()=>root,
     body:{append(dialog,button){launch=button;button.parentElement=this;}},
@@ -287,8 +289,11 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
   });
   launch.onclick();
   assert.equal(editor,0);
+  assert.equal(submenu,false,'an open TrueNAS submenu does not cover Bayview');
   assert.equal(main.inert,true);
   assert.equal(page.host.isConnected,true);
+  assert.match(page.host.innerHTML,/mat-sidenav-content main \{isolation:isolate\}/);
+  assert.match(page.host.innerHTML,/\.bayview-floating \{display:none\}/,'the floating button does not cover the open page');
   page.back();
   assert.equal(main.inert,false);
   assert.equal(page.host.isConnected,false);
@@ -297,6 +302,9 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
   tick();
   assert.equal(main.inert,false);
   assert.equal(page.host.isConnected,false);
+  launch.onclick();
+  navigate({target:{closest:()=>({})}});
+  assert.equal(page.host.isConnected,false,'submenu links close Bayview before TrueNAS removes them');
   launch.onclick();
   page.configure();
   assert.equal(editor,1);

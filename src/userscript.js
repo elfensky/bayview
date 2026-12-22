@@ -181,6 +181,15 @@ function placeLauncher(root, button) {
   button.style.font = getComputedStyle(text).font;
 }
 
+// Lives in the page host, so TrueNAS gets its own styles back when the host is removed.
+const openStyle = `<style>
+mat-sidenav-content main {isolation:isolate}
+button[aria-label=Bayview] {box-shadow:inset 6px 0 var(--primary,#00aadd)}
+.bayview-floating {display:none}
+ix-navigation .highlighted {border-left-color:transparent!important}
+ix-navigation .highlighted ix-icon {color:inherit!important;fill:currentColor!important}
+</style>`;
+
 function launcher() {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
@@ -236,7 +245,6 @@ function launcher() {
     page.main.inert = page.inert;
     page.host.remove();
     launch.removeAttribute('aria-current');
-    launch.style.boxShadow = '';
     page = undefined;
   }
   function sync() {
@@ -258,17 +266,18 @@ function launcher() {
     const root = active();
     if (!root) return;
     scan();
+    root.querySelector('.overlay.isdark')?.click();
     if (page) return;
     const main = root.querySelector('mat-sidenav-content main');
     if (!main) return configure();
     const host = document.createElement('section');
     host.setAttribute('aria-label','Bayview');
+    host.innerHTML = openStyle;
     const events = new AbortController();
     page = {main,host,events,url:location.href,inert:main.inert};
     main.after(host);
     main.inert = true;
     launch.setAttribute('aria-current','page');
-    launch.style.boxShadow = 'inset 4px 0 var(--primary, #00aadd)';
     sync();
     const back = () => { leave(); launch.focus(); };
     try {
@@ -280,7 +289,7 @@ function launcher() {
     const options = {signal:events.signal};
     root.addEventListener('click',event=>{
       if (event.target.closest('ix-navigation a[href],ix-secondary-menu a[href]')) leave();
-    },options);
+    },{...options,capture:true});
     window.addEventListener('resize',sync,options);
     window.addEventListener('popstate',leave,options);
     host.addEventListener('keydown',event=>{ if (event.key === 'Escape') back(); },options);
