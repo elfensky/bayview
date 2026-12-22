@@ -1587,9 +1587,9 @@ function storageMap(host, storage, configure) {
   return {host,render,stop};
 }
 
-// The size of a TrueNAS widget.
+// The columns and rows of the grid are from TrueNAS: 540 x 400 px, and narrower on a phone.
 const dashboardStyle = `
-:host {margin:0;width:540px;max-width:100%;height:400px}
+:host {margin:0;min-width:0}
 section {display:flex;flex-direction:column;gap:10px;height:100%;padding:16px}
 header {margin:0}
 h2 {font-size:16px;line-height:1.35}
@@ -1620,9 +1620,12 @@ h2 {font-size:16px;line-height:1.35}
 .mark:hover {filter:brightness(1.2)}
 .art .mark:focus-visible,.mark[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
 .row:focus-visible {outline-offset:-2px}
-.detail {gap:8px;padding:0 4px}
-.detail dl {gap:6px 16px}
-.detail dd {font-size:13px}
+.detail {gap:6px;padding:0 4px}
+.detail dl {display:grid;gap:1px;line-height:1.35}
+.detail dl div {display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.detail dd {font-size:12px;text-align:right}
+.detail dt {white-space:nowrap}
+.detail .plain {min-height:30px;padding:4px 10px;font-size:13px}
 .detail dt,.detail p {font-size:12px}
 .back {justify-self:start;min-height:24px;padding:0;border:0;background:none;font-size:13px;text-decoration:underline;cursor:pointer}
 footer {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
@@ -1631,8 +1634,8 @@ footer small {flex:1;text-align:right;white-space:nowrap;font-size:12px;font-var
 footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
 .tabs .plain[aria-pressed=true] {background:var(--fg1,#fff);color:var(--bg2,#282828)}
 @media(max-width:600px) {
-  :host {height:auto}
-  .view {grid-template-columns:minmax(0,1fr)}
+  :host {grid-row:span 2}
+  .view {grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
   .drawing {width:100%}
 }
 `;
