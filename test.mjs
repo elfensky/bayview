@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart, positions, onBoard } from './web/map.js';
+import { configuration, matchPart, positions, onBoard, spread, usbOnly } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
 import { driveHealth, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
@@ -46,6 +46,21 @@ test('a KVM card has its own slot and one position, and layouts without it keep 
   assert.throws(()=>configuration(library,{...sample,occupied:['KVM']}));
   const alone = {...withKvm,carrier:null,connector:null,kvmSlot:'PCIEX16_1',occupied:[]};
   assert.deepEqual(configuration(library,alone),alone);
+});
+test('USB ports come with the board and the case and take only USB disks', () => {
+  const ports = positions(...['sliger-cx4150a','gigabyte-x399-aorus-pro'].map(id=>library.find(p=>p.id === id))).filter(usbOnly);
+  assert.equal(ports.filter(id=>id.startsWith('Rear-USB-')).length,10);
+  assert.equal(ports.filter(id=>id.startsWith('Front-USB-')).length,3);
+  const used = {...sample,occupied:['M2_1','Rear-USB-3','Front-USB-1']};
+  assert.deepEqual(configuration(library,used),used);
+  assert.throws(()=>configuration(library,{...sample,occupied:['Front-USB-4']}),'this case has three front ports');
+  assert.equal(usbOnly('KVM'),true);
+  assert.equal(usbOnly('M2_1'),false);
+});
+test('sticks in ports above each other stand side by side and stay on the drawing', () => {
+  assert.deepEqual(spread([266,186,266],21,421),[266,186,287]);
+  assert.deepEqual(spread([404,404,404],21,421),[379,400,421]);
+  assert.deepEqual(spread([],21,421),[]);
 });
 test('unrelated UI pages remain untouched', () => {
   runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
@@ -365,8 +380,10 @@ test('dashboard reads visible, labelled model pairs only', () => {
 test('numbered fallback works offline and retains the original layout format', () => {
   const data = json('web/catalog.json');
   assert.equal(data.version,1);
-  assert.deepEqual(data.components.map(({image,...p})=>p),library);
+  assert.deepEqual(data.components.map(({image,...p})=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p),
+    library.map(p=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p));
   for (const part of data.components) assert.match(part.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
+  for (const {panel} of data.components) if (panel) assert.match(panel.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
   const input = {version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:['Bay-8']};
   assert.deepEqual(configuration(data.components,input),input);
   assert.throws(()=>configuration(data.components,{...input,occupied:['Bay-9']}));
@@ -411,8 +428,8 @@ test('case trays are positions and stay tied to that case', () => {
   assert.throws(()=>configuration(library,{...tower,occupied:['Tray-8']}));
   assert.throws(()=>configuration(library,{...tower,chassis:'sliger-cx4150a'}));
   const part = id => library.find(p => p.id === id);
-  assert.equal(positions(part('antec-p100'),part('manual-atx-board'),undefined).length,7);
-  assert.deepEqual(positions(part('sliger-cx4150a'),undefined,false),[]);
+  assert.equal(positions(part('antec-p100'),part('manual-atx-board'),undefined).filter(id=>!usbOnly(id)).length,7);
+  assert.deepEqual(positions(part('sliger-cx4150a'),undefined,false),['Front-USB-1','Front-USB-2','Front-USB-3']);
   const trays = part('antec-p100').sockets;
   assert.ok(trays.every((s,i) => s.id === 'Tray-' + (i+1) && (!i || s.y > trays[i-1].y)));
 });

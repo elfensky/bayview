@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 276" font-family="sans-serif">
+<rect x="1" y="1" width="178" height="274" fill="#2c3033" stroke="#81888a" rx="3"/>
+<g>
+<title>Power button</title>
+<circle cx="96" cy="34" r="26" fill="#525b60" stroke="#6d7579"/>
+<circle cx="96" cy="34" r="16" fill="#30373b" stroke="#6d7579"/>
+</g>
+<g>
+<title>USB ports</title>
+<rect x="64" y="111" width="64" height="149" fill="#22272a" stroke="#6d7579" rx="4"/>
+<rect x="75.5" y="129" width="41" height="20" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
+<rect x="75.5" y="175.5" width="41" height="20" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
+<rect x="83" y="226.5" width="26" height="9" fill="#3d4a51" stroke="#93a1a8" rx="4"/>
+</g>
+</svg>

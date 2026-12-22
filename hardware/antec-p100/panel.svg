@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 132" font-family="sans-serif">
+<rect x="1" y="1" width="438" height="130" fill="#2c3033" stroke="#81888a" rx="3"/>
+<g>
+<title>USB ports</title>
+<rect x="75.5" y="52.5" width="17" height="39" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
+<rect x="135.5" y="52.5" width="17" height="39" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
+<rect x="195.5" y="52.5" width="17" height="39" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
+<rect x="255.5" y="52.5" width="17" height="39" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
+</g>
+<g>
+<title>Audio ports</title>
+<circle cx="336" cy="72" r="10" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="399" cy="72" r="10" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+</svg>

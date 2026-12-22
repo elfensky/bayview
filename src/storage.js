@@ -62,6 +62,16 @@ function watchDrives(answer) {
   };
 }
 
+// The same drawing for each stick, in mm: 18 x 50 with the plug at the top. It turns to point away from the port.
+const stickTurn = {bottom:'',top:'translate(18 50) rotate(180)',right:'translate(0 18) rotate(-90)',left:'translate(50 0) rotate(90)'};
+const stickEnd = [54,24];
+function stickArt(away) {
+  const upright = ['top','bottom'].includes(away);
+  return '<svg viewBox="0 0 ' + (upright ? '18 50' : '50 18') + '" aria-hidden="true"><g transform="' + stickTurn[away] + '">' +
+    '<rect x="3" y=".5" width="12" height="13" rx=".5" fill="#aab4b9"/><path d="M5.5 4h2.5v3H5.5zM10 4h2.5v3H10z" fill="#30373b"/>' +
+    '<rect class="body" x=".75" y="13" width="16.5" height="36.25" rx="3" stroke-width="1.5"/></g></svg>';
+}
+
 const storageStyle = `
 :host {display:block;margin-bottom:30px;container-type:inline-size;color:var(--fg1,#fff);
   --ok:var(--green,#71bf44);--warn:var(--orange,#e68d37);--bad:var(--red,#ce2929);--unused:var(--blue,#0095d5)}
@@ -82,7 +92,18 @@ button,a {font:inherit;color:inherit}
 .ok {--led:var(--ok)} .warn {--led:var(--warn)} .bad {--led:var(--bad)} .unused {--led:var(--unused)}
 .view {display:flex;flex-wrap:wrap;gap:24px 40px}
 .map {display:grid;gap:22px;align-content:start;min-width:0;width:980px;max-width:100%}
-.parts {display:flex;gap:28px}
+.parts {display:flex;gap:28px;align-items:flex-start}
+.cards {display:grid;gap:22px;min-width:0}
+.link {position:absolute;transform:translate(-50%,-50%);min-height:24px;padding:2px 7px;border:1px solid #7fd0f2;border-radius:3px;
+  background:#14191ce6;color:#7fd0f2;font-size:11px;white-space:nowrap;cursor:pointer}
+.link:hover,.link[aria-expanded=true] {background:#7fd0f2;color:#14191c}
+.scroll {overflow-x:auto;padding:4px}
+.ports .drive {padding:0;font-size:13px;min-width:24px;min-height:18px}
+.stick svg {display:block;width:100%;height:100%}
+.stick .body {fill:color-mix(in srgb,var(--led,#8a9094) 45%,#14191c);stroke:var(--led,#8a9094)}
+.art .drive.stick {background:none;padding:0}
+.art .stick svg {position:absolute;inset:0}
+.art .stick span {position:absolute;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 0 3px #000}
 figure {min-width:0}
 .art {position:relative;container-type:inline-size}
 .art img {position:absolute;display:block;filter:saturate(.5) brightness(.82)}
@@ -111,6 +132,8 @@ figcaption {margin-top:9px}
 .art .drive:focus-visible,.drive[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
 .loose {display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
 .loose .drive {position:relative;transform:none;font-size:14px;min-height:46px;padding:5px 14px 5px 18px;align-items:flex-start;outline-color:var(--fg1,#fff)}
+.loose .drive.stick {padding-left:68px}
+.loose .stick svg {position:absolute;left:15px;width:42px;height:15px}
 .detail {flex:1 1 320px;min-width:0;display:grid;gap:14px;align-content:start}
 .detail:focus {outline:none}
 dl {display:flex;flex-wrap:wrap;gap:12px 34px}
@@ -118,7 +141,7 @@ dd {font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .actions {display:flex;flex-wrap:wrap;gap:10px}
 @container(max-width:640px) {
   section {padding:16px}
-  .parts {flex-direction:column}
+  .parts {flex-direction:column;align-items:stretch}
   header small {flex-basis:100%;order:1}
   h2 {flex:1}
 }
@@ -130,7 +153,7 @@ function storageMap(host, storage, configure) {
     '<small></small><button class="plain"></button></header><div class="view"></div></section>';
   const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
   setup.onclick = configure;
-  let latest, failed = false, selected, message = '', drawn;
+  let latest, failed = false, selected, side, message = '', drawn;
 
   function add(parent, tag, text, className) {
     const node = document.createElement(tag);
@@ -141,6 +164,7 @@ function storageMap(host, storage, configure) {
   }
   function choose(key) {
     selected = key;
+    side = key.match(/^(Rear|Front)-USB-/)?.[1] ?? side;
     message = '';
     render();
     ui.querySelector('.detail').focus({preventScroll:true});
@@ -157,6 +181,116 @@ function storageMap(host, storage, configure) {
     add(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
     button.onclick = () => choose(key);
     return button;
+  }
+
+  // Gives a function that puts a node on the drawing. The size includes the space for sticks outside the case.
+  function surface(parent, [width,height]) {
+    const art = add(parent,'div',null,'art');
+    art.style.aspectRatio = width + '/' + height;
+    return [art,(node,{x,y},size) => {
+      Object.assign(node.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
+      if (size) Object.assign(node.style,{width:100 * size[0] / width + '%',height:100 * size[1] / height + '%'});
+    }];
+  }
+  function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}) {
+    const inCase = base === chassis, turned = inCase && chassis.turned;
+    const onBase = s => inCase ? onBoard(chassis,board.size,s) : s;
+    const [width,height] = base.size;
+    const panels = [board.panel,inCase && chassis.panel].filter(Boolean).map(panel => ({panel,
+      away:panel.side === 'Rear' ? turned ? 'left' : 'top' : turned ? 'right' : 'bottom',
+      along:s => panel.side === 'Rear' ? onBase({x:s.along,y:0})[turned ? 'y' : 'x'] : s.along,
+      used:panel.sockets.filter(s => placed.some(p => p.socket === s.id && p.state !== 'empty'))}));
+    const space = edge => panels.some(p => p.away === edge && p.used.length) ? 42 : 0;
+    const [left,top] = [space('left'),space('top')];
+    const total = [left + width + space('right'),top + height + space('bottom')];
+    const figure = add(parent,'figure');
+    const share = total[0] / height;
+    figure.style.flex = share + ' 1 0';
+    const [art,at] = surface(figure,total);
+    const put = (node,{x,y},size) => at(node,{x:x + left,y:y + top},size);
+    placeImage(art,total,base,[left,top,width,height]);
+    if (inCase) {
+      const [x,y,w,h] = chassis.mount;
+      placeImage(art,total,board,[x + left,y + top,w,h],turned);
+    }
+    const scale = inCase ? chassis.mount[2] / board.size[turned ? 1 : 0] : 1;
+    const spots = board.sockets.map(s => [s.id,s,board.drive]);
+    if (kvm) {
+      // The circuit board is in the slot. The parts are on the side away from the processor.
+      const [w,h] = kvm.installed;
+      spots.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
+    }
+    for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),(turned ? [...size].reverse() : size).map(n => n * scale),caption);
+    if (inCase) for (const s of chassis.sockets ?? []) tile(s.id,s,chassis.drive);
+    function tile(socket, spot, [w,h], caption) {
+      const button = drive(art,placed.find(p => p.socket === socket),caption);
+      if (caption) {
+        button.dataset.key += ' in slot';
+        button.lastChild.remove();
+      }
+      put(button,spot,[w,h]);
+      if (h > w) button.classList.add('tall');
+    }
+    if (card) put(add(art,'span','Card','port'),onBase({x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165}));
+    for (const {panel,away,along,used} of panels) {
+      const places = spread(used.map(along),21,(turned ? height : width) - 11);
+      // Of the 50 mm, 13 are the plug, which is in the port.
+      const across = {top:-12,left:-12,bottom:height + 12,right:width + 12}[away];
+      used.forEach((s,i) => {
+        const item = placed.find(p => p.socket === s.id);
+        const button = drive(art,item,item.state === 'away' ? 'USB' : item.name);
+        button.dataset.key += ' in slot';
+        button.lastChild.remove();
+        button.classList.add('stick');
+        button.insertAdjacentHTML('afterbegin',stickArt(away));
+        button.querySelector('span').style.inset = {top:'0 0 26%',bottom:'26% 0 0',left:'0 26% 0 0',right:'0 0 0 26%'}[away];
+        put(button,turned ? {x:across,y:places[i]} : {x:places[i],y:across},turned ? [50,18] : [18,50]);
+        if (!turned) button.classList.add('tall');
+      });
+      const link = add(art,'button',panel.side + ' USB ›','link');
+      link.dataset.key = panel.side + ' ports';
+      link.setAttribute('aria-expanded',String(side === panel.side));
+      link.onclick = () => {
+        side = side === panel.side ? null : panel.side;
+        render();
+        ui.querySelector('.ports')?.scrollIntoView({block:'nearest'});
+      };
+      const centre = panel.sockets.reduce((sum,s) => sum + along(s),0) / panel.sockets.length;
+      put(link,turned ? {x:away === 'left' ? 61 : width - 60,y:centre} : {x:centre,y:away === 'top' ? onBase({x:0,y:14}).y : height - 29});
+      link.style.left = 'min(' + link.style.left + ',100% - 36px)';
+    }
+    add(figure,'figcaption',base.name);
+    return share;
+  }
+  function cardDrawing(parent, part, config, placed) {
+    const isKvm = part.kind === 'kvm';
+    const figure = add(parent,'figure');
+    // The KVM is one large target, so it leaves room for the others.
+    if (isKvm) figure.style.width = '50%';
+    const [art,at] = surface(figure,part.size);
+    placeImage(art,part.size,part,[0,0,...part.size]);
+    for (const s of part.sockets) {
+      const button = drive(art,placed.find(p => p.socket === s.id));
+      at(button,s,part.drive);
+      if (isKvm) button.classList.add('whole');
+    }
+    add(figure,'figcaption',part.name + ' in ' + (isKvm ? config.kvmSlot : config.connector));
+  }
+  // An empty port shows its number. A stick is seen from its end and is larger than its port.
+  function portView(parent, panel, placed) {
+    const figure = add(parent,'figure',null,'ports');
+    const [art,at] = surface(add(figure,'div',null,'scroll'),panel.size);
+    art.style.width = panel.size[0] * 1.3 + 'px';
+    art.style.maxWidth = '100%';
+    art.style.minWidth = panel.size[0] * .95 + 'px';
+    placeImage(art,panel.size,panel,[0,0,...panel.size]);
+    for (const s of panel.sockets) {
+      const item = placed.find(p => p.socket === s.id);
+      const button = drive(art,item,item.state === 'empty' ? s.id.split('-').at(-1) : item.name);
+      button.lastChild.remove();
+      at(button,s,panel.upright ? [...stickEnd].reverse() : stickEnd);
+    }
+    add(figure,'figcaption',panel.name + (panel.side === 'Rear' ? ', seen from behind' : ''));
   }
 
   function render() {
@@ -177,8 +311,8 @@ function storageMap(host, storage, configure) {
       const serial = bindings[socket];
       if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,
         note:config.occupied.includes(socket) ? 'Choose drive' : 'Empty'};
-      // The KVM can turn its virtual disk off, so an absent one is not a problem.
-      const away = socket === 'KVM' && latest && !failed && {serial,name:'Virtual disk',temp:null,errors:null,state:'away',note:'Not connected'};
+      // A stick can be pulled out and a KVM can turn its virtual disk off, so an absent one is not a problem.
+      const away = usbOnly(socket) && latest && !failed && {serial,name:socket === 'KVM' ? 'Virtual disk' : 'USB stick',temp:null,errors:null,state:'away',note:'Not connected'};
       return {...drives.find(d => d.serial === serial) ?? (away || {serial,name:latest && !failed ? 'Missing' : 'Drive',temp:null,errors:null,
         state:latest && !failed ? 'bad' : 'unknown',note:latest && !failed ? 'Not detected' : 'No reading'}),key:socket,socket};
     });
@@ -198,7 +332,7 @@ function storageMap(host, storage, configure) {
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
-    const next = JSON.stringify([config,placed,loose,selected,message]);
+    const next = JSON.stringify([config,placed,loose,selected,side,message]);
     if (next === drawn) return;
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
@@ -206,61 +340,33 @@ function storageMap(host, storage, configure) {
     const map = add(view,'div',null,'map');
 
     if (config) {
+      const inCase = !!(chassis.sockets?.length || chassis.panel);
+      const base = inCase ? chassis : (board.sockets.length || kvm || board.panel) && board;
       const parts = add(map,'div',null,'parts');
-      const inCase = !!chassis.sockets?.length;
-      const shown = [inCase ? chassis : (board.sockets.length || kvm) && board,card,kvm].filter(Boolean);
-      // The KVM is a small card without small targets, so it leaves room for the others.
-      const share = p => p.size[0] / p.size[1] * (p === kvm ? .6 : 1);
-      if (shown.length) map.style.width = shown.reduce((sum,p) => sum + share(p),0) * (inCase ? 480 : 300) + 'px';
-      const onMainboard = board.sockets.map(s => [s.id,s,board.drive]);
-      if (kvm) {
-        // The circuit board is in the slot. The parts are on the side away from the processor.
-        const [w,h] = kvm.installed;
-        onMainboard.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
+      const share = base ? mainDrawing(parts,base,{config,chassis,board,card,kvm,placed}) : 0;
+      if (card || kvm) {
+        const cards = add(parts,'div',null,'cards');
+        cards.style.flex = '.85 1 0';
+        for (const part of [card,kvm]) if (part) cardDrawing(cards,part,config,placed);
       }
-      for (const base of shown) {
-        const [width,height] = base.size;
-        const figure = add(parts,'figure');
-        figure.style.flex = share(base) + ' 1 0';
-        const art = add(figure,'div',null,'art');
-        art.style.aspectRatio = width + '/' + height;
-        placeImage(art,base.size,base,[0,0,width,height]);
-        if (base === chassis) placeImage(art,base.size,board,chassis.mount,chassis.turned);
-        const at = (node,{x,y}) => Object.assign(node.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
-        const spots = base === board ? onMainboard : base.sockets.map(s => [s.id,s,base.drive]);
-        if (base === chassis) {
-          const scale = chassis.mount[2] / board.size[chassis.turned ? 1 : 0];
-          for (const [id,s,size,caption] of onMainboard) spots.push([id,onBoard(chassis,board.size,s),
-            (chassis.turned ? [...size].reverse() : size).map(n => n * scale),caption]);
-        }
-        for (const [socket,spot,[w,h],caption] of spots) {
-          const button = drive(art,placed.find(p => p.socket === socket),caption);
-          if (caption) {
-            button.dataset.key += ' in slot';
-            button.lastChild.remove();
-          }
-          at(button,spot);
-          button.style.width = 100 * w / width + '%';
-          button.style.height = 100 * h / height + '%';
-          if (base === kvm) button.classList.add('whole');
-          else if (h > w) button.classList.add('tall');
-        }
-        if (card && base !== card && base !== kvm) {
-          const spot = {x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165};
-          at(add(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
-        }
-        add(figure,'figcaption',base.name + (base === card ? ' in ' + config.connector : base === kvm ? ' in ' + config.kvmSlot : ''));
-      }
+      map.style.width = (share + (card || kvm ? .85 : 0)) * 480 + 'px';
+      const panel = [board.panel,chassis.panel].find(p => p?.side === side);
+      if (panel) portView(map,panel,placed);
     }
     for (const [items,text] of [
-      [loose.filter(d => !d.usb),config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
+      [loose.filter(d => !d.usb),slots.some(id => !usbOnly(id)) ? 'Not placed. Select a free socket to say where a drive sits.' :
         'Set up your hardware to see where each drive sits.'],
-      [loose.filter(d => d.usb),'USB devices' + (kvm && !bindings.KVM ? '. Select the KVM to assign its disk.' : '')]]) {
+      [loose.filter(d => d.usb),'USB devices' + (slots.some(usbOnly) ? '. Select the KVM or a USB port to say where a disk sits.' : '')]]) {
       if (!items.length) continue;
       const rest = add(map,'div');
       add(rest,'p',text);
       const row = add(rest,'div',null,'loose');
-      for (const item of items) drive(row,item);
+      for (const item of items) {
+        const button = drive(row,item);
+        if (!item.usb) continue;
+        button.classList.add('stick');
+        button.insertAdjacentHTML('afterbegin',stickArt('right'));
+      }
     }
     details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
     [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
@@ -281,14 +387,16 @@ function storageMap(host, storage, configure) {
     }
     if (item.state === 'empty') {
       const isKvm = item.socket === 'KVM';
-      const known = loose.filter(d => d.serial && !failed && (d.usb || !isKvm));
-      add(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which drive is in ' + item.socket + '?');
+      const isPort = usbOnly(item.socket) && !isKvm;
+      const known = loose.filter(d => d.serial && !failed && (d.usb || !usbOnly(item.socket)));
+      add(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which ' + (isPort ? 'USB disk' : 'drive') + ' is in ' + item.socket + '?');
       add(box,'p',isKvm ? known.length ? 'Select the USB disk that disappears when you turn off the virtual disk in the KVM.' :
         'There is no USB disk with a unique serial. Turn on the virtual disk in the KVM.' :
+        isPort ? known.length ? 'Compare the model and size with the stick.' : 'There is no USB disk with a unique serial left to place.' :
         known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
       const row = add(box,'div',null,'actions');
       for (const d of known) {
-        const button = add(row,'button',d.name + ', ' + d.serial,'plain');
+        const button = add(row,'button',[d.name,...isPort ? [d.model,d.size] : [],d.serial].filter(Boolean).join(', '),'plain');
         button.title = [d.model,d.size].filter(Boolean).join(', ');
         button.onclick = () => place(d.serial);
       }
