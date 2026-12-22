@@ -22,6 +22,11 @@
       "name": "ASUS Hyper M.2 X16 V2"
     },
     {
+      "id": "sipeed-nanokvm-pcie",
+      "kind": "kvm",
+      "name": "Sipeed NanoKVM PCIe"
+    },
+    {
       "id": "manual-case",
       "kind": "case",
       "name": "Unlisted case"

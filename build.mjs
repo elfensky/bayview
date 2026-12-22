@@ -13,7 +13,7 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
   assert.equal(p.id, id);
   assert.equal(p.kind, kind);
   assert.equal(p.name, name);
-  assert(['case','board','carrier'].includes(kind));
+  assert(['case','board','carrier','kvm'].includes(kind));
   assert(p.size.length === 2 && p.size.every(n => Number.isFinite(n) && n > 0));
   const slots = new Set();
   for (const s of [...(p.sockets ?? []), ...(p.connectors ?? [])]) {
@@ -23,6 +23,10 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     if ('y' in s) assert(Number.isFinite(s.y) && s.y >= 0 && s.y <= p.size[1]);
   }
   if (p.sockets?.length) assert(p.drive?.length === 2 && p.drive.every(n => Number.isFinite(n) && n > 0));
+  if (kind === 'kvm') {
+    assert(p.lanes > 0 && p.sockets.length === 1 && p.sockets[0].id === 'KVM');
+    assert(p.installed.length === 2 && p.installed.every(n => Number.isFinite(n) && n > 0));
+  }
   const svg = read(path + 'view.svg');
   assert(svg.includes('viewBox="0 0 ' + p.size.join(' ') + '"'));
   assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
@@ -43,7 +47,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.6.0
+// @version      0.7.0
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0

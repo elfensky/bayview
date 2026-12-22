@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 202" font-family="sans-serif">
+<g>
+<title>USB and display board</title>
+<rect x="136" y="150" width="47" height="40" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<path d="M183 4H12V181H45V160H55V184H77V160H183Z" fill="#1f282c" stroke="#81888a"/>
+<g>
+<title>Bracket</title>
+<rect x="183" y="1" width="6" height="200" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Network transformer</title>
+<rect x="90" y="19" width="22" height="38" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor</title>
+<rect x="147" y="96" width="27" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>microSD card in its slot</title>
+<rect x="91" y="127" width="45" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="118" y="125" width="19" height="35" fill="#525b60" stroke="#6d7579" rx="1"/>
+<text x="104.5" y="147.5" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">SD</text>
+</g>
+<g>
+<title>PCIe power contact</title>
+<rect x="12" y="181" width="33" height="16" fill="#b0986a" stroke="none" rx="1"/>
+</g>
+<text x="50" y="22" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">NANOKVM</text>
+</svg>

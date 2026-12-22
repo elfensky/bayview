@@ -105,6 +105,9 @@ figcaption {margin-top:9px}
   animation:alarm 1.6s ease-in-out infinite}
 @keyframes alarm {50% {opacity:.12}}
 @media(prefers-reduced-motion:reduce) {.drive.bad::after {animation:none}}
+.art .drive.whole {background:color-mix(in srgb,var(--led,#8a9094) 26%,transparent);box-shadow:inset 0 0 0 3px var(--led,#8a9094);
+  padding:0;gap:3px;color:#fff;font-size:14px;white-space:normal}
+.drive.whole > * {background:#14191ce6;padding:1px 8px;border-radius:3px;opacity:1}
 .art .drive:focus-visible,.drive[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
 .loose {display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
 .loose .drive {position:relative;transform:none;font-size:14px;min-height:46px;padding:5px 14px 5px 18px;align-items:flex-start;outline-color:var(--fg1,#fff)}
@@ -143,13 +146,13 @@ function storageMap(host, storage, configure) {
     ui.querySelector('.detail').focus({preventScroll:true});
     ui.querySelector('.detail').scrollIntoView({block:'nearest'});
   }
-  function drive(parent, item) {
+  function drive(parent, item, caption) {
     const {key,socket,state,name,note,temp} = item;
     const button = add(parent,'button',null,'drive ' + state);
     button.dataset.key = key;
     button.setAttribute('aria-pressed',String(selected === key));
     button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
-    const label = add(button,'span',(state === 'bad' ? '⚠ ' : '') + (state === 'empty' ? socket : name));
+    const label = add(button,'span',(state === 'bad' ? '⚠ ' : '') + (caption ?? (state === 'empty' ? socket : name)));
     label.title = socket || name;
     add(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
     button.onclick = () => choose(key);
@@ -163,8 +166,8 @@ function storageMap(host, storage, configure) {
       if (saved) config = configuration(library,JSON.parse(saved));
     } catch { problem = 'The saved hardware could not be read.'; }
     const part = id => library.find(p => p.id === id);
-    const [chassis,board,card] = [config?.chassis,config?.board,config?.carrier].map(part);
-    const slots = positions(chassis,board,card);
+    const [chassis,board,card,kvm] = [config?.chassis,config?.board,config?.carrier,config?.kvm].map(part);
+    const slots = positions(chassis,board,card,kvm);
     if (config) {
       try { bindings = storage.assignments(config,slots); }
       catch { problem = 'The saved drive positions could not be read.'; }
@@ -174,8 +177,10 @@ function storageMap(host, storage, configure) {
       const serial = bindings[socket];
       if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,
         note:config.occupied.includes(socket) ? 'Choose drive' : 'Empty'};
-      return {...drives.find(d => d.serial === serial) ?? {serial,name:latest && !failed ? 'Missing' : 'Drive',temp:null,errors:null,
-        state:latest && !failed ? 'bad' : 'unknown',note:latest && !failed ? 'Not detected' : 'No reading'},key:socket,socket};
+      // The KVM can turn its virtual disk off, so an absent one is not a problem.
+      const away = socket === 'KVM' && latest && !failed && {serial,name:'Virtual disk',temp:null,errors:null,state:'away',note:'Not connected'};
+      return {...drives.find(d => d.serial === serial) ?? (away || {serial,name:latest && !failed ? 'Missing' : 'Drive',temp:null,errors:null,
+        state:latest && !failed ? 'bad' : 'unknown',note:latest && !failed ? 'Not detected' : 'No reading'}),key:socket,socket};
     });
     const loose = drives.filter(d => !d.serial || !Object.values(bindings).includes(d.serial));
     const all = [...placed.filter(p => p.state !== 'empty'),...loose];
@@ -203,43 +208,59 @@ function storageMap(host, storage, configure) {
     if (config) {
       const parts = add(map,'div',null,'parts');
       const inCase = !!chassis.sockets?.length;
-      const shown = [inCase ? chassis : board.sockets.length && board,card].filter(Boolean);
-      if (shown.length) map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * (inCase ? 480 : 300) + 'px';
+      const shown = [inCase ? chassis : (board.sockets.length || kvm) && board,card,kvm].filter(Boolean);
+      // The KVM is a small card without small targets, so it leaves room for the others.
+      const share = p => p.size[0] / p.size[1] * (p === kvm ? .6 : 1);
+      if (shown.length) map.style.width = shown.reduce((sum,p) => sum + share(p),0) * (inCase ? 480 : 300) + 'px';
+      const onMainboard = board.sockets.map(s => [s.id,s,board.drive]);
+      if (kvm) {
+        // The circuit board is in the slot. The parts are on the side away from the processor.
+        const [w,h] = kvm.installed;
+        onMainboard.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
+      }
       for (const base of shown) {
         const [width,height] = base.size;
         const figure = add(parts,'figure');
-        figure.style.flex = width / height + ' 1 0';
+        figure.style.flex = share(base) + ' 1 0';
         const art = add(figure,'div',null,'art');
         art.style.aspectRatio = width + '/' + height;
         placeImage(art,base.size,base,[0,0,width,height]);
         if (base === chassis) placeImage(art,base.size,board,chassis.mount,chassis.turned);
         const at = (node,{x,y}) => Object.assign(node.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
-        const spots = base.sockets.map(s => [s,s,base.drive]);
+        const spots = base === board ? onMainboard : base.sockets.map(s => [s.id,s,base.drive]);
         if (base === chassis) {
           const scale = chassis.mount[2] / board.size[chassis.turned ? 1 : 0];
-          for (const s of board.sockets) spots.push([s,onBoard(chassis,board.size,s),
-            (chassis.turned ? [...board.drive].reverse() : board.drive).map(n => n * scale)]);
+          for (const [id,s,size,caption] of onMainboard) spots.push([id,onBoard(chassis,board.size,s),
+            (chassis.turned ? [...size].reverse() : size).map(n => n * scale),caption]);
         }
-        for (const [socket,spot,[w,h]] of spots) {
-          const button = drive(art,placed.find(p => p.socket === socket.id));
+        for (const [socket,spot,[w,h],caption] of spots) {
+          const button = drive(art,placed.find(p => p.socket === socket),caption);
+          if (caption) {
+            button.dataset.key += ' in slot';
+            button.lastChild.remove();
+          }
           at(button,spot);
           button.style.width = 100 * w / width + '%';
           button.style.height = 100 * h / height + '%';
-          if (h > w) button.classList.add('tall');
+          if (base === kvm) button.classList.add('whole');
+          else if (h > w) button.classList.add('tall');
         }
-        if (card && base !== card) {
+        if (card && base !== card && base !== kvm) {
           const spot = {x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165};
           at(add(art,'span','Card','port'),base === chassis ? onBoard(chassis,board.size,spot) : spot);
         }
-        add(figure,'figcaption',base.name + (base === card ? ' in ' + config.connector : ''));
+        add(figure,'figcaption',base.name + (base === card ? ' in ' + config.connector : base === kvm ? ' in ' + config.kvmSlot : ''));
       }
     }
-    if (loose.length) {
+    for (const [items,text] of [
+      [loose.filter(d => !d.usb),config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
+        'Set up your hardware to see where each drive sits.'],
+      [loose.filter(d => d.usb),'USB devices' + (kvm && !bindings.KVM ? '. Select the KVM to assign its disk.' : '')]]) {
+      if (!items.length) continue;
       const rest = add(map,'div');
-      add(rest,'p',config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
-        'Set up your hardware to see where each drive sits.');
+      add(rest,'p',text);
       const row = add(rest,'div',null,'loose');
-      for (const item of loose) drive(row,item);
+      for (const item of items) drive(row,item);
     }
     details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
     [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
@@ -259,9 +280,12 @@ function storageMap(host, storage, configure) {
       ui.querySelector('.detail').focus({preventScroll:true});
     }
     if (item.state === 'empty') {
-      const known = loose.filter(d => d.serial && !failed);
-      add(box,'h3','Which drive is in ' + item.socket + '?');
-      add(box,'p',known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
+      const isKvm = item.socket === 'KVM';
+      const known = loose.filter(d => d.serial && !failed && (d.usb || !isKvm));
+      add(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which drive is in ' + item.socket + '?');
+      add(box,'p',isKvm ? known.length ? 'Select the USB disk that disappears when you turn off the virtual disk in the KVM.' :
+        'There is no USB disk with a unique serial. Turn on the virtual disk in the KVM.' :
+        known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
       const row = add(box,'div',null,'actions');
       for (const d of known) {
         const button = add(row,'button',d.name + ', ' + d.serial,'plain');
@@ -272,17 +296,18 @@ function storageMap(host, storage, configure) {
     }
     add(box,'h3',item.name + (item.socket ? ' in ' + item.socket : ''));
     add(box,'p',item.note);
+    if (item.socket === 'KVM' && !item.pool) add(box,'p','This is the virtual disk of the KVM. Do not add it to a pool.');
     const list = add(box,'dl');
     const [read,write,checksum] = item.errors ?? [];
     for (const [label,value] of [['Pool',item.pool],['Temperature',item.temp !== null && item.temp + ' °C'],
-      ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
+      ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Connection',item.usb && 'USB'],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
       if (value === undefined || value === '' || value === false) continue;
       const pair = add(list,'div');
       add(pair,'dt',label);
       add(pair,'dd',String(value));
     }
     const actions = add(box,'div',null,'actions');
-    if (item.state !== 'bad' || item.pool) {
+    if (item.state !== 'away' && (item.state !== 'bad' || item.pool)) {
       const link = add(actions,'a','Open disk report','plain');
       link.href = '/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name);
       link.onclick = event => {
