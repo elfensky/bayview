@@ -138,12 +138,12 @@ export function mount(root, library, storage, monitor) {
   }
 
   function save() {
-    get('output').textContent = 'Layout updated';
+    get('footer output').textContent = 'Layout updated';
     if (!storage) return;
     try {
       storage.set(JSON.stringify(state()));
-      get('output').textContent = 'Saved for this NAS';
-    } catch { get('output').textContent = 'Storage unavailable. Download a copy.'; }
+      get('footer output').textContent = 'Saved for this NAS';
+    } catch { get('footer output').textContent = 'Storage unavailable. Download a copy.'; }
   }
   get('.parts').onchange = e => {
     const values = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
@@ -170,14 +170,14 @@ export function mount(root, library, storage, monitor) {
       if (selected.size > 65536) throw new Error('Oversized file');
       populate(configuration(library, JSON.parse(await selected.text())));
       save();
-    } catch { get('output').textContent = 'Invalid layout or missing hardware. Check your script version.'; }
+    } catch { get('footer output').textContent = 'Invalid layout or missing hardware. Check your script version.'; }
   };
   try {
     const saved = storage?.get();
     populate(saved ? configuration(library, JSON.parse(saved)) : {});
   } catch {
     populate();
-    get('output').textContent = 'Could not load a saved map. Showing defaults.';
+    get('footer output').textContent = 'Could not load a saved map. Showing defaults.';
   }
 }
 
