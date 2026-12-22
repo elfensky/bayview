@@ -72,18 +72,35 @@ function storageMap(host, storage, configure) {
     '<small></small><button class="plain"></button></header><div class="view"></div></section>';
   const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
   setup.onclick = configure;
-  let latest, failed = false, selected, message = '', drawn;
+  let latest, failed = false, selected, side, message = '', drawn;
 
   function choose(key) {
     selected = key;
+    side = key.match(/^(Rear|Front)-USB-/)?.[1] ?? side;
     message = '';
     render();
     ui.querySelector('.detail').focus({preventScroll:true});
     ui.querySelector('.detail').scrollIntoView({block:'nearest'});
   }
+  // An empty port shows its number. A stick is seen from its end and is larger than its port.
+  function portView(parent, panel, placed, pen) {
+    const figure = node(parent,'figure',null,'ports');
+    const [art,at] = surface(node(figure,'div',null,'scroll'),panel.size);
+    art.style.width = panel.size[0] * 1.3 + 'px';
+    art.style.maxWidth = '100%';
+    art.style.minWidth = panel.size[0] * .95 + 'px';
+    placeImage(art,panel.size,panel,[0,0,...panel.size]);
+    for (const s of panel.sockets) {
+      const item = placed.find(p => p.socket === s.id);
+      const button = driveButton(art,item,pen,item.state === 'empty' ? s.id.split('-').at(-1) : item.name);
+      button.lastChild.remove();
+      at(button,s,panel.upright ? [...stickEnd].reverse() : stickEnd);
+    }
+    node(figure,'figcaption',panel.name + (panel.side === 'Rear' ? ', seen from behind' : ''));
+  }
 
   function render() {
-    const {config,chassis,board,card,slots,bindings,problem} = savedLayout(storage);
+    const {config,chassis,board,card,kvm,slots,bindings,problem} = savedLayout(storage);
     const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live:!!latest && !failed});
     const all = [...placed.filter(p => p.state !== 'empty'),...loose];
     const count = state => all.filter(d => d.state === state).length;
@@ -99,26 +116,47 @@ function storageMap(host, storage, configure) {
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
-    const next = JSON.stringify([config,placed,loose,selected,message]);
+    const next = JSON.stringify([config,placed,loose,selected,side,message]);
     if (next === drawn) return;
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
     view.replaceChildren();
     const map = node(view,'div',null,'map');
+    const pen = {selected,choose};
+    const ports = {side,toggle(name) {
+      side = side === name ? null : name;
+      render();
+      ui.querySelector('.ports')?.scrollIntoView({block:'nearest'});
+    }};
 
     if (config) {
+      const inCase = !!(chassis.sockets?.length || chassis.panel);
+      const base = inCase ? chassis : (board.sockets.length || kvm || board.panel) && board;
       const parts = node(map,'div',null,'parts');
-      const inCase = !!chassis.sockets?.length;
-      const shown = [inCase ? chassis : board.sockets.length && board,card].filter(Boolean);
-      if (shown.length) map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * (inCase ? 480 : 300) + 'px';
-      for (const base of shown) drawPart(parts,base,{chassis,board,card,connector:config.connector,items:placed,selected,choose});
+      const share = base ? mainDrawing(parts,base,{config,chassis,board,card,kvm,placed},pen,ports).share : 0;
+      if (card || kvm) {
+        const cards = node(parts,'div',null,'cards');
+        cards.style.flex = '.85 1 0';
+        for (const part of [card,kvm]) if (part) cardDrawing(cards,part,config,placed,pen);
+      }
+      map.style.width = (share + (card || kvm ? .85 : 0)) * 480 + 'px';
+      const panel = [board.panel,chassis.panel].find(p => p?.side === side);
+      if (panel) portView(map,panel,placed,pen);
     }
-    if (loose.length) {
+    for (const [items,text] of [
+      [loose.filter(d => !d.usb),slots.some(id => !usbOnly(id)) ? 'Not placed. Select a free socket to say where a drive sits.' :
+        'Set up your hardware to see where each drive sits.'],
+      [loose.filter(d => d.usb),'USB devices' + (slots.some(usbOnly) ? '. Select the KVM or a USB port to say where a disk sits.' : '')]]) {
+      if (!items.length) continue;
       const rest = node(map,'div');
-      node(rest,'p',config && slots.length ? 'Not placed. Select a free socket to say where a drive sits.' :
-        'Set up your hardware to see where each drive sits.');
+      node(rest,'p',text);
       const row = node(rest,'div',null,'loose');
-      for (const item of loose) driveButton(row,item,selected,choose);
+      for (const item of items) {
+        const button = driveButton(row,item,pen);
+        if (!item.usb) continue;
+        button.classList.add('stick');
+        button.insertAdjacentHTML('afterbegin',stickArt('right'));
+      }
     }
     details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
     [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
@@ -138,12 +176,17 @@ function storageMap(host, storage, configure) {
       ui.querySelector('.detail').focus({preventScroll:true});
     }
     if (item.state === 'empty') {
-      const known = loose.filter(d => d.serial && !failed);
-      node(box,'h3','Which drive is in ' + item.socket + '?');
-      node(box,'p',known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
+      const isKvm = item.socket === 'KVM';
+      const isPort = usbOnly(item.socket) && !isKvm;
+      const known = loose.filter(d => d.serial && !failed && (d.usb || !usbOnly(item.socket)));
+      node(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which ' + (isPort ? 'USB disk' : 'drive') + ' is in ' + item.socket + '?');
+      node(box,'p',isKvm ? known.length ? 'Select the USB disk that disappears when you turn off the virtual disk in the KVM.' :
+        'There is no USB disk with a unique serial. Turn on the virtual disk in the KVM.' :
+        isPort ? known.length ? 'Compare the model and size with the stick.' : 'There is no USB disk with a unique serial left to place.' :
+        known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
       const row = node(box,'div',null,'actions');
       for (const d of known) {
-        const button = node(row,'button',d.name + ', ' + d.serial,'plain');
+        const button = node(row,'button',[d.name,...isPort ? [d.model,d.size] : [],d.serial].filter(Boolean).join(', '),'plain');
         button.title = [d.model,d.size].filter(Boolean).join(', ');
         button.onclick = () => place(d.serial);
       }

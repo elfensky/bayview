@@ -23,6 +23,7 @@ button.row:hover {background:#8882}
 .mark:hover {filter:brightness(1.2)}
 .art .mark:focus-visible,.mark[aria-pressed=true],.row[aria-pressed=true] {outline:2px solid var(--fg1,#fff);outline-offset:2px}
 .art .mark:focus-visible,.mark[aria-pressed=true] {outline-color:#fff}
+.cards figure {width:auto!important}
 @container(max-width:640px) {.map {width:100%!important}}
 `;
 
@@ -60,7 +61,7 @@ function dashboardMap(host, storage, configure) {
   }
 
   function render() {
-    const {config,chassis,board,card,slots,bindings,problem} = savedLayout(storage);
+    const {config,chassis,board,card,kvm,slots,bindings,problem} = savedLayout(storage);
     const live = !!latest && !failed;
     const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live});
     const all = [...placed,...loose];
@@ -89,10 +90,16 @@ function dashboardMap(host, storage, configure) {
     if (config) {
       const map = node(view,'div',null,'map');
       const parts = node(map,'div',null,'parts');
-      const shown = [chassis,(selected === 'part:card' || onCard.some(p => p.key === selected)) && card].filter(Boolean);
-      map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * 300 + 'px';
-      const [art] = shown.map(base => drawPart(parts,base,{chassis,board,connector:config.connector,items:placed,selected,choose,signs}));
-      const [width,height] = chassis.size;
+      const pen = {selected,choose,signs};
+      const {share,art,put} = mainDrawing(parts,chassis,{config,chassis,board,kvm,placed},pen);
+      const side = selected === 'KVM' ? kvm : (selected === 'part:card' || onCard.some(p => p.key === selected)) && card;
+      const ratio = side ? side.size[0] / side.size[1] : 0;
+      if (side) {
+        const cards = node(parts,'div',null,'cards');
+        cards.style.flex = ratio + ' 1 0';
+        cardDrawing(cards,side,config,placed,pen);
+      }
+      map.style.width = (share + ratio) * 300 + 'px';
       const drive = art.querySelector('.drive');
       for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
         const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
@@ -103,7 +110,7 @@ function dashboardMap(host, storage, configure) {
         button.dataset.key = key;
         button.setAttribute('aria-pressed',String(selected === key));
         button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
-        Object.assign(button.style,{left:100 * x / width + '%',top:100 * y / height + '%',width:100 * w / width + '%',height:100 * h / height + '%'});
+        put(button,{x,y},[w,h]);
         button.onclick = () => choose(key);
         art.insertBefore(button,drive);
       }

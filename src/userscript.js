@@ -16,6 +16,13 @@ function bindingKey({chassis,board,carrier,connector}) {
   return 'bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]);
 }
 
+// The KVM is not in the key, so that adding or removing it keeps the other assignments. Its own can stay behind.
+function savedBindings(key, slots) {
+  const bindings = JSON.parse(GM_getValue(key,'{}'));
+  if (!slots.includes('KVM')) delete bindings?.KVM;
+  return checkedAssignments(bindings,slots);
+}
+
 function showMonitor(container, config, slots) {
   const key = bindingKey(config);
   const slot = document.createElement('select');
@@ -52,7 +59,7 @@ function showMonitor(container, config, slots) {
   container.replaceChildren(heading,help,bar,status,assigned,observations);
 
   function assignments() {
-    try { return checkedAssignments(JSON.parse(GM_getValue(key,'{}')),slots); }
+    try { return savedBindings(key,slots); }
     catch { return null; }
   }
   let choices = [];
@@ -215,7 +222,7 @@ function launcher() {
     set: value => saveLocal(key, value),
     assignments(config, slots) {
       if (!active()) throw new Error('Signed out');
-      return checkedAssignments(JSON.parse(GM_getValue(bindingKey(config),'{}')), slots);
+      return savedBindings(bindingKey(config),slots);
     },
     assign(config, slots, slot, serial) {
       const bindings = storage.assignments(config,slots);

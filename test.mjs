@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart, positions, onBoard, marks } from './web/map.js';
+import { configuration, matchPart, positions, onBoard, marks, spread, usbOnly } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
 import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
@@ -34,6 +34,33 @@ test('reject incompatible, unknown or duplicate choices', () => {
     {occupied:['M2_1','M2_1']},{carrier:null,connector:null}]) {
     assert.throws(() => configuration(library,{...sample,...patch}));
   }
+});
+const withKvm = {...sample,kvm:'sipeed-nanokvm-pcie',kvmSlot:'PCIEX4',occupied:['M2_1','KVM']};
+test('a KVM card has its own slot and one position, and layouts without it keep their form', () => {
+  assert.deepEqual(configuration(library,withKvm),withKvm);
+  assert.deepEqual(configuration(library,{...sample,kvm:null,kvmSlot:null}),sample);
+  for (const patch of [{kvmSlot:'PCIEX16_1'},{kvmSlot:'unknown'},{kvmSlot:null},{kvm:null},{kvm:'unknown'},
+    {kvm:sample.carrier},{carrier:'sipeed-nanokvm-pcie'}]) {
+    assert.throws(()=>configuration(library,{...withKvm,...patch}));
+  }
+  assert.throws(()=>configuration(library,{...sample,occupied:['KVM']}));
+  const alone = {...withKvm,carrier:null,connector:null,kvmSlot:'PCIEX16_1',occupied:[]};
+  assert.deepEqual(configuration(library,alone),alone);
+});
+test('USB ports come with the board and the case and take only USB disks', () => {
+  const ports = positions(...['sliger-cx4150a','gigabyte-x399-aorus-pro'].map(id=>library.find(p=>p.id === id))).filter(usbOnly);
+  assert.equal(ports.filter(id=>id.startsWith('Rear-USB-')).length,10);
+  assert.equal(ports.filter(id=>id.startsWith('Front-USB-')).length,3);
+  const used = {...sample,occupied:['M2_1','Rear-USB-3','Front-USB-1']};
+  assert.deepEqual(configuration(library,used),used);
+  assert.throws(()=>configuration(library,{...sample,occupied:['Front-USB-4']}),'this case has three front ports');
+  assert.equal(usbOnly('KVM'),true);
+  assert.equal(usbOnly('M2_1'),false);
+});
+test('sticks in ports above each other stand side by side and stay on the drawing', () => {
+  assert.deepEqual(spread([266,186,266],21,421),[266,186,287]);
+  assert.deepEqual(spread([404,404,404],21,421),[379,400,421]);
+  assert.deepEqual(spread([],21,421),[]);
 });
 test('unrelated UI pages remain untouched', () => {
   runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
@@ -192,10 +219,19 @@ test('private restore requires confirmation, writes both values and respects the
   assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A',M2_2:'TEST-B'});
   storage.assign(sample,slots,'M2_2',null);
   assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'});
+  const all = [...slots,'KVM'];
+  storage.assign(withKvm,all,'KVM','TEST-KVM');
+  assert.deepEqual({...storage.assignments(withKvm,all)},{M2_1:'TEST-A',KVM:'TEST-KVM'},'a KVM keeps the other assignments');
+  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'},'a removed KVM does not block the others');
+  approve = true;
+  assert.equal(storage.restore(withKvm,all,{M2_1:'TEST-A',KVM:'TEST-KVM'}),true);
+  assert.deepEqual(JSON.parse(storage.get()),withKvm);
+  assert.equal(storage.assignments(withKvm,all).KVM,'TEST-KVM');
+  assert.equal(writes,2);
   location.pathname = '/ui/signin';
   assert.equal(storage.restore(sample,slots,assignment),false);
   assert.throws(()=>storage.assignments(sample,slots));
-  assert.equal(writes,1);
+  assert.equal(writes,2);
   location.pathname = '/ui/dashboard';
   location.origin = 'https://two.invalid';
   location.host = 'two.invalid';
@@ -344,8 +380,10 @@ test('dashboard reads visible, labelled model pairs only', () => {
 test('numbered fallback works offline and retains the original layout format', () => {
   const data = json('web/catalog.json');
   assert.equal(data.version,1);
-  assert.deepEqual(data.components.map(({image,...p})=>p),library);
+  assert.deepEqual(data.components.map(({image,...p})=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p),
+    library.map(p=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p));
   for (const part of data.components) assert.match(part.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
+  for (const {panel} of data.components) if (panel) assert.match(panel.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
   const input = {version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:['Bay-8']};
   assert.deepEqual(configuration(data.components,input),input);
   assert.throws(()=>configuration(data.components,{...input,occupied:['Bay-9']}));
@@ -390,8 +428,8 @@ test('case trays are positions and stay tied to that case', () => {
   assert.throws(()=>configuration(library,{...tower,occupied:['Tray-8']}));
   assert.throws(()=>configuration(library,{...tower,chassis:'sliger-cx4150a'}));
   const part = id => library.find(p => p.id === id);
-  assert.equal(positions(part('antec-p100'),part('manual-atx-board'),undefined).length,7);
-  assert.deepEqual(positions(part('sliger-cx4150a'),undefined,false),[]);
+  assert.equal(positions(part('antec-p100'),part('manual-atx-board'),undefined).filter(id=>!usbOnly(id)).length,7);
+  assert.deepEqual(positions(part('sliger-cx4150a'),undefined,false),['Front-USB-1','Front-USB-2','Front-USB-3']);
   const trays = part('antec-p100').sockets;
   assert.ok(trays.every((s,i) => s.id === 'Tray-' + (i+1) && (!i || s.y > trays[i-1].y)));
 });
@@ -441,6 +479,13 @@ test('an alert warns only for the drive with that exact serial and never hides a
   assert.equal(states(nas({a:{status:'FAULTED'},nas:{alerts}})),'bad,ok,ok,unused');
   alerts[0].formatted = null;
   assert.equal(driveHealth(nas({nas:{alerts}}))[0].note,'TrueNAS alert');
+});
+test('a USB disk is known by its bus and keeps its pool errors', () => {
+  const data = nas({a:{status:'FAULTED'}});
+  data.disks[0].bus = data.disks[3].bus = 'USB';
+  data.disks[1].bus = 'ATA';
+  assert.deepEqual(driveHealth(data).map(d=>d.usb),[true,false,false,true]);
+  assert.equal(states(data),'bad,ok,ok,unused');
 });
 test('drives keep a natural order', () => {
   const data = nas();
@@ -640,7 +685,7 @@ function dashboardPanel(layout, bindings = {}) {
   const shadow = {set innerHTML(value) {},get activeElement() { return at('.view').all.includes(active) ? active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
   let answer;
   const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
-    .map(file=>readFileSync(file,'utf8').replace(/^export /gm,'')).join('\n');
+    .map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
   runInNewContext(source + '\nwatchDrives = hook; dashboardMap(host,storage,()=>{});',{library,
     document:{createElement:tag=>new Node(tag)},host:{attachShadow:()=>shadow},hook:run=>{ answer = run; },
     storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings})}});

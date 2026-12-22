@@ -15,5 +15,15 @@
   "formFactors": [
     "ATX",
     "manual"
-  ]
+  ],
+  "panel": {
+    "name": "Sliger CX4150a front ports, right side",
+    "side": "Front",
+    "size": [180,276],
+    "sockets": [
+      {"id":"Front-USB-1","x":96,"y":139,"along":404},
+      {"id":"Front-USB-2","x":96,"y":185.5,"along":404},
+      {"id":"Front-USB-3","x":96,"y":231,"along":404}
+    ]
+  }
 }

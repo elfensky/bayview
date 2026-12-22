@@ -107,7 +107,8 @@ function overview(host, storage, configure, leave) {
     const board = library.find(p => p.id === config?.board);
     const card = library.find(p => p.id === config?.carrier);
     const chassis = library.find(p => p.id === config?.chassis);
-    const slots = positions(chassis,board,card);
+    const kvm = library.find(p => p.id === config?.kvm);
+    const slots = positions(chassis,board,card,kvm);
     if (config) {
       try { bindings = storage.assignments(config,slots); }
       catch {
@@ -192,9 +193,9 @@ function overview(host, storage, configure, leave) {
       initial ??= () => select(button,show,false);
     }
     if (config) {
-      for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],[card,config.connector]]) {
+      for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],[card,config.connector],[kvm,config.kvmSlot]]) {
         if (!part) continue;
-        const ids = part === chassis ? slots : part.sockets.map(s => s.id);
+        const ids = part === chassis ? slots : positions(part);
         choice(parts,part.name,type,()=>{
           add(detail,'h2',part.name);
           const facts = add(detail,'div',null,'facts');
@@ -207,6 +208,7 @@ function overview(host, storage, configure, leave) {
       add(list,'h2','Sockets');
       for (const id of slots) {
         const serial = bindings?.[id];
+        if (usbOnly(id) && id !== 'KVM' && !serial && !config.occupied.includes(id)) continue;
         const disk = resolveDisk(disks,serial);
         const summary = !bindings ? 'Assignments unavailable' : serial ? disk?.name || 'Unverified' :
           config.occupied.includes(id) ? 'Occupied · unassigned' : 'Unassigned';

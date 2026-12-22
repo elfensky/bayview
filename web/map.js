@@ -7,8 +7,27 @@ function find(library, kind, id) {
 }
 
 export function positions(...parts) {
-  return parts.flatMap(p => p?.sockets ?? []).map(s => s.id);
+  return parts.flatMap(p => [...p?.sockets ?? [],...p?.panel?.sockets ?? []]).map(s => s.id);
 }
+
+export function usbOnly(id) {
+  return id === 'KVM' || id.includes('-USB-');
+}
+
+// Ports above each other have the same place in the main drawing. Their sticks move next to each other.
+export function spread(places, step, end) {
+  const order = places.map((_,i) => i).sort((a,b) => places[a] - places[b]);
+  const result = [];
+  let last = -Infinity;
+  for (const i of order) last = result[i] = Math.max(places[i],last + step);
+  for (const i of order.reverse()) {
+    result[i] = Math.min(result[i],end);
+    end = result[i] - step;
+  }
+  return result;
+}
+
+const middle = panel => panel.sockets.reduce((sum,s) => sum + s.along,0) / panel.sockets.length;
 
 // Board drawings have the rear edge at the top. A turned mount puts it on the left, for tower side views.
 export function onBoard({mount:[x,y,w,h],turned}, [width,height], s) {
@@ -27,10 +46,11 @@ export function marks(chassis, board, connector) {
 }
 
 export function configuration(library, input) {
-  const { version, chassis, board, carrier, connector, occupied } = input;
+  const { version, chassis, board, carrier, connector, kvm = null, kvmSlot = null, occupied } = input;
   const c = find(library, 'case', chassis);
   const b = find(library, 'board', board);
   const a = find(library, 'carrier', carrier);
+  const k = find(library, 'kvm', kvm);
   if (version !== 1 || !c || !b || !c.formFactors.includes(b.formFactor)) {
     throw new Error('Unsupported case or board');
   }
@@ -39,10 +59,14 @@ export function configuration(library, input) {
       !a || !b.connectors.some(s => s.id === connector && s.lanes >= a.lanes)) {
     throw new Error('Unsupported card or connector');
   }
-  const slots = positions(c, b, a);
+  if (kvm === null ? kvmSlot !== null :
+      !k || kvmSlot === connector || !b.connectors.some(s => s.id === kvmSlot && s.lanes >= k.lanes)) {
+    throw new Error('Unsupported KVM card or slot');
+  }
+  const slots = positions(c, b, a, k);
   if (!Array.isArray(occupied) || new Set(occupied).size !== occupied.length ||
       !occupied.every(id => slots.includes(id))) throw new Error('Unknown or repeated socket');
-  return { version, chassis, board, carrier, connector, occupied };
+  return { version, chassis, board, carrier, connector, ...k && { kvm, kvmSlot }, occupied };
 }
 
 export function matchPart(library, kind, labels = []) {
@@ -85,6 +109,7 @@ input[type=checkbox] {width:19px;height:19px;accent-color:#83d9ff}
 figure {position:relative;margin:20px auto;width:100%;max-width:590px}
 img {position:absolute;display:block}
 .dim img {filter:brightness(.5)}
+.panel button {min-width:24px;padding:0 5px}
 figure button {position:absolute;transform:translate(-50%,-50%);border-radius:16px;padding:3px 6px;font-size:12px;min-height:24px;white-space:nowrap;box-shadow:0 1px 5px #000;background:#101d28}
 .chips button {flex:1 1 105px;font-size:14px}
 .chips button[aria-pressed=true]::before {content:'✓ '}
@@ -141,9 +166,10 @@ function shell(root, monitor) {
 
 function setupFields(get, library, hints) {
   const fields = {};
-  const kinds = {chassis:'case',board:'board',carrier:'carrier'};
+  const kinds = {chassis:'case',board:'board',carrier:'carrier',kvm:'kvm'};
   const matches = {};
-  for (const [key, title] of Object.entries({chassis:'Case',board:'Motherboard',carrier:'Expansion card',connector:'PCIe slot'})) {
+  for (const [key, title] of Object.entries({chassis:'Case',board:'Motherboard',carrier:'Expansion card',connector:'PCIe slot',
+    kvm:'KVM card',kvmSlot:'KVM PCIe slot'})) {
     const label = document.createElement('label');
     label.textContent = title;
     const field = document.createElement('select');
@@ -176,6 +202,11 @@ function setupFields(get, library, hints) {
     fields.connector.parentElement.hidden = !card;
     options('connector',card && board ? board.connectors.filter(s => s.lanes >= card.lanes) : [],
       data.connector, 'Choose physical slot');
+    options('kvm',byKind('kvm').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)), data.kvm, 'No KVM card');
+    const kvm = find(library,'kvm',fields.kvm.value);
+    fields.kvmSlot.parentElement.hidden = !kvm;
+    options('kvmSlot',kvm && board ? board.connectors.filter(s => s.lanes >= kvm.lanes && s.id !== fields.connector.value) : [],
+      data.kvmSlot, 'Choose physical slot');
     return values();
   }
   return {populate,values};
@@ -186,21 +217,22 @@ function mapView(get, library) {
     const board = find(library,'board',config.board);
     const chassis = find(library,'case',config.chassis);
     const card = find(library,'carrier',config.carrier);
+    const kvm = find(library,'kvm',config.kvm);
     const tabs = get('.tabs');
     const chips = get('.chips');
     const figure = get('figure');
     tabs.replaceChildren();
     chips.replaceChildren();
     figure.replaceChildren();
-    const parts = {Case:chassis,Board:board,Card:card};
-    const shown = name => name === 'Case' ? [chassis,board] : [parts[name]];
+    const parts = {Case:chassis,Board:board,Card:card,KVM:kvm,Rear:board?.panel,Front:chassis?.panel};
+    const own = name => (name === 'Case' ? [chassis,board] : [parts[name]]).flatMap(p => p?.sockets ?? []).map(s => s.id);
     view = parts[view] ? view : board?.sockets.length ? 'Board' : chassis ? 'Case' : board ? 'Board' : 'Card';
     const example = !parts[view];
     const part = parts[view] ?? library.find(p => p.kind === 'board');
     get('.caption').textContent = (example ? 'Example · ' : toggle ? '' : 'Preview · ') + part.name;
     get('.guide').textContent = example ? 'Choose a part to see its drawing here.' :
       board?.id === 'manual-board' ? 'Use your own numbering. The drawing does not show real locations.' :
-      toggle && !positions(...shown(view)).length ? 'This drawing has no drive positions.' :
+      toggle && !own(view).length ? 'This drawing has no drive positions.' :
       toggle ? 'Select a socket to mark it occupied. Blue indicates a manual mark.' : 'Check the drawing before you use this layout.';
     for (const [name,profile] of Object.entries(parts)) {
       if (!profile) continue;
@@ -223,9 +255,9 @@ function mapView(get, library) {
     input.onchange = () => figure.classList.toggle('dim', (focus = input.checked) && !!toggle);
     input.onchange();
     const buttons = new Map();
-    function select(id) {
+    function select(id, name) {
       if (id === null) {
-        show(config,toggle,'Card');
+        show(config,toggle,name);
         tabs.querySelector('[aria-pressed=true]').focus();
         return;
       }
@@ -241,8 +273,9 @@ function mapView(get, library) {
       figure.append(image);
       return;
     }
-    draw(figure,view,chassis,board,card,config,select,buttons);
-    for (const id of positions(...shown(view))) {
+    figure.classList.toggle('panel',['Rear','Front'].includes(view));
+    draw(figure,view,parts,config,select,buttons);
+    for (const id of own(view)) {
       const pin = buttons.get(id)[0];
       if (!toggle) { pin.disabled = true; continue; }
       const chip = document.createElement('button');
@@ -264,7 +297,7 @@ export function mount(root, library, storage, monitor) {
   const include = get('footer input[type=checkbox]');
   const observations = get('.monitor');
   const sockets = config => positions(find(library,'case',config.chassis), find(library,'board',config.board),
-    find(library,'carrier',config.carrier));
+    find(library,'carrier',config.carrier), find(library,'kvm',config.kvm));
   let layout, draft, protectedSave = false;
   function save() {
     try {
@@ -289,8 +322,8 @@ export function mount(root, library, storage, monitor) {
     get('.actions').before(get('.note'));
     get('.apply').disabled = false;
     get('.apply').textContent = 'Change hardware';
-    get('.note').textContent = [layout.chassis,layout.board,layout.carrier].filter(Boolean)
-      .map(id => library.find(p => p.id === id).name).concat(layout.connector || []).join(' · ');
+    get('.note').textContent = [layout.chassis,layout.board,layout.carrier,layout.connector,layout.kvm,layout.kvmSlot].filter(Boolean)
+      .map(id => library.find(p => p.id === id)?.name ?? id).join(' · ');
     const choose = monitor?.(observations, layout, sockets(layout));
     show(layout, id => {
       const occupied = new Set(layout.occupied);
@@ -303,16 +336,18 @@ export function mount(root, library, storage, monitor) {
   }
   function preview(values, view) {
     draft = fields.populate(values);
-    get('.apply').disabled = !draft.chassis || !draft.board || (!!draft.carrier && !draft.connector);
+    get('.apply').disabled = !draft.chassis || !draft.board || (!!draft.carrier && !draft.connector) ||
+      (!!draft.kvm && !draft.kvmSlot);
     get('.apply').textContent = layout || protectedSave ? 'Replace layout' : 'Use layout';
-    get('.note').textContent = draft.carrier && !draft.connector ? 'Check the printed PCIe slot label. Bayview cannot locate the card.' :
+    get('.note').textContent = draft.carrier && !draft.connector || draft.kvm && !draft.kvmSlot ? 'Check the printed PCIe slot label. Bayview cannot locate the card.' :
       'Hardware missing? Use eight numbered positions and choose your own numbering.';
     show({...draft,occupied:[]}, null, view);
   }
   get('.parts').onchange = e => {
     const values = fields.values();
     if (['board','carrier'].includes(e.target.name)) values.connector = null;
-    preview(values, {chassis:'Case',board:'Board',carrier:'Card',connector:'Board'}[e.target.name]);
+    if (['board','kvm'].includes(e.target.name)) values.kvmSlot = null;
+    preview(values, {chassis:'Case',board:'Board',carrier:'Card',connector:'Board',kvm:'KVM',kvmSlot:'Board'}[e.target.name]);
   };
   get('.manual').onclick = () => {
     const chassis = find(library,'case',draft.chassis);
@@ -327,7 +362,8 @@ export function mount(root, library, storage, monitor) {
     if (!get('.workspace').classList.contains('editing')) return display(true);
     if (!replace()) return;
     const same = key => layout?.[key] === draft[key] ? draft[key] : null;
-    const kept = sockets({chassis:same('chassis'),board:same('board'),carrier:same('board') && same('carrier')});
+    const kept = sockets({chassis:same('chassis'),board:same('board'),carrier:same('board') && same('carrier'),
+      kvm:same('board') && same('kvm')});
     const occupied = layout?.occupied.filter(id => kept.includes(id)) ?? [];
     layout = configuration(library,{version:1,...draft,occupied});
     display(false);
@@ -420,28 +456,38 @@ function placeImage(figure, [width,height], profile, [x,y,w,h], turned) {
   figure.append(img);
 }
 
-function draw(figure, view, chassis, board, card, config, select, buttons) {
-  const base = view === 'Case' ? chassis : view === 'Board' ? board : card;
+function draw(figure, view, parts, config, select, buttons) {
+  const {Case:chassis,Board:board} = parts;
+  const base = parts[view];
   const [width,height] = base.size;
   figure.style.aspectRatio = width + '/' + height;
   placeImage(figure,base.size,base,[0,0,width,height]);
   if (view === 'Case' && board) placeImage(figure,base.size,board,chassis.mount,chassis.turned);
-  function marker(slot, text, id) {
+  function marker(slot, text, id, name) {
     const el = document.createElement('button');
     el.textContent = text;
     el.style.left = percent(slot.x,width);
     el.style.top = percent(slot.y,height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
-    if (id !== null) buttons.set(id,[el]);
-    el.onclick = () => select(id);
+    if (id !== null) {
+      el.setAttribute('aria-label',id);
+      buttons.set(id,[el]);
+    }
+    el.onclick = () => select(id,name);
     figure.append(el);
   }
   const place = s => view === 'Case' ? onBoard(chassis,board.size,s) : s;
-  const pin = (s,at) => marker(at, s.id.replace('_32G',''), s.id);
+  const pin = (s,at) => marker(at, s.id.replace('_32G','').replace(/^.+-USB-/,''), s.id);
   base.sockets?.forEach(s => pin(s,s));
   if (view === 'Case') board?.sockets.forEach(s => pin(s,place(s)));
-  if (card && config.connector && view !== 'Card') {
-    const connector = board.connectors.find(c => c.id === config.connector);
-    marker(place({x:connector.x,y:board.size[1]*0.1}), 'Card ›', null);
+  for (const [name,id] of [['Card',config.connector],['KVM',config.kvmSlot]]) {
+    if (!parts[name] || !id || !['Case','Board'].includes(view)) continue;
+    const connector = board.connectors.find(c => c.id === id);
+    marker(place({x:connector.x,y:board.size[1]*(name === 'Card' ? 0.1 : 0.2)}), name + ' ›', null, name);
+  }
+  if (parts.Rear && ['Case','Board'].includes(view)) marker(place({x:middle(parts.Rear),y:14}), 'Rear ›', null, 'Rear');
+  if (parts.Front && view === 'Case') {
+    const along = middle(parts.Front);
+    marker(chassis.turned ? {x:width - 30,y:along} : {x:along,y:height - 14}, 'Front ›', null, 'Front');
   }
 }

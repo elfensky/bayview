@@ -1,4 +1,4 @@
-import { mount, validId } from './map.js';
+import { mount, usbOnly, validId } from './map.js';
 import bundled from './catalog.json' with {type:'json'};
 
 const root = document.querySelector('main');
@@ -31,6 +31,20 @@ function safeDrawing(image) {
        (a.name === 'xmlns' && a.value === 'http://www.w3.org/2000/svg'))));
 }
 
+function validPanel({kind,size,turned,panel}, names) {
+  const inside = (n,max) => Number.isFinite(n) && n >= 0 && n <= max;
+  const {side,name,sockets} = panel;
+  if (side !== {board:'Rear',case:'Front'}[kind] || typeof name !== 'string' || !name.trim() || !Array.isArray(panel.size) ||
+      panel.size.length !== 2 || !panel.size.every(n => Number.isFinite(n) && n > 0) || !safeDrawing(panel.image) ||
+      !Array.isArray(sockets) || !sockets.length) return false;
+  return sockets.every(s => {
+    const valid = typeof s.id === 'string' && /^[\w-]+$/.test(s.id) && s.id.startsWith(side + '-USB-') && !names.has(s.id) &&
+      inside(s.x,panel.size[0]) && inside(s.y,panel.size[1]) && inside(s.along,size[turned ? 1 : 0]);
+    names.add(s.id);
+    return valid;
+  });
+}
+
 function validate({version,components}) {
   const ids = new Set();
   const slots = new Set();
@@ -44,20 +58,22 @@ function validate({version,components}) {
     ids.add(p.id);
     const isCase = p.kind === 'case' && Array.isArray(p.formFactors) && Array.isArray(p.mount) &&
         p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive);
+    if (p.panel && !validPanel(p,new Set())) throw new Error('Invalid port panel');
     if (isCase && !p.sockets) continue;
     if (!isCase && !(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
-        !(p.kind === 'carrier' && positive(p.lanes))) throw new Error('Invalid part');
+        !(['carrier','kvm'].includes(p.kind) && positive(p.lanes))) throw new Error('Invalid part');
     const names = new Set();
     if (!Array.isArray(p.sockets)) throw new Error('Missing sockets');
     for (const s of [...p.sockets, ...(p.connectors ?? [])]) {
       if (typeof s.id !== 'string' || !/^[\w-]+$/.test(s.id) || s.id in Object.prototype || names.has(s.id) ||
+          usbOnly(s.id) && p.kind !== 'kvm' ||
           !Number.isFinite(s.x) || s.x < 0 || s.x > p.size[0] ||
           (p.sockets.includes(s) ? !Number.isFinite(s.y) || s.y < 0 || s.y > p.size[1] : !positive(s.lanes))) {
         throw new Error('Invalid position');
       }
       names.add(s.id);
       if (p.sockets.includes(s)) {
-        if (['case','board','carrier'].some(kind => kind !== p.kind && slots.has(s.id + kind))) throw new Error('Duplicate socket');
+        if (['case','board','carrier','kvm'].some(kind => kind !== p.kind && slots.has(s.id + kind))) throw new Error('Duplicate socket');
         slots.add(s.id + p.kind);
       }
     }
