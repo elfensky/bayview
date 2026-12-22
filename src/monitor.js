@@ -222,7 +222,7 @@ export function driveHealth({disks,pools,boot,temps,alerts}) {
   const drives = [...disks].sort(byName).map(disk => {
     const found = leaves.filter(l => l.disk ? l.disk === disk.name : l.unavail_disk?.serial && l.unavail_disk.serial === disk.serial);
     for (const l of found) used.add(l);
-    return drive(disk,found);
+    return {...drive(disk,found),listed:true};
   });
   return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
 }

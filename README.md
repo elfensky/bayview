@@ -2,7 +2,7 @@
 
 [![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. Open **Bayview** from the sidebar for the full system.
+See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. The **Dashboard** shows the whole system in one drawing. Open **Bayview** from the sidebar for the full system.
 
 ## Install
 
@@ -41,7 +41,7 @@ Open **Dashboard**. The Bayview panel is above the widgets. It shows the case wi
 - The outline of the card has the colour of its worst drive. Select the card to see its side view.
 - The card strip shows the slot, not the real size of the card.
 
-If a drive has a problem, the panel lists it and opens the worst one. The list also names drives without a socket. Select a part for its details and its TrueNAS report. Select it again to close the details. To place a drive, use the Storage page or the configurator.
+If a drive has a problem, the panel lists it and opens the worst one. The list also names drives without a socket. Select a part for its details and its TrueNAS report. Select it again to close the details. The worst fault stays open. The drawing also has signs: ⚠ for a problem or a warning, ? for no reading, and – for a drive outside a pool. To place a drive, use the Storage page or the configurator.
 
 ## View your system
 
@@ -73,7 +73,7 @@ Use Bayview 0.3.0 or later with a current Tampermonkey version for assignment re
 
 ## Monitor drives
 
-The Bayview page collects its readings from the TrueNAS pages you visit. The panel on the Storage page does not need these steps.
+The Bayview page collects its readings from the TrueNAS pages you visit. The panels on the Storage page and the Dashboard do not need these steps.
 
 1. Visit **Storage → Disks**. Show Name, Serial, Disk Size and Pool. Model is optional. Clear filters and expand the list before assignment.
 2. Open **Bayview → Configurator**. Select the physical socket and the serial from the drive label. Select **Assign drive**. Use **Unassign** before changing a binding.

@@ -777,7 +777,7 @@ function driveHealth({disks,pools,boot,temps,alerts}) {
   const drives = [...disks].sort(byName).map(disk => {
     const found = leaves.filter(l => l.disk ? l.disk === disk.name : l.unavail_disk?.serial && l.unavail_disk.serial === disk.serial);
     for (const l of found) used.add(l);
-    return drive(disk,found);
+    return {...drive(disk,found),listed:true};
   });
   return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
 }
@@ -1165,13 +1165,13 @@ function readingNote(latest, failed, problem) {
     latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
 }
 
-function driveButton(parent, item, selected, choose) {
+function driveButton(parent, item, selected, choose, signs = {bad:'⚠ '}) {
   const {key,socket,state,name,note,temp} = item;
   const button = node(parent,'button',null,'drive ' + state);
   button.dataset.key = key;
   button.setAttribute('aria-pressed',String(selected === key));
   button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
-  const label = node(button,'span',(state === 'bad' ? '⚠ ' : '') + (state === 'empty' ? socket : name));
+  const label = node(button,'span',(signs[state] ?? '') + (state === 'empty' ? socket : name));
   label.title = socket || name;
   node(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
   button.onclick = () => choose(key);
@@ -1179,7 +1179,7 @@ function driveButton(parent, item, selected, choose) {
 }
 
 // One figure: the case with its board, a board, or a card, with the drives in their sockets.
-function drawPart(parent, base, {chassis,board,card,connector,items,selected,choose}) {
+function drawPart(parent, base, {chassis,board,card,connector,items,selected,choose,signs}) {
   const [width,height] = base.size;
   const figure = node(parent,'figure');
   figure.style.flex = width / height + ' 1 0';
@@ -1195,7 +1195,7 @@ function drawPart(parent, base, {chassis,board,card,connector,items,selected,cho
       (chassis.turned ? [...board.drive].reverse() : board.drive).map(n => n * scale)]);
   }
   for (const [socket,spot,[w,h]] of spots) {
-    const button = driveButton(art,items.find(p => p.socket === socket.id),selected,choose);
+    const button = driveButton(art,items.find(p => p.socket === socket.id),selected,choose,signs);
     at(button,spot);
     button.style.width = 100 * w / width + '%';
     button.style.height = 100 * h / height + '%';
@@ -1233,7 +1233,8 @@ function readings(box, item) {
     node(pair,'dd',String(value));
   }
   const actions = node(box,'div',null,'actions');
-  if (item.state !== 'bad' || item.pool) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+  // A lost drive keeps its old name in the pool, but another disk can have that name now.
+  if (item.listed) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
   return actions;
 }
 
@@ -1288,6 +1289,7 @@ function watchDrives(answer, once) {
       // One at a time: the page shares a limit on simultaneous calls.
       for (const key of Object.keys(reads)) {
         data[key] = await ask(reads[key]);
+        if (stopped) return;
         if (!data.disks || key === 'pools' && !data.pools) throw new Error('No reading');
       }
       if (once) found ??= await ask(once);
@@ -1428,6 +1430,8 @@ button.row:hover {background:#8882}
 @container(max-width:640px) {.map {width:100%!important}}
 `;
 
+// The drawing of the case has no room for words, so each state has a sign besides its colour.
+const signs = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– '};
 const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']};
 
 function dashboardMap(host, storage, configure) {
@@ -1481,23 +1485,25 @@ function dashboardMap(host, storage, configure) {
     drawn = next;
     const place = element => element && element.dataset.key + ' ' + element.dataset.row;
     const focused = place(ui.activeElement?.closest('[data-key]'));
+    const [inDetail,onLink] = ['.detail','a'].map(s => ui.activeElement?.closest(s));
     view.replaceChildren();
 
     const onCard = placed.filter(p => card?.sockets.some(s => s.id === p.socket));
+    const cardFact = onCard.some(p => p.state !== 'empty') ? driveFact(onCard,[]) : {state:'empty',text:'No drives placed'};
     if (config) {
       const map = node(view,'div',null,'map');
       const parts = node(map,'div',null,'parts');
       const shown = [chassis,(selected === 'part:card' || onCard.some(p => p.key === selected)) && card].filter(Boolean);
       map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * 300 + 'px';
-      const [art] = shown.map(base => drawPart(parts,base,{chassis,board,connector:config.connector,items:placed,selected,choose}));
+      const [art] = shown.map(base => drawPart(parts,base,{chassis,board,connector:config.connector,items:placed,selected,choose,signs}));
       const [width,height] = chassis.size;
       const drive = art.querySelector('.drive');
       for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
-        const {state,text,note} = key === 'part:card' ? driveFact(onCard,[]) : facts[machineParts[key][1]];
+        const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
         const name = machineParts[key]?.[0] ?? 'Card';
         const button = document.createElement('button');
         button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
-        button.textContent = (state === 'bad' ? '⚠ ' : '') + name;
+        button.textContent = (signs[state] ?? '') + name;
         button.dataset.key = key;
         button.setAttribute('aria-pressed',String(selected === key));
         button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
@@ -1512,23 +1518,26 @@ function dashboardMap(host, storage, configure) {
       for (const d of wrong) row(box,d.key,selected,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
     }
     row(list,null,selected,drives,'Drives');
+    if (card) row(list,'part:card',selected,cardFact,'Card');
     for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,selected,facts[fact],name);
-    if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,onCard);
+    if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,cardFact);
     [...view.querySelectorAll('[data-key]')].find(b => place(b) === focused)?.focus({preventScroll:true});
+    const box = inDetail && ui.querySelector('.detail');
+    (onLink && box?.querySelector('a') || box)?.focus({preventScroll:true});
   }
 
-  function details(key, item, facts, config, card, onCard) {
+  function details(key, item, facts, config, card, cardFact) {
     const box = node(view,'div',null,'detail');
     box.tabIndex = -1;
     if (item && item.state !== 'empty') return void readings(box,item);
     if (item) {
       node(box,'h3',item.socket);
-      node(box,'p',item.note === 'Empty' ? 'This socket has no drive.' : 'This socket is in use, but Bayview does not know the drive.');
+      node(box,'p',item.note === 'Empty' ? 'No drive is assigned to this socket.' : 'This socket is in use, but Bayview does not know the drive.');
       return void reportLink(node(box,'div',null,'actions'),'Open Storage to place a drive','/ui/storage');
     }
     if (key === 'part:card') {
       node(box,'h3',card.name + ' in ' + config.connector);
-      return void node(box,'p',driveFact(onCard,[]).text);
+      return void node(box,'p',cardFact.text);
     }
     const [name,fact] = machineParts[key];
     node(box,'h3',name);

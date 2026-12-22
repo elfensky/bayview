@@ -49,6 +49,7 @@ function watchDrives(answer, once) {
       // One at a time: the page shares a limit on simultaneous calls.
       for (const key of Object.keys(reads)) {
         data[key] = await ask(reads[key]);
+        if (stopped) return;
         if (!data.disks || key === 'pools' && !data.pools) throw new Error('No reading');
       }
       if (once) found ??= await ask(once);

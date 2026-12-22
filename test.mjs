@@ -570,6 +570,10 @@ test('live readings use the open TrueNAS connection and never reuse an old answe
   assert.equal(machine[2].once.length,0,'keeps the answer');
   assert.equal(main.sent.filter(m=>m === 'system.info').length,2,'and does not ask again');
   stopMachine();
+  const before = main.sent.length;
+  watchDrives(()=>{})();
+  await settle();
+  assert.deepEqual(main.sent.slice(before),['disk.query'],'a stopped watch sends no further calls');
 });
 
 test('each panel lives only on its own page and stops when it leaves', () => {
@@ -612,23 +616,28 @@ test('each panel lives only on its own page and stops when it leaves', () => {
 
 // Runs the Dashboard panel in a page with only the parts that it uses.
 function dashboardPanel(layout, bindings = {}) {
+  let active = null;
   class Node {
     constructor(tag) { Object.assign(this,{tag,kids:[],style:{},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){}}}); }
-    append(...nodes) { this.kids.push(...nodes); }
-    insertBefore(node,next) { this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
+    append(...nodes) { for (const n of nodes) n.parent = this; this.kids.push(...nodes); }
+    insertBefore(node,next) { node.parent = this; this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
     replaceChildren() { this.kids = []; }
     setAttribute(name,value) { this.attributes[name] = value; }
-    focus() {}
+    focus() { active = this; }
     scrollIntoView() {}
+    matches(selector) {
+      return selector === '[data-key]' ? !!this.dataset.key : selector[0] === '.' ? this.className.split(' ').includes(selector.slice(1)) : this.tag === selector;
+    }
+    closest(selector) { return this.matches(selector) ? this : this.parent?.closest(selector) ?? null; }
     get all() { return this.kids.flatMap(k=>[k,...k.all]); }
     get text() { return [this.textContent,...this.kids.map(k=>k.text)].filter(Boolean).join(' '); }
     querySelectorAll(selector) {
-      return this.all.filter(n=>selector === '[data-key]' ? n.dataset.key : n.className.split(' ').includes(selector.slice(1)));
+      return this.all.filter(n=>n.matches(selector));
     }
     querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
   }
   const fixed = {}, at = selector => fixed[selector] ??= new Node(selector);
-  const shadow = {set innerHTML(value) {},querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
+  const shadow = {set innerHTML(value) {},get activeElement() { return at('.view').all.includes(active) ? active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
   let answer;
   const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
     .map(file=>readFileSync(file,'utf8').replace(/^export /gm,'')).join('\n');
@@ -636,7 +645,7 @@ function dashboardPanel(layout, bindings = {}) {
     document:{createElement:tag=>new Node(tag)},host:{attachShadow:()=>shadow},hook:run=>{ answer = run; },
     storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings})}});
   const view = at('.view');
-  return {view,title:()=>at('h2').textContent,detail:()=>view.querySelector('.detail')?.text,list:()=>view.querySelector('.faults')?.text,
+  return {view,focused:()=>shadow.activeElement,title:()=>at('h2').textContent,detail:()=>view.querySelector('.detail')?.text,list:()=>view.querySelector('.faults')?.text,
     answer:(data,once = null)=>answer(data && {drives:driveHealth(data),at:0,alerts:true,once}),
     press:key=>view.querySelectorAll('[data-key]').find(n=>n.dataset.key === key).onclick()};
 }
@@ -694,4 +703,43 @@ test('a fault is named without a layout, and a board without marks still has its
   assert.match(plain.view.text,/8 GiB found/);
   plain.press('part:memory');
   assert.match(plain.detail(),/No health reading/);
+});
+test('a lost drive never links to the report of the disk that has its old name now', () => {
+  const lost = nas({a:{status:'REMOVED',disk:null,unavail_disk:{name:'a',serial:'TEST-LOST'}}});
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(lost);
+  assert.match(panel.detail(),/^a Removed/);
+  assert.doesNotMatch(panel.detail(),/Open disk report/);
+  panel.press('M2M_32G');
+  assert.match(panel.detail(),/Open disk report/);
+});
+test('every state in the drawing of the case has a sign besides its colour', () => {
+  const panel = dashboardPanel({...sample,chassis:'antec-p100'},{'Tray-1':'TEST-A','Tray-2':'TEST-B','Tray-3':'TEST-C','Tray-4':'TEST-D'});
+  const label = key => panel.view.all.find(n=>n.dataset.key === key).kids[0].textContent;
+  panel.answer(nas({a:{status:'FAULTED'},nas:{alerts:[{level:'WARNING',args:{serial:'TEST-B'}}]}}));
+  assert.deepEqual(['Tray-1','Tray-2','Tray-3','Tray-4'].map(label),['⚠ a','⚠ b','c','– d']);
+  panel.answer(null);
+  assert.deepEqual(['Tray-1','Tray-3'].map(label),['? a','? c']);
+});
+test('an unassigned socket or card is never called empty, and the card has its own row', () => {
+  const panel = dashboardPanel({...sample,occupied:[]});
+  panel.answer(nas());
+  const row = panel.view.querySelector('.facts').kids.find(n=>n.dataset.key === 'part:card');
+  assert.match(row.text,/^Card No drives placed/);
+  row.onclick();
+  assert.match(panel.detail(),/No drives placed/);
+  panel.press('M2_1');
+  assert.match(panel.detail(),/No drive is assigned to this socket/);
+  assert.doesNotMatch(panel.view.text,/No drives found|has no drive/);
+});
+test('a new reading keeps the keyboard focus in the details', () => {
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(nas());
+  panel.press('M2M_32G');
+  assert.ok(panel.focused().matches('.detail'));
+  panel.answer(nas({nas:{temps:{a:40}}}));
+  assert.ok(panel.focused()?.matches('.detail'));
+  panel.view.querySelector('.detail').querySelector('a').focus();
+  panel.answer(nas({nas:{temps:{a:41}}}));
+  assert.equal(panel.focused()?.tag,'a');
 });

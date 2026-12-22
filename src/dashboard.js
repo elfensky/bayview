@@ -26,6 +26,8 @@ button.row:hover {background:#8882}
 @container(max-width:640px) {.map {width:100%!important}}
 `;
 
+// The drawing of the case has no room for words, so each state has a sign besides its colour.
+const signs = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– '};
 const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']};
 
 function dashboardMap(host, storage, configure) {
@@ -79,23 +81,25 @@ function dashboardMap(host, storage, configure) {
     drawn = next;
     const place = element => element && element.dataset.key + ' ' + element.dataset.row;
     const focused = place(ui.activeElement?.closest('[data-key]'));
+    const [inDetail,onLink] = ['.detail','a'].map(s => ui.activeElement?.closest(s));
     view.replaceChildren();
 
     const onCard = placed.filter(p => card?.sockets.some(s => s.id === p.socket));
+    const cardFact = onCard.some(p => p.state !== 'empty') ? driveFact(onCard,[]) : {state:'empty',text:'No drives placed'};
     if (config) {
       const map = node(view,'div',null,'map');
       const parts = node(map,'div',null,'parts');
       const shown = [chassis,(selected === 'part:card' || onCard.some(p => p.key === selected)) && card].filter(Boolean);
       map.style.width = shown.reduce((sum,p) => sum + p.size[0] / p.size[1],0) * 300 + 'px';
-      const [art] = shown.map(base => drawPart(parts,base,{chassis,board,connector:config.connector,items:placed,selected,choose}));
+      const [art] = shown.map(base => drawPart(parts,base,{chassis,board,connector:config.connector,items:placed,selected,choose,signs}));
       const [width,height] = chassis.size;
       const drive = art.querySelector('.drive');
       for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
-        const {state,text,note} = key === 'part:card' ? driveFact(onCard,[]) : facts[machineParts[key][1]];
+        const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
         const name = machineParts[key]?.[0] ?? 'Card';
         const button = document.createElement('button');
         button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
-        button.textContent = (state === 'bad' ? '⚠ ' : '') + name;
+        button.textContent = (signs[state] ?? '') + name;
         button.dataset.key = key;
         button.setAttribute('aria-pressed',String(selected === key));
         button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
@@ -110,23 +114,26 @@ function dashboardMap(host, storage, configure) {
       for (const d of wrong) row(box,d.key,selected,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
     }
     row(list,null,selected,drives,'Drives');
+    if (card) row(list,'part:card',selected,cardFact,'Card');
     for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,selected,facts[fact],name);
-    if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,onCard);
+    if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,cardFact);
     [...view.querySelectorAll('[data-key]')].find(b => place(b) === focused)?.focus({preventScroll:true});
+    const box = inDetail && ui.querySelector('.detail');
+    (onLink && box?.querySelector('a') || box)?.focus({preventScroll:true});
   }
 
-  function details(key, item, facts, config, card, onCard) {
+  function details(key, item, facts, config, card, cardFact) {
     const box = node(view,'div',null,'detail');
     box.tabIndex = -1;
     if (item && item.state !== 'empty') return void readings(box,item);
     if (item) {
       node(box,'h3',item.socket);
-      node(box,'p',item.note === 'Empty' ? 'This socket has no drive.' : 'This socket is in use, but Bayview does not know the drive.');
+      node(box,'p',item.note === 'Empty' ? 'No drive is assigned to this socket.' : 'This socket is in use, but Bayview does not know the drive.');
       return void reportLink(node(box,'div',null,'actions'),'Open Storage to place a drive','/ui/storage');
     }
     if (key === 'part:card') {
       node(box,'h3',card.name + ' in ' + config.connector);
-      return void node(box,'p',driveFact(onCard,[]).text);
+      return void node(box,'p',cardFact.text);
     }
     const [name,fact] = machineParts[key];
     node(box,'h3',name);

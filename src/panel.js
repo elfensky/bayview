@@ -86,13 +86,13 @@ function readingNote(latest, failed, problem) {
     latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
 }
 
-function driveButton(parent, item, selected, choose) {
+function driveButton(parent, item, selected, choose, signs = {bad:'⚠ '}) {
   const {key,socket,state,name,note,temp} = item;
   const button = node(parent,'button',null,'drive ' + state);
   button.dataset.key = key;
   button.setAttribute('aria-pressed',String(selected === key));
   button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
-  const label = node(button,'span',(state === 'bad' ? '⚠ ' : '') + (state === 'empty' ? socket : name));
+  const label = node(button,'span',(signs[state] ?? '') + (state === 'empty' ? socket : name));
   label.title = socket || name;
   node(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
   button.onclick = () => choose(key);
@@ -100,7 +100,7 @@ function driveButton(parent, item, selected, choose) {
 }
 
 // One figure: the case with its board, a board, or a card, with the drives in their sockets.
-function drawPart(parent, base, {chassis,board,card,connector,items,selected,choose}) {
+function drawPart(parent, base, {chassis,board,card,connector,items,selected,choose,signs}) {
   const [width,height] = base.size;
   const figure = node(parent,'figure');
   figure.style.flex = width / height + ' 1 0';
@@ -116,7 +116,7 @@ function drawPart(parent, base, {chassis,board,card,connector,items,selected,cho
       (chassis.turned ? [...board.drive].reverse() : board.drive).map(n => n * scale)]);
   }
   for (const [socket,spot,[w,h]] of spots) {
-    const button = driveButton(art,items.find(p => p.socket === socket.id),selected,choose);
+    const button = driveButton(art,items.find(p => p.socket === socket.id),selected,choose,signs);
     at(button,spot);
     button.style.width = 100 * w / width + '%';
     button.style.height = 100 * h / height + '%';
@@ -154,6 +154,7 @@ function readings(box, item) {
     node(pair,'dd',String(value));
   }
   const actions = node(box,'div',null,'actions');
-  if (item.state !== 'bad' || item.pool) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+  // A lost drive keeps its old name in the pool, but another disk can have that name now.
+  if (item.listed) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
   return actions;
 }
