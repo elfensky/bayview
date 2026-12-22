@@ -62,7 +62,8 @@ test('storage keeps visible health, errors and temperatures', () => {
 test('login and unrelated pages cannot write even with stale page chrome', () => {
   const root = {querySelector:()=>null,querySelectorAll:()=>[]};
   assert.equal(isSignedIn(root,'/ui/storage/disks'),false);
-  root.querySelector = s => s.includes('main-page-title') ? {checkVisibility:()=>true} : null;
+  root.querySelector = s => s === 'ix-page-header h1' ? {checkVisibility:()=>true} : null;
+  assert.equal(isSignedIn(root,'/ui/signin'),false);
   assert.equal(isSignedIn(root,'/ui/sessions/signin'),false);
   assert.equal(isSignedIn(root,'/ui/storage/disks'),true);
   root.querySelectorAll = () => [false,true].map(value=>({checkVisibility:()=>value}));
@@ -74,7 +75,7 @@ test('installer follows SPA sign-in and clears the monitor on logout', () => {
   const location = {pathname:'/ui/sessions/signin'};
   const nodes = new Set();
   const title = {checkVisibility:()=>true};
-  const root = {querySelector:s=>s === '#main-page-title' ? title : null,querySelectorAll:()=>[]};
+  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : null,querySelectorAll:()=>[]};
   const document = {
     querySelector:()=>root,
     createElement:()=>({style:{},setAttribute(){},remove(){ nodes.delete(this); }}),
@@ -93,7 +94,7 @@ test('installer follows SPA sign-in and clears the monitor on logout', () => {
 });
 
 test('report cards keep headings and ignore hidden tables', () => {
-  const shown = innerText => ({innerText,checkVisibility:()=>true});
+  const shown = innerText => ({innerText,checkVisibility:()=>true,closest:()=>null});
   const table = shown('Max Mean Min\nTemperature 40 °C 35 °C 30 °C');
   const hidden = {checkVisibility:()=>false};
   const card = {querySelectorAll:()=>[{...shown('Disk sda'),parentElement:card}],contains:()=>true};
@@ -107,4 +108,27 @@ test('report cards keep headings and ignore hidden tables', () => {
   const second = {...shown('Max Mean Min\nReads 5 4 3'),parentElement:card};
   root.querySelectorAll = s=>s.startsWith('table') ? [table,second] : [];
   assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1].match(/Disk sda/g).length,2);
+});
+
+test('a trailing expansion control has no matching column header', () => {
+  const cell = innerText => ({innerText,checkVisibility:()=>true,classList:{contains:()=>false}});
+  const toggle = {...cell(''),classList:{contains:name=>name==='toggle-cell'}};
+  const row = {...cell(''),querySelectorAll:() => [...['', 'sda','TEST-A','1 TiB','demo'].map(cell),toggle]};
+  const list = {...cell(''),querySelectorAll:s=>s==='tr.row' ? [row] :
+    ['', 'Name','Serial','Disk Size','Pool'].map(cell)};
+  const root = {querySelector:()=>list};
+  assert.equal(readPage(root,'/ui/storage/disks')[1][0].serial,'TEST-A');
+});
+
+test('each report uses its own wrapped heading and separate Start and End lines', () => {
+  const tables = ['sda','sdb'].map((name,i)=>{
+    const heading = {innerText:'Disk I/O '+name,checkVisibility:()=>true};
+    const card = {innerText:'Start:2026-01-01 0'+i+':00:00\nEnd:2026-01-01 0'+(i+1)+':00:00',
+      querySelectorAll:()=>[heading]};
+    return {innerText:'Max Mean Min\nReads 3 2 1 MiB/s',checkVisibility:()=>true,closest:()=>card};
+  });
+  const root = {innerText:'',querySelector:()=>null,querySelectorAll:s=>s.startsWith('table') ? tables : []};
+  const data = readPage(root,'/ui/reportsdashboard/disk')[1];
+  assert.match(data,/Start:2026-01-01 00:00:00\nEnd:2026-01-01 01:00:00\nDisk I\/O sda/);
+  assert.match(data,/Start:2026-01-01 01:00:00\nEnd:2026-01-01 02:00:00\nDisk I\/O sdb/);
 });

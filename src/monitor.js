@@ -3,8 +3,8 @@ function visible(node) {
 }
 
 export function isSignedIn(root, path) {
-  return /^\/ui\//.test(path) && !/\/(sessions?|signin|login|logout|auth|unlock)(\/|$)/i.test(path)
-    && visible(root.querySelector('#main-page-title'))
+  return /^\/ui\//.test(path) && !/\/(sessions?|signin|signout|login|logout|auth|unlock)(\/|$)/i.test(path)
+    && visible(root.querySelector('ix-page-header h1'))
     && !shown(root,'ix-signin, ix-login, input[type=password]').length;
 }
 
@@ -35,7 +35,8 @@ function shown(root, selector) {
 }
 
 function readDisks(list) {
-  const cells = (root, selector) => shown(root,selector).map(cell => cell.innerText.trim());
+  const cells = (root, selector) => shown(root,selector)
+    .filter(cell => !cell.classList.contains('toggle-cell')).map(cell => cell.innerText.trim());
   const headers = cells(list,'th, [role=columnheader]');
   const rows = shown(list,'tr.row').map(row => cells(row,'td, [role=cell], [role=gridcell]'));
   return inventory(headers, rows);
@@ -54,6 +55,17 @@ function readReports(root) {
   const tables = shown(root,'table, [role=table], mat-table');
   const reports = [];
   for (const table of tables) {
+    const card = table.closest('ix-report');
+    if (card) {
+      const titles = shown(card,'h3');
+      const lines = card.innerText.split('\n').map(line => line.trim());
+      const start = lines.filter(line => /^Start:\s*\S/i.test(line));
+      const end = lines.filter(line => /^End:\s*\S/i.test(line));
+      const interval = start.length === 1 && end.length === 1 ? start[0] + '\n' + end[0] : '';
+      const entry = report(titles.length === 1 ? titles[0].innerText : '', table.innerText, interval);
+      if (entry) reports.push(entry);
+      continue;
+    }
     const headings = new Set();
     for (let box = table.parentElement; box; box = box.parentElement) {
       const titles = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title');
