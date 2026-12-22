@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 382 201" font-family="sans-serif">
+<text x="91.5" y="12.1" font-size="13" fill="#e3e7e9" text-anchor="middle" font-weight="600">TOP</text>
+<text x="290.5" y="12.1" font-size="13" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOTTOM</text>
+<g>
+<title>Chassis, cover off</title>
+<rect x="2" y="16" width="179" height="174" fill="#2c3033" stroke="#81888a" rx="2"/>
+<rect x="5.5" y="19.1" width="170.2" height="170.5" fill="#1f282c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor cooler and fan</title>
+<rect x="94.4" y="25.6" width="76.1" height="85" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="94.4" y="110.7" width="79.2" height="77.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<circle cx="138.3" cy="149.2" r="25" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="138.3" cy="149.2" r="10" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>2.5 inch bay</title>
+<rect x="5.5" y="61.1" width="76.5" height="106.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="8.8" y="64.2" width="69.9" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="73.2" y="78.2" width="8.8" height="28.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="2" y="190" width="179" height="9" fill="#30373b" stroke="#81888a" rx="2"/>
+<text x="91.5" y="197.3" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+</g>
+<text x="132.6" y="70.5" font-size="13" fill="#e3e7e9" text-anchor="middle" font-weight="600">M75q</text>
+<g>
+<title>Chassis from below, bottom cover off</title>
+<rect x="201" y="16" width="179" height="174" fill="#2c3033" stroke="#81888a" rx="2"/>
+<rect x="217.2" y="42.7" width="148" height="145.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="313" y="77.3" width="46" height="92.3" fill="#1f282c" stroke="#6d7579" rx="1"/>
+<rect x="221.5" y="107.7" width="75.3" height="74.7" fill="#1f282c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory</title>
+<rect x="216.8" y="109.3" width="71.7" height="34.2" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="216.8" y="137.3" width="71.7" height="6.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="223" y="146.3" width="71.3" height="35.2" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="223" y="146.3" width="71.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>M.2 sockets</title>
+<rect x="336.2" y="84.3" width="22" height="84.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="335.2" y="161.5" width="24" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="347.2" cy="85.3" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="201" y="190" width="179" height="9" fill="#30373b" stroke="#81888a" rx="2"/>
+<text x="290.5" y="197.3" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+</g>
+</svg>

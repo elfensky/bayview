@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 362" font-family="sans-serif">
+<g>
+<title>Case, cover off</title>
+<rect x="1" y="1" width="454" height="360" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="6" y="6" width="444" height="350" fill="#15191c" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="418.4" y="-0.2" width="34.6" height="360.4" fill="#30373b" stroke="#81888a" rx="3"/>
+<text x="432.5" y="180" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 432.5 180)">FRONT</text>
+</g>
+<g>
+<title>Board area</title>
+<rect x="21.5" y="110.2" width="243.9" height="235.4" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Power supply</title>
+<rect x="33" y="19.9" width="140.8" height="81.8" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="103.4" y="64" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+</g>
+<g>
+<title>Rear fan</title>
+<rect x="27.7" y="133.2" width="27" height="100.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Removable drive cage</title>
+<rect x="272.5" y="19.9" width="136.8" height="87.6" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Slim optical drive bay</title>
+<rect x="277.7" y="21.5" width="128.9" height="21.6" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="342.2" y="35.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">OPTICAL</text>
+</g>
+<g>
+<title>Fixed drive bay</title>
+<rect x="277.1" y="257.3" width="134.7" height="78.7" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Drive places</title>
+<rect x="271.3" y="44.5" width="147" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.6" y="49.9" width="8.4" height="15.3" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="271.3" y="75.3" width="147" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="264.6" y="80.7" width="8.4" height="15.3" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="293.7" y="263.4" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="284.3" y="266.6" width="8.5" height="19.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="396.3" y="266.6" width="8.5" height="19.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="293.7" y="300.2" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="284.3" y="303.4" width="8.5" height="19.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="396.3" y="303.4" width="8.5" height="19.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<text x="338.5" y="184.8" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">T30</text>
+</svg>

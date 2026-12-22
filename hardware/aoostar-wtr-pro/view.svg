@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151 186" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="150" height="185" fill="#2c3033" stroke="#81888a" rx="8"/>
+<rect x="4.9" y="4.5" width="141.2" height="143.2" fill="#30373b" stroke="#6d7579" rx="4"/>
+</g>
+<g>
+<title>Drive bay opening</title>
+<rect x="20.5" y="16.1" width="109.6" height="118.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Air vent</title>
+<rect x="11.3" y="153.7" width="122.4" height="24.8" fill="#15191c" stroke="#6d7579" rx="1"/>
+<text x="58.5" y="169.6" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">WTR PRO</text>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="138.9" cy="173.7" r="3.5" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>4 drive trays</title>
+<rect x="21.7" y="17.7" width="105.6" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="29.7" y="20.9" width="16.6" height="19.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="21.7" y="46.9" width="105.6" height="26.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="29.7" y="50.1" width="16.6" height="19.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="21.7" y="76.5" width="105.6" height="26.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="29.7" y="79.7" width="16.6" height="19.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="21.7" y="106.3" width="105.6" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="29.7" y="109.5" width="16.6" height="19.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

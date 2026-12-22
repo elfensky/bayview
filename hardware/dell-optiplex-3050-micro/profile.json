@@ -1,0 +1,32 @@
+{
+  "id": "dell-optiplex-3050-micro",
+  "kind": "case",
+  "name": "Dell OptiPlex 3050 Micro",
+  "size": [
+    381,
+    193
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    22,
+    78.9
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 217.3,
+      "y": 117.2
+    },
+    {
+      "id": "SSD-1",
+      "x": 44,
+      "y": 121,
+      "drive": [
+        69.8,
+        100.2
+      ]
+    }
+  ]
+}

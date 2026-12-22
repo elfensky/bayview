@@ -1,0 +1,46 @@
+{
+  "id": "terramaster-f4-424-pro",
+  "kind": "case",
+  "name": "TerraMaster F4-424 Pro",
+  "size": [
+    180,
+    155
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    27,
+    115
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 32.8,
+      "y": 75.6
+    },
+    {
+      "id": "Tray-2",
+      "x": 62.9,
+      "y": 75.6,
+      "drive": [
+        26,
+        115
+      ]
+    },
+    {
+      "id": "Tray-3",
+      "x": 92.4,
+      "y": 75.6,
+      "drive": [
+        26,
+        115
+      ]
+    },
+    {
+      "id": "Tray-4",
+      "x": 122.2,
+      "y": 75.6
+    }
+  ]
+}

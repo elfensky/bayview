@@ -1,0 +1,23 @@
+{
+  "id": "dell-optiplex-9020-sff",
+  "kind": "case",
+  "name": "Dell OptiPlex 9020 SFF",
+  "size": [
+    292,
+    314
+  ],
+  "formFactors": [
+    "dell-optiplex-9020-sff"
+  ],
+  "drive": [
+    147,
+    101.6
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 211,
+      "y": 234
+    }
+  ]
+}

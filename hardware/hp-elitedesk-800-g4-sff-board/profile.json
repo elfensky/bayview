@@ -1,0 +1,48 @@
+{
+  "id": "hp-elitedesk-800-g4-sff-board",
+  "kind": "board",
+  "name": "HP EliteDesk 800 G4 SFF board",
+  "size": [
+    243,
+    300
+  ],
+  "formFactor": "hp-elitedesk-800-g4-sff",
+  "connectors": [
+    {
+      "id": "X16PCIEXP",
+      "x": 81.4,
+      "lanes": 16
+    },
+    {
+      "id": "X1PCIEXP1",
+      "x": 60.8,
+      "lanes": 1
+    },
+    {
+      "id": "X1PCIEXP2",
+      "x": 40.6,
+      "lanes": 1
+    },
+    {
+      "id": "X4PCIEXP",
+      "x": 20.4,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    78.8,
+    22
+  ],
+  "sockets": [
+    {
+      "id": "SSD1",
+      "x": 52.4,
+      "y": 223.6
+    },
+    {
+      "id": "SSD2",
+      "x": 63.2,
+      "y": 251.2
+    }
+  ]
+}

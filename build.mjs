@@ -74,7 +74,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.9.0
+// @version      0.10.0
 // @description  Map drive bays, PCIe cards, M.2 sockets and USB ports of TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0

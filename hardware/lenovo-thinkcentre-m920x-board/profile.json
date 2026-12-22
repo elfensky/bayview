@@ -1,0 +1,18 @@
+{
+  "id": "lenovo-thinkcentre-m920x-board",
+  "kind": "board",
+  "name": "Lenovo ThinkCentre M920x Tiny board",
+  "size": [
+    179,
+    183
+  ],
+  "formFactor": "lenovo-thinkcentre-m920x",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 9.8,
+      "lanes": 8
+    }
+  ],
+  "sockets": []
+}

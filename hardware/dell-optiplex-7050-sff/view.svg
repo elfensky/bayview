@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 294" font-family="sans-serif">
+<g>
+<title>Case, cover off</title>
+<rect x="1" y="1" width="290.1" height="292.1" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="6" y="6" width="280.1" height="282.1" fill="#15191c" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="1.1" y="277.7" width="290" height="15.4" fill="#30373b" stroke="#81888a" rx="3"/>
+<text x="146.1" y="288.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+</g>
+<g>
+<title>Board area</title>
+<rect x="69.8" y="0.5" width="208" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Power supply</title>
+<rect x="5.9" y="3.8" width="68.1" height="220.8" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="40" y="117.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+</g>
+<g>
+<title>Processor cooler</title>
+<rect x="149.8" y="7.2" width="98.9" height="135.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Bracket for the 3.5 inch drive</title>
+<rect x="132.8" y="147.6" width="154.3" height="126.6" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Fan</title>
+<circle cx="214.7" cy="91.8" r="26.6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="214.7" cy="91.8" r="18.1" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Drive places</title>
+<rect x="133.8" y="160.7" width="147" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="281.8" y="158.3" width="9.7" height="25.8" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="281.8" y="238.8" width="8.6" height="29" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<text x="185.9" y="46.8" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">7050 SFF</text>
+</svg>

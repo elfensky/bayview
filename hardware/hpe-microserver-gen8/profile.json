@@ -1,0 +1,38 @@
+{
+  "id": "hpe-microserver-gen8",
+  "kind": "case",
+  "name": "HPE MicroServer Gen8",
+  "size": [
+    231,
+    234
+  ],
+  "formFactors": [
+    "hpe-microserver-gen8"
+  ],
+  "drive": [
+    26,
+    104
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 92.3,
+      "y": 106.5
+    },
+    {
+      "id": "Tray-2",
+      "x": 121.8,
+      "y": 106.5
+    },
+    {
+      "id": "Tray-3",
+      "x": 154.3,
+      "y": 106.5
+    },
+    {
+      "id": "Tray-4",
+      "x": 183.8,
+      "y": 106.5
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 211 241" font-family="sans-serif">
+<g>
+<title>Front, door open</title>
+<rect x="0.5" y="0.5" width="210" height="240" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="159.7" y="2.9" width="50.4" height="236" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="184.9" y="21" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">Mini X+</text>
+</g>
+<g>
+<title>Drive bay opening, 3.5 inch</title>
+<rect x="46.9" y="14.5" width="108.8" height="140.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Air vent</title>
+<rect x="34.9" y="160.1" width="122.4" height="71.6" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Drive bay opening, 2.5 inch</title>
+<rect x="58.3" y="160.3" width="82.6" height="33.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="183.3" cy="38.7" r="6.5" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>2 USB ports</title>
+<rect x="175.5" y="145.7" width="18.4" height="24.6" fill="#15191c" stroke="#6d7579" rx="1"/>
+<rect x="175.5" y="185.7" width="18.4" height="24.8" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>5 trays, 3.5 inch</title>
+<rect x="48.5" y="16.1" width="105" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="122.5" y="19.3" width="18.4" height="18.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="48.5" y="44.1" width="105" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="122.5" y="47.3" width="18.4" height="18.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="48.5" y="72.1" width="105" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="122.5" y="75.3" width="18.4" height="18.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="48.5" y="100.1" width="105" height="24.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="122.5" y="103.2" width="18.4" height="18.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="48.5" y="128.1" width="105" height="24.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="122.5" y="131.1" width="18.4" height="18.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>2 trays, 2.5 inch</title>
+<rect x="59.3" y="162" width="81.2" height="13.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="121.5" y="163.5" width="12" height="10.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="59.3" y="178.6" width="81.2" height="13.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="121.5" y="180.1" width="12" height="10.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

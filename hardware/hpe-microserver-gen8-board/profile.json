@@ -1,0 +1,18 @@
+{
+  "id": "hpe-microserver-gen8-board",
+  "kind": "board",
+  "name": "HPE MicroServer Gen8 board",
+  "size": [
+    207,
+    223
+  ],
+  "formFactor": "hpe-microserver-gen8",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 44,
+      "lanes": 16
+    }
+  ],
+  "sockets": []
+}

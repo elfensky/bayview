@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377 259" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="178" height="178" fill="#2c3033" stroke="#81888a" rx="8"/>
+<rect x="8.1" y="7.5" width="162.8" height="157" fill="#30373b" stroke="#6d7579" rx="4"/>
+<text x="89.5" y="149.4" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+<text x="89.5" y="172.9" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">DXP4800 Plus</text>
+</g>
+<g>
+<title>Drive bay opening</title>
+<rect x="12.9" y="14.9" width="153.6" height="122" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>4 drive trays</title>
+<rect x="13.9" y="16.3" width="33.8" height="118.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="16.3" y="105.9" width="29" height="25.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="52.9" y="16.3" width="33.8" height="118.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="55.3" y="105.9" width="29" height="25.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="91.7" y="16.3" width="33.8" height="118.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="94.1" y="105.9" width="29" height="25.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="130.5" y="16.3" width="33.6" height="118.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="132.9" y="105.9" width="28.8" height="25.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Bottom, front edge at the top</title>
+<rect x="198.5" y="0.5" width="178" height="257.5" fill="#2c3033" stroke="#81888a" rx="3"/>
+<text x="287.4" y="25.4" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOTTOM</text>
+<text x="287.4" y="11.1" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">front edge</text>
+</g>
+<g>
+<title>Opening under the hatch</title>
+<rect x="221.9" y="64.8" width="131.3" height="94" fill="#1f282c" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Memory, 2 x SO-DIMM</title>
+<rect x="276" y="76.1" width="72.6" height="41.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>2 M.2 sockets</title>
+<rect x="252.8" y="70.5" width="18" height="80.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="251.8" y="67" width="20" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="261.8" cy="150.6" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="228.2" y="70.5" width="18" height="80.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="227.2" y="67" width="20" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="237.2" cy="150.6" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+</svg>

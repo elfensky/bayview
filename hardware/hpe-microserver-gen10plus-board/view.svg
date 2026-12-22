@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 218 223" font-family="sans-serif">
+<rect x="0.5" y="0.5" width="217" height="222" fill="#1f282c" stroke="#81888a" rx="2"/>
+<g>
+<title>Rear ports</title>
+<rect x="5.2" y="0.8" width="13.6" height="23.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="26.4" y="0.8" width="17" height="11.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="51.7" y="0.8" width="32.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="88.4" y="0.8" width="59.8" height="24.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="188" y="0.8" width="11.7" height="12.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="5.5" y="58" width="7" height="142.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="5.5" y="58" width="7" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="5.5" y="192.8" width="7" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="14.1" y="58" width="7" height="142.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="14.1" y="58" width="7" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="14.1" y="192.8" width="7" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor socket</title>
+<rect x="45.6" y="95.2" width="48.4" height="74.7" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="50.6" y="113.3" width="38.4" height="39.5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<text x="69.8" y="135.8" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA1151</text>
+</g>
+<g>
+<title>Riser connector for the PCIe card</title>
+<rect x="143.2" y="47.7" width="6.7" height="79.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="143.4" y="87.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 143.4 87.5)">RISER x16</text>
+</g>
+<g>
+<title>Chipset</title>
+<rect x="72.3" y="41.1" width="35.1" height="35" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>SATA connector</title>
+<rect x="158.2" y="168.9" width="22.3" height="18.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power connector</title>
+<rect x="129.9" y="123.3" width="7.8" height="50.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front USB ports</title>
+<rect x="16.1" y="216.1" width="13.4" height="6.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="36.7" y="216.1" width="13.4" height="6.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="69.5" y="195.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">MicroServer</text>
+<text x="69.5" y="208.1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">Gen10 Plus</text>
+</svg>

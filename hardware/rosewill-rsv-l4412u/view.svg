@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 179" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="16.1" y="0.5" width="451.6" height="178" fill="#2c3033" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Rack ears</title>
+<rect x="0.5" y="1.3" width="15.6" height="173.2" fill="#22272a" stroke="#81888a" rx="2"/>
+<rect x="467.8" y="3.2" width="15.3" height="172.7" fill="#22272a" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Handles</title>
+<rect x="11.7" y="6" width="11" height="165.8" fill="#525b60" stroke="#6d7579" rx="4"/>
+<rect x="461.2" y="6" width="11" height="165.8" fill="#525b60" stroke="#6d7579" rx="4"/>
+</g>
+<g>
+<title>Three cages</title>
+<rect x="40.5" y="15.8" width="126.6" height="146.9" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="168.8" y="15.8" width="125.2" height="146.9" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="296.2" y="15.8" width="125.8" height="146.9" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Control panel</title>
+<rect x="430.8" y="45.7" width="11" height="89.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="434" y="61.3" width="5.5" height="12.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Twelve drive trays</title>
+<rect x="46.1" y="32.6" width="26.7" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="50.1" y="36.6" width="18.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="76" y="32.6" width="25.8" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="80" y="36.6" width="17.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="105.3" y="32.6" width="25.8" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="109.3" y="36.6" width="17.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="134.3" y="32.6" width="26.4" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="138.3" y="36.6" width="18.4" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="174.3" y="32.6" width="25.6" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="178.3" y="36.6" width="17.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="203.7" y="32.6" width="25.6" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="207.7" y="36.6" width="17.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="232.7" y="32.6" width="25.6" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="236.7" y="36.6" width="17.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="262" y="32.6" width="26.1" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="266" y="36.6" width="18.1" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="302.3" y="32.6" width="25.6" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="306.3" y="36.6" width="17.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="331.6" y="32.6" width="25.6" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="335.6" y="36.6" width="17.6" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="360.7" y="32.6" width="25.8" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.7" y="36.6" width="17.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="390.3" y="32.6" width="26.1" height="115.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="394.3" y="36.6" width="18.1" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

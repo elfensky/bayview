@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 535" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="4.2" y="501.7" width="98.2" height="31.6" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="225.1" y="501.7" width="74.7" height="31.6" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="454.3" y="501.7" width="82.4" height="31.6" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="2" y="27.1" width="524.8" height="474.6" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="21.6" y="40.7" width="489.9" height="438.1" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Top cap</title>
+<rect x="2" y="2" width="524.8" height="25.1" fill="#22272a" stroke="#81888a" rx="4"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="526.8" y="2" width="26.2" height="499.7" fill="#22272a" stroke="#81888a" rx="3"/>
+<rect x="536.6" y="239.9" width="10.9" height="252" fill="#121618" stroke="#4b5357" rx="3"/>
+</g>
+<g>
+<title>Rear fan vent</title>
+<rect x="3.1" y="108.9" width="9.8" height="114.6" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="3.1" y="241.5" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="262" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="282.5" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="303" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="323.5" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="344" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="364.6" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3.1" y="385.1" width="9.8" height="16.4" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="25" y="81" width="330" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="290.6" y="90.9" width="37.6" height="80.7" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="290.6" y="208.2" width="37.6" height="80.2" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="290.6" y="317.3" width="37.6" height="80.2" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="109.5" y="384.4" width="61.1" height="20.2" fill="#0c0f11" stroke="#4b5357" rx="10.1"/>
+<rect x="199.5" y="384.4" width="61.1" height="20.2" fill="#0c0f11" stroke="#4b5357" rx="10.1"/>
+<rect x="193.5" y="48.9" width="61.1" height="20.7" fill="#0c0f11" stroke="#4b5357" rx="10.4"/>
+</g>
+<g>
+<title>Power supply cover, opened</title>
+<rect x="21.6" y="425.3" width="331.2" height="53.5" fill="#0f1315" stroke="#4b5357" rx="1" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>ATX power supply</title>
+<rect x="22" y="392.8" width="180" height="86" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="174" y="439.3" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>Drive wall</title>
+<rect x="365.3" y="189.2" width="125" height="288" fill="#0f1315" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>5.25 inch bays</title>
+<rect x="388.8" y="60.9" width="122.7" height="39.3" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="450.2" y="83.7" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="388.8" y="104" width="122.7" height="39.3" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="450.2" y="126.8" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="388.8" y="147.1" width="122.7" height="39.3" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="450.2" y="169.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Drive trays</title>
+<rect x="372.1" y="211" width="112" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386.1" y="215" width="84" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374.1" y="217" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="473.1" y="217" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372.1" y="250.8" width="112" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386.1" y="254.8" width="84" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374.1" y="256.8" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="473.1" y="256.8" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372.1" y="291.3" width="112" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386.1" y="295.3" width="84" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374.1" y="297.3" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="473.1" y="297.3" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372.1" y="349.3" width="112" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386.1" y="353.3" width="84" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374.1" y="355.3" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="473.1" y="355.3" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372.1" y="389.1" width="112" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386.1" y="393.1" width="84" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374.1" y="395.1" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="473.1" y="395.1" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372.1" y="429.6" width="112" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386.1" y="433.6" width="84" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374.1" y="435.6" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="473.1" y="435.6" width="9" height="18" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Drive places behind the plate</title>
+<rect x="69.8" y="252.8" width="70" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="45.3" y="429.6" width="100" height="70" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+</g>
+<text x="250" y="20.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ENTHOO PRO</text>
+<circle cx="14" cy="32.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="518.1" cy="32.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="14" cy="485.9" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="518.1" cy="485.9" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

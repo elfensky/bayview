@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 680" font-family="sans-serif">
+<g>
+<title>Top, cover off</title>
+<rect x="2" y="2" width="384" height="320" fill="#2c3033" stroke="#81888a" rx="4"/>
+<rect x="16" y="28" width="354" height="280" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="386" y="2" width="40" height="320" fill="#30373b" stroke="#81888a" rx="12"/>
+</g>
+<g>
+<title>Three plates for a 2.5 inch drive on the right side</title>
+<rect x="29.9" y="7" width="80" height="21" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="34.9" y="10" width="70" height="15" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="95.9" y="14" width="5" height="7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="150.7" y="7" width="80" height="21" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="155.7" y="10" width="70" height="15" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="216.7" y="14" width="5" height="7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="271.5" y="7" width="80" height="21" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="276.5" y="10" width="70" height="15" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="337.5" y="14" width="5" height="7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<rect x="6" y="46" width="244" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+<g>
+<title>Five expansion slots</title>
+<rect x="2" y="207.6" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="2" y="227.9" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="2" y="248.7" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="2" y="269.6" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="2" y="289.3" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="310" y="253.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">TOP</text>
+<text x="36" y="302.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">REAR</text>
+<text x="402.5" y="162" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 402.5 162)">FRONT</text>
+<g>
+<title>Feet</title>
+<rect x="33.9" y="664.7" width="28.1" height="13.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="332.5" y="664.7" width="27.4" height="13.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Left side, panel off</title>
+<rect x="2" y="342" width="382.2" height="322.7" fill="#2c3033" stroke="#81888a" rx="4"/>
+<rect x="18" y="362.1" width="349.5" height="282.4" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="384.2" y="342" width="41.8" height="322.7" fill="#30373b" stroke="#81888a" rx="12"/>
+</g>
+<g>
+<title>Board tray</title>
+<rect x="21" y="564.1" width="346.5" height="11.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button and front ports</title>
+<circle cx="400.2" cy="559.6" r="10" fill="#525b60" stroke="#6d7579"/>
+<rect x="388" y="573.7" width="8.4" height="15.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="403.2" y="573.7" width="8.4" height="15.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Cage with three 3.5 inch trays</title>
+<rect x="18.7" y="576" width="160.3" height="83.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="21" y="574.7" width="147" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="168" y="579.7" width="10" height="15" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="21" y="603.7" width="147" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="168" y="608.7" width="10" height="15" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="21" y="632.8" width="147" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="168" y="637.8" width="10" height="15" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="180" y="440.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">LEFT SIDE</text>
+<text x="180" y="463.9" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">CORE V21</text>
+</svg>

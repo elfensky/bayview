@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 415 573" font-family="sans-serif">
+<g>
+<title>Back frame</title>
+<rect x="6" y="64.1" width="403.5" height="444.3" fill="#30373b" stroke="#81888a" rx="2"/>
+<rect x="19.2" y="6" width="376.7" height="561" fill="#30373b" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Load frame</title>
+<rect x="14.4" y="23" width="386.8" height="526.5" fill="#30373b" stroke="#81888a" rx="3"/>
+<path d="M68.0 6.0L347.5 6.0L347.5 37.5L322.9 40.5L318.1 36.1L262.2 36.1L240.3 57.1L175.2 57.1L154.1 36.1L97.0 36.1L91.7 40.5L68.0 37.5Z" fill="#525b60" stroke="#6d7579"/>
+<path d="M68.0 567.0L347.5 567.0L347.5 535.5L322.9 532.5L318.1 536.8L262.2 536.8L240.3 515.9L175.2 515.9L154.1 536.8L97.0 536.8L91.7 532.5L68.0 535.5Z" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Socket body</title>
+<rect x="56.5" y="68.5" width="302.4" height="435.2" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="70.6" y="78.1" width="274.7" height="416.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<path d="M207.7 78.1L207.7 414.5" fill="none" stroke="#0c0f11" stroke-width="4"/>
+<path d="M207.7 451.2L207.7 494.9" fill="none" stroke="#0c0f11" stroke-width="4"/>
+<path d="M70.6 286.5L345.3 286.5" fill="none" stroke="#0c0f11" stroke-width="4"/>
+</g>
+<g>
+<title>Cavities</title>
+<rect x="166.4" y="218.8" width="27.3" height="135.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="222.3" y="218.8" width="27.7" height="135.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Side latches</title>
+<path d="M22.3 109.5L23.6 120.5L46.0 135.8" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46.0 162.0L23.6 177.3L22.3 188.2" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M22.3 463.4L23.6 452.5L46.0 437.2" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M46.0 411.0L23.6 395.7L22.3 384.8" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M393.2 109.5L391.9 120.5L369.5 135.8" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M369.5 162.0L391.9 177.3L393.2 188.2" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M393.2 463.4L391.9 452.5L369.5 437.2" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M369.5 411.0L391.9 395.7L393.2 384.8" fill="none" stroke="#6d7579" stroke-width="6.1" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<title>Heatsink posts</title>
+<circle cx="46" cy="148.9" r="10.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="369.5" cy="148.9" r="10.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="46" cy="424.1" r="10.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="369.5" cy="424.1" r="10.5" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="43.4" cy="51.4" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="371.7" cy="51.4" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="43.4" cy="521.5" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="371.7" cy="521.5" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="207.7" cy="37.5" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="207.7" cy="535.5" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="37.6" cy="286.5" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="377.8" cy="286.5" r="13.1" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M249.5 535.5L249.5 547.3L237.6 547.3Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="207.7" y="438.5" font-size="16" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA7529</text>
+</svg>

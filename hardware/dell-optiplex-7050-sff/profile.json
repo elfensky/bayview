@@ -1,0 +1,23 @@
+{
+  "id": "dell-optiplex-7050-sff",
+  "kind": "case",
+  "name": "Dell OptiPlex 7050 SFF",
+  "size": [
+    292,
+    294
+  ],
+  "formFactors": [
+    "dell-optiplex-7050-sff"
+  ],
+  "drive": [
+    147,
+    101.6
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 207.3,
+      "y": 211.5
+    }
+  ]
+}

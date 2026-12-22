@@ -1,0 +1,38 @@
+{
+  "id": "hpe-microserver-n54l",
+  "kind": "case",
+  "name": "HPE MicroServer N54L",
+  "size": [
+    211,
+    268
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    27,
+    104
+  ],
+  "sockets": [
+    {
+      "id": "Tray-2",
+      "x": 86,
+      "y": 150
+    },
+    {
+      "id": "Tray-3",
+      "x": 117.3,
+      "y": 150
+    },
+    {
+      "id": "Tray-4",
+      "x": 148.5,
+      "y": 150
+    },
+    {
+      "id": "Tray-5",
+      "x": 179.8,
+      "y": 150
+    }
+  ]
+}

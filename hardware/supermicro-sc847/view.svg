@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 377" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="482.6" height="178" fill="#2c3033" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Rack ears with handles</title>
+<rect x="0.5" y="0.5" width="21.7" height="178" fill="#22272a" stroke="#81888a" rx="2"/>
+<rect x="461.4" y="0.5" width="21.7" height="178" fill="#22272a" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Handles</title>
+<rect x="3.9" y="12.1" width="11.9" height="88.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="467.8" y="12.1" width="11.9" height="88.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Control panel</title>
+<rect x="3.5" y="120.6" width="13.2" height="54" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="10.1" cy="126.6" r="2.5" fill="#525b60" stroke="#6d7579"/>
+</g>
+<text x="470.9" y="148" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 470.9 148)">SC847</text>
+<g>
+<title>24 front drive bays, 3.5 inch</title>
+<rect x="27.3" y="5.7" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="20.6" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="5.7" width="105.5" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.1" y="20.6" width="82.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.3" y="5.7" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.9" y="20.6" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.5" y="5.7" width="105.9" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.1" y="20.6" width="82.6" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.3" y="33.7" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="48.6" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="33.7" width="105.5" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.1" y="48.6" width="82.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.3" y="33.7" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.9" y="48.6" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.5" y="33.7" width="105.9" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.1" y="48.6" width="82.6" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.3" y="61.8" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="76.7" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="61.8" width="105.5" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.1" y="76.7" width="82.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.3" y="61.8" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.9" y="76.7" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.5" y="61.8" width="105.9" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.1" y="76.7" width="82.6" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.3" y="89.8" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="104.7" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="89.8" width="105.5" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.1" y="104.7" width="82.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.3" y="89.8" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.9" y="104.7" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.5" y="89.8" width="105.9" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.1" y="104.7" width="82.6" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.3" y="117.9" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="132.8" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="117.9" width="105.5" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.1" y="132.8" width="82.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.3" y="117.9" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.9" y="132.8" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.5" y="117.9" width="105.9" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.1" y="132.8" width="82.6" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.3" y="145.9" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="160.8" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="145.9" width="105.5" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.1" y="160.8" width="82.3" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.3" y="145.9" width="105.1" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.9" y="160.8" width="82" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.5" y="145.9" width="105.9" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.1" y="160.8" width="82.6" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="7.1" y="157.5" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 7.1 157.5)">FRONT</text>
+<g>
+<title>Rear</title>
+<rect x="0.5" y="198.5" width="482.6" height="178" fill="#2c3033" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Rack ears, rear side</title>
+<rect x="0.5" y="198.5" width="21.1" height="178" fill="#22272a" stroke="#81888a" rx="2"/>
+<rect x="462.4" y="198.5" width="20.7" height="178" fill="#22272a" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Power supplies</title>
+<rect x="26.3" y="201.9" width="77.8" height="41.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="65.2" y="226.3" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+<rect x="26.3" y="245.8" width="77.8" height="40.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="65.2" y="269.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+</g>
+<g>
+<title>Port panel of the board</title>
+<rect x="144.6" y="237.7" width="158.5" height="44.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>7 card slots, low profile</title>
+<rect x="310.3" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="330.8" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="351.4" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="372" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="392.6" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="413.2" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="433.7" y="216.8" width="10.1" height="59.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>12 rear drive bays, 3.5 inch</title>
+<rect x="27" y="291.8" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.6" y="306.6" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.6" y="291.8" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.2" y="306.6" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.2" y="291.8" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.8" y="306.6" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.9" y="291.8" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.5" y="306.6" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27" y="319.7" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.6" y="334.5" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.6" y="319.7" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.2" y="334.5" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.2" y="319.7" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.8" y="334.5" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.9" y="319.7" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.5" y="334.5" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27" y="347.5" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.6" y="362.3" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.6" y="347.5" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="147.2" y="362.3" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.2" y="347.5" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="255.8" y="362.3" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="352.9" y="347.5" width="105.4" height="24.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364.5" y="362.3" width="82.2" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="7.6" y="329.7" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 7.6 329.7)">REAR</text>
+</svg>

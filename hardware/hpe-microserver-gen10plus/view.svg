@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 120" font-family="sans-serif">
+<g>
+<title>Front, bezel off</title>
+<rect x="12.5" y="116.3" width="20.6" height="3.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="212.6" y="116.3" width="20.3" height="3.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="0.5" y="0.5" width="245" height="116.3" fill="#2c3033" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>4 drive bays, 3.5 inch</title>
+<rect x="17.1" y="5.9" width="99.7" height="26.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="7.1" y="17.8" width="9.6" height="16.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="17.1" y="34.9" width="99.7" height="26.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="7.1" y="46.3" width="9.6" height="16.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="128.9" y="5.9" width="99.8" height="26.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="229.3" y="17.8" width="9.6" height="16.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="128.9" y="34.9" width="99.8" height="26.7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="229.3" y="46.3" width="9.6" height="16.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front USB ports</title>
+<rect x="28.1" y="95.1" width="15" height="7.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="49.9" y="95.1" width="14.5" height="7.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="218.7" cy="99.3" r="4.5" fill="#525b60" stroke="#6d7579"/>
+</g>
+<text x="135.5" y="94.4" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">MicroServer Gen10 Plus</text>
+</svg>

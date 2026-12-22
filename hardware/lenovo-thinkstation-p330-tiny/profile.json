@@ -1,0 +1,41 @@
+{
+  "id": "lenovo-thinkstation-p330-tiny",
+  "kind": "case",
+  "name": "Lenovo ThinkStation P330 Tiny",
+  "size": [
+    382,
+    201
+  ],
+  "formFactors": [
+    "lenovo-thinkstation-p330-tiny"
+  ],
+  "drive": [
+    18,
+    82.6
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 348.4,
+      "y": 124.4
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 325.6,
+      "y": 124.4,
+      "drive": [
+        18,
+        82.6
+      ]
+    },
+    {
+      "id": "SSD-1",
+      "x": 45.1,
+      "y": 115.6,
+      "drive": [
+        69.9,
+        100
+      ]
+    }
+  ]
+}

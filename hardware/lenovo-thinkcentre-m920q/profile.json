@@ -1,0 +1,32 @@
+{
+  "id": "lenovo-thinkcentre-m920q",
+  "kind": "case",
+  "name": "Lenovo ThinkCentre M920q Tiny",
+  "size": [
+    382,
+    201
+  ],
+  "formFactors": [
+    "lenovo-thinkcentre-m920q"
+  ],
+  "drive": [
+    22,
+    82.6
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 348.2,
+      "y": 125.5
+    },
+    {
+      "id": "SSD-1",
+      "x": 45.1,
+      "y": 115.6,
+      "drive": [
+        69.9,
+        100
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "dell-t30-board",
+  "kind": "board",
+  "name": "Dell PowerEdge T30 board",
+  "size": [
+    245,
+    242
+  ],
+  "formFactor": "dell-t30",
+  "connectors": [
+    {
+      "id": "SLOT1",
+      "x": 81.1,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT3",
+      "x": 39.5,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT4",
+      "x": 19.5,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    79.2,
+    22
+  ],
+  "sockets": [
+    {
+      "id": "M_2_SLOT2",
+      "x": 48.9,
+      "y": 214.2
+    }
+  ]
+}

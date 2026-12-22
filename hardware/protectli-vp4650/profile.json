@@ -1,0 +1,32 @@
+{
+  "id": "protectli-vp4650",
+  "kind": "case",
+  "name": "Protectli VP4650",
+  "size": [
+    384,
+    559
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    160.8,
+    44
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 125.2,
+      "y": 159.6
+    },
+    {
+      "id": "SSD-1",
+      "x": 251.7,
+      "y": 460.2,
+      "drive": [
+        200,
+        139.8
+      ]
+    }
+  ]
+}

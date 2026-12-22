@@ -1,0 +1,49 @@
+{
+  "id": "cooler-master-masterbox-q300l",
+  "kind": "case",
+  "name": "Cooler Master MasterBox Q300L",
+  "size": [
+    391,
+    383
+  ],
+  "mount": [
+    18,
+    28,
+    244,
+    244
+  ],
+  "turned": true,
+  "formFactors": [
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    147,
+    101.6
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 130.1,
+      "y": 271.6
+    },
+    {
+      "id": "SSD-1",
+      "x": 315.5,
+      "y": 87,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 315.5,
+      "y": 277.8,
+      "drive": [
+        70,
+        100
+      ]
+    }
+  ]
+}

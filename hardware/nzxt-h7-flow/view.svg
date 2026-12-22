@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 509" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="23.6" y="480.7" width="61.2" height="25.1" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="400.8" y="480.7" width="60.6" height="25.1" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="2" y="2" width="482.2" height="478.7" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="17.7" y="19.5" width="444.9" height="460.1" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Front panel</title>
+<rect x="462.6" y="2" width="21.6" height="478.7" fill="#22272a" stroke="#81888a" rx="3"/>
+<rect x="467.3" y="19.5" width="12.8" height="447.8" fill="#121618" stroke="#4b5357" rx="3"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="6.1" y="229.5" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="6.1" y="249.7" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="6.1" y="270" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="6.1" y="290.3" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="6.1" y="310.6" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="6.1" y="330.9" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="6.1" y="351.2" width="11.7" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="22" y="69" width="244" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Rear fan</title>
+<rect x="18.9" y="83.6" width="11.1" height="119.5" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="20.7" y="23" width="246.6" height="25.7" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="380.4" y="23" width="36.2" height="25.7" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+</g>
+<g>
+<title>Cable bar</title>
+<rect x="290.6" y="70.2" width="66.5" height="334.1" fill="#22272a" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Power supply cover, opened</title>
+<rect x="17.7" y="378.7" width="444.9" height="100.9" fill="#0f1315" stroke="#4b5357" rx="1" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>ATX power supply</title>
+<rect x="20" y="384.1" width="150" height="86" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="95" y="430.6" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>Drive cage</title>
+<rect x="256.1" y="412.2" width="103.8" height="57.8" fill="#0f1315" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Drive places</title>
+<rect x="257.2" y="413.8" width="101.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="271.2" y="417.8" width="73.6" height="18.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="259.2" y="419" width="9" height="15.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="347.8" y="419" width="9" height="15.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="257.2" y="442.4" width="101.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="271.2" y="446.4" width="73.6" height="18.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="259.2" y="447.6" width="9" height="15.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="347.8" y="447.6" width="9" height="15.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="39.5" y="372.8" width="76" height="7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="72.5" y="368.8" width="10" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="165.7" y="372.8" width="76" height="7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="198.7" y="368.8" width="10" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Drive places behind the plate</title>
+<rect x="51.1" y="229" width="70" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="144.3" y="229" width="70" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+</g>
+<text x="240" y="15.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">H7 FLOW</text>
+<circle cx="11.3" cy="10.7" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="469.1" cy="10.7" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

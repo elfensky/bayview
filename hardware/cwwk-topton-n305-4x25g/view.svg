@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 295" font-family="sans-serif">
+<text x="158" y="16.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">REAR</text>
+<g>
+<title>Chassis from below, bottom cover off</title>
+<rect x="1" y="24" width="314" height="270" fill="#2c3033" stroke="#81888a" rx="6"/>
+<rect x="30.2" y="25.6" width="253.3" height="265.8" fill="#1f282c" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Network and power ports</title>
+<rect x="34.4" y="26.4" width="31.4" height="29.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="74.4" y="26.2" width="36.6" height="29.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="117.9" y="26" width="32.5" height="38.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="153.8" y="25.8" width="33.4" height="37.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="190.6" y="25.6" width="32.7" height="37.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="225.8" y="25.4" width="32.8" height="37.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="262" y="25.1" width="19" height="19.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front ports</title>
+<rect x="47.6" y="258" width="29.9" height="31.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="134.1" y="281.5" width="27.5" height="8.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slot</title>
+<rect x="34.3" y="94.8" width="20.2" height="149.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>H-board with the second M.2 socket</title>
+<rect x="144.4" y="73.8" width="48.6" height="180.9" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Drive sockets on the board</title>
+<rect x="215.4" y="100.5" width="44" height="159.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="213.4" y="254" width="48" height="12" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="237.4" cy="100.5" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="146.7" y="83.2" width="44" height="160.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="144.7" y="237.6" width="48" height="12" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="168.7" cy="83.2" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<text x="99.8" y="177.6" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">CWWK N305</text>
+</svg>

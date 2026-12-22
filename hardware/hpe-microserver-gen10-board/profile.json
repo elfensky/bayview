@@ -1,0 +1,23 @@
+{
+  "id": "hpe-microserver-gen10-board",
+  "kind": "board",
+  "name": "HPE MicroServer Gen10 board",
+  "size": [
+    205,
+    221
+  ],
+  "formFactor": "hpe-microserver-gen10",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 54.2,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE2",
+      "x": 34.3,
+      "lanes": 1
+    }
+  ],
+  "sockets": []
+}

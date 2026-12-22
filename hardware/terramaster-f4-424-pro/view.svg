@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 155" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="25.5" y="148.5" width="15" height="6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="140.5" y="148.5" width="15" height="6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="179" height="149.5" fill="#2c3033" stroke="#81888a" rx="14"/>
+<rect x="136.5" y="5.3" width="37.6" height="140" fill="#30373b" stroke="#6d7579" rx="6"/>
+<text x="155.3" y="25.7" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">F4-424</text>
+</g>
+<g>
+<title>Drive bay opening</title>
+<rect x="16.5" y="16.1" width="122" height="118" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button and lamps</title>
+<circle cx="165.7" cy="131.9" r="3" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>4 drive trays</title>
+<rect x="19.5" y="17.9" width="26.6" height="115.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.5" y="105.5" width="4" height="24.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="49.7" y="17.9" width="26.4" height="115.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="68.5" y="105.5" width="4" height="24.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="79.3" y="17.9" width="26.2" height="115.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="97.9" y="105.5" width="4" height="24.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="108.9" y="17.9" width="26.6" height="115.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="127.9" y="105.5" width="4" height="24.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

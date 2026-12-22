@@ -1,0 +1,23 @@
+{
+  "id": "dell-optiplex-7010-sff",
+  "kind": "case",
+  "name": "Dell OptiPlex 7010 SFF (2012)",
+  "size": [
+    292,
+    314
+  ],
+  "formFactors": [
+    "dell-optiplex-7010-sff"
+  ],
+  "drive": [
+    147,
+    101.6
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 209.8,
+      "y": 234.6
+    }
+  ]
+}

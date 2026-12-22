@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 480" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="7.6" y="442" width="31.6" height="35.8" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="7.6" y="2" width="415.3" height="440" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="16.9" y="31.3" width="387" height="392.1" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Front panel</title>
+<rect x="422.9" y="2" width="30.7" height="475.8" fill="#22272a" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Rear fan vent</title>
+<rect x="5" y="47" width="7" height="120" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="16" y="199.6" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16" y="219.9" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16" y="240.2" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16" y="260.5" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16" y="280.9" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16" y="301.2" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16" y="321.5" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="27" y="37" width="277" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="299.7" y="36.4" width="55.8" height="309.8" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+</g>
+<g>
+<title>Power supply cover, opened</title>
+<rect x="27.1" y="347.1" width="376.3" height="76.3" fill="#0f1315" stroke="#4b5357" rx="1" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Power supply</title>
+<rect x="22" y="354" width="150" height="86" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="97" y="400.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>Two trays in the cage under the cover</title>
+<rect x="228.1" y="369.5" width="126.1" height="28.5" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="242.1" y="372.5" width="98.1" height="22.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="230.1" y="375.2" width="9" height="17.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="343.2" y="375.2" width="9" height="17.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="228.1" y="403.5" width="126.1" height="28.5" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="242.1" y="406.5" width="98.1" height="22.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="230.1" y="409.2" width="9" height="17.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="343.2" y="409.2" width="9" height="17.1" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Two SSD places behind the plate</title>
+<rect x="52" y="218.9" width="70" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="132.1" y="218.9" width="70" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+</g>
+<text x="200" y="19.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">4000D</text>
+<circle cx="19.2" cy="23.4" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="410.4" cy="23.4" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="19.2" cy="434.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="410.4" cy="434.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

@@ -2,9 +2,24 @@
   "version": 1,
   "components": [
     {
-      "id": "sliger-cx4150a",
+      "id": "manual-case",
       "kind": "case",
-      "name": "Sliger CX4150a"
+      "name": "Unlisted case"
+    },
+    {
+      "id": "45drives-storinator-q30",
+      "kind": "case",
+      "name": "45Drives Storinator Q30"
+    },
+    {
+      "id": "45homelab-hl8",
+      "kind": "case",
+      "name": "45HomeLab HL8"
+    },
+    {
+      "id": "45homelab-hl15",
+      "kind": "case",
+      "name": "45HomeLab HL15"
     },
     {
       "id": "antec-p100",
@@ -12,24 +27,634 @@
       "name": "Antec P100"
     },
     {
-      "id": "gigabyte-x399-aorus-pro",
-      "kind": "board",
-      "name": "Gigabyte X399 AORUS PRO"
-    },
-    {
-      "id": "asus-hyper-m2-x16-v2",
-      "kind": "carrier",
-      "name": "ASUS Hyper M.2 X16 V2"
-    },
-    {
-      "id": "sipeed-nanokvm-pcie",
-      "kind": "kvm",
-      "name": "Sipeed NanoKVM PCIe"
-    },
-    {
-      "id": "manual-case",
+      "id": "antec-p280",
       "kind": "case",
-      "name": "Unlisted case"
+      "name": "Antec P280"
+    },
+    {
+      "id": "aoostar-wtr-pro",
+      "kind": "case",
+      "name": "AOOSTAR WTR PRO"
+    },
+    {
+      "id": "asus-prime-ap201",
+      "kind": "case",
+      "name": "ASUS Prime AP201"
+    },
+    {
+      "id": "asustor-flashstor-6-fs6706t",
+      "kind": "case",
+      "name": "ASUSTOR Flashstor 6 FS6706T"
+    },
+    {
+      "id": "be-quiet-pure-base-500dx",
+      "kind": "case",
+      "name": "be quiet! Pure Base 500DX"
+    },
+    {
+      "id": "cooler-master-nr200",
+      "kind": "case",
+      "name": "Cooler Master MasterBox NR200"
+    },
+    {
+      "id": "cooler-master-masterbox-q300l",
+      "kind": "case",
+      "name": "Cooler Master MasterBox Q300L"
+    },
+    {
+      "id": "cooler-master-n200",
+      "kind": "case",
+      "name": "Cooler Master N200"
+    },
+    {
+      "id": "corsair-4000d",
+      "kind": "case",
+      "name": "Corsair 4000D Airflow"
+    },
+    {
+      "id": "corsair-carbide-200r",
+      "kind": "case",
+      "name": "Corsair Carbide 200R"
+    },
+    {
+      "id": "corsair-carbide-air-540",
+      "kind": "case",
+      "name": "Corsair Carbide Air 540"
+    },
+    {
+      "id": "corsair-obsidian-750d",
+      "kind": "case",
+      "name": "Corsair Obsidian 750D"
+    },
+    {
+      "id": "corsair-vengeance-c70",
+      "kind": "case",
+      "name": "Corsair Vengeance C70"
+    },
+    {
+      "id": "cwwk-topton-n305-4x25g",
+      "kind": "case",
+      "name": "CWWK N305 4x 2.5GbE"
+    },
+    {
+      "id": "dell-optiplex-3050-micro",
+      "kind": "case",
+      "name": "Dell OptiPlex 3050 Micro"
+    },
+    {
+      "id": "dell-optiplex-7010-mt",
+      "kind": "case",
+      "name": "Dell OptiPlex 7010 MT (2012)"
+    },
+    {
+      "id": "dell-optiplex-7010-sff",
+      "kind": "case",
+      "name": "Dell OptiPlex 7010 SFF (2012)"
+    },
+    {
+      "id": "dell-optiplex-7040-micro",
+      "kind": "case",
+      "name": "Dell OptiPlex 7040 Micro"
+    },
+    {
+      "id": "dell-optiplex-7050-sff",
+      "kind": "case",
+      "name": "Dell OptiPlex 7050 SFF"
+    },
+    {
+      "id": "dell-optiplex-7050-mt",
+      "kind": "case",
+      "name": "Dell OptiPlex 7050 Tower"
+    },
+    {
+      "id": "dell-optiplex-7060-micro",
+      "kind": "case",
+      "name": "Dell OptiPlex 7060 Micro"
+    },
+    {
+      "id": "dell-optiplex-7080-micro",
+      "kind": "case",
+      "name": "Dell OptiPlex 7080 Micro"
+    },
+    {
+      "id": "dell-optiplex-9020-sff",
+      "kind": "case",
+      "name": "Dell OptiPlex 9020 SFF"
+    },
+    {
+      "id": "dell-poweredge-r620",
+      "kind": "case",
+      "name": "Dell PowerEdge R620 8 x 2.5\""
+    },
+    {
+      "id": "dell-poweredge-r630",
+      "kind": "case",
+      "name": "Dell PowerEdge R630 8 x 2.5\""
+    },
+    {
+      "id": "dell-poweredge-r720",
+      "kind": "case",
+      "name": "Dell PowerEdge R720 8 x 3.5\""
+    },
+    {
+      "id": "dell-poweredge-r720xd",
+      "kind": "case",
+      "name": "Dell PowerEdge R720xd 12 x 3.5\""
+    },
+    {
+      "id": "dell-poweredge-r730",
+      "kind": "case",
+      "name": "Dell PowerEdge R730 8 x 3.5\""
+    },
+    {
+      "id": "dell-poweredge-r730xd",
+      "kind": "case",
+      "name": "Dell PowerEdge R730xd 12 x 3.5\""
+    },
+    {
+      "id": "dell-t30",
+      "kind": "case",
+      "name": "Dell PowerEdge T30"
+    },
+    {
+      "id": "dell-poweredge-t320",
+      "kind": "case",
+      "name": "Dell PowerEdge T320 8 x 3.5\""
+    },
+    {
+      "id": "dell-poweredge-t340",
+      "kind": "case",
+      "name": "Dell PowerEdge T340 8 x 3.5\""
+    },
+    {
+      "id": "dell-poweredge-t630",
+      "kind": "case",
+      "name": "Dell PowerEdge T630 8 x 3.5\""
+    },
+    {
+      "id": "dell-powervault-md1200",
+      "kind": "case",
+      "name": "Dell PowerVault MD1200"
+    },
+    {
+      "id": "fractal-define-7",
+      "kind": "case",
+      "name": "Fractal Design Define 7"
+    },
+    {
+      "id": "fractal-define-7-xl",
+      "kind": "case",
+      "name": "Fractal Design Define 7 XL"
+    },
+    {
+      "id": "fractal-define-r4",
+      "kind": "case",
+      "name": "Fractal Design Define R4"
+    },
+    {
+      "id": "fractal-define-r5",
+      "kind": "case",
+      "name": "Fractal Design Define R5"
+    },
+    {
+      "id": "fractal-define-r6",
+      "kind": "case",
+      "name": "Fractal Design Define R6"
+    },
+    {
+      "id": "fractal-meshify-2",
+      "kind": "case",
+      "name": "Fractal Design Meshify 2"
+    },
+    {
+      "id": "fractal-meshify-c",
+      "kind": "case",
+      "name": "Fractal Design Meshify C"
+    },
+    {
+      "id": "fractal-node-304",
+      "kind": "case",
+      "name": "Fractal Design Node 304"
+    },
+    {
+      "id": "fractal-node-804",
+      "kind": "case",
+      "name": "Fractal Design Node 804"
+    },
+    {
+      "id": "fractal-north",
+      "kind": "case",
+      "name": "Fractal Design North"
+    },
+    {
+      "id": "fractal-torrent",
+      "kind": "case",
+      "name": "Fractal Design Torrent"
+    },
+    {
+      "id": "odroid-h4",
+      "kind": "case",
+      "name": "Hardkernel ODROID-H4+"
+    },
+    {
+      "id": "hp-elitedesk-800-g3-mini",
+      "kind": "case",
+      "name": "HP EliteDesk 800 G3 Mini"
+    },
+    {
+      "id": "hp-elitedesk-800-g4-sff",
+      "kind": "case",
+      "name": "HP EliteDesk 800 G4 SFF"
+    },
+    {
+      "id": "hp-elitedesk-800-g6-mini",
+      "kind": "case",
+      "name": "HP EliteDesk 800 G6 Mini"
+    },
+    {
+      "id": "hpe-microserver-gen8",
+      "kind": "case",
+      "name": "HPE MicroServer Gen8"
+    },
+    {
+      "id": "hpe-microserver-gen10",
+      "kind": "case",
+      "name": "HPE MicroServer Gen10"
+    },
+    {
+      "id": "hpe-microserver-gen10plus",
+      "kind": "case",
+      "name": "HPE MicroServer Gen10 Plus"
+    },
+    {
+      "id": "hpe-microserver-n54l",
+      "kind": "case",
+      "name": "HPE MicroServer N54L"
+    },
+    {
+      "id": "hpe-proliant-dl380-gen9",
+      "kind": "case",
+      "name": "HPE ProLiant DL380 Gen9 12 x 3.5\""
+    },
+    {
+      "id": "hpe-proliant-ml350-gen9",
+      "kind": "case",
+      "name": "HPE ProLiant ML350 Gen9 8 x 3.5\""
+    },
+    {
+      "id": "intel-nuc-11-pro-tall",
+      "kind": "case",
+      "name": "Intel NUC 11 Pro NUC11TNH"
+    },
+    {
+      "id": "intel-nuc-12-pro-tall",
+      "kind": "case",
+      "name": "Intel NUC 12 Pro NUC12WSH"
+    },
+    {
+      "id": "intel-nuc-13-pro-tall",
+      "kind": "case",
+      "name": "Intel NUC 13 Pro NUC13ANH"
+    },
+    {
+      "id": "intel-nuc8i5beh",
+      "kind": "case",
+      "name": "Intel NUC8i5BEH"
+    },
+    {
+      "id": "intel-nuc10-performance",
+      "kind": "case",
+      "name": "Intel NUC10i7FNH"
+    },
+    {
+      "id": "inter-tech-4u-4410",
+      "kind": "case",
+      "name": "Inter-Tech IPC 4U-4410"
+    },
+    {
+      "id": "jonsbo-n2",
+      "kind": "case",
+      "name": "Jonsbo N2"
+    },
+    {
+      "id": "jonsbo-n3",
+      "kind": "case",
+      "name": "Jonsbo N3"
+    },
+    {
+      "id": "jonsbo-n4",
+      "kind": "case",
+      "name": "Jonsbo N4"
+    },
+    {
+      "id": "jonsbo-n5",
+      "kind": "case",
+      "name": "Jonsbo N5"
+    },
+    {
+      "id": "jonsbo-n6",
+      "kind": "case",
+      "name": "Jonsbo N6"
+    },
+    {
+      "id": "lenovo-system-x3650-m5",
+      "kind": "case",
+      "name": "Lenovo System x3650 M5 12 x 3.5\""
+    },
+    {
+      "id": "lenovo-thinkcentre-m75q-gen2",
+      "kind": "case",
+      "name": "Lenovo ThinkCentre M75q Gen 2"
+    },
+    {
+      "id": "lenovo-thinkcentre-m90q-gen6",
+      "kind": "case",
+      "name": "Lenovo ThinkCentre M90q Gen 6"
+    },
+    {
+      "id": "lenovo-thinkcentre-m710q",
+      "kind": "case",
+      "name": "Lenovo ThinkCentre M710q"
+    },
+    {
+      "id": "lenovo-thinkcentre-m920q",
+      "kind": "case",
+      "name": "Lenovo ThinkCentre M920q Tiny"
+    },
+    {
+      "id": "lenovo-thinkcentre-m920x",
+      "kind": "case",
+      "name": "Lenovo ThinkCentre M920x Tiny"
+    },
+    {
+      "id": "lenovo-thinkserver-ts140",
+      "kind": "case",
+      "name": "Lenovo ThinkServer TS140"
+    },
+    {
+      "id": "lenovo-thinkstation-p330-tiny",
+      "kind": "case",
+      "name": "Lenovo ThinkStation P330 Tiny"
+    },
+    {
+      "id": "lian-li-lancool-ii-mesh",
+      "kind": "case",
+      "name": "Lian Li Lancool II Mesh"
+    },
+    {
+      "id": "lian-li-o11-dynamic",
+      "kind": "case",
+      "name": "Lian Li O11 Dynamic"
+    },
+    {
+      "id": "lian-li-o11-dynamic-evo",
+      "kind": "case",
+      "name": "Lian Li O11 Dynamic EVO"
+    },
+    {
+      "id": "lian-li-pc-q25",
+      "kind": "case",
+      "name": "Lian Li PC-Q25"
+    },
+    {
+      "id": "minisforum-ms-01",
+      "kind": "case",
+      "name": "Minisforum MS-01"
+    },
+    {
+      "id": "minisforum-ms-a2",
+      "kind": "case",
+      "name": "Minisforum MS-A2"
+    },
+    {
+      "id": "netapp-ds4246",
+      "kind": "case",
+      "name": "NetApp DS4246"
+    },
+    {
+      "id": "norco-rpc-4220",
+      "kind": "case",
+      "name": "Norco RPC-4220"
+    },
+    {
+      "id": "norco-rpc-4224",
+      "kind": "case",
+      "name": "Norco RPC-4224"
+    },
+    {
+      "id": "nzxt-h7-flow",
+      "kind": "case",
+      "name": "NZXT H7 Flow"
+    },
+    {
+      "id": "nzxt-h440",
+      "kind": "case",
+      "name": "NZXT H440"
+    },
+    {
+      "id": "nzxt-h510",
+      "kind": "case",
+      "name": "NZXT H510"
+    },
+    {
+      "id": "nzxt-phantom-410",
+      "kind": "case",
+      "name": "NZXT Phantom 410"
+    },
+    {
+      "id": "nzxt-s340",
+      "kind": "case",
+      "name": "NZXT S340"
+    },
+    {
+      "id": "phanteks-eclipse-p400",
+      "kind": "case",
+      "name": "Phanteks Eclipse P400"
+    },
+    {
+      "id": "phanteks-enthoo-primo",
+      "kind": "case",
+      "name": "Phanteks Enthoo Primo"
+    },
+    {
+      "id": "phanteks-enthoo-pro",
+      "kind": "case",
+      "name": "Phanteks Enthoo Pro"
+    },
+    {
+      "id": "protectli-fw4b",
+      "kind": "case",
+      "name": "Protectli FW4B"
+    },
+    {
+      "id": "protectli-vp2420",
+      "kind": "case",
+      "name": "Protectli VP2420"
+    },
+    {
+      "id": "protectli-vp4650",
+      "kind": "case",
+      "name": "Protectli VP4650"
+    },
+    {
+      "id": "qnap-ts-473a",
+      "kind": "case",
+      "name": "QNAP TS-473A"
+    },
+    {
+      "id": "rock-5b-plus",
+      "kind": "case",
+      "name": "Radxa ROCK 5B+"
+    },
+    {
+      "id": "rpi-3bplus",
+      "kind": "case",
+      "name": "Raspberry Pi 3 Model B+"
+    },
+    {
+      "id": "rpi-4b",
+      "kind": "case",
+      "name": "Raspberry Pi 4 Model B"
+    },
+    {
+      "id": "rpi-5",
+      "kind": "case",
+      "name": "Raspberry Pi 5"
+    },
+    {
+      "id": "rpi-5-m2-hat-plus",
+      "kind": "case",
+      "name": "Raspberry Pi 5 with M.2 HAT+"
+    },
+    {
+      "id": "rpi-cm4-io-board",
+      "kind": "case",
+      "name": "Raspberry Pi CM4 IO Board"
+    },
+    {
+      "id": "rpi-zero-2-w",
+      "kind": "case",
+      "name": "Raspberry Pi Zero 2 W"
+    },
+    {
+      "id": "rosewill-rsv-l4412u",
+      "kind": "case",
+      "name": "Rosewill RSV-L4412U"
+    },
+    {
+      "id": "rosewill-rsv-l4500u",
+      "kind": "case",
+      "name": "Rosewill RSV-L4500U"
+    },
+    {
+      "id": "silverstone-cs380",
+      "kind": "case",
+      "name": "SilverStone CS380"
+    },
+    {
+      "id": "silverstone-cs381",
+      "kind": "case",
+      "name": "SilverStone CS381"
+    },
+    {
+      "id": "silverstone-cs382",
+      "kind": "case",
+      "name": "SilverStone CS382"
+    },
+    {
+      "id": "silverstone-ds380",
+      "kind": "case",
+      "name": "SilverStone DS380"
+    },
+    {
+      "id": "sliger-cx4150a",
+      "kind": "case",
+      "name": "Sliger CX4150a"
+    },
+    {
+      "id": "sliger-cx4712",
+      "kind": "case",
+      "name": "Sliger CX4712"
+    },
+    {
+      "id": "supermicro-sc743",
+      "kind": "case",
+      "name": "Supermicro SC743"
+    },
+    {
+      "id": "supermicro-sc826",
+      "kind": "case",
+      "name": "Supermicro SC826"
+    },
+    {
+      "id": "supermicro-sc846",
+      "kind": "case",
+      "name": "Supermicro SC846"
+    },
+    {
+      "id": "supermicro-sc847",
+      "kind": "case",
+      "name": "Supermicro SC847 36-bay"
+    },
+    {
+      "id": "terramaster-f4-424-pro",
+      "kind": "case",
+      "name": "TerraMaster F4-424 Pro"
+    },
+    {
+      "id": "thermaltake-core-v1",
+      "kind": "case",
+      "name": "Thermaltake Core V1"
+    },
+    {
+      "id": "thermaltake-core-v21",
+      "kind": "case",
+      "name": "Thermaltake Core V21"
+    },
+    {
+      "id": "truenas-mini-x-plus",
+      "kind": "case",
+      "name": "TrueNAS Mini X+"
+    },
+    {
+      "id": "unas-nsc-810a",
+      "kind": "case",
+      "name": "U-NAS NSC-810A"
+    },
+    {
+      "id": "ugreen-dxp2800",
+      "kind": "case",
+      "name": "UGREEN NASync DXP2800"
+    },
+    {
+      "id": "ugreen-dxp4800-plus",
+      "kind": "case",
+      "name": "UGREEN NASync DXP4800 Plus"
+    },
+    {
+      "id": "ugreen-dxp6800-pro",
+      "kind": "case",
+      "name": "UGREEN NASync DXP6800 Pro"
+    },
+    {
+      "id": "zimablade",
+      "kind": "case",
+      "name": "ZimaBlade"
+    },
+    {
+      "id": "zimaboard-832",
+      "kind": "case",
+      "name": "ZimaBoard 832"
+    },
+    {
+      "id": "zimacube",
+      "kind": "case",
+      "name": "ZimaCube"
+    },
+    {
+      "id": "manual-system-board",
+      "kind": "board",
+      "name": "Built-in board"
     },
     {
       "id": "manual-board",
@@ -42,11 +667,6 @@
       "name": "Unlisted ATX motherboard"
     },
     {
-      "id": "manual-system-board",
-      "kind": "board",
-      "name": "Built-in board"
-    },
-    {
       "id": "manual-matx-board",
       "kind": "board",
       "name": "Unlisted mATX motherboard"
@@ -55,6 +675,651 @@
       "id": "manual-itx-board",
       "kind": "board",
       "name": "Unlisted Mini-ITX motherboard"
+    },
+    {
+      "id": "asrock-b450m-pro4",
+      "kind": "board",
+      "name": "ASRock B450M Pro4"
+    },
+    {
+      "id": "asrock-j4105-itx",
+      "kind": "board",
+      "name": "ASRock J4105-ITX"
+    },
+    {
+      "id": "asrock-j5040-itx",
+      "kind": "board",
+      "name": "ASRock J5040-ITX"
+    },
+    {
+      "id": "asrock-n100dc-itx",
+      "kind": "board",
+      "name": "ASRock N100DC-ITX"
+    },
+    {
+      "id": "asrock-rack-b650d4u",
+      "kind": "board",
+      "name": "ASRock Rack B650D4U"
+    },
+    {
+      "id": "asrock-rack-c2750d4i",
+      "kind": "board",
+      "name": "ASRock Rack C2750D4I"
+    },
+    {
+      "id": "asrock-rack-e3c224d4i-14s",
+      "kind": "board",
+      "name": "ASRock Rack E3C224D4I-14S"
+    },
+    {
+      "id": "asrock-rack-e3c226d2i",
+      "kind": "board",
+      "name": "ASRock Rack E3C226D2I"
+    },
+    {
+      "id": "asrock-rack-e3c246d4u",
+      "kind": "board",
+      "name": "ASRock Rack E3C246D4U"
+    },
+    {
+      "id": "asrock-rack-epycd8-2t",
+      "kind": "board",
+      "name": "ASRock Rack EPYCD8-2T"
+    },
+    {
+      "id": "asrock-rack-romed8-2t",
+      "kind": "board",
+      "name": "ASRock Rack ROMED8-2T"
+    },
+    {
+      "id": "asrock-rack-spc621d8",
+      "kind": "board",
+      "name": "ASRock Rack SPC621D8"
+    },
+    {
+      "id": "asrock-rack-w680d4u",
+      "kind": "board",
+      "name": "ASRock Rack W680D4U"
+    },
+    {
+      "id": "asrock-rack-x470d4u2-2t",
+      "kind": "board",
+      "name": "ASRock Rack X470D4U2-2T"
+    },
+    {
+      "id": "asrock-rack-x570d4u",
+      "kind": "board",
+      "name": "ASRock Rack X570D4U"
+    },
+    {
+      "id": "asrock-z77-extreme4",
+      "kind": "board",
+      "name": "ASRock Z77 Extreme4"
+    },
+    {
+      "id": "asus-m5a97-r2",
+      "kind": "board",
+      "name": "ASUS M5A97 R2.0"
+    },
+    {
+      "id": "asus-maximus-vi-hero",
+      "kind": "board",
+      "name": "ASUS MAXIMUS VI HERO"
+    },
+    {
+      "id": "asus-maximus-vii-hero",
+      "kind": "board",
+      "name": "ASUS MAXIMUS VII HERO"
+    },
+    {
+      "id": "asus-pro-ws-w680-ace-ipmi",
+      "kind": "board",
+      "name": "ASUS Pro WS W680-ACE IPMI"
+    },
+    {
+      "id": "asus-rog-strix-b350-f-gaming",
+      "kind": "board",
+      "name": "ASUS ROG STRIX B350-F GAMING"
+    },
+    {
+      "id": "asus-rog-strix-b450-f-gaming",
+      "kind": "board",
+      "name": "ASUS ROG STRIX B450-F GAMING"
+    },
+    {
+      "id": "asus-rog-strix-b550-f-gaming",
+      "kind": "board",
+      "name": "ASUS ROG STRIX B550-F GAMING (WI-FI)"
+    },
+    {
+      "id": "asus-tuf-gaming-x570-plus",
+      "kind": "board",
+      "name": "ASUS TUF GAMING X570-PLUS"
+    },
+    {
+      "id": "asus-z97-a",
+      "kind": "board",
+      "name": "ASUS Z97-A"
+    },
+    {
+      "id": "asus-z170-a",
+      "kind": "board",
+      "name": "ASUS Z170-A"
+    },
+    {
+      "id": "dell-optiplex-7010-mt-board",
+      "kind": "board",
+      "name": "Dell OptiPlex 7010 MT (2012) board"
+    },
+    {
+      "id": "dell-optiplex-7010-sff-board",
+      "kind": "board",
+      "name": "Dell OptiPlex 7010 SFF (2012) board"
+    },
+    {
+      "id": "dell-optiplex-7050-sff-board",
+      "kind": "board",
+      "name": "Dell OptiPlex 7050 SFF board"
+    },
+    {
+      "id": "dell-optiplex-7050-mt-board",
+      "kind": "board",
+      "name": "Dell OptiPlex 7050 Tower board"
+    },
+    {
+      "id": "dell-optiplex-9020-sff-board",
+      "kind": "board",
+      "name": "Dell OptiPlex 9020 SFF board"
+    },
+    {
+      "id": "dell-t30-board",
+      "kind": "board",
+      "name": "Dell PowerEdge T30 board"
+    },
+    {
+      "id": "gigabyte-b550i-aorus-pro-ax",
+      "kind": "board",
+      "name": "Gigabyte B550I AORUS PRO AX"
+    },
+    {
+      "id": "gigabyte-b650-aorus-elite-ax",
+      "kind": "board",
+      "name": "Gigabyte B650 AORUS ELITE AX"
+    },
+    {
+      "id": "gigabyte-ga-990fxa-ud3",
+      "kind": "board",
+      "name": "Gigabyte GA-990FXA-UD3"
+    },
+    {
+      "id": "gigabyte-mc12-le0",
+      "kind": "board",
+      "name": "Gigabyte MC12-LE0"
+    },
+    {
+      "id": "gigabyte-mz31-ar0",
+      "kind": "board",
+      "name": "Gigabyte MZ31-AR0"
+    },
+    {
+      "id": "gigabyte-mz32-ar0",
+      "kind": "board",
+      "name": "Gigabyte MZ32-AR0"
+    },
+    {
+      "id": "gigabyte-x399-aorus-pro",
+      "kind": "board",
+      "name": "Gigabyte X399 AORUS PRO"
+    },
+    {
+      "id": "hp-elitedesk-800-g4-sff-board",
+      "kind": "board",
+      "name": "HP EliteDesk 800 G4 SFF board"
+    },
+    {
+      "id": "hpe-microserver-gen8-board",
+      "kind": "board",
+      "name": "HPE MicroServer Gen8 board"
+    },
+    {
+      "id": "hpe-microserver-gen10-board",
+      "kind": "board",
+      "name": "HPE MicroServer Gen10 board"
+    },
+    {
+      "id": "hpe-microserver-gen10plus-board",
+      "kind": "board",
+      "name": "HPE MicroServer Gen10 Plus board"
+    },
+    {
+      "id": "lenovo-thinkcentre-m90q-gen6-board",
+      "kind": "board",
+      "name": "Lenovo ThinkCentre M90q Gen 6 board"
+    },
+    {
+      "id": "lenovo-thinkcentre-m920q-board",
+      "kind": "board",
+      "name": "Lenovo ThinkCentre M920q Tiny board"
+    },
+    {
+      "id": "lenovo-thinkcentre-m920x-board",
+      "kind": "board",
+      "name": "Lenovo ThinkCentre M920x Tiny board"
+    },
+    {
+      "id": "lenovo-thinkserver-ts140-board",
+      "kind": "board",
+      "name": "Lenovo ThinkServer TS140 board"
+    },
+    {
+      "id": "lenovo-thinkstation-p330-tiny-board",
+      "kind": "board",
+      "name": "Lenovo ThinkStation P330 Tiny board"
+    },
+    {
+      "id": "minisforum-ms-01-board",
+      "kind": "board",
+      "name": "Minisforum MS-01 board"
+    },
+    {
+      "id": "minisforum-ms-a2-board",
+      "kind": "board",
+      "name": "Minisforum MS-A2 board"
+    },
+    {
+      "id": "msi-b450-gaming-pro-carbon-ac",
+      "kind": "board",
+      "name": "MSI B450 GAMING PRO CARBON AC"
+    },
+    {
+      "id": "msi-b450-tomahawk-max",
+      "kind": "board",
+      "name": "MSI B450 TOMAHAWK MAX"
+    },
+    {
+      "id": "msi-b550-a-pro",
+      "kind": "board",
+      "name": "MSI B550-A PRO"
+    },
+    {
+      "id": "msi-b550m-pro-vdh-wifi",
+      "kind": "board",
+      "name": "MSI B550M PRO-VDH WIFI"
+    },
+    {
+      "id": "msi-mag-b550-tomahawk",
+      "kind": "board",
+      "name": "MSI MAG B550 TOMAHAWK"
+    },
+    {
+      "id": "msi-mag-b650-tomahawk-wifi",
+      "kind": "board",
+      "name": "MSI MAG B650 TOMAHAWK WIFI"
+    },
+    {
+      "id": "msi-mag-x570-tomahawk-wifi",
+      "kind": "board",
+      "name": "MSI MAG X570 TOMAHAWK WIFI"
+    },
+    {
+      "id": "msi-mpg-b550-gaming-plus",
+      "kind": "board",
+      "name": "MSI MPG B550 GAMING PLUS"
+    },
+    {
+      "id": "msi-mpg-x570-gaming-edge-wifi",
+      "kind": "board",
+      "name": "MSI MPG X570 GAMING EDGE WIFI"
+    },
+    {
+      "id": "msi-z87-g45-gaming",
+      "kind": "board",
+      "name": "MSI Z87-G45 GAMING"
+    },
+    {
+      "id": "msi-z97-gaming-5",
+      "kind": "board",
+      "name": "MSI Z97 GAMING 5"
+    },
+    {
+      "id": "supermicro-a2sdi-8c-hln4f",
+      "kind": "board",
+      "name": "Supermicro A2SDi-8C-HLN4F"
+    },
+    {
+      "id": "supermicro-h12ssl-i",
+      "kind": "board",
+      "name": "Supermicro H12SSL-i"
+    },
+    {
+      "id": "supermicro-x9scm-f",
+      "kind": "board",
+      "name": "Supermicro X9SCM-F"
+    },
+    {
+      "id": "supermicro-x9srl-f",
+      "kind": "board",
+      "name": "Supermicro X9SRL-F"
+    },
+    {
+      "id": "supermicro-x10sdv-tln4f",
+      "kind": "board",
+      "name": "Supermicro X10SDV-TLN4F"
+    },
+    {
+      "id": "supermicro-x10sl7-f",
+      "kind": "board",
+      "name": "Supermicro X10SL7-F"
+    },
+    {
+      "id": "supermicro-x10srl-f",
+      "kind": "board",
+      "name": "Supermicro X10SRL-F"
+    },
+    {
+      "id": "supermicro-x11spi-tf",
+      "kind": "board",
+      "name": "Supermicro X11SPi-TF"
+    },
+    {
+      "id": "supermicro-x11ssm-f",
+      "kind": "board",
+      "name": "Supermicro X11SSM-F"
+    },
+    {
+      "id": "supermicro-x13sae-f",
+      "kind": "board",
+      "name": "Supermicro X13SAE-F"
+    },
+    {
+      "id": "asus-hyper-m2-x16-v2",
+      "kind": "carrier",
+      "name": "ASUS Hyper M.2 X16 V2"
+    },
+    {
+      "id": "sipeed-nanokvm-pcie",
+      "kind": "kvm",
+      "name": "Sipeed NanoKVM PCIe"
+    },
+    {
+      "id": "amd-am1",
+      "kind": "socket",
+      "name": "AMD AM1"
+    },
+    {
+      "id": "amd-am3-plus",
+      "kind": "socket",
+      "name": "AMD AM3+"
+    },
+    {
+      "id": "amd-am4",
+      "kind": "socket",
+      "name": "AMD AM4"
+    },
+    {
+      "id": "amd-am5",
+      "kind": "socket",
+      "name": "AMD AM5"
+    },
+    {
+      "id": "amd-c32",
+      "kind": "socket",
+      "name": "AMD C32"
+    },
+    {
+      "id": "amd-fm1",
+      "kind": "socket",
+      "name": "AMD FM1"
+    },
+    {
+      "id": "amd-fm2-plus",
+      "kind": "socket",
+      "name": "AMD FM2+"
+    },
+    {
+      "id": "amd-g34",
+      "kind": "socket",
+      "name": "AMD G34"
+    },
+    {
+      "id": "amd-sp3",
+      "kind": "socket",
+      "name": "AMD SP3"
+    },
+    {
+      "id": "amd-sp5",
+      "kind": "socket",
+      "name": "AMD SP5"
+    },
+    {
+      "id": "amd-sp6",
+      "kind": "socket",
+      "name": "AMD SP6"
+    },
+    {
+      "id": "ampere-lga4926",
+      "kind": "socket",
+      "name": "Ampere LGA4926"
+    },
+    {
+      "id": "ddr2-dimm",
+      "kind": "socket",
+      "name": "DDR2 DIMM"
+    },
+    {
+      "id": "ddr3-dimm",
+      "kind": "socket",
+      "name": "DDR3 DIMM"
+    },
+    {
+      "id": "ddr3-so-dimm",
+      "kind": "socket",
+      "name": "DDR3 SO-DIMM"
+    },
+    {
+      "id": "ddr4-dimm",
+      "kind": "socket",
+      "name": "DDR4 DIMM"
+    },
+    {
+      "id": "ddr4-so-dimm",
+      "kind": "socket",
+      "name": "DDR4 SO-DIMM"
+    },
+    {
+      "id": "ddr5-dimm",
+      "kind": "socket",
+      "name": "DDR5 DIMM"
+    },
+    {
+      "id": "ddr5-so-dimm",
+      "kind": "socket",
+      "name": "DDR5 SO-DIMM"
+    },
+    {
+      "id": "intel-lga1150",
+      "kind": "socket",
+      "name": "Intel LGA1150"
+    },
+    {
+      "id": "intel-lga1151-v1",
+      "kind": "socket",
+      "name": "Intel LGA1151 v1"
+    },
+    {
+      "id": "intel-lga1151-v2",
+      "kind": "socket",
+      "name": "Intel LGA1151 v2"
+    },
+    {
+      "id": "intel-lga1155",
+      "kind": "socket",
+      "name": "Intel LGA1155"
+    },
+    {
+      "id": "intel-lga1200",
+      "kind": "socket",
+      "name": "Intel LGA1200"
+    },
+    {
+      "id": "intel-lga1356",
+      "kind": "socket",
+      "name": "Intel LGA1356"
+    },
+    {
+      "id": "intel-lga1366",
+      "kind": "socket",
+      "name": "Intel LGA1366"
+    },
+    {
+      "id": "intel-lga1567",
+      "kind": "socket",
+      "name": "Intel LGA1567"
+    },
+    {
+      "id": "intel-lga1700",
+      "kind": "socket",
+      "name": "Intel LGA1700"
+    },
+    {
+      "id": "intel-lga1851",
+      "kind": "socket",
+      "name": "Intel LGA1851"
+    },
+    {
+      "id": "intel-lga2011-0",
+      "kind": "socket",
+      "name": "Intel LGA2011-0"
+    },
+    {
+      "id": "intel-lga2011-1",
+      "kind": "socket",
+      "name": "Intel LGA2011-1"
+    },
+    {
+      "id": "intel-lga2011-3",
+      "kind": "socket",
+      "name": "Intel LGA2011-3"
+    },
+    {
+      "id": "intel-lga2066",
+      "kind": "socket",
+      "name": "Intel LGA2066"
+    },
+    {
+      "id": "intel-lga3647",
+      "kind": "socket",
+      "name": "Intel LGA3647"
+    },
+    {
+      "id": "intel-lga4189",
+      "kind": "socket",
+      "name": "Intel LGA4189"
+    },
+    {
+      "id": "intel-lga4677",
+      "kind": "socket",
+      "name": "Intel LGA4677"
+    },
+    {
+      "id": "intel-lga4710",
+      "kind": "socket",
+      "name": "Intel LGA4710"
+    },
+    {
+      "id": "intel-lga7529",
+      "kind": "socket",
+      "name": "Intel LGA7529"
+    },
+    {
+      "id": "lpcamm2",
+      "kind": "socket",
+      "name": "LPCAMM2 module"
+    },
+    {
+      "id": "m2-key-b",
+      "kind": "socket",
+      "name": "M.2 key B"
+    },
+    {
+      "id": "m2-key-e",
+      "kind": "socket",
+      "name": "M.2 key E"
+    },
+    {
+      "id": "m2-key-m",
+      "kind": "socket",
+      "name": "M.2 key M"
+    },
+    {
+      "id": "mcio-x8",
+      "kind": "socket",
+      "name": "MCIO x8"
+    },
+    {
+      "id": "mini-pcie",
+      "kind": "socket",
+      "name": "Mini PCIe"
+    },
+    {
+      "id": "msata",
+      "kind": "socket",
+      "name": "mSATA"
+    },
+    {
+      "id": "pcie-x1",
+      "kind": "socket",
+      "name": "PCIe x1"
+    },
+    {
+      "id": "pcie-x4",
+      "kind": "socket",
+      "name": "PCIe x4"
+    },
+    {
+      "id": "pcie-x4-open",
+      "kind": "socket",
+      "name": "PCIe x4, open end"
+    },
+    {
+      "id": "pcie-x8",
+      "kind": "socket",
+      "name": "PCIe x8"
+    },
+    {
+      "id": "pcie-x8-open",
+      "kind": "socket",
+      "name": "PCIe x8, open end"
+    },
+    {
+      "id": "pcie-x16",
+      "kind": "socket",
+      "name": "PCIe x16"
+    },
+    {
+      "id": "pcie-x16-x4",
+      "kind": "socket",
+      "name": "PCIe x16 (x4)"
+    },
+    {
+      "id": "pcie-x16-x8",
+      "kind": "socket",
+      "name": "PCIe x16 (x8)"
+    },
+    {
+      "id": "pcie-x16-reinforced",
+      "kind": "socket",
+      "name": "PCIe x16, metal shell"
+    },
+    {
+      "id": "bga-soldered",
+      "kind": "socket",
+      "name": "Soldered processor (BGA)"
+    },
+    {
+      "id": "supermicro-wio",
+      "kind": "socket",
+      "name": "Supermicro WIO riser slot"
     }
   ]
 }

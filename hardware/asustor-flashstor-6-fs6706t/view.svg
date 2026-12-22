@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 309 194" font-family="sans-serif">
+<g>
+<title>Bottom, hatch off</title>
+<path d="M0.5 0.5L294.4 0.5L308.8 8.3L308.8 187.1L294.4 193.5L0.5 193.5Z" fill="#2c3033" stroke="#81888a"/>
+<text x="96.1" y="102.4" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">FS6706T</text>
+<text x="96.1" y="117" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOTTOM</text>
+</g>
+<g>
+<title>Rubber feet</title>
+<rect x="22.8" y="14.2" width="32" height="17.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="22.3" y="160.6" width="32" height="17.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Board under the hatch</title>
+<rect x="175.1" y="7.8" width="113.7" height="179.3" fill="#1f282c" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>6 M.2 sockets</title>
+<rect x="198.3" y="148.5" width="80.3" height="18" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="194.8" y="147.5" width="7" height="20" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="278.6" cy="157.5" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="198.3" y="124" width="80.3" height="18" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="194.8" y="123" width="7" height="20" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="278.6" cy="133" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="198.3" y="95.4" width="80.3" height="18" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="194.8" y="94.4" width="7" height="20" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="278.6" cy="104.4" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="198.3" y="70.9" width="80.3" height="18" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="194.8" y="69.9" width="7" height="20" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="278.6" cy="79.9" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="198.3" y="41.7" width="80.3" height="18" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="194.8" y="40.7" width="7" height="20" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="278.6" cy="50.7" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="198.3" y="17.3" width="80.3" height="18" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="194.8" y="16.3" width="7" height="20" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="278.6" cy="26.3" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+</svg>

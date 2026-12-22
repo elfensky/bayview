@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 482 179" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="25.1" y="0.5" width="432.2" height="178" fill="#2c3033" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Rack ears</title>
+<rect x="0.5" y="1.5" width="24.6" height="174.9" fill="#22272a" stroke="#81888a" rx="2"/>
+<rect x="457.3" y="1.5" width="24.2" height="174.9" fill="#22272a" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Handles</title>
+<rect x="12.3" y="12.4" width="9.8" height="152.2" fill="#525b60" stroke="#6d7579" rx="4"/>
+<rect x="459.6" y="12.4" width="9.8" height="152.2" fill="#525b60" stroke="#6d7579" rx="4"/>
+</g>
+<g>
+<title>Control panel</title>
+<rect x="322.6" y="14.7" width="80.8" height="12.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="368.4" y="18.8" width="34.3" height="6.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Three 5.25 inch bays</title>
+<rect x="290" y="32" width="148.1" height="42.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="364" y="56.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="290" y="75.8" width="148.1" height="42" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="364" y="99.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="290" y="119.2" width="148.1" height="42" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="364" y="143.3" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Ten drive trays, 5 rows of 2</title>
+<rect x="51.9" y="20.1" width="103.8" height="25.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="141.7" y="24.1" width="10" height="17.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="159" y="20.1" width="103.2" height="25.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.2" y="24.1" width="10" height="17.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="51.9" y="48.9" width="103.8" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="141.7" y="52.9" width="10" height="16.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="159" y="48.9" width="103.2" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.2" y="52.9" width="10" height="16.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="51.9" y="77.7" width="103.8" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="141.7" y="81.7" width="10" height="16.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="159" y="77.7" width="103.2" height="24.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.2" y="81.7" width="10" height="16.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="51.9" y="106.2" width="103.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="141.7" y="110.2" width="10" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="159" y="106.2" width="103.2" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.2" y="110.2" width="10" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="51.9" y="134.7" width="103.8" height="25.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="141.7" y="138.7" width="10" height="17.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="159" y="134.7" width="103.2" height="25.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.2" y="138.7" width="10" height="17.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

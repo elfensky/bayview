@@ -1,0 +1,23 @@
+{
+  "id": "protectli-fw4b",
+  "kind": "case",
+  "name": "Protectli FW4B",
+  "size": [
+    232,
+    240
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    101.1,
+    59.8
+  ],
+  "sockets": [
+    {
+      "id": "Slot-mSATA-1",
+      "x": 152,
+      "y": 164.2
+    }
+  ]
+}

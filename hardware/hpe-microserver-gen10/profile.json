@@ -1,0 +1,47 @@
+{
+  "id": "hpe-microserver-gen10",
+  "kind": "case",
+  "name": "HPE MicroServer Gen10",
+  "size": [
+    231,
+    236
+  ],
+  "formFactors": [
+    "hpe-microserver-gen10"
+  ],
+  "drive": [
+    27,
+    100
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 91.6,
+      "y": 102.6
+    },
+    {
+      "id": "Tray-2",
+      "x": 123.1,
+      "y": 102.6
+    },
+    {
+      "id": "Tray-3",
+      "x": 154.5,
+      "y": 102.6
+    },
+    {
+      "id": "Tray-4",
+      "x": 185.9,
+      "y": 102.6
+    },
+    {
+      "id": "Tray-5",
+      "x": 115.3,
+      "y": 14,
+      "drive": [
+        136,
+        13
+      ]
+    }
+  ]
+}

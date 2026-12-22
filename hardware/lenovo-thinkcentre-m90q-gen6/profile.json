@@ -1,0 +1,32 @@
+{
+  "id": "lenovo-thinkcentre-m90q-gen6",
+  "kind": "case",
+  "name": "Lenovo ThinkCentre M90q Gen 6",
+  "size": [
+    179,
+    183
+  ],
+  "formFactors": [
+    "lenovo-thinkcentre-m90q-gen6"
+  ],
+  "drive": [
+    18,
+    82.6
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 145.7,
+      "y": 108
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 122.9,
+      "y": 108,
+      "drive": [
+        18,
+        82.6
+      ]
+    }
+  ]
+}

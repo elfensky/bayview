@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 353" font-family="sans-serif">
+<g>
+<title>Case, cover off</title>
+<rect x="1" y="1" width="274.3" height="350.5" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="6" y="6" width="264.3" height="340.5" fill="#15191c" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="5.7" y="5.3" width="244.2" height="244.2" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Power supply</title>
+<rect x="15.2" y="255.2" width="204.4" height="70.9" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="117.4" y="293.8" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+</g>
+<g>
+<title>Rear fan</title>
+<rect x="11.5" y="55.8" width="18.4" height="80.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor cooler</title>
+<rect x="70.3" y="55.6" width="88.1" height="85.2" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Front door, inner side</title>
+<rect x="276" y="2" width="152" height="348" fill="#30373b" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Door plate, edge</title>
+<rect x="422" y="6" width="6" height="340" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Holder for the 3.5 inch drive</title>
+<rect x="381" y="35.4" width="40" height="138" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Cage for two 2.5 inch drives</title>
+<rect x="377" y="260.5" width="44" height="80" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Processor fan</title>
+<circle cx="109.5" cy="99.4" r="37" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="109.5" cy="99.4" r="14.8" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Drive places</title>
+<rect x="389" y="53.6" width="26.1" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="384" y="38.4" width="34" height="12" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="384" y="158.4" width="34" height="12" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="381.5" y="265.6" width="14" height="69.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="401" y="265.6" width="14" height="69.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+</g>
+<text x="120.7" y="218.1" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">7050 MT</text>
+<text x="327" y="195.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT DOOR</text>
+<text x="327" y="207.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">OPEN</text>
+</svg>

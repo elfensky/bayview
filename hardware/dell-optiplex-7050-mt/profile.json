@@ -1,0 +1,41 @@
+{
+  "id": "dell-optiplex-7050-mt",
+  "kind": "case",
+  "name": "Dell OptiPlex 7050 Tower",
+  "size": [
+    430,
+    353
+  ],
+  "formFactors": [
+    "dell-optiplex-7050-mt"
+  ],
+  "drive": [
+    26.1,
+    101.6
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 402,
+      "y": 104.4
+    },
+    {
+      "id": "SSD-1",
+      "x": 388.5,
+      "y": 300.5,
+      "drive": [
+        14,
+        69.8
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 408,
+      "y": 300.5,
+      "drive": [
+        14,
+        69.8
+      ]
+    }
+  ]
+}

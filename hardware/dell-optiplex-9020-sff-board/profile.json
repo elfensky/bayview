@@ -1,0 +1,23 @@
+{
+  "id": "dell-optiplex-9020-sff-board",
+  "kind": "board",
+  "name": "Dell OptiPlex 9020 SFF board",
+  "size": [
+    202,
+    251
+  ],
+  "formFactor": "dell-optiplex-9020-sff",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 39.8,
+      "lanes": 4
+    },
+    {
+      "id": "PCIE2",
+      "x": 19.1,
+      "lanes": 16
+    }
+  ],
+  "sockets": []
+}

@@ -1,0 +1,32 @@
+{
+  "id": "dell-optiplex-7060-micro",
+  "kind": "case",
+  "name": "Dell OptiPlex 7060 Micro",
+  "size": [
+    381,
+    193
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    22,
+    79.1
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 218.7,
+      "y": 115.6
+    },
+    {
+      "id": "SSD-1",
+      "x": 43.6,
+      "y": 127.1,
+      "drive": [
+        69.8,
+        100.2
+      ]
+    }
+  ]
+}

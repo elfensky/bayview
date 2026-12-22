@@ -1,0 +1,28 @@
+{
+  "id": "lenovo-thinkserver-ts140-board",
+  "kind": "board",
+  "name": "Lenovo ThinkServer TS140 board",
+  "size": [
+    241,
+    228
+  ],
+  "formFactor": "lenovo-thinkserver-ts140",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 77.7,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE2",
+      "x": 59,
+      "lanes": 1
+    },
+    {
+      "id": "PCIE3",
+      "x": 37.8,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

@@ -1,0 +1,48 @@
+{
+  "id": "asustor-flashstor-6-fs6706t",
+  "kind": "case",
+  "name": "ASUSTOR Flashstor 6 FS6706T",
+  "size": [
+    309,
+    194
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    80,
+    18
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 238.5,
+      "y": 157.5
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 238.5,
+      "y": 133
+    },
+    {
+      "id": "Slot-M2-3",
+      "x": 238.5,
+      "y": 104.4
+    },
+    {
+      "id": "Slot-M2-4",
+      "x": 238.5,
+      "y": 79.9
+    },
+    {
+      "id": "Slot-M2-5",
+      "x": 238.5,
+      "y": 50.7
+    },
+    {
+      "id": "Slot-M2-6",
+      "x": 238.5,
+      "y": 26.3
+    }
+  ]
+}

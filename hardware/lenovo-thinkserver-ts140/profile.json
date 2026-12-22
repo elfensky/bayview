@@ -1,0 +1,50 @@
+{
+  "id": "lenovo-thinkserver-ts140",
+  "kind": "case",
+  "name": "Lenovo ThinkServer TS140",
+  "size": [
+    422,
+    375
+  ],
+  "formFactors": [
+    "lenovo-thinkserver-ts140"
+  ],
+  "drive": [
+    116.5,
+    31
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 318.4,
+      "y": 179.2
+    },
+    {
+      "id": "Tray-2",
+      "x": 318.4,
+      "y": 333.4,
+      "drive": [
+        116.5,
+        33.9
+      ]
+    },
+    {
+      "id": "Tray-3",
+      "x": 316.1,
+      "y": 94,
+      "drive": [
+        116.5,
+        28
+      ]
+    },
+    {
+      "id": "Tray-4",
+      "x": 316.1,
+      "y": 48,
+      "drive": [
+        116.5,
+        28
+      ]
+    }
+  ]
+}

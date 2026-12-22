@@ -1,0 +1,32 @@
+{
+  "id": "ugreen-dxp2800",
+  "kind": "case",
+  "name": "UGREEN NASync DXP2800",
+  "size": [
+    110,
+    179
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    35,
+    120
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 35.6,
+      "y": 79.6
+    },
+    {
+      "id": "Tray-2",
+      "x": 74.9,
+      "y": 79.6,
+      "drive": [
+        34,
+        120
+      ]
+    }
+  ]
+}

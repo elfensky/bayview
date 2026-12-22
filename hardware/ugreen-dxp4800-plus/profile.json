@@ -1,0 +1,56 @@
+{
+  "id": "ugreen-dxp4800-plus",
+  "kind": "case",
+  "name": "UGREEN NASync DXP4800 Plus",
+  "size": [
+    377,
+    259
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    34,
+    119
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 30.8,
+      "y": 75.7
+    },
+    {
+      "id": "Tray-2",
+      "x": 69.8,
+      "y": 75.7
+    },
+    {
+      "id": "Tray-3",
+      "x": 108.6,
+      "y": 75.7
+    },
+    {
+      "id": "Tray-4",
+      "x": 147.3,
+      "y": 75.7
+    },
+    {
+      "id": "Slot-M2-1",
+      "x": 261.8,
+      "y": 110.6,
+      "drive": [
+        18,
+        80
+      ]
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 237.2,
+      "y": 110.6,
+      "drive": [
+        18,
+        80
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "dell-optiplex-7010-mt",
+  "kind": "case",
+  "name": "Dell OptiPlex 7010 MT (2012)",
+  "size": [
+    419,
+    362
+  ],
+  "formFactors": [
+    "dell-optiplex-7010-mt"
+  ],
+  "drive": [
+    101.6,
+    26.1
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 325.8,
+      "y": 276.9
+    },
+    {
+      "id": "Tray-2",
+      "x": 325.8,
+      "y": 313.4
+    }
+  ]
+}
