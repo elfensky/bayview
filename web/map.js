@@ -29,109 +29,170 @@ export function configuration(library, input) {
   return { version, chassis, board, carrier, connector, occupied };
 }
 
-const css = `
-:host {display:block;color:#ddd;background:#202020;font:14px/1.45 system-ui;color-scheme:dark}
-* {box-sizing:border-box}
-section {padding:16px;border:1px solid #444}
-header,footer,.tabs,.parts {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header {justify-content:space-between;margin-bottom:12px}
-h2 {font-size:21px;margin:0}
-label {display:grid;gap:4px;font-size:12px;color:#ccc}
-.parts label {flex:1;min-width:135px}
-button,select {font:inherit;color:#eee;background:#363636;border:1px solid #646464;padding:8px;border-radius:3px;cursor:pointer;max-width:100%}
-button:hover,select:hover {border-color:#6ed4ff}
-button[aria-pressed=true],.primary {background:#006b91;border-color:#00aeec}
-.tabs {border-bottom:1px solid #444;padding:14px 0}
-.tabs label {display:flex;margin-left:auto;align-items:center}
-figure {position:relative;margin:16px auto;width:100%;max-width:540px}
-img {position:absolute;display:block}
-.dim img {filter:brightness(.48)}
-figure button {position:absolute;transform:translate(-50%,-50%);border-radius:16px;padding:4px 7px;font-size:12px;white-space:nowrap;box-shadow:0 1px 5px #000;background:#181818}
-figure button[aria-pressed=true] {border-color:#82e0ff}
-footer {border-top:1px solid #444;padding-top:12px}
-footer label {display:flex;align-items:center;font-size:14px}
-p {color:#ccc;margin:10px 0}
-output {color:#82dcff}
-@media (max-width:480px) {
-  .parts label {flex:1 1 100%;min-width:0;grid-template-columns:minmax(0,1fr)}
-  select {display:block;width:100%;margin-bottom:6px}
+export function matchPart(library, kind, labels = []) {
+  const clean = text => text.trim().replace(/\s+/g,' ').toLowerCase();
+  const values = new Set(labels.map(clean).filter(Boolean));
+  const matches = library.filter(p => p.kind === kind && !p.id.startsWith('manual-') && values.has(clean(p.name)));
+  if (values.size > 1 || matches.length > 1) return {message:'Multiple possible models. Choose manually.'};
+  if (!matches.length) return {message:values.size ? 'Model not in catalog. Choose manually.' : ''};
+  return {id:matches[0].id, message:'Exact label match. Check the model.'};
 }
-@media (max-width:350px) {
-  figure button {padding-block:2px}
+
+const css = `
+:host {display:block;container-type:inline-size;color:#eff6fa;background:#172734;font:15px/1.45 system-ui;color-scheme:dark;overflow-wrap:anywhere}
+* {box-sizing:border-box;min-width:0}
+[hidden] {display:none!important}
+section {border:1px solid #425766;border-radius:10px;overflow:hidden}
+header,footer,.tabs,.actions,.chips,.assign {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header {justify-content:space-between;padding:15px 20px;border-bottom:1px solid #425766}
+h2,h3,p {margin:0}
+h2 {font-size:24px;letter-spacing:-.7px}
+h3 {font-size:18px}
+p,small,summary,.meta {color:#bcd0dd}
+p {margin:6px 0 14px}
+small:empty {display:none}
+label {display:grid;gap:5px;font-size:14px;color:#d9e7ef}
+button,select {font:inherit;color:#eff6fa;background:#243c4d;border:1px solid #617c8f;padding:8px 12px;border-radius:6px;cursor:pointer;max-width:100%;min-height:44px}
+button:hover,select:hover {border-color:#91ddff}
+button:disabled,select:disabled {opacity:.55;cursor:default}
+button[aria-pressed=true],.primary {background:#83d9ff;color:#092334;border-color:#83d9ff;font-weight:650}
+:focus-visible {outline:3px solid #ffc977;outline-offset:3px}
+.workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,34%)}
+aside,article,.monitor {padding:clamp(12px,2.2cqw,24px)}
+aside {border-left:1px solid #425766}
+.parts {display:grid;gap:12px;margin:12px 0 18px}
+article {background:#101d28}
+.tabs {gap:6px}
+.tabs label,footer label {display:flex;align-items:center;min-height:44px}
+.tabs label {margin-left:auto}
+input[type=checkbox] {width:19px;height:19px;accent-color:#83d9ff}
+figure {position:relative;margin:20px auto;width:100%;max-width:590px}
+img {position:absolute;display:block}
+.dim img {filter:brightness(.5)}
+figure button {position:absolute;transform:translate(-50%,-50%);border-radius:16px;padding:3px 6px;font-size:12px;min-height:24px;white-space:nowrap;box-shadow:0 1px 5px #000;background:#101d28}
+.chips button {flex:1 1 105px;font-size:14px}
+.chips button[aria-pressed=true]::before {content:'✓ '}
+footer,.monitor {border-top:1px solid #425766}
+footer {padding-top:16px;margin-top:18px}
+.actions {margin-top:12px}
+footer small,output {flex-basis:100%}
+output {display:block;color:#9be2ff}
+output:empty {display:none}
+.assign {align-items:end;margin:12px 0}
+.assign label {flex:1 1 180px}
+summary {cursor:pointer;padding:10px 0}
+@container(max-width:759px) {
+  .workspace {grid-template-columns:100%}
+  aside {border:0;border-bottom:1px solid #425766}
+  .editing aside {grid-row:1}
+  header {padding:12px}
+  .tabs button {padding:6px 9px}
 }
 `;
 
-export function mount(root, library, storage, monitor) {
+function shell(root, monitor) {
   const ui = root.attachShadow({ mode: monitor ? 'closed' : 'open' });
-  ui.innerHTML = '<style>' + css + '</style><section>' +
-    '<header><h2>Bayview</h2><span>Manual layout</span></header>' +
-    '<div class="parts"></div><div class="tabs"></div><figure></figure>' +
-    '<p>Select a socket to mark it occupied. Blue indicates your selection. No live drive data.</p>' +
-    '<footer><button class="primary">Download JSON</button><button>Import JSON</button>' +
-    '<input type="file" accept=".json" hidden><output aria-live="polite"></output></footer></section>';
+  ui.innerHTML = '<style>' + css + `</style><section>
+    <header><h2>Bayview</h2><span class="meta"></span><button class="open">Import JSON</button></header>
+    <div class="workspace editing">
+      <article><h3 class="caption"></h3><p class="guide"></p>
+        <div class="tabs"></div><figure></figure><div class="chips"></div></article>
+      <aside><h3>Choose hardware</h3><p class="intro"></p>
+        <div class="parts"></div>
+        <div class="actions"><button class="primary apply">Use layout</button>
+        <button class="manual">Use numbered positions</button><button class="cancel">Cancel</button></div>
+        <p class="note"></p>
+        <footer><button class="download">Download JSON</button>
+          <label hidden><input type="checkbox" autocomplete="off">Include serials (plain text)</label>
+          <small></small><input type="file" accept=".json" hidden></footer>
+      </aside>
+    </div>
+    <div class="monitor" hidden></div>
+    </section>`;
   const get = selector => ui.querySelector(selector);
-  const observations = document.createElement('div');
-  const include = document.createElement('input');
-  if (monitor) {
-    get('p').textContent = 'Blue marks manual occupancy. Drive assignments are separate. Keep backups with serials private.';
-    get('footer').before(observations);
-    include.type = 'checkbox';
-    include.autocomplete = 'off';
-    const label = document.createElement('label');
-    label.append(include, 'Include serials (plain text)');
-    get('footer').prepend(label);
-  }
+  get('.intro').textContent = monitor ?
+    'Check the labels on your parts. TrueNAS may show model names. It cannot confirm physical positions.' :
+    'This site cannot see your NAS. Choose parts or import a layout. Your map stays in this browser.';
+  get('footer label').hidden = !monitor;
+  get('footer small').textContent = monitor ?
+    'Layout only by default. Include serials to restore drive assignments. Keep that file private.' :
+    'Import the layout on your NAS to assign drives. This file contains no serials.';
+  const message = document.createElement('output');
+  message.setAttribute('aria-live','polite');
+  get('header').append(message);
+  return {get, message};
+}
+
+function setupFields(get, library, hints) {
   const fields = {};
-  for (const [key, title] of Object.entries({chassis:'Case',board:'Board',carrier:'Expansion card',connector:'PCIe slot'})) {
+  const kinds = {chassis:'case',board:'board',carrier:'carrier'};
+  const matches = {};
+  for (const [key, title] of Object.entries({chassis:'Case',board:'Motherboard',carrier:'Expansion card',connector:'PCIe slot'})) {
     const label = document.createElement('label');
     label.textContent = title;
     const field = document.createElement('select');
     fields[key] = field;
-    label.append(field);
+    field.name = key;
+    label.append(field, document.createElement('small'));
     get('.parts').append(label);
+    if (kinds[key]) matches[key] = matchPart(library,kinds[key],hints?.[kinds[key]]);
   }
-  function options(field, list, selected) {
-    field.replaceChildren(...list.map(p => new Option(p.name || p.id, p.id)));
+  function options(key, list, selected, placeholder) {
+    const field = fields[key];
+    field.replaceChildren(new Option(placeholder,''), ...list.map(p => new Option(p.name || p.id,p.id)));
     if (list.some(p => p.id === selected)) field.value = selected;
     field.disabled = !list.length;
+    const match = matches[key];
+    field.nextSibling.textContent = match && (match.id ? field.value === match.id : !field.value) ? match.message : '';
   }
-  let occupied = new Set();
-  let view = 'Case';
-  const byKind = kind => library.filter(p => p.kind === kind);
-  const state = () => configuration(library, {
-    version: 1, chassis: fields.chassis.value, board: fields.board.value,
-    carrier: fields.carrier.value || null, connector: fields.connector.value || null,
-    occupied: [...occupied],
-  });
-  function populate(saved = {}) {
-    include.checked = false;
-    options(fields.chassis, byKind('case'), saved.chassis);
-    const chassis = find(library, 'case', fields.chassis.value);
-    options(fields.board, byKind('board').filter(p => chassis.formFactors.includes(p.formFactor)), saved.board);
-    const board = find(library, 'board', fields.board.value);
-    const cards = byKind('carrier').filter(p => board.connectors.some(c => c.lanes >= p.lanes));
-    options(fields.carrier, [...cards, {id:'', name:'None'}], saved.carrier === null ? '' : saved.carrier);
-    const card = find(library, 'carrier', fields.carrier.value);
-    options(fields.connector, card ? board.connectors.filter(s => s.lanes >= card.lanes) : [], saved.connector);
-    occupied = new Set(saved.occupied ?? []);
-    if (!card && view === 'Card') view = 'Case';
-    monitor?.(observations, state(), positions(board, card));
-    render();
+  const values = () => Object.fromEntries(Object.entries(fields).map(([k,f]) => [k,f.value || null]));
+  function populate(saved) {
+    const data = saved ?? {chassis:matches.chassis.id, board:matches.board.id, carrier:matches.carrier.id};
+    const byKind = kind => library.filter(p => p.kind === kind);
+    options('chassis', byKind('case'), data.chassis, 'Choose case');
+    const chassis = find(library,'case',fields.chassis.value);
+    options('board',byKind('board').filter(p => !chassis || chassis.formFactors.includes(p.formFactor)),
+      data.board, 'Choose motherboard');
+    const board = find(library,'board',fields.board.value);
+    options('carrier',byKind('carrier').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)),
+      data.carrier, 'No card');
+    const card = find(library,'carrier',fields.carrier.value);
+    fields.connector.parentElement.hidden = !card;
+    options('connector',card && board ? board.connectors.filter(s => s.lanes >= card.lanes) : [],
+      data.connector, 'Choose physical slot');
+    return values();
   }
-
-  function render() {
-    const config = state();
-    const board = find(library, 'board', config.board);
-    const chassis = find(library, 'case', config.chassis);
-    const card = find(library, 'carrier', config.carrier);
+  return {populate,values};
+}
+function mapView(get, library) {
+  let focus = true;
+  function show(config, toggle, view) {
+    const board = find(library,'board',config.board);
+    const chassis = find(library,'case',config.chassis);
+    const card = find(library,'carrier',config.carrier);
     const tabs = get('.tabs');
-    const focus = tabs.querySelector('input')?.checked ?? true;
+    const chips = get('.chips');
+    const figure = get('figure');
     tabs.replaceChildren();
-    for (const name of card ? ['Case','Board','Card'] : ['Case','Board']) {
+    chips.replaceChildren();
+    figure.replaceChildren();
+    const parts = {Case:chassis,Board:board,Card:card};
+    view = parts[view] ? view : board ? 'Board' : chassis ? 'Case' : 'Card';
+    const example = !parts[view];
+    const part = parts[view] ?? library.find(p => p.kind === 'board');
+    get('.caption').textContent = (example ? 'Example · ' : toggle ? '' : 'Preview · ') + part.name;
+    get('.guide').textContent = example ? 'Choose a part to see its drawing here.' :
+      board?.id === 'manual-board' ? 'Use your own numbering. The drawing does not show real locations.' :
+      toggle ? 'Select a socket to mark it occupied. Blue indicates a manual mark.' : 'Check the drawing before you use this layout.';
+    for (const [name,profile] of Object.entries(parts)) {
+      if (!profile) continue;
       const button = document.createElement('button');
       button.textContent = name;
-      button.setAttribute('aria-pressed', String(view === name));
-      button.onclick = () => { view = name; render(); };
+      button.setAttribute('aria-pressed',String(view === name));
+      button.onclick = () => {
+        show(config,toggle,name);
+        tabs.querySelector('[aria-pressed=true]').focus();
+      };
       tabs.append(button);
     }
     const label = document.createElement('label');
@@ -139,38 +200,143 @@ export function mount(root, library, storage, monitor) {
     input.type = 'checkbox';
     input.checked = focus;
     label.append(input, 'Focus');
+    label.hidden = !toggle;
     tabs.append(label);
-    const figure = get('figure');
-    figure.replaceChildren();
-    input.onchange = () => figure.classList.toggle('dim', input.checked);
+    input.onchange = () => figure.classList.toggle('dim', (focus = input.checked) && !!toggle);
     input.onchange();
-    draw(figure, view, chassis, board, card, config, id => {
-      if (id === null) { view = 'Card'; render(); return; }
+    const component = view === 'Card' ? card : board;
+    const buttons = new Map();
+    function select(id) {
+      if (id === null) {
+        show(config,toggle,'Card');
+        tabs.querySelector('[aria-pressed=true]').focus();
+        return;
+      }
+      const pressed = toggle(id);
+      for (const button of buttons.get(id)) button.setAttribute('aria-pressed',String(pressed));
+    }
+    if (example) {
+      figure.style.aspectRatio = part.size.join('/');
+      const image = document.createElement('img');
+      image.src = part.image;
+      image.alt = part.name;
+      image.style.width = '100%';
+      figure.append(image);
+      return;
+    }
+    draw(figure,view,chassis,board,card,config,select,buttons);
+    for (const s of component?.sockets ?? []) {
+      const pin = buttons.get(s.id)[0];
+      if (!toggle) { pin.disabled = true; continue; }
+      const chip = document.createElement('button');
+      chip.textContent = s.id;
+      chip.setAttribute('aria-pressed',String(config.occupied.includes(s.id)));
+      chip.onclick = () => select(s.id);
+      buttons.get(s.id).push(chip);
+      chips.append(chip);
+    }
+  }
+  return show;
+}
+
+export function mount(root, library, storage, monitor) {
+  const {get,message} = shell(root,monitor);
+  const fields = setupFields(get, library, storage?.hints);
+  const show = mapView(get,library);
+  if (monitor) get('.intro').textContent += ' ' + (storage.diskSummary || 'Visit Storage > Disks to see drives.');
+  const include = get('footer input[type=checkbox]');
+  const observations = get('.monitor');
+  const sockets = config => positions(find(library,'board',config.board), find(library,'carrier',config.carrier));
+  let layout, draft, protectedSave = false;
+  function save() {
+    try {
+      storage?.set(JSON.stringify(layout));
+      message.textContent = storage ? monitor ? 'Saved for this NAS' : 'Saved in this browser' : 'Layout updated';
+    } catch { message.textContent = 'Storage unavailable. Download a copy.'; }
+  }
+  function display(editing) {
+    include.checked = false;
+    get('.workspace').classList.toggle('editing',editing);
+    get('.parts').hidden = get('.manual').hidden = !editing;
+    get('.cancel').hidden = !editing || !layout;
+    get('footer').hidden = editing;
+    get('.meta').textContent = editing ? 'Hardware setup' : 'Drive map';
+    observations.hidden = !monitor || editing;
+    get('aside h3').textContent = editing ? 'Choose hardware' : 'Your hardware';
+    get('.intro').hidden = !editing;
+    if (editing) {
+      get('.actions').after(get('.note'));
+      return preview(layout);
+    }
+    get('.actions').before(get('.note'));
+    get('.apply').disabled = false;
+    get('.apply').textContent = 'Change hardware';
+    get('.note').textContent = [layout.chassis,layout.board,layout.carrier].filter(Boolean)
+      .map(id => library.find(p => p.id === id).name).concat(layout.connector || []).join(' · ');
+    const choose = monitor?.(observations, layout, sockets(layout));
+    show(layout, id => {
+      const occupied = new Set(layout.occupied);
       if (!occupied.delete(id)) occupied.add(id);
+      layout.occupied = [...occupied];
+      choose?.(id);
       save();
       return occupied.has(id);
     });
   }
-
-  function save() {
-    get('footer output').textContent = 'Layout updated';
-    if (!storage) return;
-    try {
-      storage.set(JSON.stringify(state()));
-      get('footer output').textContent = 'Saved for this NAS';
-    } catch { get('footer output').textContent = 'Storage unavailable. Download a copy.'; }
+  function preview(values, view) {
+    draft = fields.populate(values);
+    get('.apply').disabled = !draft.chassis || !draft.board || (!!draft.carrier && !draft.connector);
+    get('.apply').textContent = layout || protectedSave ? 'Replace layout' : 'Use layout';
+    get('.note').textContent = draft.carrier && !draft.connector ? 'Check the printed PCIe slot label. Bayview cannot locate the card.' :
+      'Hardware missing? Use eight numbered positions and choose your own numbering.';
+    show({...draft,occupied:[]}, null, view);
   }
   get('.parts').onchange = e => {
-    const values = Object.fromEntries(Object.entries(fields).map(([k, f]) => [k, f.value]));
-    const retained = e.target === fields.connector ? [...occupied] :
-      e.target === fields.carrier ? [...occupied].filter(id => find(library,'board',values.board).sockets.some(s => s.id === id)) : [];
-    populate({...values, carrier: values.carrier || null, occupied: retained});
+    const values = fields.values();
+    if (['board','carrier'].includes(e.target.name)) values.connector = null;
+    preview(values, {chassis:'Case',board:'Board',carrier:'Card',connector:'Board'}[e.target.name]);
+  };
+  get('.manual').onclick = () => {
+    const chassis = find(library,'case',draft.chassis);
+    preview({chassis:chassis?.formFactors.includes('manual') ? chassis.id : 'manual-case',board:'manual-board'});
+  };
+  get('.cancel').onclick = () => {
+    display(false);
+    get('.apply').focus();
+  };
+  const replace = () => !(layout || protectedSave) || confirm('Replace the saved layout and its manual marks? Assignments stay with their original hardware.');
+  get('.apply').onclick = () => {
+    if (!get('.workspace').classList.contains('editing')) return display(true);
+    if (!replace()) return;
+    const occupied = layout?.board === draft.board ? layout.occupied.filter(id => sockets(draft).includes(id) &&
+      (layout.carrier === draft.carrier || find(library,'board',draft.board).sockets.some(s => s.id === id))) : [];
+    layout = configuration(library,{version:1,...draft,occupied});
+    display(false);
     save();
   };
-  const [download, open] = ui.querySelectorAll('footer button');
+  backups({get,include,message,monitor,library,storage,sockets,replace,state:()=>layout,
+    restore(value,privateFile) {
+      layout = value;
+      display(false);
+      if (!privateFile) save();
+    }});
+  try {
+    const saved = storage?.get();
+    if (saved) {
+      layout = configuration(library,JSON.parse(saved));
+      message.textContent = monitor ? 'Loaded from this NAS' : 'Loaded from this browser';
+    }
+  } catch {
+    protectedSave = true;
+    message.textContent = 'Saved layout unavailable. Import a backup or confirm replacement. Your saved data is unchanged.';
+  }
+  display(!layout);
+}
+
+function backups({get,include,message,monitor,library,storage,sockets,replace,state,restore}) {
+  const download = get('.download');
+  const open = get('.open');
   const file = get('footer input[type=file]');
-  const message = get('footer output');
-  const sockets = config => positions(find(library,'board',config.board), find(library,'carrier',config.carrier));
   download.onclick = () => {
     const layout = state();
     let data = layout;
@@ -214,24 +380,16 @@ export function mount(root, library, storage, monitor) {
           message.textContent = 'Restore failed. Check assignments and Tampermonkey storage support.';
           return;
         }
-        populate(layout);
+        restore(layout,true);
         message.textContent = 'Layout and assignments restored. Verify the drives on Disks.';
         return;
       }
-      populate(layout);
-      save();
-    } catch { get('footer output').textContent = 'Invalid layout or missing hardware. Check your script version.'; }
+      if (replace()) restore(layout,false);
+    } catch { message.textContent = 'Invalid layout or missing hardware. Check your script version.'; }
   };
-  try {
-    const saved = storage?.get();
-    populate(saved ? configuration(library, JSON.parse(saved)) : {});
-  } catch {
-    populate();
-    get('footer output').textContent = 'Could not load a saved map. Showing defaults.';
-  }
 }
 
-function draw(figure, view, chassis, board, card, config, select) {
+function draw(figure, view, chassis, board, card, config, select, buttons) {
   const base = view === 'Case' ? chassis : view === 'Board' ? board : card;
   const [width,height] = base.size;
   figure.style.aspectRatio = width + '/' + height;
@@ -244,7 +402,7 @@ function draw(figure, view, chassis, board, card, config, select) {
     figure.append(img);
   }
   image(base,[0,0,width,height]);
-  if (view === 'Case') image(board,chassis.mount);
+  if (view === 'Case' && board) image(board,chassis.mount);
   const [x,y,w,h] = view === 'Case' ? chassis.mount : [0,0,width,height];
   function marker(slot, text, id) {
     const el = document.createElement('button');
@@ -252,15 +410,13 @@ function draw(figure, view, chassis, board, card, config, select) {
     el.style.left = percent(x+slot.x*w/(view === 'Case' ? board : base).size[0],width);
     el.style.top = percent(y+slot.y*h/(view === 'Case' ? board : base).size[1],height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
-    el.onclick = () => {
-      const pressed = select(id);
-      if (id !== null) el.setAttribute('aria-pressed', String(pressed));
-    };
+    if (id !== null) buttons.set(id,[el]);
+    el.onclick = () => select(id);
     figure.append(el);
   }
   const component = view === 'Card' ? card : board;
-  component.sockets.forEach(s => marker(s, s.id.replace('_32G',''), s.id));
-  if (card && view !== 'Card') {
+  component?.sockets.forEach(s => marker(s, s.id.replace('_32G',''), s.id));
+  if (card && config.connector && view !== 'Card') {
     const connector = board.connectors.find(c => c.id === config.connector);
     marker({x:connector.x,y:board.size[1]*0.1}, 'Card ›', null);
   }

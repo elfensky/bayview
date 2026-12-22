@@ -13,6 +13,7 @@
     244
   ],
   "formFactors": [
-    "ATX"
+    "ATX",
+    "manual"
   ]
 }

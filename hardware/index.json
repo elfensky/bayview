@@ -15,6 +15,16 @@
       "id": "asus-hyper-m2-x16-v2",
       "kind": "carrier",
       "name": "ASUS Hyper M.2 X16 V2"
+    },
+    {
+      "id": "manual-case",
+      "kind": "case",
+      "name": "Unlisted case"
+    },
+    {
+      "id": "manual-board",
+      "kind": "board",
+      "name": "Numbered positions"
     }
   ]
 }

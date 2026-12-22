@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration } from './web/map.js';
+import { configuration, matchPart } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
-import { inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
+import { hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -300,4 +300,64 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
   launch.onclick();
   page.configure();
   assert.equal(editor,1);
+});
+
+test('only unique exact model labels suggest parts and never a physical slot', () => {
+  const name = 'ASUS Hyper M.2 X16 V2';
+  const match = hints => matchPart(library,'carrier',hints);
+  assert.equal(match([' ASUS  Hyper M.2 X16 v2 ', name]).id,sample.carrier);
+  for (const hints of [[],['ASUS Hyper'],['PCIEX16_1'],[name,'Another card'],['sda']]) {
+    assert.equal(match(hints).id,undefined);
+  }
+  assert.equal(matchPart([...library,{...library[2],id:'alternative'}],'carrier',[name]).id,undefined);
+  assert.equal(matchPart(library,'case',['Unlisted case']).id,undefined);
+  assert.equal(match([name]).connector,undefined);
+});
+
+test('dashboard reads visible, labelled model pairs only', () => {
+  const pair = (innerText, model, visible = true) => ({
+    innerText, checkVisibility:()=>true, matches:t=>t==='dt',
+    nextElementSibling:{innerText:model, matches:t=>t==='dd', checkVisibility:()=>visible},
+  });
+  const root = {querySelectorAll:s => s === 'dt, th' ?
+    [pair('Motherboard:', 'Gigabyte X399 AORUS PRO'),pair('Model','Sliger CX4150a'),
+     pair('Chassis model','Sliger CX4150a',false),pair('Serial','TEST-A')] : []};
+  assert.deepEqual(hardwareLabels(root),{board:['Gigabyte X399 AORUS PRO'],case:[],carrier:[]});
+});
+
+test('numbered fallback works offline and retains the original layout format', () => {
+  const data = json('web/catalog.json');
+  assert.equal(data.version,1);
+  assert.deepEqual(data.components.map(({image,...p})=>p),library);
+  for (const part of data.components) assert.match(part.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
+  const input = {version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:['Bay-8']};
+  assert.deepEqual(configuration(data.components,input),input);
+  assert.throws(()=>configuration(data.components,{...input,occupied:['Bay-9']}));
+  assert.deepEqual(configuration(data.components,sample),sample);
+  assert.doesNotMatch(readFileSync('truenas-enclosure-map.user.js','utf8'),/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|WebSocket)\b/);
+});
+
+test('Disks stays stale on the same page and refreshes on a return visit', () => {
+  let tick, now = 0;
+  const location = {pathname:'/ui/storage/disks'};
+  const root = {querySelector:()=>null};
+  const context = {
+    location, observe, storageSource:'Storage', isSignedIn:()=>true, Date:{now:()=>now},
+    readPage:()=>location.pathname.endsWith('disks') ? ['Disks',[{serial:'TEST-A'}]] : undefined,
+    setInterval:fn=>{tick=fn;},
+    document:{
+      querySelector:()=>root,
+      createElement:()=>({style:{},setAttribute(){}}),
+      body:{append(){}},
+    },
+  };
+  runInNewContext(readFileSync('src/userscript.js','utf8') + '\nthis.sample = () => samples.get("Disks");',context);
+  now = 310000;
+  tick();
+  assert.equal(context.sample().at,0);
+  location.pathname = '/ui/dashboard';
+  tick();
+  location.pathname = '/ui/storage/disks';
+  tick();
+  assert.equal(context.sample().at,now);
 });

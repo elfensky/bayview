@@ -1,0 +1,53 @@
+{
+  "kind": "board",
+  "name": "Numbered positions",
+  "id": "manual-board",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "manual",
+  "connectors": [],
+  "sockets": [
+    {
+      "id": "Bay-1",
+      "x": 80,
+      "y": 38
+    },
+    {
+      "id": "Bay-2",
+      "x": 225,
+      "y": 38
+    },
+    {
+      "id": "Bay-3",
+      "x": 80,
+      "y": 94
+    },
+    {
+      "id": "Bay-4",
+      "x": 225,
+      "y": 94
+    },
+    {
+      "id": "Bay-5",
+      "x": 80,
+      "y": 150
+    },
+    {
+      "id": "Bay-6",
+      "x": 225,
+      "y": 150
+    },
+    {
+      "id": "Bay-7",
+      "x": 80,
+      "y": 206
+    },
+    {
+      "id": "Bay-8",
+      "x": 225,
+      "y": 206
+    }
+  ]
+}
