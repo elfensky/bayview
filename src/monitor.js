@@ -214,7 +214,7 @@ export function driveHealth({disks,pools,boot,temps,alerts}) {
       errors && found.every(l => ['ONLINE','AVAIL','INUSE'].includes(l.status)) ? ['ok','Online, no errors'] : ['unknown','No reading'];
     const temp = temps?.[disk.name];
     const unit = Math.min(4,Math.floor(Math.log2(disk.size || 1) / 10));
-    return {name:disk.name || 'Unidentified drive',serial,model:disk.model || '',pool,state,note,errors,
+    return {name:disk.name || 'Unidentified drive',serial,usb:disk.bus === 'USB',model:disk.model || '',pool,state,note,errors,
       size:disk.size ? (disk.size / 1024**unit).toFixed(1) + ' ' + ['B','KiB','MiB','GiB','TiB'][unit] : '',
       temp:Number.isFinite(temp) ? Math.round(temp) : null};
   }

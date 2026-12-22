@@ -1,0 +1,19 @@
+{
+  "id": "sipeed-nanokvm-pcie",
+  "kind": "kvm",
+  "name": "Sipeed NanoKVM PCIe",
+  "size": [
+    195,
+    202
+  ],
+  "lanes": 1,
+  "installed": [18, 57],
+  "drive": [171, 193],
+  "sockets": [
+    {
+      "id": "KVM",
+      "x": 97.5,
+      "y": 100.5
+    }
+  ]
+}

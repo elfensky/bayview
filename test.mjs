@@ -35,6 +35,18 @@ test('reject incompatible, unknown or duplicate choices', () => {
     assert.throws(() => configuration(library,{...sample,...patch}));
   }
 });
+const withKvm = {...sample,kvm:'sipeed-nanokvm-pcie',kvmSlot:'PCIEX4',occupied:['M2_1','KVM']};
+test('a KVM card has its own slot and one position, and layouts without it keep their form', () => {
+  assert.deepEqual(configuration(library,withKvm),withKvm);
+  assert.deepEqual(configuration(library,{...sample,kvm:null,kvmSlot:null}),sample);
+  for (const patch of [{kvmSlot:'PCIEX16_1'},{kvmSlot:'unknown'},{kvmSlot:null},{kvm:null},{kvm:'unknown'},
+    {kvm:sample.carrier},{carrier:'sipeed-nanokvm-pcie'}]) {
+    assert.throws(()=>configuration(library,{...withKvm,...patch}));
+  }
+  assert.throws(()=>configuration(library,{...sample,occupied:['KVM']}));
+  const alone = {...withKvm,carrier:null,connector:null,kvmSlot:'PCIEX16_1',occupied:[]};
+  assert.deepEqual(configuration(library,alone),alone);
+});
 test('unrelated UI pages remain untouched', () => {
   runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
     {document:{querySelector:()=>null}});
@@ -192,10 +204,19 @@ test('private restore requires confirmation, writes both values and respects the
   assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A',M2_2:'TEST-B'});
   storage.assign(sample,slots,'M2_2',null);
   assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'});
+  const all = [...slots,'KVM'];
+  storage.assign(withKvm,all,'KVM','TEST-KVM');
+  assert.deepEqual({...storage.assignments(withKvm,all)},{M2_1:'TEST-A',KVM:'TEST-KVM'},'a KVM keeps the other assignments');
+  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'},'a removed KVM does not block the others');
+  approve = true;
+  assert.equal(storage.restore(withKvm,all,{M2_1:'TEST-A',KVM:'TEST-KVM'}),true);
+  assert.deepEqual(JSON.parse(storage.get()),withKvm);
+  assert.equal(storage.assignments(withKvm,all).KVM,'TEST-KVM');
+  assert.equal(writes,2);
   location.pathname = '/ui/signin';
   assert.equal(storage.restore(sample,slots,assignment),false);
   assert.throws(()=>storage.assignments(sample,slots));
-  assert.equal(writes,1);
+  assert.equal(writes,2);
   location.pathname = '/ui/dashboard';
   location.origin = 'https://two.invalid';
   location.host = 'two.invalid';
@@ -441,6 +462,13 @@ test('an alert warns only for the drive with that exact serial and never hides a
   assert.equal(states(nas({a:{status:'FAULTED'},nas:{alerts}})),'bad,ok,ok,unused');
   alerts[0].formatted = null;
   assert.equal(driveHealth(nas({nas:{alerts}}))[0].note,'TrueNAS alert');
+});
+test('a USB disk is known by its bus and keeps its pool errors', () => {
+  const data = nas({a:{status:'FAULTED'}});
+  data.disks[0].bus = data.disks[3].bus = 'USB';
+  data.disks[1].bus = 'ATA';
+  assert.deepEqual(driveHealth(data).map(d=>d.usb),[true,false,false,true]);
+  assert.equal(states(data),'bad,ok,ok,unused');
 });
 test('drives keep a natural order', () => {
   const data = nas();

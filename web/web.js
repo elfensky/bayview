@@ -46,7 +46,7 @@ function validate({version,components}) {
         p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive);
     if (isCase && !p.sockets) continue;
     if (!isCase && !(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
-        !(p.kind === 'carrier' && positive(p.lanes))) throw new Error('Invalid part');
+        !(['carrier','kvm'].includes(p.kind) && positive(p.lanes))) throw new Error('Invalid part');
     const names = new Set();
     if (!Array.isArray(p.sockets)) throw new Error('Missing sockets');
     for (const s of [...p.sockets, ...(p.connectors ?? [])]) {
@@ -57,7 +57,7 @@ function validate({version,components}) {
       }
       names.add(s.id);
       if (p.sockets.includes(s)) {
-        if (['case','board','carrier'].some(kind => kind !== p.kind && slots.has(s.id + kind))) throw new Error('Duplicate socket');
+        if (['case','board','carrier','kvm'].some(kind => kind !== p.kind && slots.has(s.id + kind))) throw new Error('Duplicate socket');
         slots.add(s.id + p.kind);
       }
     }

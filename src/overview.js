@@ -107,7 +107,8 @@ function overview(host, storage, configure, leave) {
     const board = library.find(p => p.id === config?.board);
     const card = library.find(p => p.id === config?.carrier);
     const chassis = library.find(p => p.id === config?.chassis);
-    const slots = positions(chassis,board,card);
+    const kvm = library.find(p => p.id === config?.kvm);
+    const slots = positions(chassis,board,card,kvm);
     if (config) {
       try { bindings = storage.assignments(config,slots); }
       catch {
@@ -192,7 +193,7 @@ function overview(host, storage, configure, leave) {
       initial ??= () => select(button,show,false);
     }
     if (config) {
-      for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],[card,config.connector]]) {
+      for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],[card,config.connector],[kvm,config.kvmSlot]]) {
         if (!part) continue;
         const ids = part === chassis ? slots : part.sockets.map(s => s.id);
         choice(parts,part.name,type,()=>{
