@@ -7,8 +7,27 @@ function find(library, kind, id) {
 }
 
 export function positions(...parts) {
-  return parts.flatMap(p => p?.sockets ?? []).map(s => s.id);
+  return parts.flatMap(p => [...p?.sockets ?? [],...p?.panel?.sockets ?? []]).map(s => s.id);
 }
+
+export function usbOnly(id) {
+  return id === 'KVM' || id.includes('-USB-');
+}
+
+// Ports above each other have the same place in the main drawing. Their sticks move next to each other.
+export function spread(places, step, end) {
+  const order = places.map((_,i) => i).sort((a,b) => places[a] - places[b]);
+  const result = [];
+  let last = -Infinity;
+  for (const i of order) last = result[i] = Math.max(places[i],last + step);
+  for (const i of order.reverse()) {
+    result[i] = Math.min(result[i],end);
+    end = result[i] - step;
+  }
+  return result;
+}
+
+const middle = panel => panel.sockets.reduce((sum,s) => sum + s.along,0) / panel.sockets.length;
 
 // Board drawings have the rear edge at the top. A turned mount puts it on the left, for tower side views.
 export function onBoard({mount:[x,y,w,h],turned}, [width,height], s) {
@@ -79,6 +98,7 @@ input[type=checkbox] {width:19px;height:19px;accent-color:#83d9ff}
 figure {position:relative;margin:20px auto;width:100%;max-width:590px}
 img {position:absolute;display:block}
 .dim img {filter:brightness(.5)}
+.panel button {min-width:24px;padding:0 5px}
 figure button {position:absolute;transform:translate(-50%,-50%);border-radius:16px;padding:3px 6px;font-size:12px;min-height:24px;white-space:nowrap;box-shadow:0 1px 5px #000;background:#101d28}
 .chips button {flex:1 1 105px;font-size:14px}
 .chips button[aria-pressed=true]::before {content:'✓ '}
@@ -193,15 +213,15 @@ function mapView(get, library) {
     tabs.replaceChildren();
     chips.replaceChildren();
     figure.replaceChildren();
-    const parts = {Case:chassis,Board:board,Card:card,KVM:kvm};
-    const shown = name => name === 'Case' ? [chassis,board] : [parts[name]];
+    const parts = {Case:chassis,Board:board,Card:card,KVM:kvm,Rear:board?.panel,Front:chassis?.panel};
+    const own = name => (name === 'Case' ? [chassis,board] : [parts[name]]).flatMap(p => p?.sockets ?? []).map(s => s.id);
     view = parts[view] ? view : board?.sockets.length ? 'Board' : chassis ? 'Case' : board ? 'Board' : 'Card';
     const example = !parts[view];
     const part = parts[view] ?? library.find(p => p.kind === 'board');
     get('.caption').textContent = (example ? 'Example · ' : toggle ? '' : 'Preview · ') + part.name;
     get('.guide').textContent = example ? 'Choose a part to see its drawing here.' :
       board?.id === 'manual-board' ? 'Use your own numbering. The drawing does not show real locations.' :
-      toggle && !positions(...shown(view)).length ? 'This drawing has no drive positions.' :
+      toggle && !own(view).length ? 'This drawing has no drive positions.' :
       toggle ? 'Select a socket to mark it occupied. Blue indicates a manual mark.' : 'Check the drawing before you use this layout.';
     for (const [name,profile] of Object.entries(parts)) {
       if (!profile) continue;
@@ -242,8 +262,9 @@ function mapView(get, library) {
       figure.append(image);
       return;
     }
+    figure.classList.toggle('panel',['Rear','Front'].includes(view));
     draw(figure,view,parts,config,select,buttons);
-    for (const id of positions(...shown(view))) {
+    for (const id of own(view)) {
       const pin = buttons.get(id)[0];
       if (!toggle) { pin.disabled = true; continue; }
       const chip = document.createElement('button');
@@ -437,17 +458,25 @@ function draw(figure, view, parts, config, select, buttons) {
     el.style.left = percent(slot.x,width);
     el.style.top = percent(slot.y,height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
-    if (id !== null) buttons.set(id,[el]);
+    if (id !== null) {
+      el.setAttribute('aria-label',id);
+      buttons.set(id,[el]);
+    }
     el.onclick = () => select(id,name);
     figure.append(el);
   }
   const place = s => view === 'Case' ? onBoard(chassis,board.size,s) : s;
-  const pin = (s,at) => marker(at, s.id.replace('_32G',''), s.id);
+  const pin = (s,at) => marker(at, s.id.replace('_32G','').replace(/^.+-USB-/,''), s.id);
   base.sockets?.forEach(s => pin(s,s));
   if (view === 'Case') board?.sockets.forEach(s => pin(s,place(s)));
   for (const [name,id] of [['Card',config.connector],['KVM',config.kvmSlot]]) {
     if (!parts[name] || !id || !['Case','Board'].includes(view)) continue;
     const connector = board.connectors.find(c => c.id === id);
     marker(place({x:connector.x,y:board.size[1]*(name === 'Card' ? 0.1 : 0.2)}), name + ' ›', null, name);
+  }
+  if (parts.Rear && ['Case','Board'].includes(view)) marker(place({x:middle(parts.Rear),y:14}), 'Rear ›', null, 'Rear');
+  if (parts.Front && view === 'Case') {
+    const along = middle(parts.Front);
+    marker(chassis.turned ? {x:width - 30,y:along} : {x:along,y:height - 14}, 'Front ›', null, 'Front');
   }
 }

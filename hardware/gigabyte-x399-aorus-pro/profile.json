@@ -51,5 +51,22 @@
       "x": 38,
       "y": 198
     }
-  ]
+  ],
+  "panel": {
+    "name": "Gigabyte X399 AORUS PRO rear ports",
+    "side": "Rear",
+    "size": [453.5,110],
+    "sockets": [
+      {"id":"Rear-USB-1","x":29.5,"y":70,"along":289.5},
+      {"id":"Rear-USB-2","x":29.5,"y":95,"along":289.5},
+      {"id":"Rear-USB-3","x":94.5,"y":69,"along":266},
+      {"id":"Rear-USB-4","x":94.5,"y":92.5,"along":266},
+      {"id":"Rear-USB-5","x":160.5,"y":69,"along":243.5},
+      {"id":"Rear-USB-6","x":160.5,"y":92.5,"along":243.5},
+      {"id":"Rear-USB-7","x":231.5,"y":70.5,"along":217.5},
+      {"id":"Rear-USB-8","x":231.5,"y":93,"along":217.5},
+      {"id":"Rear-USB-9","x":340.5,"y":71.5,"along":186},
+      {"id":"Rear-USB-10","x":340,"y":95.5,"along":186}
+    ]
+  }
 }

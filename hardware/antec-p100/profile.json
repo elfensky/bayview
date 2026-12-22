@@ -53,5 +53,17 @@
       "x": 402,
       "y": 420
     }
-  ]
+  ],
+  "panel": {
+    "name": "Antec P100 front ports, left side",
+    "side": "Front",
+    "upright": true,
+    "size": [440,132],
+    "sockets": [
+      {"id":"Front-USB-1","x":84,"y":72,"along":35},
+      {"id":"Front-USB-2","x":144,"y":72,"along":35},
+      {"id":"Front-USB-3","x":204,"y":72,"along":35},
+      {"id":"Front-USB-4","x":264,"y":72,"along":35}
+    ]
+  }
 }

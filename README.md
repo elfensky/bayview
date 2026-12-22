@@ -22,7 +22,7 @@ Open **Storage**. The Bayview panel is below the page title. It shows each part 
 | Orange | TrueNAS lists an alert for this drive, also after you dismiss it, such as a SMART or temperature alert |
 | Red | The drive is degraded, faulted, offline, removed or missing, or it has read, write or checksum errors |
 | Blue | The drive is not in a pool |
-| Grey | There is no current reading, or the virtual disk of a KVM is not connected |
+| Grey | There is no current reading, or a USB stick or the virtual disk of a KVM is not connected |
 
 1. Select **Set up hardware** if you have no saved layout.
 2. Select an empty socket. Select the serial from the drive label.
@@ -44,6 +44,17 @@ Do not add this disk to a pool. If you turn it off in the KVM, its position beco
 
 TrueNAS does not tell which disk belongs to a KVM, so Bayview does not guess. Some USB enclosures report another connection type. Their drives then stay in the group for normal drives.
 
+### USB sticks
+
+A listed motherboard has a view of its rear ports. A listed case has a view of its front ports.
+
+1. Select **Rear USB** or **Front USB** in the drawing. The ports have numbers.
+2. Select the port with the stick. Select the USB disk. Compare the model and size.
+
+The stick then shows at the edge of the case. Select it to open the view with its port. In the main drawing, sticks in ports above each other stand side by side. The port view shows the exact port.
+
+If you pull out a stick, its position becomes grey and does not count as a problem. A stick in a pool becomes red if the pool misses it. TrueNAS does not tell the port. If you move a stick, change its position in Bayview. Unlisted cases and motherboards have no USB ports.
+
 ## View your system
 
 Bayview opens a read-only page in the TrueNAS content area. Select a hardware item for socket counts. Select a socket or drive for its identity, capacity, pool and available statistics. Only exact serial matches connect a report or selected VDEV to a drive. The report list also shows charts without usable serials.
@@ -60,7 +71,7 @@ On the first visit, open the TrueNAS dashboard before Bayview. Bayview checks vi
 
 Choose **Unlisted case** for an unknown enclosure. Choose **Unlisted ATX motherboard** to map only the drive trays of a listed case. Cases with trays show them in the **Case** view. For unknown hardware, select **Use numbered positions**. Assign your own numbers to up to eight physical positions. Keep the numbering consistent for that NAS. Select **Use layout** to save. **Change hardware** previews edits until you confirm replacement. Assignments stay with the original hardware combination.
 
-Select **Case**, **Board**, **Card** or **KVM**. Blue markers indicate manually selected positions. **Focus** dims the drawing. Select a socket or its button below the drawing to toggle occupancy and select that socket in the assignment form. Verify card clearance and PCIe bifurcation separately.
+Select **Case**, **Board**, **Card**, **KVM**, **Rear** or **Front**. Blue markers indicate manually selected positions. **Focus** dims the drawing. Select a socket or its button below the drawing to toggle occupancy and select that socket in the assignment form. Verify card clearance and PCIe bifurcation separately.
 
 ## Back up and restore
 
@@ -107,9 +118,9 @@ Build a physical map of a PC or NAS from reusable case, motherboard and expansio
 
 ## Hardware library
 
-- [Sliger CX4150a](hardware/sliger-cx4150a) · top view and ATX mounting area
-- [Antec P100](hardware/antec-p100) · side view with seven drive trays, numbered from top to bottom
-- [Gigabyte X399 AORUS PRO](hardware/gigabyte-x399-aorus-pro) · five PCIe connectors and three M.2 sockets
+- [Sliger CX4150a](hardware/sliger-cx4150a) · top view, ATX mounting area and three front USB ports
+- [Antec P100](hardware/antec-p100) · side view with seven drive trays, numbered from top to bottom, and four front USB ports
+- [Gigabyte X399 AORUS PRO](hardware/gigabyte-x399-aorus-pro) · five PCIe connectors, three M.2 sockets and ten rear USB ports
 - [ASUS Hyper M.2 X16 V2](hardware/asus-hyper-m2-x16-v2) · four M.2 positions
 - [Sipeed NanoKVM PCIe](hardware/sipeed-nanokvm-pcie) · KVM card, front side with the microSD card behind it
 
@@ -120,6 +131,8 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
 2. Draw an original SVG with the origin at the top left. Follow the drawing rules below. Use the SVG viewBox coordinates in the profile.
 3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left. A `kvm` part has one socket with the ID `KVM`. Set `installed` to its width and length in the PCIe slot, in mm.
+
+   A board or case can have a `panel` with USB ports. Draw it in `panel.svg` with three units per mm. Set `side` to `Rear` for a board or `Front` for a case. Start each socket ID with `Rear-USB-` or `Front-USB-`. Set `along` to the place of the port in the main view: `x`, or `y` for the front of a turned case. Set `upright` to true for vertical ports.
 4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
@@ -127,7 +140,7 @@ Exclude hostnames, serial numbers, WWNs, user configurations, credentials and li
 
 ### Drawing rules
 
-1. Draw a flat, true top or side view. Show only what is visible from that side. One exception: storage behind the board gets a dashed outline.
+1. Draw a flat, true top or side view, and a true front or rear view for a panel. Show only what is visible from that side. One exception: storage behind the board gets a dashed outline.
 2. Take each position, size and count from an official drawing or a measured photo. Name the source in the pull request. If there is no source, leave the object out.
 3. Keep a detail only if it answers "what is this?" or "which way round?" and no label already does.
 4. Give each object one detail and repeat it on identical objects. Examples are fan blades, memory clips and the slots in a cable bar.
@@ -140,6 +153,6 @@ Check the drawing in the **Case** view at phone width with **Focus** on. The [de
 
 ## Sources and licence
 
-The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and the top view in its user guide, the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). The NanoKVM drawing uses the [Sipeed size table](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/introduction.html), its [front photo](https://wiki.sipeed.com/hardware/assets/NanoKVM/unbox/PCIe_new_interface.jpg) and a product photo of the rear side. Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
+The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and the top view in its user guide, the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). The rear ports use page 21 of that manual. The front ports use the [Sliger user guide](https://sliger-part-documents.s3.amazonaws.com/document-batches/1247b65a-b0e1-4eaa-9f9c-c899539e5bc4/30/CX4150a-en-v1.2.pdf) and an [Antec product photo](https://antec.com/images/product-gallery-p110-8.jpg). The NanoKVM drawing uses the [Sipeed size table](https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_PCIe/introduction.html), its [front photo](https://wiki.sipeed.com/hardware/assets/NanoKVM/unbox/PCIe_new_interface.jpg) and a product photo of the rear side. Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
 
 Bayview is source-available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The licence excludes Anthropic and related parties as defined in the text.

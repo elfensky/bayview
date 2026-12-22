@@ -1,10 +1,16 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
-import { validId } from './web/map.js';
+import { usbOnly, validId } from './web/map.js';
 
 const read = file => readFileSync(file, 'utf8');
 const data = file => JSON.parse(read(file));
 const ids = new Set();
+function drawing(file, size) {
+  const svg = read(file);
+  assert(svg.includes('viewBox="0 0 ' + size.join(' ') + '"'));
+  assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
+  return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+}
 const library = data('hardware/index.json').components.map(({id, name, kind}) => {
   assert(validId(id) && !ids.has(id));
   ids.add(id);
@@ -21,16 +27,26 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     slots.add(s.id);
     assert(Number.isFinite(s.x) && s.x >= 0 && s.x <= p.size[0]);
     if ('y' in s) assert(Number.isFinite(s.y) && s.y >= 0 && s.y <= p.size[1]);
+    assert(kind === 'kvm' || !usbOnly(s.id));
+  }
+  if (p.panel) {
+    const {side,name,size,sockets} = p.panel;
+    assert(side === {board:'Rear',case:'Front'}[kind] && name && sockets.length);
+    assert(size.length === 2 && size.every(n => Number.isFinite(n) && n > 0));
+    for (const s of sockets) {
+      assert(s.id.startsWith(side + '-USB-') && /^[A-Za-z0-9_-]+$/.test(s.id) && !slots.has(s.id));
+      slots.add(s.id);
+      assert(s.x >= 0 && s.x <= size[0] && s.y >= 0 && s.y <= size[1]);
+      assert(s.along >= 0 && s.along <= p.size[p.turned ? 1 : 0]);
+    }
+    p.panel.image = drawing(path + 'panel.svg',size);
   }
   if (p.sockets?.length) assert(p.drive?.length === 2 && p.drive.every(n => Number.isFinite(n) && n > 0));
   if (kind === 'kvm') {
     assert(p.lanes > 0 && p.sockets.length === 1 && p.sockets[0].id === 'KVM');
     assert(p.installed.length === 2 && p.installed.every(n => Number.isFinite(n) && n > 0));
   }
-  const svg = read(path + 'view.svg');
-  assert(svg.includes('viewBox="0 0 ' + p.size.join(' ') + '"'));
-  assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
-  return {...p,image:'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64')};
+  return {...p,image:drawing(path + 'view.svg',p.size)};
 });
 const boards = library.filter(p => p.kind === 'board');
 for (const c of library.filter(p => p.kind === 'case')) {
@@ -47,8 +63,8 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.7.0
-// @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
+// @version      0.8.0
+// @description  Map drive bays, PCIe cards, M.2 sockets and USB ports of TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
 // @match        https://*/ui/*
