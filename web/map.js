@@ -100,6 +100,7 @@ export function mount(root, library, storage, monitor) {
     options(fields.connector, card ? board.connectors.filter(s => s.lanes >= card.lanes) : [], saved.connector);
     occupied = new Set(saved.occupied ?? []);
     if (!card && view === 'Card') view = 'Case';
+    monitor?.(observations, state(), positions(board, card));
     render();
   }
 
@@ -108,7 +109,6 @@ export function mount(root, library, storage, monitor) {
     const board = find(library, 'board', config.board);
     const chassis = find(library, 'case', config.chassis);
     const card = find(library, 'carrier', config.carrier);
-    monitor?.(observations, config, positions(board, card));
     const tabs = get('.tabs');
     const focus = tabs.querySelector('input')?.checked ?? true;
     tabs.replaceChildren();
