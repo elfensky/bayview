@@ -102,6 +102,8 @@ function showMonitor(container, config, slots) {
       delete bindings[slot.value];
     }
     try {
+      const layoutKey = 'layout:' + location.origin;
+      if (serial && !GM_getValue(layoutKey,'')) saveLocal(layoutKey,JSON.stringify(config));
       saveLocal(key,JSON.stringify(bindings));
       status.textContent = ' Saved locally.';
     } catch { status.textContent = ' Storage unavailable.'; }

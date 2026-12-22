@@ -66,8 +66,8 @@ export function report(heading, table, range) {
 export function serialReports(cards, serial) {
   if (!validSerial(serial)) return [];
   return cards.filter(({heading}) => {
-    const labels = heading.split('|').map(s => s.trim()).filter(s => /^serial\s*:/i.test(s));
-    return labels.length === 1 && labels[0].replace(/^serial\s*:/i,'').trim() === serial;
+    const labels = heading.split(/(?:^|\|)\s*serial\s*:/i);
+    return labels.length === 2 && labels[1].trim() === serial;
   });
 }
 
