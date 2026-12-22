@@ -47,6 +47,8 @@ th:first-child,td:first-child {text-align:left}
   img {height:40px;width:54px}
   header h1 {flex-basis:100%}
 }
+/* TrueNAS fixes a 48px bar to the bottom of the window at this width. */
+@media(max-width:767px) {section {padding-bottom:64px}}
 `;
 
 function overview(host, storage, configure, leave) {
