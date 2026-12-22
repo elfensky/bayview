@@ -158,14 +158,16 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
     const [x,y,w,h] = seat(chassis,board.size);
     placeImage(art,total,board,[x + left,y + top,w,h],turned);
   }
+  // A drive place behind the board is larger than an M.2 socket on it. The smaller target comes last, so both can be selected.
+  const behind = (inCase ? chassis.sockets ?? [] : []).map(s => [s.id,s,s.drive ?? chassis.drive]);
   const spots = onBoardView ? board.sockets.map(s => [s.id,s,s.drive ?? board.drive]) : [];
   if (kvm && onBoardView) {
     // The circuit board is in the slot. The parts are on the side away from the processor.
     const [w,h] = kvm.installed;
     spots.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
   }
+  for (const [id,s,size] of behind) tile(id,s,size);
   for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),turned ? [...size].reverse() : size,caption);
-  if (inCase) for (const s of chassis.sockets ?? []) tile(s.id,s,s.drive ?? chassis.drive);
   function tile(socket, spot, [w,h], caption) {
     const button = driveButton(art,placed.find(p => p.socket === socket),pen,caption);
     if (caption) {
