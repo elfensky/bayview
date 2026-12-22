@@ -1,0 +1,79 @@
+{
+  "id": "lian-li-lancool-ii-mesh",
+  "kind": "case",
+  "name": "Lian Li Lancool II Mesh",
+  "size": [
+    482,
+    652
+  ],
+  "mount": [
+    22,
+    41,
+    272,
+    305
+  ],
+  "turned": true,
+  "formFactors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    101.6,
+    26.1
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 283,
+      "y": 380.2
+    },
+    {
+      "id": "Tray-2",
+      "x": 283,
+      "y": 412.1
+    },
+    {
+      "id": "Tray-3",
+      "x": 283,
+      "y": 444.2
+    },
+    {
+      "id": "SSD-1",
+      "x": 82,
+      "y": 292.7,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 190.1,
+      "y": 292.7,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 81,
+      "y": 580,
+      "drive": [
+        100,
+        70
+      ]
+    },
+    {
+      "id": "SSD-4",
+      "x": 225,
+      "y": 580,
+      "drive": [
+        100,
+        70
+      ]
+    }
+  ]
+}

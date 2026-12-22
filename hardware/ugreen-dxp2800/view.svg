@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 179" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="109.4" height="178.4" fill="#2c3033" stroke="#81888a" rx="8"/>
+<rect x="9.9" y="9.5" width="90.8" height="153.6" fill="#30373b" stroke="#6d7579" rx="4"/>
+<text x="55.3" y="171.7" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">DXP2800</text>
+</g>
+<g>
+<title>Drive bay opening</title>
+<rect x="16.9" y="18.1" width="76.6" height="123.6" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Power button</title>
+<rect x="18.1" y="151.9" width="15.4" height="7.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>2 drive trays</title>
+<rect x="18.3" y="19.5" width="34.6" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="21.1" y="109.7" width="29" height="25.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="57.7" y="19.5" width="34.4" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="60.5" y="109.7" width="28.8" height="25.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

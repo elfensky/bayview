@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 559" font-family="sans-serif">
+<text x="192" y="16.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">REAR</text>
+<g>
+<title>Chassis from below, bottom cover off</title>
+<rect x="1" y="24" width="382" height="254" fill="#2c3033" stroke="#81888a" rx="6"/>
+<rect x="36.4" y="27.5" width="314.8" height="249.2" fill="#1f282c" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Network and power ports</title>
+<rect x="64" y="28.6" width="17.5" height="32.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="83.8" y="26.4" width="36.2" height="64" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="127" y="26.6" width="36.1" height="63.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="169.2" y="26.7" width="36" height="63.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="231.9" y="29.4" width="28.8" height="23.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="275.4" y="29.5" width="34.6" height="25.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front ports</title>
+<rect x="56.1" y="248.5" width="25.9" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="99.8" y="267.6" width="14.6" height="9.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="136.9" y="263.8" width="17.7" height="13.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="169" y="245.7" width="28.2" height="31.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="306.7" y="105" width="16.3" height="148" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="306.7" y="105" width="16.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="306.7" y="245.1" width="16.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="331.4" y="105.1" width="15.6" height="147.9" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="331.4" y="105.1" width="15.6" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="331.4" y="245" width="15.6" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>SATA connector for the 2.5 inch drive</title>
+<rect x="325.8" y="63.7" width="9.7" height="35.2" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Drive sockets on the board</title>
+<rect x="44.8" y="137.6" width="160.8" height="44" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.8" y="135.6" width="12" height="48" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="205.6" cy="159.6" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<text x="236.8" y="135.4" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">VP4650</text>
+<text x="192" y="296.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">COVER INSIDE, REAR AT TOP</text>
+<g>
+<title>Bottom cover, inner side</title>
+<rect x="1" y="304" width="382" height="254" fill="#2c3033" stroke="#81888a" rx="6"/>
+</g>
+<g>
+<title>Mounting bracket with four screws</title>
+<rect x="199.7" y="370.4" width="104" height="179.6" fill="#30373b" stroke="#6d7579" rx="1"/>
+<circle cx="209.7" cy="380.4" r="4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="293.7" cy="380.4" r="4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="209.7" cy="540" r="4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="293.7" cy="540" r="4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>2.5 inch drive on the cover</title>
+<rect x="151.7" y="390.3" width="200" height="139.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+</g>
+</svg>

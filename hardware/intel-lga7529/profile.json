@@ -1,0 +1,10 @@
+{
+  "id": "intel-lga7529",
+  "kind": "socket",
+  "name": "Intel LGA7529",
+  "size": [
+    415,
+    573
+  ],
+  "sockets": []
+}

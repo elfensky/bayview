@@ -1,0 +1,32 @@
+{
+  "id": "hp-elitedesk-800-g3-mini",
+  "kind": "case",
+  "name": "HP EliteDesk 800 G3 Mini",
+  "size": [
+    378,
+    207
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    22,
+    82.6
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 253,
+      "y": 115.3
+    },
+    {
+      "id": "SSD-1",
+      "x": 45.7,
+      "y": 114.9,
+      "drive": [
+        69.9,
+        100
+      ]
+    }
+  ]
+}

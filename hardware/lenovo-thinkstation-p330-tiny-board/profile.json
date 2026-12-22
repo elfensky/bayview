@@ -1,0 +1,18 @@
+{
+  "id": "lenovo-thinkstation-p330-tiny-board",
+  "kind": "board",
+  "name": "Lenovo ThinkStation P330 Tiny board",
+  "size": [
+    179,
+    183
+  ],
+  "formFactor": "lenovo-thinkstation-p330-tiny",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 9.8,
+      "lanes": 8
+    }
+  ],
+  "sockets": []
+}

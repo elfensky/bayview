@@ -1,0 +1,48 @@
+{
+  "id": "cooler-master-nr200",
+  "kind": "case",
+  "name": "Cooler Master MasterBox NR200",
+  "size": [
+    585,
+    296
+  ],
+  "mount": [
+    21.5,
+    41,
+    170,
+    170
+  ],
+  "turned": true,
+  "formFactors": [
+    "Mini-ITX"
+  ],
+  "drive": [
+    147,
+    101.6
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 267.9,
+      "y": 113.6
+    },
+    {
+      "id": "SSD-1",
+      "x": 453,
+      "y": 150,
+      "drive": [
+        69,
+        100
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 527.4,
+      "y": 150,
+      "drive": [
+        69,
+        100
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 227" font-family="sans-serif">
+<g>
+<title>Front, door open</title>
+<rect x="1" y="1" width="400" height="225" fill="#2c3033" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Lid</title>
+<rect x="1" y="1" width="400.1" height="18.1" fill="#30373b" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Two tray openings</title>
+<rect x="113.7" y="25.6" width="108.5" height="130.9" fill="#15191c" stroke="#6d7579" rx="1"/>
+<rect x="273.3" y="25.6" width="116.3" height="130.9" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="47.3" cy="44.7" r="9.5" fill="#525b60" stroke="#6d7579"/>
+</g>
+<text x="54.2" y="102.6" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">CS381</text>
+<g>
+<title>Air intake in the base</title>
+<rect x="39" y="204.3" width="324.3" height="16.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Eight trays</title>
+<rect x="115.6" y="28.4" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="197.1" y="32.4" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="283.7" y="28.4" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="365.2" y="32.4" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="115.6" y="58.2" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="197.1" y="62.2" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="283.7" y="58.2" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="365.2" y="62.2" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="115.6" y="88.1" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="197.1" y="92.1" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="283.7" y="88.1" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="365.2" y="92.1" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="115.6" y="118" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="197.1" y="122" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="283.7" y="118" width="105" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="365.2" y="122" width="12" height="18" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

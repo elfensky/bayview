@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 656" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="11" y="625.6" width="578" height="28" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="2" y="2" width="600" height="623.6" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="12" y="48.6" width="529" height="557" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Top cap</title>
+<rect x="2" y="2" width="600" height="34.6" fill="#22272a" stroke="#81888a" rx="4"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="557" y="36.6" width="45" height="589" fill="#22272a" stroke="#81888a" rx="3"/>
+<rect x="569" y="60.6" width="20" height="540" fill="#121618" stroke="#4b5357" rx="3"/>
+</g>
+<g>
+<title>Rear fan vent</title>
+<rect x="5" y="100.6" width="10" height="148" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="3" y="274.5" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="294.8" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="315.1" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="335.4" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="355.8" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="376.1" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="396.4" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="3" y="416.7" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="29" y="114" width="314" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="195" y="80.6" width="80" height="31" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="38" y="65.6" width="90" height="46" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="200" y="428.6" width="67" height="29" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="66" y="428.6" width="87" height="29" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="268" y="465.6" width="81" height="38" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="268" y="517.6" width="81" height="40" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+</g>
+<g>
+<title>Drive wall</title>
+<rect x="347" y="48.6" width="12" height="557" fill="#0f1315" stroke="#6d7579" rx="2"/>
+<rect x="367" y="296.6" width="126" height="12" fill="#0f1315" stroke="#6d7579" rx="2"/>
+<rect x="367" y="429.6" width="126" height="12" fill="#0f1315" stroke="#6d7579" rx="2"/>
+<rect x="367" y="556.6" width="126" height="50" fill="#0f1315" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>5.25 inch bays</title>
+<rect x="379" y="83.6" width="156" height="39" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="457" y="106.3" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="379" y="126.9" width="156" height="39" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="457" y="149.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="379" y="170.2" width="156" height="39" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="457" y="192.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="379" y="213.5" width="156" height="39" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="457" y="236.2" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="379" y="256.8" width="156" height="39" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="457" y="279.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Drive trays</title>
+<rect x="372" y="309.3" width="116" height="31" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386" y="313.3" width="88" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374" y="315.5" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="477" y="315.5" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372" y="346.7" width="116" height="31" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386" y="350.7" width="88" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374" y="352.9" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="477" y="352.9" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372" y="384.2" width="116" height="31" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386" y="388.2" width="88" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374" y="390.4" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="477" y="390.4" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372" y="440.6" width="116" height="31" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386" y="444.6" width="88" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374" y="446.8" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="477" y="446.8" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372" y="477.6" width="116" height="31" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386" y="481.6" width="88" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374" y="483.8" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="477" y="483.8" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="372" y="515.2" width="116" height="31" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="386" y="519.2" width="88" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="374" y="521.4" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="477" y="521.4" width="9" height="18.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<text x="230" y="21.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ENTHOO PRIMO</text>
+<circle cx="9" cy="48.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="9" cy="612.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="353" cy="42.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="353" cy="612.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

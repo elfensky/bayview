@@ -1,0 +1,33 @@
+{
+  "id": "dell-optiplex-7050-sff-board",
+  "kind": "board",
+  "name": "Dell OptiPlex 7050 SFF board",
+  "size": [
+    208,
+    284
+  ],
+  "formFactor": "dell-optiplex-7050-sff",
+  "connectors": [
+    {
+      "id": "SLOT1",
+      "x": 40.5,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT2",
+      "x": 20,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    79.7,
+    22
+  ],
+  "sockets": [
+    {
+      "id": "SLOT3_M2",
+      "x": 152,
+      "y": 212.1
+    }
+  ]
+}

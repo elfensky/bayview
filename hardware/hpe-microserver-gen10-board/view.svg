@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 221" font-family="sans-serif">
+<rect x="0.5" y="0.5" width="204" height="220" fill="#1f282c" stroke="#81888a" rx="2"/>
+<g>
+<title>Rear ports</title>
+<rect x="74.4" y="0.8" width="31.5" height="3.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="116.5" y="0.8" width="20.6" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="141.8" y="0.8" width="18.9" height="25.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="164.1" y="0.8" width="18.9" height="25.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="185" y="51.3" width="7.2" height="142.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="185" y="51.3" width="7.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="185" y="186.1" width="7.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="193.6" y="51.3" width="7.2" height="142.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="193.6" y="51.3" width="7.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="193.6" y="186.1" width="7.2" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Heatsink on the processor</title>
+<rect x="91" y="82.2" width="89.1" height="100.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="135.2" y="136.4" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">CPU</text>
+</g>
+<g>
+<title>PCIe slots</title>
+<rect x="49.8" y="42.1" width="8.6" height="55.9" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="50.9" y="70.1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 50.9 70.1)">SLOT 1</text>
+<rect x="30" y="42.1" width="8.6" height="39.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="31.2" y="61.7" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 31.2 61.7)">SLOT 2</text>
+</g>
+<g>
+<title>SATA connectors</title>
+<rect x="19.7" y="197.3" width="10.9" height="19.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="3.1" y="178.6" width="6.6" height="16.9" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power connector</title>
+<rect x="2.5" y="120.1" width="10" height="50.8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front USB ports</title>
+<rect x="20.3" y="217.3" width="13.8" height="3.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="40.9" y="217.3" width="13.8" height="3.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="106.5" y="204.1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">MicroServer Gen10</text>
+</svg>

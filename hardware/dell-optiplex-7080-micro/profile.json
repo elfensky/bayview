@@ -1,0 +1,41 @@
+{
+  "id": "dell-optiplex-7080-micro",
+  "kind": "case",
+  "name": "Dell OptiPlex 7080 Micro",
+  "size": [
+    381,
+    193
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    22,
+    79
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 219,
+      "y": 91.1
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 267.9,
+      "y": 118.9,
+      "drive": [
+        22,
+        79.2
+      ]
+    },
+    {
+      "id": "SSD-1",
+      "x": 41.9,
+      "y": 126.3,
+      "drive": [
+        69.8,
+        100.2
+      ]
+    }
+  ]
+}

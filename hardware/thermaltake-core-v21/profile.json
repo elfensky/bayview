@@ -1,0 +1,68 @@
+{
+  "id": "thermaltake-core-v21",
+  "kind": "case",
+  "name": "Thermaltake Core V21",
+  "size": [
+    428,
+    680
+  ],
+  "mount": [
+    6,
+    46,
+    244,
+    244
+  ],
+  "turned": true,
+  "formFactors": [
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    147,
+    25
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 94.5,
+      "y": 587.2
+    },
+    {
+      "id": "Tray-2",
+      "x": 94.5,
+      "y": 616.2
+    },
+    {
+      "id": "Tray-3",
+      "x": 94.5,
+      "y": 645.3
+    },
+    {
+      "id": "SSD-1",
+      "x": 69.9,
+      "y": 17.5,
+      "drive": [
+        70,
+        15
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 190.7,
+      "y": 17.5,
+      "drive": [
+        70,
+        15
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 311.5,
+      "y": 17.5,
+      "drive": [
+        70,
+        15
+      ]
+    }
+  ]
+}

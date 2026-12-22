@@ -1,0 +1,32 @@
+{
+  "id": "cwwk-topton-n305-4x25g",
+  "kind": "case",
+  "name": "CWWK N305 4x 2.5GbE",
+  "size": [
+    316,
+    295
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    44,
+    159.6
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 237.4,
+      "y": 180.2
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 168.7,
+      "y": 163.4,
+      "drive": [
+        44,
+        160.5
+      ]
+    }
+  ]
+}

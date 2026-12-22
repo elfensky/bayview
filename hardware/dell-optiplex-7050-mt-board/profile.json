@@ -1,0 +1,38 @@
+{
+  "id": "dell-optiplex-7050-mt-board",
+  "kind": "board",
+  "name": "Dell OptiPlex 7050 Tower board",
+  "size": [
+    245,
+    268
+  ],
+  "formFactor": "dell-optiplex-7050-mt",
+  "connectors": [
+    {
+      "id": "SLOT1",
+      "x": 81.6,
+      "lanes": 1
+    },
+    {
+      "id": "SLOT2",
+      "x": 61,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT4",
+      "x": 19.9,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    78.6,
+    22
+  ],
+  "sockets": [
+    {
+      "id": "SLOT5_M2",
+      "x": 142.4,
+      "y": 225.2
+    }
+  ]
+}

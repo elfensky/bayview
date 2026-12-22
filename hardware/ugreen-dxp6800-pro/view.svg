@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295 468" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="294" height="189" fill="#2c3033" stroke="#81888a" rx="8"/>
+<rect x="8.9" y="9.3" width="278" height="164.8" fill="#30373b" stroke="#6d7579" rx="4"/>
+<text x="147.5" y="160.7" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+<text x="147.5" y="182.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">DXP6800 Pro</text>
+</g>
+<g>
+<title>Drive bay opening</title>
+<rect x="31.3" y="17.9" width="233.4" height="123" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>6 drive trays</title>
+<rect x="33.1" y="19.5" width="34.8" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="35.5" y="109.1" width="30" height="25.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="72.9" y="19.5" width="34.4" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="75.3" y="109.1" width="29.6" height="25.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="112.3" y="19.5" width="34" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="114.7" y="109.1" width="29.2" height="25.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="151.1" y="19.5" width="34.2" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="153.5" y="109.1" width="29.4" height="25.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="189.5" y="19.5" width="34.4" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="191.9" y="109.1" width="29.6" height="25.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="228.7" y="19.5" width="34.2" height="120.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="231.1" y="109.1" width="29.4" height="25.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Bottom, front edge at the top</title>
+<rect x="0.5" y="209.5" width="294" height="258" fill="#2c3033" stroke="#81888a" rx="3"/>
+<text x="147.1" y="235.3" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOTTOM</text>
+<text x="147.1" y="219.4" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">front edge</text>
+</g>
+<g>
+<title>Opening under the hatch</title>
+<rect x="121.3" y="240.2" width="114.1" height="154.9" fill="#1f282c" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Memory, 2 x SO-DIMM</title>
+<rect x="160.4" y="285.1" width="66" height="32.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="160.4" y="249.7" width="66" height="32.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>2 M.2 sockets</title>
+<rect x="125.4" y="253.3" width="22" height="80" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="124.4" y="329.8" width="24" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="136.4" cy="253.3" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="136.8" y="364.7" width="80.1" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="133.3" y="363.7" width="7" height="24" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="216.9" cy="375.7" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+</svg>

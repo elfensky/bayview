@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 413 612" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="28.7" y="446.2" width="60.2" height="13.1" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="320.6" y="446.2" width="60.2" height="13.1" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="2" y="2" width="380.1" height="444.2" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="15.6" y="24.3" width="360.7" height="414.4" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Front panel</title>
+<rect x="382.1" y="2" width="28.8" height="444.2" fill="#22272a" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Rear fan</title>
+<rect x="16.7" y="77.4" width="14.1" height="129.3" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="16.1" y="245.3" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="265.6" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="285.9" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="306.3" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="326.6" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="346.9" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="367.2" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="16.1" y="387.5" width="7" height="16" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="24" y="88" width="272" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="45.2" y="43.9" width="91.1" height="46.1" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="164.6" y="43.9" width="91.1" height="46.1" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="272.2" y="100.2" width="46.1" height="91.1" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="272.2" y="197.8" width="46.1" height="91.1" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="272.2" y="295.5" width="46.1" height="91.1" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="172.2" y="394.7" width="116.2" height="24.1" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+</g>
+<g>
+<title>Front fan places</title>
+<rect x="349.6" y="42.6" width="22" height="118.3" fill="#454b50" stroke="#6d7579" rx="1"/>
+<rect x="349.6" y="162.7" width="22" height="117.3" fill="#454b50" stroke="#6d7579" rx="1"/>
+<rect x="349.6" y="281.8" width="22" height="118.6" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Two trays on the floor</title>
+<rect x="56.7" y="409.2" width="120" height="29" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="70.7" y="412.2" width="92" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="58.7" y="415" width="9" height="17.4" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="165.7" y="415" width="9" height="17.4" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="196.2" y="409.2" width="120" height="29" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="210.2" y="412.2" width="92" height="23" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="198.2" y="415" width="9" height="17.4" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="305.2" y="415" width="9" height="17.4" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<text x="200" y="17.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">AIR 540</text>
+<g>
+<title>Right chamber from above</title>
+<rect x="2" y="480" width="409" height="130" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="8" y="486" width="370" height="122" fill="#15191c" stroke="#0f1213" rx="1"/>
+</g>
+<g>
+<title>5.25 inch bays</title>
+<rect x="248" y="496.7" width="122.6" height="84" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="309.3" y="541.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>SSD cage</title>
+<rect x="16.5" y="512" width="109.7" height="96" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="124.1" y="519" width="12" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="124.1" y="538.5" width="12" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="124.1" y="558" width="12" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="124.1" y="577.5" width="12" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Four SSD places</title>
+<rect x="19.5" y="518" width="100" height="10" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="19.5" y="537.5" width="100" height="10" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="19.5" y="557" width="100" height="10" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="19.5" y="576.5" width="100" height="10" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+</g>
+<text x="190" y="541.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">RIGHT CHAMBER</text>
+<text x="190" y="555.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">FROM ABOVE</text>
+<circle cx="13" cy="39.2" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="372.4" cy="39.2" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="13" cy="425.3" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="372.4" cy="425.3" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

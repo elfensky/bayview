@@ -1,0 +1,32 @@
+{
+  "id": "dell-optiplex-7040-micro",
+  "kind": "case",
+  "name": "Dell OptiPlex 7040 Micro",
+  "size": [
+    381,
+    193
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    22,
+    79.4
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 217.7,
+      "y": 116.5
+    },
+    {
+      "id": "SSD-1",
+      "x": 44,
+      "y": 121,
+      "drive": [
+        69.8,
+        100.2
+      ]
+    }
+  ]
+}

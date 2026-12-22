@@ -1,0 +1,32 @@
+{
+  "id": "protectli-vp2420",
+  "kind": "case",
+  "name": "Protectli VP2420",
+  "size": [
+    294,
+    559
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    44,
+    160.6
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 231.9,
+      "y": 138.2
+    },
+    {
+      "id": "SSD-1",
+      "x": 169.5,
+      "y": 429.5,
+      "drive": [
+        200,
+        139.8
+      ]
+    }
+  ]
+}

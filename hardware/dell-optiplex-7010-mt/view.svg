@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 419 362" font-family="sans-serif">
+<g>
+<title>Case, cover off</title>
+<rect x="1" y="1" width="417" height="360" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="6" y="6" width="407" height="350" fill="#15191c" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="403.7" y="3.4" width="17.7" height="355.3" fill="#30373b" stroke="#81888a" rx="3"/>
+<text x="409.4" y="181" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 409.4 181)">FRONT</text>
+</g>
+<g>
+<title>Board area</title>
+<rect x="0.1" y="76" width="244" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Power supply</title>
+<rect x="16.5" y="27.8" width="139.1" height="75.2" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="86" y="68.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+</g>
+<g>
+<title>Rear fan</title>
+<rect x="4.3" y="132" width="38.5" height="96.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor cooler</title>
+<rect x="88.5" y="140.8" width="84.3" height="86.3" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Upper 5.25 inch bay</title>
+<rect x="247.7" y="25.9" width="141" height="43.2" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="318.1" y="50.7" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Lower 5.25 inch bay</title>
+<rect x="247.7" y="70.7" width="141" height="43.2" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="318.1" y="95.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Hard drive bay</title>
+<rect x="258.2" y="257" width="131.5" height="69.2" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Processor fan</title>
+<circle cx="129.7" cy="183.9" r="37.3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="129.7" cy="183.9" r="15.7" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Drive places</title>
+<rect x="275" y="263.8" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="265" y="267.1" width="8.6" height="19.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="377.9" y="267.1" width="8.6" height="19.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="275" y="300.3" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="265" y="303.5" width="8.6" height="19.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="377.9" y="303.5" width="8.6" height="19.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+</g>
+<text x="317.8" y="197" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">7010 MT</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 227" font-family="sans-serif">
+<g>
+<title>Front, panel off</title>
+<rect x="1" y="1" width="222.5" height="224.5" fill="#2c3033" stroke="#81888a" rx="14"/>
+</g>
+<g>
+<title>Drive compartment</title>
+<rect x="3.9" y="87.7" width="141.9" height="133" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Cover in front of the power supply</title>
+<rect x="151.1" y="114.1" width="62.8" height="82" fill="#30373b" stroke="#6d7579" rx="5"/>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="151.1" cy="77" r="6" fill="#525b60" stroke="#6d7579"/>
+</g>
+<text x="111.9" y="40.5" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">JONSBO N2</text>
+<g>
+<title>Printed bay numbers</title>
+<text x="124.1" y="97.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">1</text>
+<text x="96.7" y="97.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">2</text>
+<text x="69.5" y="97.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">3</text>
+<text x="42.2" y="97.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">4</text>
+<text x="14.8" y="97.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5</text>
+</g>
+<g>
+<title>Five 3.5 inch drives</title>
+<rect x="118.8" y="105.7" width="24" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="120.8" y="109.7" width="10" height="93.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="91.4" y="105.7" width="24" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="93.4" y="109.7" width="10" height="93.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="64.2" y="105.7" width="24" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="66.2" y="109.7" width="10" height="93.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="36.9" y="105.7" width="24" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="38.9" y="109.7" width="10" height="93.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="9.5" y="105.7" width="24" height="101.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="11.5" y="109.7" width="10" height="93.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

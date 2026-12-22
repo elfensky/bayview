@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241 228" font-family="sans-serif">
+<g>
+<title>System board</title>
+<rect x="0.5" y="0.5" width="240" height="227" fill="#1f282c" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Processor cooler</title>
+<rect x="106.1" y="49.9" width="92.2" height="83.7" fill="#30373b" stroke="#6d7579" rx="2"/>
+<circle cx="152.2" cy="91.5" r="36" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="152.2" cy="91.5" r="14.4" fill="#525b60" stroke="#6d7579"/>
+<text x="152.2" y="143.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">CPU</text>
+</g>
+<g>
+<title>Memory</title>
+<rect x="74.3" y="147.9" width="140" height="6.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="147.9" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="206.4" y="147.9" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="156.8" width="140" height="6.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="156.8" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="206.4" y="156.8" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="168.4" width="140" height="6.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="168.4" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="206.4" y="168.4" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="178.6" width="140" height="6.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="74.3" y="178.6" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="206.4" y="178.6" width="8" height="6.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>PCIe slots</title>
+<rect x="74" y="46.4" width="7.5" height="97" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="74.6" y="94.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 74.6 94.9)">PCIE1</text>
+<rect x="55.2" y="46.4" width="7.5" height="16.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="55.9" y="84.8" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 55.9 84.8)">PCIE2</text>
+<rect x="34" y="46.4" width="7.5" height="97" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="34.6" y="94.9" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 34.6 94.9)">PCIE3</text>
+</g>
+<g>
+<title>PCI slot</title>
+<rect x="13.2" y="33.5" width="7.5" height="84.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<text x="13.8" y="75.8" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 13.8 75.8)">PCI</text>
+</g>
+<g>
+<title>Chipset</title>
+<rect x="31" y="149.6" width="24.9" height="25.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>SATA ports</title>
+<rect x="13.9" y="200.8" width="49.5" height="23.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<text x="38.8" y="215.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">SATA</text>
+</g>
+<text x="155.6" y="211.2" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">TS140</text>
+</svg>

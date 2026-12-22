@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 268" font-family="sans-serif">
+<path d="M0 0L244.7 0L244.7 244.1L230 244.1L230 266L223.7 266L223.7 258L185.5 258L185.5 267.6L130.2 267.6L130.2 243.5L0 243.5Z" fill="#1f282c" stroke="#81888a"/>
+<g>
+<title>Rear ports</title>
+<rect x="92.9" y="1" width="19.3" height="22.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="117.6" y="1" width="13.9" height="19.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.5" y="1" width="14.9" height="18.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="153.4" y="1" width="30.7" height="9.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="187.4" y="1" width="21" height="13.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="210.7" y="1" width="14.9" height="9.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="230" y="1" width="12.4" height="13.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front ports</title>
+<rect x="132.4" y="251.3" width="13.4" height="15.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="154.6" y="251.3" width="13.4" height="15.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor socket</title>
+<rect x="120.6" y="81.5" width="75.8" height="47.7" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="137.2" y="88.2" width="38.7" height="36.3" fill="#525b60" stroke="#6d7579" rx="2"/>
+<text x="156.6" y="109.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA1151</text>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="91" y="154.4" width="149.4" height="7.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="91" y="154.4" width="8" height="7.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="232.5" y="154.4" width="8" height="7.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="91" y="162.6" width="149.4" height="7.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="91" y="162.6" width="8" height="7.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="232.5" y="162.6" width="8" height="7.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="91" y="174" width="149.4" height="7.6" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="91" y="174" width="8" height="7.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="232.5" y="174" width="8" height="7.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="91" y="183" width="149.4" height="6.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="91" y="183" width="8" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="232.5" y="183" width="8" height="6.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="77.3" y="41.8" width="8.6" height="25.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="56.7" y="41.8" width="8.6" height="91.2" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="57.8" y="87.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 57.8 87.4)">SLOT2</text>
+<rect x="35.1" y="36.3" width="9.7" height="85.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="15.3" y="41.8" width="9.4" height="91.2" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="16.8" y="87.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 16.8 87.4)">SLOT4</text>
+</g>
+<g>
+<title>Chipset</title>
+<rect x="42.9" y="161.1" width="24.4" height="23.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="55.2" y="175.4" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">Q270</text>
+</g>
+<g>
+<title>SATA ports</title>
+<rect x="3.2" y="175.4" width="16.2" height="6.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="3.2" y="187" width="16.2" height="6.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="68.1" y="210.3" width="17.6" height="6.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="68.1" y="221" width="16.2" height="6.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power connectors</title>
+<rect x="4.2" y="216.4" width="16.2" height="10.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="232.8" y="105.9" width="10.5" height="10.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>M.2 sockets</title>
+<rect x="103.1" y="214.2" width="78.6" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="178.2" y="213.2" width="7" height="24" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="103.1" cy="225.2" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<text x="160.7" y="209.6" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">7050 MT</text>
+</svg>

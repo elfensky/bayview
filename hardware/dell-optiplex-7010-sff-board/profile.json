@@ -1,0 +1,23 @@
+{
+  "id": "dell-optiplex-7010-sff-board",
+  "kind": "board",
+  "name": "Dell OptiPlex 7010 SFF (2012) board",
+  "size": [
+    200,
+    267
+  ],
+  "formFactor": "dell-optiplex-7010-sff",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 38.6,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE2",
+      "x": 18.2,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

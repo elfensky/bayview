@@ -1,0 +1,58 @@
+{
+  "id": "asus-prime-ap201",
+  "kind": "case",
+  "name": "ASUS Prime AP201",
+  "size": [
+    464,
+    354
+  ],
+  "mount": [
+    22,
+    64,
+    244,
+    244
+  ],
+  "turned": true,
+  "formFactors": [
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    147,
+    29
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 112.6,
+      "y": 316
+    },
+    {
+      "id": "Tray-2",
+      "x": 360.3,
+      "y": 316,
+      "drive": [
+        101.6,
+        29
+      ]
+    },
+    {
+      "id": "Tray-3",
+      "x": 427.5,
+      "y": 272.9,
+      "drive": [
+        29,
+        101.6
+      ]
+    },
+    {
+      "id": "SSD-1",
+      "x": 118,
+      "y": 262,
+      "drive": [
+        100,
+        70
+      ]
+    }
+  ]
+}

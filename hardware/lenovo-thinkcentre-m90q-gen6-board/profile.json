@@ -1,0 +1,28 @@
+{
+  "id": "lenovo-thinkcentre-m90q-gen6-board",
+  "kind": "board",
+  "name": "Lenovo ThinkCentre M90q Gen 6 board",
+  "size": [
+    179,
+    183
+  ],
+  "formFactor": "lenovo-thinkcentre-m90q-gen6",
+  "drive": [
+    82.6,
+    22
+  ],
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 9.6,
+      "lanes": 8
+    }
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2",
+      "x": 118.4,
+      "y": 121.4
+    }
+  ]
+}

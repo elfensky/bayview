@@ -1,0 +1,38 @@
+{
+  "id": "aoostar-wtr-pro",
+  "kind": "case",
+  "name": "AOOSTAR WTR PRO",
+  "size": [
+    151,
+    186
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    106,
+    26
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 74.5,
+      "y": 30.7
+    },
+    {
+      "id": "Tray-2",
+      "x": 74.5,
+      "y": 60.1
+    },
+    {
+      "id": "Tray-3",
+      "x": 74.5,
+      "y": 89.6
+    },
+    {
+      "id": "Tray-4",
+      "x": 74.5,
+      "y": 119.3
+    }
+  ]
+}

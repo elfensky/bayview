@@ -1,0 +1,74 @@
+{
+  "id": "corsair-carbide-air-540",
+  "kind": "case",
+  "name": "Corsair Carbide Air 540",
+  "size": [
+    413,
+    612
+  ],
+  "mount": [
+    24,
+    88,
+    272,
+    305
+  ],
+  "turned": true,
+  "formFactors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    120,
+    29
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 116.7,
+      "y": 423.7
+    },
+    {
+      "id": "Tray-2",
+      "x": 256.2,
+      "y": 423.7
+    },
+    {
+      "id": "SSD-1",
+      "x": 69.5,
+      "y": 523,
+      "drive": [
+        100,
+        10
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 69.5,
+      "y": 542.5,
+      "drive": [
+        100,
+        10
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 69.5,
+      "y": 562,
+      "drive": [
+        100,
+        10
+      ]
+    },
+    {
+      "id": "SSD-4",
+      "x": 69.5,
+      "y": 581.5,
+      "drive": [
+        100,
+        10
+      ]
+    }
+  ]
+}

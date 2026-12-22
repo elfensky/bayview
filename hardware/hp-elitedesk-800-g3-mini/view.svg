@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 207" font-family="sans-serif">
+<text x="90.5" y="12.1" font-size="13" fill="#e3e7e9" text-anchor="middle" font-weight="600">BAY</text>
+<text x="287.5" y="12.1" font-size="13" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOARD</text>
+<g>
+<title>Chassis with the drive cage</title>
+<rect x="2" y="16" width="177" height="175" fill="#2c3033" stroke="#81888a" rx="2"/>
+<rect x="6" y="21" width="169" height="161" fill="#1f282c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Rear ports</title>
+<rect x="7.8" y="21.4" width="9.6" height="12.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="19.9" y="19.3" width="15.4" height="20.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="38.2" y="21.4" width="12.9" height="14.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="55.3" y="21.4" width="12.9" height="14.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="82" y="20.2" width="16.7" height="13.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor cooler and fan</title>
+<rect x="102.8" y="30.6" width="66.6" height="73.7" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="95.7" y="105.1" width="77" height="71.6" fill="#30373b" stroke="#6d7579" rx="2"/>
+<circle cx="121.1" cy="144.3" r="21" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="121.1" cy="144.3" r="8.4" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>2.5 inch bay</title>
+<rect x="6.2" y="54.3" width="80" height="112.9" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="30.3" y="58.5" width="43.7" height="5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="10.8" y="64.9" width="69.9" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="6.2" y="70.1" width="80" height="28.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="134.9" y="71.8" font-size="13" fill="#e3e7e9" text-anchor="middle" font-weight="600">800 G3</text>
+<g>
+<title>Chassis, drive cage out</title>
+<rect x="199" y="16" width="177" height="175" fill="#2c3033" stroke="#81888a" rx="2"/>
+<rect x="203" y="21" width="169" height="161" fill="#1f282c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Rear ports</title>
+<rect x="215.8" y="19.1" width="14.9" height="20.4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="233.1" y="19.1" width="13.7" height="16.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="250.7" y="19.1" width="13.3" height="16.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="278.5" y="19.1" width="16.4" height="13.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor cooler</title>
+<rect x="296.9" y="29.7" width="71.7" height="78.7" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Memory</title>
+<rect x="289.5" y="122.9" width="70.5" height="50.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="289.5" y="122.9" width="70.5" height="9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>M.2 sockets</title>
+<rect x="242" y="74" width="22" height="82.6" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="241" y="149.6" width="24" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="253" cy="75" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<text x="90.5" y="202.4" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+<text x="287.5" y="202.4" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+</svg>

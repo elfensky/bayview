@@ -1,0 +1,41 @@
+{
+  "id": "hp-elitedesk-800-g6-mini",
+  "kind": "case",
+  "name": "HP EliteDesk 800 G6 Mini",
+  "size": [
+    378,
+    207
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    22,
+    81.7
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 215,
+      "y": 95.8
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 252.7,
+      "y": 123.1,
+      "drive": [
+        22,
+        82.1
+      ]
+    },
+    {
+      "id": "SSD-1",
+      "x": 46.6,
+      "y": 117.1,
+      "drive": [
+        69.9,
+        100
+      ]
+    }
+  ]
+}

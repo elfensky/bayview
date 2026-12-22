@@ -1,0 +1,35 @@
+{
+  "id": "thermaltake-core-v1",
+  "kind": "case",
+  "name": "Thermaltake Core V1",
+  "size": [
+    320,
+    264
+  ],
+  "mount": [
+    6,
+    49.6,
+    170,
+    170
+  ],
+  "turned": true,
+  "formFactors": [
+    "Mini-ITX"
+  ],
+  "drive": [
+    101.6,
+    26
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 78.9,
+      "y": 22
+    },
+    {
+      "id": "Tray-2",
+      "x": 197.5,
+      "y": 22
+    }
+  ]
+}

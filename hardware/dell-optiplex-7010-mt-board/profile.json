@@ -1,0 +1,28 @@
+{
+  "id": "dell-optiplex-7010-mt-board",
+  "kind": "board",
+  "name": "Dell OptiPlex 7010 MT (2012) board",
+  "size": [
+    243,
+    244
+  ],
+  "formFactor": "dell-optiplex-7010-mt",
+  "connectors": [
+    {
+      "id": "SLOT1",
+      "x": 80,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT2",
+      "x": 59.5,
+      "lanes": 1
+    },
+    {
+      "id": "SLOT4",
+      "x": 18.5,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

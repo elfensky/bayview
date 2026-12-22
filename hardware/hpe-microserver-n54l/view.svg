@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 211 268" font-family="sans-serif">
+<g>
+<title>Front, door open</title>
+<rect x="15.2" y="263.5" width="31.3" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="164.8" y="263.5" width="31.5" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="0.5" y="0.5" width="210" height="264.9" fill="#2c3033" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Optical drive bay, 5.25 inch</title>
+<rect x="30.6" y="17.1" width="150.1" height="43.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front USB ports</title>
+<rect x="187.3" y="30.6" width="15.2" height="7.8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="187.3" y="42.7" width="15.2" height="7.8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="187.3" y="54.8" width="15.2" height="7.8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="187.3" y="66.8" width="15.2" height="7.8" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power button</title>
+<circle cx="194.9" cy="5.9" r="4.5" fill="#525b60" stroke="#6d7579"/>
+</g>
+<g>
+<title>Open door area</title>
+<rect x="3.3" y="91.7" width="204.3" height="156.8" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power supply</title>
+<rect x="16.4" y="92.2" width="41.4" height="57.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<circle cx="37" cy="116.1" r="15" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>4 drive bays, 3.5 inch</title>
+<rect x="72.7" y="98.1" width="26.5" height="103.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="79.3" y="169.2" width="13.7" height="14.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="104" y="98.1" width="26.5" height="103.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="110.6" y="169.2" width="13.7" height="14.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.2" y="98.1" width="26.5" height="103.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="141.8" y="169.2" width="13.7" height="14.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="166.5" y="98.1" width="26.5" height="103.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="173.1" y="169.2" width="13.7" height="14.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="105.4" y="233" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">MicroServer N54L</text>
+</svg>

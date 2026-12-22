@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 566 530" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="19.7" y="512.9" width="32.2" height="14.6" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="452.9" y="512.9" width="32.2" height="14.6" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="2" y="2" width="510.5" height="510.9" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="19.7" y="27.9" width="483.1" height="459.2" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Front panel</title>
+<rect x="512.5" y="2" width="51.5" height="510.9" fill="#22272a" stroke="#81888a" rx="3"/>
+<rect x="530.2" y="21.4" width="20.9" height="475.3" fill="#121618" stroke="#4b5357" rx="3"/>
+</g>
+<g>
+<title>Rear fan vent</title>
+<rect x="5" y="57" width="11" height="126.1" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="4" y="219.6" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="239.9" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="260.2" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="280.6" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="300.9" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="321.2" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="341.5" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="361.8" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="4" y="382.2" width="13" height="16.3" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="18" y="59" width="244" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="307.4" y="85.5" width="37.8" height="104.5" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="307.4" y="236.9" width="37.8" height="102.7" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="307.4" y="386.4" width="37.8" height="104.5" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="190.3" y="458.5" width="102.7" height="37.8" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+</g>
+<g>
+<title>ATX power supply</title>
+<rect x="22" y="401" width="150" height="86" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="97" y="447.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>Drive wall</title>
+<rect x="354.7" y="31.1" width="19.3" height="455.9" fill="#0f1315" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>5.25 inch bays</title>
+<rect x="378.8" y="67.5" width="120.8" height="37.2" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="439.2" y="89.2" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="378.8" y="110.3" width="120.8" height="37.2" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="439.2" y="132.1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="378.8" y="152.4" width="120.8" height="37.2" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="439.2" y="174.1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Drive trays</title>
+<rect x="375" y="269.6" width="114" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="378" y="244.6" width="108" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="375" y="310.8" width="114" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="378" y="285.8" width="108" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="375" y="351.2" width="114" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="378" y="326.2" width="108" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="375" y="391.7" width="114" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="378" y="366.7" width="108" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="375" y="431.3" width="114" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="378" y="406.3" width="108" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="375" y="471.7" width="114" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="378" y="446.7" width="108" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="443" y="207.5" width="4" height="20" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="376" y="210.5" width="67" height="14" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="443" y="224.1" width="4" height="20" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="376" y="227.1" width="67" height="14" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+</g>
+<text x="225" y="20.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">P280</text>
+<circle cx="14.9" cy="24.6" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="496.4" cy="21.4" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="19.7" cy="495.1" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="496.4" cy="493.5" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

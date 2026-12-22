@@ -1,0 +1,73 @@
+{
+  "id": "be-quiet-pure-base-500dx",
+  "kind": "case",
+  "name": "be quiet! Pure Base 500DX",
+  "size": [
+    454,
+    467
+  ],
+  "mount": [
+    6,
+    41,
+    244,
+    305
+  ],
+  "turned": true,
+  "formFactors": [
+    "ATX",
+    "mATX",
+    "Mini-ITX"
+  ],
+  "drive": [
+    109,
+    31
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 316.7,
+      "y": 374.5
+    },
+    {
+      "id": "Tray-2",
+      "x": 316.7,
+      "y": 412.8
+    },
+    {
+      "id": "SSD-1",
+      "x": 76.2,
+      "y": 137,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 167.6,
+      "y": 137,
+      "drive": [
+        70,
+        100
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 326,
+      "y": 110.7,
+      "drive": [
+        76,
+        104
+      ]
+    },
+    {
+      "id": "SSD-4",
+      "x": 326,
+      "y": 264,
+      "drive": [
+        76,
+        104
+      ]
+    }
+  ]
+}
