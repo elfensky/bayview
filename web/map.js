@@ -127,7 +127,7 @@ export function mount(root, library, storage) {
       if (id === null) { view = 'Card'; render(); return; }
       if (!occupied.delete(id)) occupied.add(id);
       save();
-      render();
+      return occupied.has(id);
     });
   }
 
@@ -196,7 +196,10 @@ function draw(figure, view, chassis, board, card, config, select) {
     el.style.left = percent(x+slot.x*w/(view === 'Case' ? board : base).size[0],width);
     el.style.top = percent(y+slot.y*h/(view === 'Case' ? board : base).size[1],height);
     if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
-    el.onclick = () => select(id);
+    el.onclick = () => {
+      const pressed = select(id);
+      if (id !== null) el.setAttribute('aria-pressed', String(pressed));
+    };
     figure.append(el);
   }
   const component = view === 'Card' ? card : board;
