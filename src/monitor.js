@@ -1,0 +1,95 @@
+function visible(node) {
+  return node?.checkVisibility({visibilityProperty:true, opacityProperty:true}) ?? false;
+}
+
+export function isSignedIn(root, path) {
+  return /^\/ui\//.test(path) && !/\/(sessions?|signin|login|logout|auth|unlock)(\/|$)/i.test(path)
+    && visible(root.querySelector('#main-page-title'))
+    && !visible(root.querySelector('ix-signin, ix-login, input[type=password]'));
+}
+
+export function inventory(headers, rows) {
+  const keys = headers.map(h => h.trim().toLowerCase());
+  if (!['name','serial','disk size','pool'].every(k => keys.filter(h => h === k).length === 1)) return [];
+  return rows.filter(row => row.length === keys.length).map(row => {
+    const value = key => row[keys.indexOf(key)]?.trim() ?? '';
+    return {name:value('name'),serial:value('serial'),size:value('disk size'),pool:value('pool'),model:value('model')};
+  });
+}
+
+export function resolveDisk(disks, serial) {
+  if (!serial || /^(?:[-–—?]+|0+|n\/?a|none|null|unknown|unavailable|not available)$/i.test(serial)
+      || /[\r\n]|…|\.\.\./.test(serial)) return;
+  const matches = disks.filter(d => d.serial === serial);
+  const disk = matches[0];
+  if (matches.length === 1 && disk.name && disks.filter(d => d.name === disk.name).length === 1) return disk;
+}
+
+export function observe(previous, data, at) {
+  return previous && JSON.stringify(previous.data) === JSON.stringify(data) ? previous : {data,at};
+}
+
+function shown(root, selector) {
+  return [...root.querySelectorAll(selector)].filter(visible);
+}
+
+function readDisks(list) {
+  const cells = (root, selector) => shown(root,selector).map(cell => cell.innerText.trim());
+  const headers = cells(list,'th, [role=columnheader]');
+  const rows = shown(list,'tr.row').map(row => cells(row,'td, [role=cell], [role=gridcell]'));
+  return inventory(headers, rows);
+}
+
+export function report(heading, table, range) {
+  if (!['Max','Mean','Min'].every(key => new RegExp('\\b'+key+'\\b','i').test(table))) return null;
+  if (!/reads?|writes?|temperature|°[CF]/i.test(heading + ' ' + table)) return null;
+  return [range || 'Range unavailable', heading || 'Heading unavailable', table].join('\n');
+}
+
+function readReports(root) {
+  const text = root.innerText.trim();
+  const range = text.split('\n').find(line =>
+    /\blast (?:\d+ )?(hour|day|week|month|year)|\d{1,2}[:/.-]\d{2}.*\d{1,2}[:/.-]\d{2}/i.test(line));
+  const tables = shown(root,'table, [role=table], mat-table');
+  const reports = [];
+  for (const table of tables) {
+    let heading = '';
+    for (let box = table.parentElement; box && box !== root; box = box.parentElement) {
+      if (tables.some(other => other !== table && box.contains(other))) break;
+      const title = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title')[0];
+      if (title) heading = title.innerText + '\n' + heading;
+      if (/\b(sd[a-z]+|nvme\d+n\d+)\b/i.test(heading)) break;
+    }
+    const entry = report(heading.trim(), table.innerText, range);
+    if (entry) reports.push(entry);
+  }
+  return reports.join('\n\n');
+}
+
+export function storageLines(text) {
+  const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
+  const label = /\b(?:health|status|temperature|temperatures|model|serial|read|write|checksum|errors|cksum|pool|vdevs?)\b/i;
+  const relevant = line => label.test(line) ||
+    /°[CF]|\b(?:sd[a-z]+|nvme\d+n\d+|online|offline|degraded|faulted|unavail|removed|healthy)\b/i.test(line);
+  const result = [];
+  let gap = false;
+  for (const [i,line] of lines.entries()) {
+    if (relevant(line) || label.test(lines[i-1]) || /^(online|degraded|faulted|healthy)$/i.test(lines[i+1]) ||
+        /^\d+(?:\s+\d+){0,2}$/.test(line)) {
+      if (gap && result.length) result.push('…');
+      result.push(line);
+      gap = false;
+    } else gap = true;
+  }
+  return result.join('\n');
+}
+
+export function readPage(root, path) {
+  const list = root.querySelector('ix-disk-list');
+  if (visible(list) && /^\/ui\/storage\/disks\/?$/.test(path)) return ['Disks',readDisks(list)];
+  const page = shown(root,'main, [role=main], #page-content')[0] ?? root;
+  if (/^\/ui\/reportsdashboard\/disk\/?$/.test(path)) return ['Disk report · interval statistics',readReports(page)];
+  if (/^\/ui\/storage(?:\/|$)/.test(path) && !path.includes('/disks')) {
+    return ['Storage · visible excerpts',storageLines(page.innerText)];
+  }
+}

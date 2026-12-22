@@ -1,4 +1,106 @@
-if (document.querySelector('ix-root') && document.querySelector('#main-page-title')) {
+const samples = new Map();
+const staleAfter = 5 * 60 * 1000;
+let current, refresh, controls;
+const active = () => {
+  const root = document.querySelector('ix-root');
+  return root && isSignedIn(root, location.pathname) ? root : null;
+};
+
+function saveLocal(key, value) {
+  if (!active()) throw new Error('Signed out');
+  GM_setValue(key, value);
+}
+
+function showMonitor(container, config, slots) {
+  const {chassis,board,carrier,connector} = config;
+  const key = 'bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]);
+  const slot = document.createElement('select');
+  const drive = document.createElement('select');
+  const bind = document.createElement('button');
+  const clear = document.createElement('button');
+  const status = document.createElement('output');
+  const details = document.createElement('pre');
+  details.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 system-ui';
+  status.setAttribute('aria-live','polite');
+  slot.setAttribute('aria-label','Physical socket');
+  drive.setAttribute('aria-label','Observed drive');
+  bind.textContent = 'Assign drive';
+  clear.textContent = 'Unassign';
+  slot.append(...slots.map(id => new Option(id,id)));
+  container.replaceChildren(slot,' ',drive,' ',bind,' ',clear,status,details);
+
+  function assignments() {
+    try { return JSON.parse(GM_getValue(key,'{}')); }
+    catch { return null; }
+  }
+  let choices = [];
+  function update() {
+    const bindings = assignments();
+    const sample = samples.get('Disks');
+    const disks = sample?.data ?? [];
+    const stale = observation => Date.now() - observation.at >= staleAfter;
+    const available = current === 'Disks' && !stale(sample) ? disks.filter(d => resolveDisk(disks,d.serial)) : [];
+    if (JSON.stringify(choices) !== JSON.stringify(available) || !drive.length) {
+      choices = available;
+      drive.replaceChildren(new Option('Select a serial',''),
+        ...choices.map(d => new Option(d.name + ' · ' + d.serial,d.serial)));
+    }
+    bind.disabled = !bindings || !drive.value || !!bindings[slot.value];
+    clear.disabled = !bindings?.[slot.value];
+    const lines = ['Local assignments'];
+    if (!bindings) lines.push('Storage unavailable');
+    for (const id of slots) {
+      const serial = bindings?.[id];
+      if (!serial) continue;
+      const disk = resolveDisk(disks,serial);
+      const note = !disk ? 'unverified · absent from view or ambiguous' :
+        (stale(sample) ? 'stale' : current === 'Disks' ? 'visible' : 'last seen') + ' · ' + disk.name;
+      lines.push(id + ' → ' + serial + ' · ' + note);
+    }
+    if (lines.length === 1) lines.push('Visit Storage → Disks. Verify the physical label before assignment.');
+    lines.push('\nPartial views only. A filter or collapsed row can hide a healthy drive.');
+    lines.push('Device names can change. Reports and storage excerpts are independent of assignments.');
+    for (const [source, observation] of samples) {
+      const {at,data} = observation;
+      const state = stale(observation) ? 'stale' : current === source ? 'visible' : 'last seen';
+      lines.push('\n' + source + ' · ' + state + ' · ' + new Date(at).toLocaleString());
+      if (!data.length) lines.push('Unavailable or filtered');
+      else if (source !== 'Disks') lines.push(data);
+      else for (const d of disks) lines.push([d.name,d.serial,d.model,d.size,d.pool,
+        resolveDisk(disks,d.serial) ? '' : 'Identity unavailable or ambiguous'].filter(Boolean).join(' · '));
+    }
+    const text = lines.join('\n');
+    if (details.textContent !== text) details.textContent = text;
+  }
+  function change(serial) {
+    const bindings = assignments();
+    if (!bindings || !active()) return;
+    if (serial) {
+      const page = readPage(active(),location.pathname);
+      if (page?.[0] !== 'Disks' || !choices.some(d => d.serial === serial) ||
+          !resolveDisk(page[1],serial) || Date.now() - samples.get('Disks').at >= staleAfter) {
+        status.textContent = ' Verify the drive again on Disks.';
+        return;
+      }
+      if (bindings[slot.value] || Object.values(bindings).includes(serial)) {
+        status.textContent = ' Unassign the previous binding first.';
+        return;
+      }
+      bindings[slot.value] = serial;
+    } else delete bindings[slot.value];
+    try {
+      saveLocal(key,JSON.stringify(bindings));
+      status.textContent = ' Saved locally.';
+    } catch { status.textContent = ' Storage unavailable.'; }
+    update();
+  }
+  bind.onclick = () => { if (drive.value) change(drive.value); };
+  clear.onclick = () => change(null);
+  slot.onchange = drive.onchange = refresh = update;
+  update();
+}
+
+function launcher() {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', 'Bayview');
@@ -8,19 +110,46 @@ if (document.querySelector('ix-root') && document.querySelector('#main-page-titl
   close.textContent = 'Close map';
   close.style.cssText = 'background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
   close.onclick = () => dialog.close();
-  dialog.append(close);
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.textContent = 'Bayview';
   launch.style.cssText = 'position:fixed;bottom:18px;right:22px;z-index:1100;padding:9px 14px;font:14px system-ui;color:white;background:#007da8;border:1px solid #00aadd;border-radius:3px;cursor:pointer';
   launch.onclick = () => {
+    if (!active()) return;
+    scan();
     const panel = document.createElement('section');
     dialog.replaceChildren(close, panel);
     mount(panel, library, {
       get: () => GM_getValue(key, ''),
-      set: value => GM_setValue(key, value),
-    });
+      set: value => saveLocal(key, value),
+    }, showMonitor);
     dialog.showModal();
   };
   document.body.append(dialog, launch);
+  return {dialog,launch};
+}
+
+function scan() {
+  const root = active();
+  current = undefined;
+  if (!root) {
+    controls?.dialog.remove();
+    controls?.launch.remove();
+    controls = refresh = undefined;
+    samples.clear();
+    return;
+  }
+  controls ??= launcher();
+  const page = readPage(root, location.pathname);
+  if (page) {
+    const [source,data] = page;
+    current = source;
+    samples.set(source,observe(samples.get(source),data,Date.now()));
+  }
+  if (controls.dialog.open) refresh?.();
+}
+
+if (document.querySelector('ix-root')) {
+  scan();
+  setInterval(scan, 2000);
 }

@@ -53,8 +53,8 @@ p {color:#ccc;margin:10px 0}
 output {color:#82dcff}
 `;
 
-export function mount(root, library, storage) {
-  const ui = root.attachShadow({ mode: 'open' });
+export function mount(root, library, storage, monitor) {
+  const ui = root.attachShadow({ mode: monitor ? 'closed' : 'open' });
   ui.innerHTML = '<style>' + css + '</style><section>' +
     '<header><h2>Bayview</h2><span>Manual layout</span></header>' +
     '<div class="parts"></div><div class="tabs"></div><figure></figure>' +
@@ -62,6 +62,11 @@ export function mount(root, library, storage) {
     '<footer><button class="primary">Download JSON</button><button>Import JSON</button>' +
     '<input type="file" accept=".json" hidden><output aria-live="polite"></output></footer></section>';
   const get = selector => ui.querySelector(selector);
+  const observations = document.createElement('div');
+  if (monitor) {
+    get('p').textContent = 'Blue marks manual occupancy. Drive assignments are separate and stay on this NAS origin.';
+    get('footer').before(observations);
+  }
   const fields = {};
   for (const [key, title] of Object.entries({chassis:'Case',board:'Board',carrier:'Expansion card',connector:'PCIe slot'})) {
     const label = document.createElement('label');
@@ -103,6 +108,7 @@ export function mount(root, library, storage) {
     const board = find(library, 'board', config.board);
     const chassis = find(library, 'case', config.chassis);
     const card = find(library, 'carrier', config.carrier);
+    monitor?.(observations, config, positions(board, card));
     const tabs = get('.tabs');
     const focus = tabs.querySelector('input')?.checked ?? true;
     tabs.replaceChildren();

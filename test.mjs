@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { configuration } from './web/map.js';
+import { inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -24,4 +25,77 @@ test('reject incompatible, unknown or duplicate choices', () => {
 test('unrelated UI pages remain untouched', () => {
   runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
     {document:{querySelector:()=>null}});
+});
+
+const headers = ['Pool','Disk Size','Serial','Name'];
+const row = (serial, name = 'sda') => ['example','1 TiB',serial,name];
+test('visible columns, optional model, no fallback to device or row index', () => {
+  const disks = inventory(headers,[row('TEST-A')]);
+  assert.deepEqual(disks,[{serial:'TEST-A',name:'sda',pool:'example',size:'1 TiB',model:''}]);
+  assert.deepEqual(inventory(['Name'],[['sda']]),[]);
+  assert.equal(inventory([...headers,'Model'],[[...row('TEST-A'),'Demo']])[0].model,'Demo');
+});
+test('a serial survives renumbering but replacement, duplicates and placeholders cannot resolve', () => {
+  const read = (...rows) => inventory(headers, rows);
+  assert.equal(resolveDisk(read(row('TEST-A','sdb')),'TEST-A').name,'sdb');
+  for (const disks of [[],read(row('TEST-B')),read(row('TEST-A'),row('TEST-A','sdb')),
+    read(row('TEST-A'),row('TEST-B'))]) assert.equal(resolveDisk(disks,'TEST-A'),undefined);
+  for (const serial of ['','N/A','—','unknown','0000']) assert.equal(resolveDisk(read(row(serial)),serial),undefined);
+});
+test('unchanged samples age and partial refreshes replace old rows', () => {
+  const first = observe(null,['A','B'],10);
+  assert.equal(observe(first,['A','B'],50).at,10);
+  assert.deepEqual(observe(first,['B'],60),{data:['B'],at:60});
+});
+test('interval reports retain range, heading, units and statistic order', () => {
+  const table = 'Max\tMean\tMin\nReads\t4 MiB/s\t2 MiB/s\t0 B/s';
+  assert.match(report('Disk sda',table,'Last hour'),/Last hour.*Disk sda.*Max.*Mean.*Min.*4 MiB\/s/s);
+  assert.equal(report('Disk sda','Reads 5','Last hour'),null);
+});
+test('storage keeps visible health, errors and temperatures', () => {
+  const result = storageLines('Navigation\nPool health\nONLINE\nAverage temperature\n32 °C\nsda ONLINE 0 0 0\nChecksum Errors\n2');
+  assert.match(result,/ONLINE.*32 °C.*sda ONLINE 0 0 0.*Checksum Errors.*2/s);
+  assert.doesNotMatch(result,/Navigation/);
+});
+test('login and unrelated pages cannot write even with stale page chrome', () => {
+  const root = {querySelector:()=>null};
+  assert.equal(isSignedIn(root,'/ui/storage/disks'),false);
+  root.querySelector = s => s.includes('main-page-title') ? {checkVisibility:()=>true} : null;
+  assert.equal(isSignedIn(root,'/ui/sessions/signin'),false);
+  assert.equal(isSignedIn(root,'/ui/storage/disks'),true);
+});
+
+test('installer follows SPA sign-in and clears the monitor on logout', () => {
+  let tick;
+  const location = {pathname:'/ui/sessions/signin'};
+  const nodes = new Set();
+  const title = {checkVisibility:()=>true};
+  const root = {querySelector:s=>s === '#main-page-title' ? title : null,querySelectorAll:()=>[]};
+  const document = {
+    querySelector:()=>root,
+    createElement:()=>({style:{},setAttribute(){},remove(){ nodes.delete(this); }}),
+    body:{append(...items){ for (const item of items) nodes.add(item); }},
+  };
+  runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
+    {document,location,setInterval:fn=>{tick=fn;}});
+  assert.equal(nodes.size,0);
+  location.pathname = '/ui/dashboard';
+  tick();
+  tick();
+  assert.equal(nodes.size,2);
+  location.pathname = '/ui/sessions/signin';
+  tick();
+  assert.equal(nodes.size,0);
+});
+
+test('report cards keep headings and ignore hidden tables', () => {
+  const shown = innerText => ({innerText,checkVisibility:()=>true});
+  const table = shown('Max Mean Min\nTemperature 40 °C 35 °C 30 °C');
+  const hidden = {checkVisibility:()=>false};
+  const card = {querySelectorAll:()=>[shown('Disk sda')],contains:()=>true};
+  const root = {...shown('Last hour'),querySelector:()=>null,
+    querySelectorAll:s=>s.startsWith('table') ? [table,hidden] : []};
+  table.parentElement = card;
+  card.parentElement = root;
+  assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1],'Last hour\nDisk sda\n'+table.innerText);
 });
