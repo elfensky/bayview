@@ -1,278 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 263" font-family="sans-serif">
-<defs>
-<linearGradient id="steel" x2="1" y2="1">
-<stop stop-color="#686e71"/>
-<stop offset="1" stop-color="#373c40"/>
-</linearGradient>
-<linearGradient id="chip" x2="1" y2="1">
-<stop stop-color="#454b50"/>
-<stop offset="1" stop-color="#1d2226"/>
-</linearGradient>
-<linearGradient id="blue" x2="1" y2="1">
-<stop stop-color="#0088b6"/>
-<stop offset="1" stop-color="#004d70"/>
-</linearGradient>
-<linearGradient id="ram" x2="1" y2="1">
-<stop stop-color="#474747"/>
-<stop offset="1" stop-color="#252728"/>
-</linearGradient>
-<pattern id="mesh" width="5" height="4" patternUnits="userSpaceOnUse">
-<circle cx="2" cy="2" r="1.45" fill="#101214"/>
-</pattern>
-</defs>
-<g transform="translate(0 -32)">
-<g transform="scale(.98)">
-<rect x="30" y="40" width="411" height="201" fill="#272c33" stroke="#4c525c" rx="2" />
-<rect x="22" y="46" width="6" height="229" fill="url(#steel)" stroke="none" rx="1" />
-<rect x="2" y="45" width="24" height="4" fill="#a7afb6" stroke="none" rx="1" />
-<rect x="124" y="239" width="173" height="16" fill="#c4a26b" stroke="none" rx="1" />
-<rect x="125" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="127.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="130.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="133.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="136.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="139" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="141.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="144.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="147.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="150.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="153" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="155.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="158.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="161.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="164.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="167" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="169.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="172.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="175.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="178.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="181" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="183.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="186.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="189.39999999999998" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="192.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="195" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="197.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="200.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="203.39999999999998" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="206.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="209" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="211.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="214.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="217.39999999999998" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="220.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="223" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="225.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="228.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="231.39999999999998" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="234.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="237" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="239.8" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="242.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="245.39999999999998" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="248.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="251" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="253.79999999999998" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="256.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="259.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="262.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="265" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="267.79999999999995" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="270.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="273.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="276.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="279" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="281.79999999999995" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="284.6" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="287.4" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="290.2" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="293" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="295.79999999999995" y="246" width="1" height="9" fill="#715638" stroke="none" rx="1" />
-<rect x="145" y="242" width="4" height="14" fill="#1b1b1b" stroke="none" rx="1" />
-<rect x="302" y="238" width="24" height="11" fill="#30353a" stroke="none" rx="1" />
-<circle cx="72" cy="54" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="70.4" y="53.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="403" cy="54" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="401.4" y="53.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="72" cy="219" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="70.4" y="218.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="403" cy="219" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="401.4" y="218.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="40" y="56" width="16" height="17" fill="url(#steel)" stroke="#111" rx="1" />
-<circle cx="65" cy="65" r="5" fill="#70797f" stroke="#16191b"/>
-<rect x="40" y="81" width="16" height="17" fill="url(#steel)" stroke="#111" rx="1" />
-<circle cx="65" cy="90" r="5" fill="#70797f" stroke="#16191b"/>
-<rect x="40" y="106" width="16" height="17" fill="url(#steel)" stroke="#111" rx="1" />
-<circle cx="65" cy="115" r="5" fill="#70797f" stroke="#16191b"/>
-<rect x="40" y="131" width="16" height="17" fill="url(#steel)" stroke="#111" rx="1" />
-<circle cx="65" cy="140" r="5" fill="#70797f" stroke="#16191b"/>
-<rect x="40" y="156" width="16" height="17" fill="url(#steel)" stroke="#111" rx="1" />
-<circle cx="65" cy="165" r="5" fill="#70797f" stroke="#16191b"/>
-<rect x="40" y="181" width="16" height="17" fill="url(#steel)" stroke="#111" rx="1" />
-<circle cx="65" cy="190" r="5" fill="#70797f" stroke="#16191b"/>
-<rect x="328" y="52" width="10" height="9" fill="#13181d" stroke="none" rx="1" />
-<rect x="342" y="52" width="10" height="9" fill="#13181d" stroke="none" rx="1" />
-<rect x="356" y="52" width="10" height="9" fill="#13181d" stroke="none" rx="1" />
-<rect x="370" y="52" width="10" height="9" fill="#13181d" stroke="none" rx="1" />
-<rect x="384" y="52" width="10" height="9" fill="#13181d" stroke="none" rx="1" />
-<rect x="337" y="72" width="9" height="15" fill="#c9bba3" stroke="none" rx="1" />
-<path d="M346 79 H388 Q401 79 401 100" fill="none" stroke="#ad493c" stroke-width="2"/>
-<g transform="translate(390 134)">
-<circle cx="0" cy="0" r="42" fill="#101416" stroke="#52595e"/>
-<g transform="rotate(0) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(40) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(80) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(120) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(160) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(200) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(240) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(280) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<g transform="rotate(320) scale(0.84)">
-<path d="M0 -9 Q-15 -28 0 -47 Q19 -48 25 -37 Q5 -33 7 -10Z" fill="#383f44" stroke="#52595c" stroke-width=".6"/>
-</g>
-<circle cx="0" cy="0" r="10.92" fill="#1c2123" stroke="#666"/>
-</g>
-<rect x="337" y="194" width="8" height="11" fill="#10151b" stroke="none" rx="1" />
-<rect x="349" y="194" width="8" height="11" fill="#10151b" stroke="none" rx="1" />
-<rect x="361" y="194" width="8" height="11" fill="#10151b" stroke="none" rx="1" />
-<rect x="373" y="194" width="8" height="11" fill="#10151b" stroke="none" rx="1" />
-<rect x="385" y="194" width="8" height="11" fill="#10151b" stroke="none" rx="1" />
-<text x="220" y="136" font-size="7" fill="#c9d1db" text-anchor="middle" font-weight="600" >ASUS   HYPER M.2 X16 CARD V2</text>
-<g transform="translate(0 66)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 212" font-family="sans-serif">
+<rect x="14" y="6" width="404" height="189" fill="#1f282c" stroke="#81888a" rx="2"/>
 <g>
-<title>M.2 socket 1</title>
-<rect x="91" y="-21" width="16" height="42" fill="url(#steel)" stroke="#999" rx="1" />
-<rect x="93" y="-18" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="105" y="-14" width="8" height="28" fill="#d7b363" stroke="none" rx="1" />
-<rect x="110" y="-16" width="163" height="32" fill="url(#blue)" stroke="#1899c4" rx="2" class="hit"/>
-<rect x="114" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="150" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="186" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="222" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="145" y="-13" width="82" height="26" fill="#10191e" stroke="none" rx="1" />
-<text x="186" y="-1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" >M.2 2280</text>
-<text x="186" y="9" font-size="7" fill="#80e5ff" text-anchor="middle" font-weight="600" >PCIe</text>
-<circle cx="271" cy="0" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="269.4" y="-0.3" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="330" cy="0" r="5" fill="#2e3135" stroke="#847766"/>
-<circle cx="292" cy="0" r="9" fill="#008abd" stroke="none"/>
-<text x="292" y="3.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" >1</text>
+<title>Bracket</title>
+<rect x="8" y="2" width="6" height="206" fill="#525b60" stroke="#6d7579" rx="1"/>
 </g>
-</g>
-<g transform="translate(0 111)">
 <g>
-<title>M.2 socket 2</title>
-<rect x="91" y="-21" width="16" height="42" fill="url(#steel)" stroke="#999" rx="1" />
-<rect x="93" y="-18" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="105" y="-14" width="8" height="28" fill="#d7b363" stroke="none" rx="1" />
-<rect x="110" y="-16" width="163" height="32" fill="url(#blue)" stroke="#1899c4" rx="2" class="hit"/>
-<rect x="114" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="150" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="186" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="222" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="145" y="-13" width="82" height="26" fill="#10191e" stroke="none" rx="1" />
-<text x="186" y="-1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" >M.2 2280</text>
-<text x="186" y="9" font-size="7" fill="#80e5ff" text-anchor="middle" font-weight="600" >PCIe</text>
-<circle cx="271" cy="0" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="269.4" y="-0.3" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="330" cy="0" r="5" fill="#2e3135" stroke="#847766"/>
-<circle cx="292" cy="0" r="9" fill="#008abd" stroke="none"/>
-<text x="292" y="3.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" >2</text>
+<title>PCIe connector</title>
+<rect x="120" y="195" width="17" height="11" fill="#b0986a" stroke="none" rx="1"/>
+<rect x="140" y="195" width="114" height="11" fill="#b0986a" stroke="none" rx="1"/>
 </g>
-</g>
-<g transform="translate(0 156)">
 <g>
-<title>M.2 socket 3</title>
-<rect x="91" y="-21" width="16" height="42" fill="url(#steel)" stroke="#999" rx="1" />
-<rect x="93" y="-18" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="105" y="-14" width="8" height="28" fill="#d7b363" stroke="none" rx="1" />
-<rect x="110" y="-16" width="163" height="32" fill="url(#blue)" stroke="#1899c4" rx="2" class="hit"/>
-<rect x="114" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="150" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="186" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="222" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="145" y="-13" width="82" height="26" fill="#10191e" stroke="none" rx="1" />
-<text x="186" y="-1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" >M.2 2280</text>
-<text x="186" y="9" font-size="7" fill="#80e5ff" text-anchor="middle" font-weight="600" >PCIe</text>
-<circle cx="271" cy="0" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="269.4" y="-0.3" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="330" cy="0" r="5" fill="#2e3135" stroke="#847766"/>
-<circle cx="292" cy="0" r="9" fill="#008abd" stroke="none"/>
-<text x="292" y="3.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" >3</text>
+<title>M.2 sockets</title>
+<rect x="108" y="15" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="120" y="16.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="108" y="59" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="120" y="60.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="108" y="103" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="120" y="104.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="108" y="147" width="12" height="36" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="120" y="148.5" width="120" height="33" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 </g>
-</g>
-<g transform="translate(0 201)">
 <g>
-<title>M.2 socket 4</title>
-<rect x="91" y="-21" width="16" height="42" fill="url(#steel)" stroke="#999" rx="1" />
-<rect x="93" y="-18" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="-2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="2" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="6" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="10" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="93" y="14" width="8" height="1" fill="#141a21" stroke="none" rx="1" />
-<rect x="105" y="-14" width="8" height="28" fill="#d7b363" stroke="none" rx="1" />
-<rect x="110" y="-16" width="163" height="32" fill="url(#blue)" stroke="#1899c4" rx="2" class="hit"/>
-<rect x="114" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="150" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="186" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="222" y="-12" width="32" height="24" fill="#13181c" stroke="#345667" rx="1" />
-<rect x="145" y="-13" width="82" height="26" fill="#10191e" stroke="none" rx="1" />
-<text x="186" y="-1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" >M.2 2280</text>
-<text x="186" y="9" font-size="7" fill="#80e5ff" text-anchor="middle" font-weight="600" >PCIe</text>
-<circle cx="271" cy="0" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="269.4" y="-0.3" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="330" cy="0" r="5" fill="#2e3135" stroke="#847766"/>
-<circle cx="292" cy="0" r="9" fill="#008abd" stroke="none"/>
-<text x="292" y="3.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" >4</text>
+<title>Fan</title>
+<circle cx="362" cy="90" r="40" fill="#30373b" stroke="#6d7579"/>
+<circle cx="362" cy="90" r="13" fill="#525b60" stroke="#6d7579"/>
 </g>
-</g>
-</g>
-<text x="97" y="280" font-size="10" fill="#c6cdd0" text-anchor="middle" font-weight="600" >Socket end</text>
-<text x="266" y="280" font-size="10" fill="#c6cdd0" text-anchor="middle" font-weight="600" >2280 screw end</text>
-<path d="M97 267V231M266 267V253" stroke="#757f89" stroke-dasharray="2 2"/>
-</g>
+<text x="340" y="182" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">ASUS HYPER M.2 X16 V2</text>
 </svg>

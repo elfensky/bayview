@@ -26,7 +26,7 @@ Bayview opens your saved layout first. The website stores one layout per browser
 
 On the first visit, open the TrueNAS dashboard before Bayview. Bayview checks visible English chassis, motherboard and expansion card model fields. Only a single exact catalog name can prefill a choice. Some dashboards show none of these fields. The website cannot inspect your NAS. Choose any missing parts manually. Select the PCIe slot from its printed label.
 
-Choose **Unlisted case** for an unknown enclosure. For unknown hardware, select **Use numbered positions**. Assign your own numbers to up to eight physical positions. Keep the numbering consistent for that NAS. Select **Use layout** to save. **Change hardware** previews edits until you confirm replacement. Assignments stay with the original hardware combination.
+Choose **Unlisted case** for an unknown enclosure. Choose **Unlisted ATX motherboard** to map only the drive trays of a listed case. Cases with trays show them in the **Case** view. For unknown hardware, select **Use numbered positions**. Assign your own numbers to up to eight physical positions. Keep the numbering consistent for that NAS. Select **Use layout** to save. **Change hardware** previews edits until you confirm replacement. Assignments stay with the original hardware combination.
 
 Select **Case**, **Board** or **Card**. Blue markers indicate manually selected positions. **Focus** dims the drawing. Select a socket or its button below the drawing to toggle occupancy and select that socket in the assignment form. Verify card clearance and PCIe bifurcation separately.
 
@@ -72,6 +72,7 @@ Build a physical map of a PC or NAS from reusable case, motherboard and expansio
 ## Hardware library
 
 - [Sliger CX4150a](hardware/sliger-cx4150a) · top view and ATX mounting area
+- [Antec P100](hardware/antec-p100) · side view with seven drive trays, numbered from top to bottom
 - [Gigabyte X399 AORUS PRO](hardware/gigabyte-x399-aorus-pro) · five PCIe connectors and three M.2 sockets
 - [ASUS Hyper M.2 X16 V2](hardware/asus-hyper-m2-x16-v2) · four M.2 positions
 
@@ -80,8 +81,8 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 ## Contribute a part
 
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
-2. Draw an original SVG with the origin at the top left. Use the SVG viewBox coordinates in the profile.
-3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions.
+2. Draw an original SVG with the origin at the top left. Use a flat, straight-on view without perspective or gradients. Show only the parts that help locate a drive. Use the SVG viewBox coordinates in the profile.
+3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. Set `turned` to true for a tower side view with the rear on the left.
 4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
@@ -89,6 +90,6 @@ Exclude hostnames, serial numbers, WWNs, user configurations, credentials and li
 
 ## Sources and licence
 
-The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
+The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/), the [Antec P100 dimensions](https://antec.com/product/case/p100) with its [interior layout](https://www.techpowerup.com/review/antec-p100/4.html), and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
 
 Bayview is source-available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The licence excludes Anthropic and related parties as defined in the text.

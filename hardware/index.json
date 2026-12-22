@@ -7,6 +7,11 @@
       "name": "Sliger CX4150a"
     },
     {
+      "id": "antec-p100",
+      "kind": "case",
+      "name": "Antec P100"
+    },
+    {
       "id": "gigabyte-x399-aorus-pro",
       "kind": "board",
       "name": "Gigabyte X399 AORUS PRO"
@@ -25,6 +30,11 @@
       "id": "manual-board",
       "kind": "board",
       "name": "Numbered positions"
+    },
+    {
+      "id": "manual-atx-board",
+      "kind": "board",
+      "name": "Unlisted ATX motherboard"
     }
   ]
 }

@@ -1,146 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 381" font-family="sans-serif">
-<defs>
-<linearGradient id="steel" x2="1" y2="1">
-<stop stop-color="#686e71"/>
-<stop offset="1" stop-color="#373c40"/>
-</linearGradient>
-<linearGradient id="chip" x2="1" y2="1">
-<stop stop-color="#454b50"/>
-<stop offset="1" stop-color="#1d2226"/>
-</linearGradient>
-<linearGradient id="blue" x2="1" y2="1">
-<stop stop-color="#0088b6"/>
-<stop offset="1" stop-color="#004d70"/>
-</linearGradient>
-<linearGradient id="ram" x2="1" y2="1">
-<stop stop-color="#474747"/>
-<stop offset="1" stop-color="#252728"/>
-</linearGradient>
-<pattern id="mesh" width="5" height="4" patternUnits="userSpaceOnUse">
-<circle cx="2" cy="2" r="1.45" fill="#101214"/>
-</pattern>
-</defs>
-<rect x="1" y="1" width="430" height="379" fill="#2c3033" stroke="#81888a" rx="3" />
-<rect x="7" y="7" width="418" height="361" fill="#15191c" stroke="#0f1213" rx="1" />
-<rect x="12" y="10" width="406" height="296" fill="#32383c" stroke="none" rx="1" />
-<rect x="14" y="12" width="10" height="275" fill="url(#mesh)" stroke="none" rx="1" />
-<rect x="36" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="44" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="42.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="56" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="64" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="62.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="76" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="84" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="82.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="96" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="104" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="102.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="116" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="124" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="122.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="136" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="144" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="142.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="156" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="164" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="162.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="176" y="5" width="17" height="10" fill="#16191b" stroke="#73797b" rx="1" />
-<circle cx="184" cy="9" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="182.4" y="8.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<g transform="translate(27 18)">
-<rect x="0" y="0" width="305" height="244" fill="#15191c" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+<rect x="1" y="1" width="430" height="379" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="10" y="14" width="412" height="318" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Expansion slots</title>
+<rect x="36" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="56" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="76" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="96" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="116" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="136" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
+<rect x="156" y="4" width="16" height="10" fill="#525b60" stroke="#15191c" rx="1"/>
 </g>
+<rect x="27" y="18" width="305" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
 <g>
 <title>ATX power supply</title>
-<rect x="337" y="13" width="82" height="150" fill="url(#chip)" stroke="#7a8286" rx="2" class="hit"/>
-<rect x="342" y="19" width="72" height="81" fill="url(#mesh)" stroke="none" rx="1" />
-<rect x="342" y="108" width="72" height="46" fill="#23282b" stroke="none" rx="1" />
-<text x="378" y="135" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" >ATX PSU</text>
+<rect x="337" y="18" width="82" height="150" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="378" y="97" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
 </g>
-<rect x="24" y="277" width="385" height="10" fill="url(#steel)" stroke="#171819" rx="1" />
-<rect x="33" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="64" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="95" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="126" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="157" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="188" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="219" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="250" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="281" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="312" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="343" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
-<rect x="374" y="280" width="18" height="4" fill="#191d1f" stroke="none" rx="1" />
 <g>
-<title>Front fan mounts</title>
-<rect x="25" y="302" width="118" height="29" fill="#272c2e" stroke="#747b7c" rx="2" class="hit"/>
-<rect x="30" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="38" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="46" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="54" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="62" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="70" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="78" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="86" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="94" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="102" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="110" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="118" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="126" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="134" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="35" y="312" width="98" height="8" fill="#52595b" stroke="none" rx="1" />
-<circle cx="30" cy="307" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="28.4" y="306.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="138" cy="326" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="136.4" y="325.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="145" y="302" width="118" height="29" fill="#272c2e" stroke="#747b7c" rx="2" class="hit"/>
-<rect x="150" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="158" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="166" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="174" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="182" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="190" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="198" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="206" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="214" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="222" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="230" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="238" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="246" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="254" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="155" y="312" width="98" height="8" fill="#52595b" stroke="none" rx="1" />
-<circle cx="150" cy="307" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="148.4" y="306.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="258" cy="326" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="256.4" y="325.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="265" y="302" width="118" height="29" fill="#272c2e" stroke="#747b7c" rx="2" class="hit"/>
-<rect x="270" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="278" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="286" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="294" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="302" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="310" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="318" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="326" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="334" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="342" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="350" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="358" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="366" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="374" y="305" width="5" height="22" fill="#171a1c" stroke="none" rx="1" />
-<rect x="275" y="312" width="98" height="8" fill="#52595b" stroke="none" rx="1" />
-<circle cx="270" cy="307" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="268.4" y="306.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<circle cx="378" cy="326" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="376.4" y="325.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
+<title>Front fans</title>
+<rect x="25" y="298" width="118" height="27" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="145" y="298" width="118" height="27" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="265" y="298" width="118" height="27" fill="#30373b" stroke="#6d7579" rx="2"/>
 </g>
-<rect x="12" y="337" width="408" height="31" fill="url(#mesh)" stroke="none" rx="1" />
-<rect x="155" y="339" width="121" height="26" fill="#1c2023" stroke="none" rx="1" />
-<text x="215" y="355" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" >SLIGER   CX4150a</text>
-<rect x="15" y="347" width="14" height="30" fill="url(#steel)" stroke="#17191c" rx="1" />
-<circle cx="22" cy="358" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="20.4" y="357.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
-<rect x="403" y="347" width="14" height="30" fill="url(#steel)" stroke="#17191c" rx="1" />
-<circle cx="410" cy="358" r="2.4" fill="#101416" stroke="#71787b"/>
-<rect x="408.4" y="357.7" width="3.2" height="0.6" fill="#a9aeb1" stroke="none" rx="1" />
+<g>
+<title>Front panel</title>
+<rect x="1" y="338" width="430" height="42" fill="#22272a" stroke="#81888a" rx="3"/>
+<rect x="12" y="346" width="12" height="26" fill="#525b60" stroke="none" rx="1"/>
+<rect x="408" y="346" width="12" height="26" fill="#525b60" stroke="none" rx="1"/>
+<text x="216" y="363" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">SLIGER CX4150a</text>
+</g>
 </svg>
