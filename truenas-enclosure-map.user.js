@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         TrueNAS Enclosure Map
-// @namespace    https://github.com/elfensky/bayframe
-// @version      0.1.0
-// @description  Configure a physical drive map inside TrueNAS SCALE.
+// @name         Bayview
+// @namespace    https://github.com/elfensky/bayview
+// @version      0.1.1
+// @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
 // @match        https://*/ui/*
@@ -10,8 +10,8 @@
 // @run-at       document-idle
 // @grant        GM_getValue
 // @grant        GM_setValue
-// @updateURL    https://raw.githubusercontent.com/elfensky/bayframe/main/truenas-enclosure-map.user.js
-// @downloadURL  https://raw.githubusercontent.com/elfensky/bayframe/main/truenas-enclosure-map.user.js
+// @updateURL    https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js
+// @downloadURL  https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js
 // ==/UserScript==
 // MIT + NO CLAUDE License (MITNC-1.0)
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
@@ -161,7 +161,7 @@ output {color:#82dcff}
 function mount(root, library, storage) {
   const ui = root.attachShadow({ mode: 'open' });
   ui.innerHTML = '<style>' + css + '</style><section>' +
-    '<header><h2>Enclosure Map</h2><span>Manual layout</span></header>' +
+    '<header><h2>Bayview</h2><span>Manual layout</span></header>' +
     '<div class="parts"></div><div class="tabs"></div><figure></figure>' +
     '<p>Select a socket to mark it occupied. Blue indicates your selection. No live drive data.</p>' +
     '<footer><button class="primary">Download JSON</button><button>Import JSON</button>' +
@@ -319,7 +319,7 @@ const library = [{"id":"sliger-cx4150a","kind":"case","name":"Sliger CX4150a","s
 if (document.querySelector('ix-root') && document.querySelector('#main-page-title')) {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
-  dialog.setAttribute('aria-label', 'Enclosure Map');
+  dialog.setAttribute('aria-label', 'Bayview');
   dialog.style.cssText = 'background:#202020;color:#eee;width:min(820px,94vw);max-height:90vh;padding:8px;border:1px solid #444';
   const close = document.createElement('button');
   close.type = 'button';
@@ -329,7 +329,7 @@ if (document.querySelector('ix-root') && document.querySelector('#main-page-titl
   dialog.append(close);
   const launch = document.createElement('button');
   launch.type = 'button';
-  launch.textContent = 'Enclosure Map';
+  launch.textContent = 'Bayview';
   launch.style.cssText = 'position:fixed;bottom:18px;right:22px;z-index:1100;padding:9px 14px;font:14px system-ui;color:white;background:#007da8;border:1px solid #00aadd;border-radius:3px;cursor:pointer';
   launch.onclick = () => {
     const panel = document.createElement('section');

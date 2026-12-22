@@ -1,7 +1,7 @@
 import { mount, validId } from './map.js';
 
 const root = document.querySelector('main');
-const repo = 'elfensky/bayframe';
+const repo = 'elfensky/bayview';
 
 async function read(url, image = false) {
   const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer' });
