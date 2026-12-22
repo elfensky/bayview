@@ -133,14 +133,17 @@ function storageMap(host, storage, configure) {
       const inCase = !!(chassis.sockets?.length || chassis.panel);
       const own = (board.sockets.length || kvm || board.panel) && board;
       const bases = [inCase && chassis,(!inCase || !chassis.mount) && own].filter(Boolean);
-      const parts = node(map,'div',null,'parts');
-      const share = bases.reduce((sum,base) => sum + mainDrawing(parts,base,{config,chassis,board,card,kvm,placed},pen,ports).share,0);
+      // A front view is wide, so its board and cards go in a row below it.
+      const rows = bases.length > 1 ? 2 : 1;
+      const [first,parts = first] = Array.from({length:rows},() => node(map,'div',null,'parts'));
+      const shares = bases.map((base,i) => mainDrawing(i ? parts : first,base,{config,chassis,board,card,kvm,placed},pen,ports).share);
+      const share = shares.at(-1) ?? 0;
       if (card || kvm) {
         const cards = node(parts,'div',null,'cards');
         cards.style.flex = '.85 1 0';
         for (const part of [card,kvm]) if (part) cardDrawing(cards,part,config,placed,pen);
       }
-      map.style.width = (share + (card || kvm ? .85 : 0)) * 480 + 'px';
+      map.style.width = Math.max(rows > 1 ? shares[0] : 0,share + (card || kvm ? .85 : 0),.85) * 480 + 'px';
       const panel = [board.panel,chassis.panel].find(p => p?.side === side);
       if (panel) portView(map,panel,placed,pen);
     }

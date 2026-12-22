@@ -47,7 +47,7 @@ footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
 @media(max-width:600px) {
   :host {grid-row:span 2}
   .view {grid-template:auto minmax(0,1fr)/minmax(0,1fr)}
-  .drawing {width:100%}
+  .drawing {width:min(100%,var(--wide) * 1.5);justify-self:center}
 }
 `;
 

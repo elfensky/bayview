@@ -48,19 +48,21 @@
 <g>
 <title>Drive wall</title>
 <rect x="305.5" y="31.6" width="178.8" height="323.7" fill="#0f1315" stroke="#6d7579" rx="2"/>
-<rect x="295.9" y="359.1" width="123.9" height="76.3" fill="#0f1315" stroke="#6d7579" rx="2"/>
-<circle cx="311.8" cy="101.2" r="2" fill="#0c0f11" stroke="#4b5357"/>
-<circle cx="311.8" cy="135.4" r="2" fill="#0c0f11" stroke="#4b5357"/>
-<circle cx="311.8" cy="305.6" r="2" fill="#0c0f11" stroke="#4b5357"/>
-<circle cx="311.8" cy="339.1" r="2" fill="#0c0f11" stroke="#4b5357"/>
+<rect x="309" y="359.1" width="123.9" height="76.3" fill="#0f1315" stroke="#6d7579" rx="2"/>
 </g>
 <g>
 <title>5.25 inch bays</title>
-<rect x="329.5" y="35.4" width="149.9" height="22" fill="#2a2f33" stroke="#6d7579" rx="2"/>
-<text x="404.4" y="49.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+<rect x="354" y="32.9" width="130.4" height="40.9" fill="#2a2f33" stroke="#6d7579" rx="2"/>
+<text x="419.2" y="56.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
 </g>
 <g>
 <title>Drive trays</title>
+<rect x="303.8" y="79.7" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="316.8" y="82.7" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="310.3" cy="94.7" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="303.8" y="113.9" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="316.8" y="116.9" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="310.3" cy="128.9" r="4" fill="#525b60" stroke="#6d7579"/>
 <rect x="303.8" y="148.1" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
 <rect x="316.8" y="151.1" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <circle cx="310.3" cy="163.1" r="4" fill="#525b60" stroke="#6d7579"/>
@@ -73,12 +75,22 @@
 <rect x="303.8" y="250" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
 <rect x="316.8" y="253" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <circle cx="310.3" cy="265" r="4" fill="#525b60" stroke="#6d7579"/>
-<rect x="292.3" y="367.8" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
-<rect x="305.3" y="370.8" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
-<circle cx="298.8" cy="382.8" r="4" fill="#525b60" stroke="#6d7579"/>
-<rect x="292.3" y="401.5" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
-<rect x="305.3" y="404.5" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
-<circle cx="298.8" cy="416.5" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="303.8" y="284.1" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="316.8" y="287.1" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="310.3" cy="299.1" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="303.8" y="317.6" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="316.8" y="320.6" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="310.3" cy="332.6" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="305.4" y="367.8" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="318.4" y="370.8" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="311.9" cy="382.8" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="305.4" y="401.5" width="117" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="318.4" y="404.5" width="101" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="311.9" cy="416.5" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="41.8" y="347.5" width="70" height="7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="71.8" y="343.5" width="10" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="150.2" y="347.5" width="70" height="7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="180.2" y="343.5" width="10" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
 </g>
 <g>
 <title>Drive places behind the plate</title>

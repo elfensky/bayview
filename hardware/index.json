@@ -444,7 +444,7 @@
     {
       "id": "nzxt-h7-flow",
       "kind": "case",
-      "name": "NZXT H7 Flow"
+      "name": "NZXT H7 Flow (2022)"
     },
     {
       "id": "nzxt-h440",
@@ -1072,6 +1072,11 @@
       "name": "AMD FM1"
     },
     {
+      "id": "amd-fm2",
+      "kind": "socket",
+      "name": "AMD FM2"
+    },
+    {
       "id": "amd-fm2-plus",
       "kind": "socket",
       "name": "AMD FM2+"
@@ -1097,9 +1102,24 @@
       "name": "AMD SP6"
     },
     {
+      "id": "amd-str5",
+      "kind": "socket",
+      "name": "AMD sTR5"
+    },
+    {
+      "id": "amd-tr4",
+      "kind": "socket",
+      "name": "AMD TR4 / sTRX4"
+    },
+    {
       "id": "ampere-lga4926",
       "kind": "socket",
       "name": "Ampere LGA4926"
+    },
+    {
+      "id": "ampere-lga5964",
+      "kind": "socket",
+      "name": "Ampere LGA5964"
     },
     {
       "id": "ddr2-dimm",
@@ -1117,6 +1137,11 @@
       "name": "DDR3 SO-DIMM"
     },
     {
+      "id": "ddr3-so-dimm-reverse",
+      "kind": "socket",
+      "name": "DDR3 SO-DIMM, reverse"
+    },
+    {
       "id": "ddr4-dimm",
       "kind": "socket",
       "name": "DDR4 DIMM"
@@ -1127,14 +1152,29 @@
       "name": "DDR4 SO-DIMM"
     },
     {
-      "id": "ddr5-dimm",
+      "id": "ddr4-so-dimm-reverse",
       "kind": "socket",
-      "name": "DDR5 DIMM"
+      "name": "DDR4 SO-DIMM, reverse"
+    },
+    {
+      "id": "ddr5-camm2",
+      "kind": "socket",
+      "name": "DDR5 CAMM2 module"
+    },
+    {
+      "id": "ddr5-rdimm",
+      "kind": "socket",
+      "name": "DDR5 RDIMM"
     },
     {
       "id": "ddr5-so-dimm",
       "kind": "socket",
       "name": "DDR5 SO-DIMM"
+    },
+    {
+      "id": "ddr5-udimm",
+      "kind": "socket",
+      "name": "DDR5 UDIMM"
     },
     {
       "id": "intel-lga1150",
@@ -1272,6 +1312,11 @@
       "name": "PCIe x1"
     },
     {
+      "id": "pcie-x1-open",
+      "kind": "socket",
+      "name": "PCIe x1, open end"
+    },
+    {
       "id": "pcie-x4",
       "kind": "socket",
       "name": "PCIe x4"
@@ -1287,6 +1332,11 @@
       "name": "PCIe x8"
     },
     {
+      "id": "pcie-x8-x4",
+      "kind": "socket",
+      "name": "PCIe x8 (x4)"
+    },
+    {
       "id": "pcie-x8-open",
       "kind": "socket",
       "name": "PCIe x8, open end"
@@ -1295,6 +1345,11 @@
       "id": "pcie-x16",
       "kind": "socket",
       "name": "PCIe x16"
+    },
+    {
+      "id": "pcie-x16-x1",
+      "kind": "socket",
+      "name": "PCIe x16 (x1)"
     },
     {
       "id": "pcie-x16-x4",
@@ -1319,7 +1374,7 @@
     {
       "id": "supermicro-wio",
       "kind": "socket",
-      "name": "Supermicro WIO riser slot"
+      "name": "Supermicro WIO left riser slot"
     }
   ]
 }

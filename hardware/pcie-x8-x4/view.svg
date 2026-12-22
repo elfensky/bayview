@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 43" font-family="sans-serif">
+<g>
+<title>PCIe slot body</title>
+<rect x="2" y="2" width="168" height="22.5" fill="#30373b" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Contacts of 4 lanes</title>
+<rect x="9.5" y="5" width="33" height="3" fill="#6d7579" stroke="none" rx="0"/>
+<rect x="9.5" y="18.5" width="33" height="3" fill="#6d7579" stroke="none" rx="0"/>
+<rect x="48.5" y="5" width="60.8" height="3" fill="#6d7579" stroke="none" rx="0"/>
+<rect x="48.5" y="18.5" width="60.8" height="3" fill="#6d7579" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Pockets without contacts</title>
+<rect x="112.3" y="5" width="50.6" height="3" fill="#0c0f11" stroke="none" rx="0"/>
+<rect x="112.3" y="18.5" width="50.6" height="3" fill="#0c0f11" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Card opening</title>
+<rect x="7.9" y="11" width="156.3" height="4.5" fill="#0c0f11" stroke="none" rx="0"/>
+</g>
+<g>
+<title>Key</title>
+<rect x="42.8" y="11" width="5.3" height="4.5" fill="#525b60" stroke="none" rx="0"/>
+</g>
+<text x="86" y="38" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">PCIe x8 (x4)</text>
+</svg>

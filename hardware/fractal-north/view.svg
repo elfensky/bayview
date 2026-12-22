@@ -45,12 +45,15 @@
 </g>
 <g>
 <title>Drive trays</title>
-<rect x="184" y="354.5" width="108" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
-<rect x="187" y="357.5" width="92" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
-<circle cx="285.5" cy="369.5" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="285" y="418" width="107" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="298" y="421" width="91" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="291.5" cy="433" r="4" fill="#525b60" stroke="#6d7579"/>
 <rect x="170" y="418" width="107" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
 <rect x="183" y="421" width="91" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <circle cx="176.5" cy="433" r="4" fill="#525b60" stroke="#6d7579"/>
+<rect x="184" y="354.5" width="108" height="30" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="187" y="357.5" width="92" height="24" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="285.5" cy="369.5" r="4" fill="#525b60" stroke="#6d7579"/>
 </g>
 <g>
 <title>Drive places behind the plate</title>

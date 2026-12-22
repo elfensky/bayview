@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 124" font-family="sans-serif">
+<g>
+<title>Module outline</title>
+<rect x="2" y="2" width="234" height="119.6" fill="#1f282c" stroke="#81888a" rx="1"/>
+</g>
+<g>
+<title>Twelve memory chips</title>
+<rect x="20.8" y="8.5" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="56.9" y="8.5" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="151.3" y="8.8" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="187.4" y="8.8" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="20.8" y="44.9" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="56.9" y="44.9" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="151.3" y="45.2" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="187.4" y="45.2" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="30.4" y="81.7" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="65.8" y="81.7" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="142.4" y="81.7" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="177.9" y="81.7" width="30.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Screw and alignment holes</title>
+<circle cx="9.5" cy="9.8" r="3.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="228.5" cy="9.8" r="3.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="9.3" cy="65.5" r="3.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="228.5" cy="65.8" r="3.3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="9.5" cy="104.9" r="3.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="228.5" cy="105.1" r="3.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="119.2" cy="70" r="4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="120.4" cy="109.2" r="3.3" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="119.2" y="29" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">DDR5</text>
+<text x="119.2" y="44.7" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">CAMM2</text>
+</svg>

@@ -3,17 +3,18 @@
   "kind": "case",
   "name": "Phanteks Enthoo Primo",
   "size": [
-    604,
+    684,
     656
   ],
   "mount": [
     29,
     114,
-    314,
+    330,
     305
   ],
   "turned": true,
   "formFactors": [
+    "SSI-EEB",
     "E-ATX",
     "ATX",
     "mATX"
@@ -52,6 +53,42 @@
       "id": "Tray-6",
       "x": 430,
       "y": 530.7
+    },
+    {
+      "id": "SSD-1",
+      "x": 635,
+      "y": 135,
+      "drive": [
+        9,
+        66
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 650,
+      "y": 135,
+      "drive": [
+        9,
+        66
+      ]
+    },
+    {
+      "id": "SSD-3",
+      "x": 635,
+      "y": 220,
+      "drive": [
+        9,
+        66
+      ]
+    },
+    {
+      "id": "SSD-4",
+      "x": 650,
+      "y": 220,
+      "drive": [
+        9,
+        66
+      ]
     }
   ]
 }

@@ -42,8 +42,8 @@
 </g>
 <g>
 <title>ATX power supply</title>
-<rect x="13" y="349" width="150" height="86" fill="#30373b" stroke="#6d7579" rx="2"/>
-<text x="88" y="395.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+<rect x="13" y="352" width="150" height="86" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="88" y="398.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
 </g>
 <g>
 <title>Drive places</title>
@@ -59,17 +59,33 @@
 <rect x="312.1" y="174.8" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
 <rect x="324.1" y="174.8" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <rect x="314.1" y="179.8" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="312.1" y="208.4" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="324.1" y="208.4" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="314.1" y="213.4" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="312.1" y="242.3" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="324.1" y="242.3" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="314.1" y="247.3" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="312.1" y="276.3" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="324.1" y="276.3" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="314.1" y="281.3" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="312.1" y="310.2" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="324.1" y="310.2" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="314.1" y="315.2" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
 <rect x="312.1" y="342.8" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
 <rect x="324.1" y="342.8" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <rect x="314.1" y="347.8" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
 <rect x="312.1" y="375.5" width="125.6" height="26.1" fill="#30373b" stroke="#6d7579" rx="2"/>
 <rect x="324.1" y="375.5" width="101.6" height="26.1" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <rect x="314.1" y="380.5" width="8" height="16.1" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="107" y="343.5" width="70" height="7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="137" y="339.5" width="10" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="205" y="343.5" width="70" height="7" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="235" y="339.5" width="10" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
 </g>
 <g>
 <title>Drive places behind the plate</title>
-<rect x="38.2" y="250.9" width="68" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
-<rect x="109.4" y="250.9" width="68" height="100" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="38.2" y="250.9" width="68" height="89" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="109.4" y="250.9" width="68" height="89" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
 </g>
 <text x="215" y="16.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">DEFINE R6</text>
 <circle cx="18.9" cy="18.9" r="3" fill="#0c0f11" stroke="#6d7579"/>

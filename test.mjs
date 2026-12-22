@@ -704,7 +704,7 @@ test('each panel lives only on its own page and stops when it leaves', () => {
 function dashboardPanel(layout, bindings = {}) {
   let active = null;
   class Node {
-    constructor(tag) { Object.assign(this,{tag,kids:[],style:{setProperty(){}},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){}}}); }
+    constructor(tag) { Object.assign(this,{tag,kids:[],style:{setProperty(){}},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){},toggle(){}}}); }
     append(...nodes) { for (const n of nodes) n.parent = this; this.kids.push(...nodes); }
     insertBefore(node,next) { node.parent = this; this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
     replaceChildren() { this.kids = []; }
@@ -754,6 +754,24 @@ test('the Dashboard panel waits, fills and turns grey without calling a drive mi
   assert.equal(panel.title(),'No current reading');
   assert.doesNotMatch(panel.view.text,/online|Not detected/);
   assert.equal(panel.list(),undefined);
+});
+test('a front view shows its board apart, and a complete machine has no board to show', () => {
+  const layout = {version:1,chassis:'supermicro-sc846',board:'asrock-rack-romed8-2t',carrier:null,connector:null,occupied:[]};
+  const rack = dashboardPanel(layout,{R1C1:'TEST-A','Board-M2_1':'TEST-B'});
+  rack.answer(nas());
+  assert.deepEqual(rack.tabs(),['Case*','Board']);
+  assert.equal(rack.view.querySelectorAll('.mark').length,0);
+  rack.tab('Board');
+  assert(rack.view.querySelectorAll('.mark').length > 1);
+  const machine = dashboardPanel({...layout,chassis:'hpe-microserver-n54l',board:'manual-system-board'});
+  machine.answer(nas());
+  assert.deepEqual(machine.tabs(),[]);
+});
+test('each position has a name of its own in every case with every board that fits', () => {
+  for (const c of library.filter(p => p.kind === 'case')) for (const b of library.filter(p => p.kind === 'board' && c.formFactors.includes(p.formFactor))) {
+    const slots = positions(c,b,library.find(p => p.id === 'asus-hyper-m2-x16-v2'),library.find(p => p.kind === 'kvm'));
+    assert.equal(new Set(slots).size,slots.length,c.id + ' ' + b.id);
+  }
 });
 test('the widget names every fault, and a later one never moves the choice of the user', () => {
   const panel = dashboardPanel(sample,bound);
