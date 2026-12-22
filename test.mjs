@@ -33,6 +33,7 @@ test('visible columns, optional model, no fallback to device or row index', () =
   const disks = inventory(headers,[row('TEST-A')]);
   assert.deepEqual(disks,[{serial:'TEST-A',name:'sda',pool:'example',size:'1 TiB',model:''}]);
   assert.deepEqual(inventory(['Name'],[['sda']]),[]);
+  assert.deepEqual(inventory(headers,[row('TEST-A'),row('TEST-A').slice(0,3)]),[]);
   assert.equal(inventory([...headers,'Model'],[[...row('TEST-A'),'Demo']])[0].model,'Demo');
 });
 test('a serial survives renumbering but replacement, duplicates and placeholders cannot resolve', () => {
@@ -53,16 +54,19 @@ test('interval reports retain range, heading, units and statistic order', () => 
   assert.equal(report('Disk sda','Reads 5','Last hour'),null);
 });
 test('storage keeps visible health, errors and temperatures', () => {
-  const result = storageLines('Navigation\nPool health\nONLINE\nAverage temperature\n32 °C\nsda ONLINE 0 0 0\nChecksum Errors\n2');
+  const result = storageLines('Navigation\nTest pool A\nPool health\nONLINE\nAverage temperature\n32 °C\nsda ONLINE 0 0 0\nChecksum Errors\n2');
+  assert.match(result,/Test pool A\nPool health/);
   assert.match(result,/ONLINE.*32 °C.*sda ONLINE 0 0 0.*Checksum Errors.*2/s);
   assert.doesNotMatch(result,/Navigation/);
 });
 test('login and unrelated pages cannot write even with stale page chrome', () => {
-  const root = {querySelector:()=>null};
+  const root = {querySelector:()=>null,querySelectorAll:()=>[]};
   assert.equal(isSignedIn(root,'/ui/storage/disks'),false);
   root.querySelector = s => s.includes('main-page-title') ? {checkVisibility:()=>true} : null;
   assert.equal(isSignedIn(root,'/ui/sessions/signin'),false);
   assert.equal(isSignedIn(root,'/ui/storage/disks'),true);
+  root.querySelectorAll = () => [false,true].map(value=>({checkVisibility:()=>value}));
+  assert.equal(isSignedIn(root,'/ui/storage/disks'),false);
 });
 
 test('installer follows SPA sign-in and clears the monitor on logout', () => {
@@ -98,4 +102,6 @@ test('report cards keep headings and ignore hidden tables', () => {
   table.parentElement = card;
   card.parentElement = root;
   assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1],'Last hour\nDisk sda\n'+table.innerText);
+  root.innerText = 'Reads 12.34 MiB/s 11.22 MiB/s';
+  assert.match(readPage(root,'/ui/reportsdashboard/disk')[1],/^Range unavailable/);
 });

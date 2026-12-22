@@ -5,13 +5,14 @@ function visible(node) {
 export function isSignedIn(root, path) {
   return /^\/ui\//.test(path) && !/\/(sessions?|signin|login|logout|auth|unlock)(\/|$)/i.test(path)
     && visible(root.querySelector('#main-page-title'))
-    && !visible(root.querySelector('ix-signin, ix-login, input[type=password]'));
+    && !shown(root,'ix-signin, ix-login, input[type=password]').length;
 }
 
 export function inventory(headers, rows) {
   const keys = headers.map(h => h.trim().toLowerCase());
   if (!['name','serial','disk size','pool'].every(k => keys.filter(h => h === k).length === 1)) return [];
-  return rows.filter(row => row.length === keys.length).map(row => {
+  if (rows.some(row => row.length !== keys.length)) return [];
+  return rows.map(row => {
     const value = key => row[keys.indexOf(key)]?.trim() ?? '';
     return {name:value('name'),serial:value('serial'),size:value('disk size'),pool:value('pool'),model:value('model')};
   });
@@ -49,7 +50,7 @@ export function report(heading, table, range) {
 function readReports(root) {
   const text = root.innerText.trim();
   const range = text.split('\n').find(line =>
-    /\blast (?:\d+ )?(hour|day|week|month|year)|\d{1,2}[:/.-]\d{2}.*\d{1,2}[:/.-]\d{2}/i.test(line));
+    /\blast (?:\d+ )?(hour|day|week|month|year)|\b\d{1,2}:\d{2}\b.*\b\d{1,2}:\d{2}\b|\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b.*\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b/i.test(line));
   const tables = shown(root,'table, [role=table], mat-table');
   const reports = [];
   for (const table of tables) {
@@ -74,7 +75,7 @@ export function storageLines(text) {
   const result = [];
   let gap = false;
   for (const [i,line] of lines.entries()) {
-    if (relevant(line) || label.test(lines[i-1]) || /^(online|degraded|faulted|healthy)$/i.test(lines[i+1]) ||
+    if (relevant(line) || label.test(lines[i-1]) || /^(pool health|health|online|degraded|faulted|healthy)\b/i.test(lines[i+1]) ||
         /^\d+(?:\s+\d+){0,2}$/.test(line)) {
       if (gap && result.length) result.push('…');
       result.push(line);
