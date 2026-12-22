@@ -51,6 +51,13 @@ figure button[aria-pressed=true] {border-color:#82e0ff}
 footer {border-top:1px solid #444;padding-top:12px}
 p {color:#ccc;margin:10px 0}
 output {color:#82dcff}
+@media (max-width:480px) {
+  .parts label {flex:1 1 100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+  select {display:block;width:100%;margin-bottom:6px}
+}
+@media (max-width:350px) {
+  figure button {padding-block:2px}
+}
 `;
 
 export function mount(root, library, storage, monitor) {

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.2.1
+// @version      0.2.2
 // @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -156,6 +156,13 @@ figure button[aria-pressed=true] {border-color:#82e0ff}
 footer {border-top:1px solid #444;padding-top:12px}
 p {color:#ccc;margin:10px 0}
 output {color:#82dcff}
+@media (max-width:480px) {
+  .parts label {flex:1 1 100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+  select {display:block;width:100%;margin-bottom:6px}
+}
+@media (max-width:350px) {
+  figure button {padding-block:2px}
+}
 `;
 
 function mount(root, library, storage, monitor) {
