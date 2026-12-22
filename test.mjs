@@ -105,14 +105,56 @@ test('installer follows SPA sign-in and clears the monitor on logout', () => {
   assert.equal(nodes.size,0);
 });
 
+test('one launcher follows the Storage menu, falls back and disappears at logout', () => {
+  let tick, launcher, menu, after, width = 240;
+  const location = {pathname:'/ui/dashboard'};
+  const title = {checkVisibility:()=>true};
+  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : menu,querySelectorAll:()=>[]};
+  const body = {append(...nodes){
+    for (const n of nodes) n.parentElement = body;
+    launcher = nodes.at(-1);
+  }};
+  const document = {body,querySelector:()=>root,createElement:()=>({
+    style:{},setAttribute(){},remove(){this.parentElement=null;},
+  })};
+  runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
+    {document,location,window:{innerWidth:1280},setInterval:fn=>{tick=fn;}});
+  const button = launcher;
+  function sidebar() {
+    const row = {after(node){after=row;row.nextElementSibling=node;node.parentElement=menu;node.previousElementSibling=row;}};
+    return {checkVisibility:()=>true,getBoundingClientRect:()=>({width,right:width,left:0}),
+      closest:()=>null,querySelector:()=>({closest:()=>row}),append(node){node.parentElement=menu;}};
+  }
+  menu = sidebar();
+  tick();
+  assert.equal(button.parentElement,menu);
+  assert.equal(button.previousElementSibling,after);
+  assert.match(button.innerHTML,/<svg/);
+  assert.match(button.innerHTML,/Bayview/);
+  width = 60;
+  tick();
+  assert.match(button.innerHTML,/<svg/);
+  assert.doesNotMatch(button.innerHTML,/Bayview/);
+  assert.equal(button.title,'Bayview');
+  menu = sidebar();
+  tick();
+  assert.equal(button.parentElement,menu);
+  menu.checkVisibility = ()=>false;
+  tick();
+  assert.equal(button.parentElement,body);
+  location.pathname='/ui/signin';
+  tick();
+  assert.equal(button.parentElement,null);
+});
+
 test('private restore requires confirmation, writes both values and respects the NAS origin', () => {
   let launch, storage, approve = false, writes = 0;
   const saved = new Map();
   const location = {pathname:'/ui/dashboard',origin:'https://one.invalid',host:'one.invalid'};
   const document = {
-    querySelector:()=>({}),
+    querySelector:()=>({querySelector:()=>null}),
     createElement:()=>({style:{},setAttribute(){},replaceChildren(){},showModal(){}}),
-    body:{append(dialog,button){launch = button;}},
+    body:{append(...nodes){launch = nodes.at(-1); launch.parentElement = this;}},
   };
   const start = () => runInNewContext(readFileSync('src/userscript.js','utf8'),{
     checkedAssignments,document,location,library,setInterval(){},readPage(){},
