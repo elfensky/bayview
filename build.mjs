@@ -38,12 +38,12 @@ for (const b of boards) {
   }
 }
 const slug = 'truenas-enclosure-map';
-const url = 'https://raw.githubusercontent.com/elfensky/bayframe/main/' + slug + '.user.js';
+const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + '.user.js';
 const header = `// ==UserScript==
-// @name         TrueNAS Enclosure Map
-// @namespace    https://github.com/elfensky/bayframe
-// @version      0.1.0
-// @description  Configure a physical drive map inside TrueNAS SCALE.
+// @name         Bayview
+// @namespace    https://github.com/elfensky/bayview
+// @version      0.1.1
+// @description  Map drive bays, PCIe cards and M.2 sockets inside TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
 // @match        https://*/ui/*

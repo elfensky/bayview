@@ -56,7 +56,7 @@ output {color:#82dcff}
 export function mount(root, library, storage) {
   const ui = root.attachShadow({ mode: 'open' });
   ui.innerHTML = '<style>' + css + '</style><section>' +
-    '<header><h2>Enclosure Map</h2><span>Manual layout</span></header>' +
+    '<header><h2>Bayview</h2><span>Manual layout</span></header>' +
     '<div class="parts"></div><div class="tabs"></div><figure></figure>' +
     '<p>Select a socket to mark it occupied. Blue indicates your selection. No live drive data.</p>' +
     '<footer><button class="primary">Download JSON</button><button>Import JSON</button>' +

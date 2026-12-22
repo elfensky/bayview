@@ -1,14 +1,14 @@
-# TrueNAS Enclosure Map · Bayframe
+# Bayview
 
-[![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayframe/main/truenas-enclosure-map.user.js)
+[![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-Add an **Enclosure Map** button to the TrueNAS SCALE web interface. Select hardware, mark occupied M.2 sockets and keep one layout per NAS. This is a manual map. It does not read drive health, serials or activity.
+Add a **Bayview** button to the TrueNAS SCALE web interface. Select hardware, mark occupied M.2 sockets and keep one layout per NAS. This is a manual map. It does not read drive health, serials or activity.
 
 ## Install
 
 1. Install [Tampermonkey](https://www.tampermonkey.net/) and enable userscripts in your browser.
-2. [Install TrueNAS Enclosure Map](https://raw.githubusercontent.com/elfensky/bayframe/main/truenas-enclosure-map.user.js) and confirm in Tampermonkey.
-3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Enclosure Map** in the lower right.
+2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Tampermonkey.
+3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** in the lower right.
 
 The script targets the TrueNAS 25.10 web UI. The release has been tested with a simulated page, not a live appliance. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
@@ -19,6 +19,8 @@ Select **Case**, **Board** or **Card**. Blue markers indicate manually selected 
 Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. No build or API key is required. Only the standalone configurator requests GitHub's public API and raw files. It resolves the current main commit once and retrieves the catalog, profiles and SVGs at that revision. GitHub receives the network requests. Selections stay in the browser. Download the JSON and import it on the NAS page.
 
 The userscript bundles its own library and makes no network requests. If an import needs newer hardware, update the script. It does not use a TrueNAS session token or request NAS credentials.
+
+If you installed version 0.1.0, export your layout before updating. If Tampermonkey lists both names, disable the old script and import the layout into Bayview.
 
 ## How it works
 
@@ -48,4 +50,4 @@ Exclude hostnames, serial numbers, WWNs, user configurations, credentials and li
 
 The original drawings use the [Sliger case dimensions](https://www.sliger.com/products/rackmount/4u/cx4150a/) and [Gigabyte manual, page 7](https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf). Product names identify the hardware. This project is independent of the manufacturers and TrueNAS.
 
-Bayframe is source-available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The licence excludes Anthropic and related parties as defined in the text.
+Bayview is source-available under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The licence excludes Anthropic and related parties as defined in the text.
