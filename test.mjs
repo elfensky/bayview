@@ -393,6 +393,7 @@ test('numbered fallback works offline and retains the original layout format', (
 test('the script talks only to this NAS and only with fixed read calls', () => {
   const script = readFileSync('truenas-enclosure-map.user.js','utf8');
   assert.doesNotMatch(script,/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|EventSource|sendBeacon|new WebSocket|localStorage|sessionStorage|login_ex)\b/);
+  for (const file of ['src/dashboard.js','src/panel.js','src/userscript.js']) assert.doesNotMatch(readFileSync(file,'utf8'),/'[a-z_]+\.[a-z_]+'/,file);
   const calls = readFileSync('src/storage.js','utf8').match(/'[a-z_]+\.[a-z_]+'/g);
   assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'","'system.info'"]);
 });
@@ -479,6 +480,14 @@ test('an alert warns only for the drive with that exact serial and never hides a
   assert.equal(states(nas({a:{status:'FAULTED'},nas:{alerts}})),'bad,ok,ok,unused');
   alerts[0].formatted = null;
   assert.equal(driveHealth(nas({nas:{alerts}}))[0].note,'TrueNAS alert');
+});
+test('a pool that TrueNAS cannot open is a problem, also without its drives', () => {
+  const data = nas();
+  data.pools.push({name:'backup',status:'OFFLINE',topology:null});
+  const lost = driveHealth(data).at(-1);
+  assert.deepEqual([lost.name,lost.state,lost.note],['Pool backup','bad','Offline']);
+  data.pools.at(-1).status = 'ONLINE';
+  assert.equal(driveHealth(data).at(-1).state,'unknown');
 });
 test('a USB disk is known by its bus and keeps its pool errors', () => {
   const data = nas({a:{status:'FAULTED'}});
@@ -832,4 +841,34 @@ test('a new reading keeps the keyboard focus in the details', () => {
   panel.view.querySelector('.detail').querySelector('a').focus();
   panel.answer(nas({nas:{temps:{a:41}}}));
   assert.equal(panel.focused()?.tag,'a');
+});
+test('a fault in another drawing marks its button while details are open', () => {
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(nas());
+  panel.press('part:card');
+  panel.answer(nas({a:{status:'FAULTED'}}));
+  assert.deepEqual(panel.tabs(),['⚠ Case','Card*']);
+});
+test('the keyboard focus stays in the widget when its button is gone', () => {
+  const panel = dashboardPanel(sample,{...bound,'Rear-USB-1':'TEST-D'});
+  panel.answer(nas());
+  panel.tab('Card');
+  panel.press('M2_1');
+  panel.view.querySelector('.back').onclick();
+  assert.ok(panel.focused()?.matches('.row'),'the case has no button for a drive on the card');
+  panel.press('Rear-USB-1 in slot');
+  panel.view.querySelector('.back').onclick();
+  assert.equal(panel.focused()?.dataset.key,'Rear-USB-1 in slot');
+  panel.view.all.find(n=>n.dataset.key === 'M2M_32G').focus();
+  panel.answer({...nas(),boot:{name:'boot-pool',topology:{data:[{disk:'c',status:'OFFLINE',children:[]}]}}});
+  assert.ok(panel.focused()?.matches('.row'),'a fault opened another drawing');
+});
+test('a drive without a socket and without a reading is named, and a new reading keeps the scroll position', () => {
+  const panel = dashboardPanel(sample,{M2M_32G:'TEST-A'});
+  panel.answer({...nas(),boot:null});
+  assert.match(panel.side(),/c No reading/);
+  assert.equal(panel.list(),undefined,'not a fault');
+  panel.view.querySelector('.facts').scrollTop = 40;
+  panel.answer({...nas(),boot:null,temps:{a:44}});
+  assert.equal(panel.view.querySelector('.facts').scrollTop,40);
 });

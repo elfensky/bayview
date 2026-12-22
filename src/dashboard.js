@@ -61,7 +61,7 @@ function dashboardMap(host, storage, configure) {
     '<div class="view"></div><footer><div class="tabs"></div><small></small><button class="plain setup"></button></footer></section>';
   const [title,view,tabs,seen,setup] = ['h2','.view','.tabs','footer small','.setup'].map(s => ui.querySelector(s));
   setup.onclick = configure;
-  let latest, failed = false, chosen, tab, drawn;
+  let latest, failed = false, chosen, tab, drawn, shownPart;
 
   const keyed = () => [...view.querySelectorAll('[data-key]'),...tabs.querySelectorAll('[data-key]')];
   // A second press closes the details.
@@ -69,7 +69,7 @@ function dashboardMap(host, storage, configure) {
     chosen = chosen === key ? undefined : key;
     tab = undefined;
     render();
-    (view.querySelector('.detail') ?? keyed().findLast(b => b.dataset.key === key))?.focus({preventScroll:true});
+    (view.querySelector('.detail') ?? keyed().findLast(b => [key,key + ' in slot'].includes(b.dataset.key)) ?? view.querySelector('.row')).focus({preventScroll:true});
   }
   function row(parent, key, {state,text}, name) {
     const line = node(parent,'button',null,'row ' + state);
@@ -104,6 +104,7 @@ function dashboardMap(host, storage, configure) {
     const place = element => element && element.dataset.key + ' ' + element.dataset.row;
     const focused = place(ui.activeElement?.closest('[data-key]'));
     const [inDetail,onLink] = ['.detail','a'].map(s => ui.activeElement?.closest(s));
+    const scrolled = view.querySelector('.facts')?.scrollTop;
     view.replaceChildren();
     tabs.replaceChildren();
 
@@ -112,24 +113,30 @@ function dashboardMap(host, storage, configure) {
     const disk = placed.find(p => p.socket === 'KVM');
     if (config) drawing();
     const list = node(view,'div',null,'facts');
+    // A list or details of the same part keep their place.
+    const same = shownPart === chosen;
+    shownPart = chosen;
     if (chosen) details(list,all.find(d => d.key === chosen),facts,config,card,cardFact);
     else {
       if (wrong.length) {
         const box = node(list,'div',null,'faults');
         for (const d of wrong) row(box,d.key,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
       }
+      if (live) for (const d of loose) if (d.state === 'unknown') row(list,d.key,{state:d.state,text:d.note},d.name);
       if (card) row(list,'part:card',cardFact,'Card');
       if (disk) row(list,'KVM',{state:disk.state,text:{empty:'No disk assigned',away:'Virtual disk not connected',
         unused:'Virtual disk connected'}[disk.state] ?? disk.note},'KVM');
       for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,facts[fact],name);
       for (const note of [trouble,limits]) if (note) node(list,'p',note);
     }
-    keyed().find(b => place(b) === focused)?.focus({preventScroll:true});
+    if (same && scrolled) list.scrollTop = scrolled;
     const box = inDetail && view.querySelector('.detail');
+    // The button can be gone, for example when a fault opens another drawing.
+    if (focused) (keyed().find(b => place(b) === focused) ?? view.querySelector('.row') ?? view.querySelector('.detail')).focus({preventScroll:true});
     (onLink && box?.querySelector('a') || box)?.focus({preventScroll:true});
 
     function drawing() {
-      const parts = [['Case',chassis,[]],['Card',card,onCard],['KVM',kvm,[disk]]].filter(([,part]) => part);
+      const parts = [['Case',chassis,placed.filter(p => p !== disk && !onCard.includes(p))],['Card',card,onCard],['KVM',kvm,[disk]]].filter(([,part]) => part);
       const [shown,part] = parts.find(([name]) => name === tab) ??
         parts.findLast(([name,,items]) => name === 'Case' || name === 'Card' && selected === 'part:card' || items.some(d => d.key === selected));
       if (parts.length > 1) for (const [name,,items] of parts) {

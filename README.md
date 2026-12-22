@@ -2,7 +2,7 @@
 
 [![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. The **Dashboard** shows the whole system in one drawing. Open **Bayview** from the sidebar for the full system.
+See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. The **Dashboard** shows the case, the card and the KVM beside the TrueNAS widgets. Open **Bayview** from the sidebar for the full system.
 
 ## Install
 
@@ -66,7 +66,7 @@ Select **Case**, **Card** or **KVM** for another drawing. Drives have the same c
 - The outline of the card has the colour of its worst drive. Select the card to see its side view.
 - The card strip shows the slot, not the real size of the card.
 
-If a drive has a problem, the tile names it and opens the drawing with the worst one. The list also names drives without a socket. Select a part for its details and its TrueNAS report. **Back to overview** closes the details. The drawing also has signs: ⚠ for a problem or a warning, ? for no reading, and – for a drive outside a pool or a USB device that is not connected.
+If a drive has a problem, the tile names it and opens the drawing with the worst one. If you selected another drawing, that one stays open and ⚠ marks the button of the drawing with the problem. The list also names drives without a socket. Select a part for its details and its TrueNAS report. **Back to overview** closes the details. The drawing also has signs: ⚠ for a problem or a warning, ? for no reading, and – for a drive outside a pool or a USB device that is not connected.
 
 A USB disk outside a pool, such as an installer stick or the virtual disk of a KVM, does not count in the title. To place a drive, use the Storage page or the configurator.
 

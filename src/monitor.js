@@ -197,7 +197,9 @@ const badStates = ['DEGRADED','FAULTED','OFFLINE','UNAVAIL','REMOVED'];
 export function driveHealth({disks,pools,boot,temps,alerts}) {
   const leaves = [...pools,...(boot ? [boot] : [])].flatMap(pool => {
     const flat = item => item.children?.length ? item.children.flatMap(flat) : [{...item,pool:pool.name}];
-    return Object.values(pool.topology ?? {}).flat().flatMap(flat);
+    const found = Object.values(pool.topology ?? {}).flat().flatMap(flat);
+    // TrueNAS gives no drives for a pool that it cannot open.
+    return found.length ? found : [{pool:pool.name,status:pool.status,unavail_disk:{name:'Pool ' + pool.name}}];
   });
   const used = new Set();
   function drive(disk, found) {
