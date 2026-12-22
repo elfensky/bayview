@@ -1,0 +1,846 @@
+[
+  {
+    "rank": 1,
+    "id": "supermicro-sc846",
+    "name": "Supermicro SuperChassis SC846 (CSE-846)",
+    "maker": "Supermicro",
+    "year": 2008,
+    "kind": "case",
+    "formFactor": "E-ATX / SSI-EEB (model dependent)",
+    "sizeMm": [
+      437,
+      660,
+      178
+    ],
+    "why": "The standard 24-bay 4U NAS chassis in homelab and TrueNAS/Unraid builds; backplane and PSU variants are sold used in large numbers.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=315996",
+      "https://www.ixsystems.com/community/threads/can-a-chassis-be-too-big.71480/",
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/"
+    ],
+    "drives": "24 x 3.5\" hot-swap SAS/SATA front bays, 6 rows x 4 columns, horizontal (flat) carriers, one drive per carrier; optional 2 x 2.5\" rear/internal kit on some models. Per-bay numbering is not printed on the manual page; backplane order must be read from the backplane appendix.",
+    "view": "front (24 bays); no single view shows rear 2.5\" option",
+    "references": [
+      {
+        "what": "Manual (mirror), page 17: front view, 6 x 4 bays, control panel left",
+        "url": "https://www.thomas-krenn.com/redx/tools/mb_download.php/mid.x5a644579515a50416751673d/Manual_SC846E16.pdf",
+        "page": 17,
+        "local": "node_modules/.refs/supermicro-sc846/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Product page: 437 x 178 x 660 mm for SC846BE2C-R1K23B",
+        "url": "https://www.supermicro.com/en/products/chassis/4u/846/sc846be2c-r1k23b",
+        "page": null,
+        "local": null,
+        "gives": [
+          "dimensions"
+        ],
+        "verified": false
+      },
+      {
+        "what": "Official manual (blocked to download, HTTP 403)",
+        "url": "https://www.supermicro.com/manuals/chassis/4U/SC846.pdf",
+        "page": null,
+        "local": null,
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Front panel width/height of the bezel, bay pitch and carrier size in mm, bay numbering order, front-panel control position in mm. Mirror manual is the 2008 SC846E16 revision; the current manual (Rev 2.1b) was not downloadable."
+  },
+  {
+    "rank": 2,
+    "id": "dell-poweredge-r730xd",
+    "name": "Dell PowerEdge R730xd",
+    "maker": "Dell",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      482.4,
+      684,
+      87.3
+    ],
+    "why": "Most common used 2U storage server for TrueNAS/Unraid homelabs in the 2020s.",
+    "rankSources": [],
+    "drives": "Front: 12 x 3.5\" in 3 rows x 4 columns, horizontal carriers; or 24 x 2.5\" in one row of 24 vertical carriers. Rear: 2 x 2.5\" flex bays (SSD/HDD; SSD only in 3.5\" chassis). Mid-chassis option: 4 x 3.5\" (with 12 x 3.5\" front). Numbers are not printed in these figures.",
+    "view": "front (front bays) and top (mid and rear bays); no single view",
+    "references": [
+      {
+        "what": "Owner's manual p10-11: front panel 24x2.5\" and 12x3.5\" figures",
+        "url": "https://dl.dell.com/topicspdf/poweredge-r730xd_owners-manual_en-us.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/dell-poweredge-r730xd/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Owner's manual p9: configurations (top diagram, rear and mid options)",
+        "url": null,
+        "page": 9,
+        "local": "node_modules/.refs/dell-poweredge-r730xd/manual.pdf",
+        "gives": [
+          "counts"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Owner's manual p26: chassis dimensions table 15 (Xa 482.4, Xb 444.0, Y 87.3, Zb 684.0, Zc 723.0 mm)",
+        "url": null,
+        "page": 26,
+        "local": "node_modules/.refs/dell-poweredge-r730xd/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Pitch and size of each bay in mm, rear/mid bay positions, slot numbering order; the manual gives drawings without dimensions, so positions must be measured from the figures."
+  },
+  {
+    "rank": 3,
+    "id": "dell-poweredge-r720xd",
+    "name": "Dell PowerEdge R720xd",
+    "maker": "Dell",
+    "year": 2012,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Very common cheap used 2U storage server of the 2012-2016 homelab generation.",
+    "rankSources": [],
+    "drives": "Front: 12 x 3.5\" in 3 rows x 4 columns horizontal, or 24 x 2.5\" in one row of 24 vertical. Rear: 2 x 2.5\" bays. Numbering is not printed in the figures.",
+    "view": "front plus top for rear bays",
+    "references": [
+      {
+        "what": "R720 and R720xd owner's manual p10: figures 3 and 4 (front, 3.5\" and 2.5\")",
+        "url": "https://dl.dell.com/topicspdf/poweredge-r720_owners-manual_en-us.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/dell-poweredge-r720xd/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Overall size in mm (not in this manual), bay pitch, rear bay position, numbering."
+  },
+  {
+    "rank": 4,
+    "id": "norco-rpc-4224",
+    "name": "Norco RPC-4224",
+    "maker": "Norco",
+    "year": null,
+    "kind": "case",
+    "formFactor": "EEB / CEB / ATX / mATX",
+    "sizeMm": null,
+    "why": "The default budget 24-bay case in 2011-2018 Unraid and FreeNAS builds; heavily used second-hand.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=315996",
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/",
+      "https://www.ixsystems.com/community/threads/can-a-chassis-be-too-big.71480/"
+    ],
+    "drives": "24 x 3.5\"/2.5\" hot-swap SATA/SAS front bays, commonly 6 rows x 4 columns with horizontal carriers (from memory of product photos, not verified).",
+    "view": "front",
+    "references": [
+      {
+        "what": "Retailer listing (dimensions disagree between sellers; no manual found)",
+        "url": "https://www.newegg.com/p/N82E16811219038",
+        "page": null,
+        "local": null,
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Manual or drawing, exact size (retailers give 19 x 25.5 x 7 in vs 19 x 25.6 x 6.9 in), bay layout, numbering."
+  },
+  {
+    "rank": 5,
+    "id": "dell-poweredge-r720",
+    "name": "Dell PowerEdge R720",
+    "maker": "Dell",
+    "year": 2012,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Most common 2U general server of its generation in homelabs.",
+    "rankSources": [],
+    "drives": "Front: 8 x 3.5\" in 2 rows x 4 columns horizontal (Figure 1), or 16 x 2.5\" in one row of vertical carriers (Figure 2; a drive area of 16 slots plus optical area on the left). Numbering not printed in the figures.",
+    "view": "front",
+    "references": [
+      {
+        "what": "R720 and R720xd owner's manual p8: figures 1 and 2",
+        "url": "https://dl.dell.com/topicspdf/poweredge-r720_owners-manual_en-us.pdf",
+        "page": 8,
+        "local": "node_modules/.refs/dell-poweredge-r720/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Overall size in mm, bay pitch, numbering order, 2.5\" slot count must be recounted from a larger render."
+  },
+  {
+    "rank": 6,
+    "id": "dell-poweredge-r730",
+    "name": "Dell PowerEdge R730",
+    "maker": "Dell",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      482.4,
+      684,
+      87.3
+    ],
+    "why": "Common 2U general server of the Haswell/Broadwell generation.",
+    "rankSources": [],
+    "drives": "Front 2U bays: 8 x 3.5\" (2 rows x 4), or 16 x 2.5\" and 8 x 2.5\" variants (the front figure pages were not viewed). Layout must be read from the manual front-panel section.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Owner's manual: dimensions table 15 (Xa 482.4, Y 87.3, Zb 684.0, Zc 723.0 mm)",
+        "url": "https://dl.dell.com/topicspdf/poweredge-r730_Owners-Manual_en-us.pdf",
+        "page": null,
+        "local": "node_modules/.refs/dell-poweredge-r730/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Front-panel figure pages were not opened; bay layout and numbering unverified."
+  },
+  {
+    "rank": 7,
+    "id": "hpe-proliant-dl380-gen9",
+    "name": "HPE ProLiant DL380 Gen9",
+    "maker": "HPE",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "The most used HPE 2U server in homelabs and second-hand sales.",
+    "rankSources": [],
+    "drives": "Front SFF: 24 x 2.5\" in one row of vertical carriers, printed numbers 1-24 left to right (3 groups of 8, each group numbered 1-8 for the SAS controller). 8 SFF model: bays 1-8 at the right, two optional bays (1,2) at the left. Also 12 LFF models (not viewed).",
+    "view": "front",
+    "references": [
+      {
+        "what": "Maintenance and service guide p83 (front panel, 8 and 24 SFF) and p98 (device numbering)",
+        "url": "https://pcserverandparts.com/content/Spec%20Sheets/Servers/HP/HP%20Proliant%20DL380%20G9/HPE%20Proliant%20DL380%20Gen9%20Server%20Maintenance%20and%20Service%20Guide-compressed.pdf",
+        "page": 83,
+        "local": "node_modules/.refs/hpe-proliant-dl380-gen9/service.pdf",
+        "gives": [
+          "counts",
+          "layout",
+          "numbering"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Overall size in mm, 12 LFF layout, rear drive cage positions."
+  },
+  {
+    "rank": 8,
+    "id": "supermicro-sc847",
+    "name": "Supermicro SuperChassis SC847",
+    "maker": "Supermicro",
+    "year": null,
+    "kind": "case",
+    "formFactor": "E-ATX / SSI-EEB (model dependent)",
+    "sizeMm": [
+      437,
+      699,
+      178
+    ],
+    "why": "36-bay 4U chassis for large TrueNAS and Ceph builds.",
+    "rankSources": [
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/",
+      "https://www.servethehome.com/category/server-parts/server-chassis/page/3/"
+    ],
+    "drives": "36 x 3.5\" hot-swap: 24 front plus 12 rear. Front layout expected as SC846 (6 x 4); the rear 12 are a 3 x 4 block. Manual downloaded is the 44-bay JBOD manual, not the 36-bay one.",
+    "view": "front plus rear; no single view",
+    "references": [
+      {
+        "what": "Product page SC847BE1C12: 437 x 178 x 699 mm, 24 front + 12 rear",
+        "url": "https://www.supermicro.com/en/products/chassis/4u/847/sc847be1c12-r1k23lpb5",
+        "page": null,
+        "local": null,
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": false
+      },
+      {
+        "what": "SC847 JBOD manual (Thomas-Krenn mirror); no front-layout page found",
+        "url": "https://www.thomas-krenn.com/redx/tools/mb_download.php/mid.yac39896eaecadfe0/Manual_Supermicro_SC847E1C_E2C_JBOD_1200W_20210624.pdf",
+        "page": null,
+        "local": "node_modules/.refs/supermicro-sc847/manual.pdf",
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Front and rear layout drawings, bay numbering, 36-bay manual."
+  },
+  {
+    "rank": 9,
+    "id": "rosewill-rsv-l4500u",
+    "name": "Rosewill RSV-L4500U",
+    "maker": "Rosewill",
+    "year": null,
+    "kind": "case",
+    "formFactor": "E-ATX",
+    "sizeMm": [
+      427,
+      635,
+      178
+    ],
+    "why": "Most used cheap 4U 15-bay case in r/DataHoarder/Unraid builds; the cheapest rack case with 3.5\" bays.",
+    "rankSources": [
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/",
+      "https://www.ixsystems.com/community/threads/can-a-chassis-be-too-big.71480/"
+    ],
+    "drives": "15 x 3.5\" internal, 5 drive cages stacked internal behind a front door (manual photo shows 3 x 120 mm fans behind the door); not hot-swap in the base L4500. Cage layout not shown on the pages seen.",
+    "view": "top (internal cages)",
+    "references": [
+      {
+        "what": "User manual p3 (RSV-L4500): specification, 635 x 427 x 178 mm; p4 shows front with door",
+        "url": "https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/Rosewill/usermanual_rsv_l45001400125498181.pdf",
+        "page": 4,
+        "local": "node_modules/.refs/rosewill-rsv-l4500u/manual.pdf",
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Internal cage positions and drive orientation (no top drawing in the manual); the manual is for RSV-L4500, the U model is documented as the same size."
+  },
+  {
+    "rank": 10,
+    "id": "netapp-ds4246",
+    "name": "NetApp DS4246",
+    "maker": "NetApp",
+    "year": 2012,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Cheap used 24-bay SAS shelf, very popular for TrueNAS/Unraid via an HBA.",
+    "rankSources": [
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/"
+    ],
+    "drives": "24 x 2.5\"/3.5\" via carriers: front 6 rows x 4 columns, horizontal carriers, numbered 0-23: top row 0-3 left to right, then 4-7, 8-11, 12-15, 16-19, 20-23 (row groups printed at the left ear and right ear).",
+    "view": "front",
+    "references": [
+      {
+        "what": "DS4243 and DS4246 Disk Shelf Overview, front view with numbering 0-23",
+        "url": "https://docs.netapp.com/p/ontap-systems/platforms/Ds4243-And-Ds4246-Disk-Shelf-Overview.pdf",
+        "page": 1,
+        "local": "node_modules/.refs/netapp-ds4246/overview.pdf",
+        "gives": [
+          "counts",
+          "layout",
+          "numbering"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Overall size in mm (the overview gives none), bay pitch, ear width. Reseller sites quote 19 x 24 x 7 in, unconfirmed."
+  },
+  {
+    "rank": 11,
+    "id": "dell-poweredge-r630",
+    "name": "Dell PowerEdge R630",
+    "maker": "Dell",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      482.4,
+      731,
+      42.8
+    ],
+    "why": "Most common 1U homelab server of its generation.",
+    "rankSources": [],
+    "drives": "Front: 10 x 2.5\" in 2 rows x 5 columns horizontal carriers (Figure 2); 8 x 2.5\" and 24 x 2.5\" variants exist (not viewed). Numbering not printed.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Owner's manual p10: front panel 10 x 2.5\"",
+        "url": "https://dl.dell.com/topicspdf/poweredge-r630_owners-manual_en-us.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/dell-poweredge-r630/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Owner's manual, Technical specifications table 17: 482.4 x 42.8 mm, Zb 731.0 for 10 x 2.5\"",
+        "url": null,
+        "page": null,
+        "local": "node_modules/.refs/dell-poweredge-r630/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Numbering order and pitch in mm; the 8-bay layout."
+  },
+  {
+    "rank": 12,
+    "id": "dell-poweredge-t630",
+    "name": "Dell PowerEdge T630",
+    "maker": "Dell",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "The tower with the most 3.5\"/2.5\" bays in used homelab sales.",
+    "rankSources": [],
+    "drives": "Front 2.5\" chassis: 32 x 2.5\" in 4 rows x 8 columns, vertical carriers (Figure 2 p10), above it an optical/tape bay. 3.5\" chassis: up to 18 x 3.5\" (slots 0-5 groups) and 8 x 3.5\".",
+    "view": "front",
+    "references": [
+      {
+        "what": "Owner's manual p10: 32 x 2.5\" tower front",
+        "url": "https://dl.dell.com/topicspdf/poweredge-t630_owners-manual_en-us.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/dell-poweredge-t630/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Owner's manual p32: dimensions table 11 (Xa 304.5, Xb 217.9, Ya 434.5, Yb 443.5, Yc 471.5, Zb 659.9, Zc 692.8)",
+        "url": null,
+        "page": 32,
+        "local": "node_modules/.refs/dell-poweredge-t630/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Meaning of the dimension letters (read the figure on p32), 3.5\" layout figure (p13 not viewed), numbering."
+  },
+  {
+    "rank": 13,
+    "id": "dell-poweredge-t320",
+    "name": "Dell PowerEdge T320",
+    "maker": "Dell",
+    "year": 2012,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Cheap used tower server, a common first TrueNAS/Unraid host.",
+    "rankSources": [],
+    "drives": "Front 2.5\" tower: 16 x 2.5\" in 2 rows x 8 columns vertical carriers, numbers 8-15 printed on the lower row (lower row seen; upper row 0-7 inferred); 3.5\" variants exist (not viewed).",
+    "view": "front",
+    "references": [
+      {
+        "what": "Owner's manual p8: 2.5\" front",
+        "url": "https://dl.dell.com/topicspdf/poweredge-t320_owners-manual_en-us.pdf",
+        "page": 8,
+        "local": "node_modules/.refs/dell-poweredge-t320/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Overall size, 3.5\" layout, numbering of the upper row, pitch."
+  },
+  {
+    "rank": 14,
+    "id": "dell-poweredge-r620",
+    "name": "Dell PowerEdge R620",
+    "maker": "Dell",
+    "year": 2012,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Very common cheap used 1U server.",
+    "rankSources": [],
+    "drives": "Front: 8 x 2.5\" in 2 rows x 4 columns horizontal (Figure 1 p7), plus a 10 x 2.5\" variant (Figure 2, not viewed).",
+    "view": "front",
+    "references": [
+      {
+        "what": "Owner's manual p7: 8-drive front",
+        "url": "https://dl.dell.com/topicspdf/poweredge-r620_owners-manual_en-us.pdf",
+        "page": 7,
+        "local": "node_modules/.refs/dell-poweredge-r620/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Overall size in mm, numbering, pitch."
+  },
+  {
+    "rank": 15,
+    "id": "supermicro-sc826",
+    "name": "Supermicro SuperChassis SC826 (CSE-826)",
+    "maker": "Supermicro",
+    "year": null,
+    "kind": "case",
+    "formFactor": "E-ATX / SSI-EEB",
+    "sizeMm": [
+      437,
+      647,
+      89
+    ],
+    "why": "Common 12-bay 2U chassis for TrueNAS/Proxmox builds.",
+    "rankSources": [
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/"
+    ],
+    "drives": "12 x 3.5\" hot-swap front bays; layout (expected 3 rows x 4 columns horizontal) not verified; optional 2 x 2.5\" rear.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Product page SC826BE1C-R920LPB: 437 x 89 x 647 mm, 12 x 3.5\"",
+        "url": "https://www.supermicro.com/en/products/chassis/2u/826/sc826be1c-r920lpb",
+        "page": null,
+        "local": null,
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Manual (403) and front drawing; layout and numbering."
+  },
+  {
+    "rank": 16,
+    "id": "supermicro-sc743",
+    "name": "Supermicro SuperChassis SC743",
+    "maker": "Supermicro",
+    "year": null,
+    "kind": "case",
+    "formFactor": "E-ATX / SSI-EEB",
+    "sizeMm": [
+      178,
+      647,
+      452
+    ],
+    "why": "Popular tower/rack convertible with 8 hot-swap bays for home servers.",
+    "rankSources": [],
+    "drives": "8 x 3.5\" hot-swap behind a front door, plus 3 x 5.25\" external bays and a 90-degree rotatable cage. Row/column layout not verified.",
+    "view": "front (tower)",
+    "references": [
+      {
+        "what": "Product page SC743TQ-1200B-SQ: 178 x 452 x 647 mm (W x H x D, tower), 8 x 3.5\" hot-swap",
+        "url": "https://www.supermicro.com/en/products/chassis/4u/743/sc743tq-1200b-sq",
+        "page": null,
+        "local": null,
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": false
+      },
+      {
+        "what": "SC743 manual (archive.org copy of an older revision); front figure not viewed",
+        "url": "https://archive.org/download/manualsonline-id-a4d99ee9-54ea-47b2-84f1-6ce4a9c560a8/a4d99ee9-54ea-47b2-84f1-6ce4a9c560a8.pdf",
+        "page": null,
+        "local": "node_modules/.refs/supermicro-sc743/manual.pdf",
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Verified front layout and numbering."
+  },
+  {
+    "rank": 17,
+    "id": "inter-tech-4u-4410",
+    "name": "Inter-Tech IPC 4U-4410",
+    "maker": "Inter-Tech",
+    "year": null,
+    "kind": "case",
+    "formFactor": "ATX / E-ATX / SSI-EEB",
+    "sizeMm": [
+      482,
+      690,
+      178
+    ],
+    "why": "Cheap 4U case with 10 hot-swap bays, common in European homelabs.",
+    "rankSources": [],
+    "drives": "Front: 10 x 2.5\"/3.5\" hot-swap in 5 rows x 2 columns, horizontal carriers (photo). Plus 3 x 5.25\" external, 4 x 2.5\" internal.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Datasheet p1: front photo, bays 5 x 2; case 482 x 178 x 690 mm, cage 435 x 178 x 650 mm",
+        "url": "https://pdf.megekko.nl/00776023-specs.pdf",
+        "page": 1,
+        "local": "node_modules/.refs/inter-tech-4u-4410/specs.pdf",
+        "gives": [
+          "counts",
+          "layout",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Numbering, bay pitch, internal positions."
+  },
+  {
+    "rank": 18,
+    "id": "dell-powervault-md1200",
+    "name": "Dell PowerVault MD1200",
+    "maker": "Dell",
+    "year": 2010,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      482,
+      592,
+      87
+    ],
+    "why": "Cheap used 12-bay SAS shelf for homelab expansion.",
+    "rankSources": [],
+    "drives": "Front: 12 x 3.5\" in 3 rows x 4 columns horizontal carriers (Figure 1-1). Numbering not printed.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Hardware owner's manual p7: figure 1-1; 8.7 H x 48.2 W x 59.2 D cm",
+        "url": "https://dl.dell.com/manuals/common/powervault-md12xx-om-en-us.pdf",
+        "page": 7,
+        "local": "node_modules/.refs/dell-powervault-md1200/owners.pdf",
+        "gives": [
+          "counts",
+          "layout",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Numbering order and pitch."
+  },
+  {
+    "rank": 19,
+    "id": "lenovo-system-x3650-m5",
+    "name": "Lenovo System x3650 M5",
+    "maker": "Lenovo",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      434,
+      755,
+      87
+    ],
+    "why": "2U server that appears in used sales and homelab threads.",
+    "rankSources": [],
+    "drives": "Front: 12 x 3.5\" in 3 rows x 4 columns horizontal (Figure 9); also 8 x 3.5\", 16 and 24 x 2.5\" variants; rear 2 x 3.5\" + 2 x 2.5\" options.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Product guide p7: figure 9; dimensions 87 x 434 x 755 mm",
+        "url": "https://lenovopress.lenovo.com/lp0068.pdf",
+        "page": 7,
+        "local": "node_modules/.refs/lenovo-system-x3650-m5/guide.pdf",
+        "gives": [
+          "counts",
+          "layout",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Numbering, pitch, rear bay positions."
+  },
+  {
+    "rank": 20,
+    "id": "sliger-cx4712",
+    "name": "Sliger CX4712",
+    "maker": "Sliger",
+    "year": null,
+    "kind": "case",
+    "formFactor": "ATX / SSI-CEB / EATX",
+    "sizeMm": null,
+    "why": "Current 4U 10-bay hot-swap homelab case; Sliger is the preferred small-maker brand.",
+    "rankSources": [],
+    "drives": "10 x 3.5\" trayless hot-swap, 2 x 5.25\" bays, 6 x 2.5\" internal; layout not verified. Planned discontinuation 2026-12-31, successor CX4250n.",
+    "view": "front plus top",
+    "references": [
+      {
+        "what": "Product page: depth 25 in, bay counts",
+        "url": "https://sliger.com/products/rackmount/storage/cx4712/",
+        "page": null,
+        "local": null,
+        "gives": [
+          "counts"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Drawing (Sliger offers drawings only on request); full dimensions."
+  },
+  {
+    "rank": 21,
+    "id": "dell-poweredge-t340",
+    "name": "Dell PowerEdge T340",
+    "maker": "Dell",
+    "year": 2018,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Current-generation entry tower server for small NAS builds.",
+    "rankSources": [],
+    "drives": "Front 8 x 3.5\" in 2 rows x 4 columns vertical carriers (Figure 1, p8).",
+    "view": "front",
+    "references": [
+      {
+        "what": "Owner's manual p8: front view of 8 x 3.5\"",
+        "url": "https://dl.dell.com/topicspdf/poweredge-t340_owners-manual_en-us.pdf",
+        "page": 8,
+        "local": "node_modules/.refs/dell-poweredge-t340/manual.pdf",
+        "gives": [
+          "counts",
+          "layout"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Dimensions, numbering, 4 x 3.5\" and 16 x 2.5\" variants."
+  },
+  {
+    "rank": 22,
+    "id": "45drives-storinator-q30",
+    "name": "45Drives Storinator Q30",
+    "maker": "45Drives",
+    "year": null,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Most known prebuilt homelab-grade top-loading 30-bay NAS.",
+    "rankSources": [],
+    "drives": "30 x 3.5\" top-loading, direct-wire; grid not verified.",
+    "view": "top",
+    "references": [
+      {
+        "what": "Brochure (fetch failed, not read)",
+        "url": "https://www.45drives.com/assets/products/brochures/Q30%20Brochure.pdf",
+        "page": null,
+        "local": null,
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "All references."
+  },
+  {
+    "rank": 23,
+    "id": "silverstone-rm41-506",
+    "name": "SilverStone RM41-506",
+    "maker": "SilverStone",
+    "year": null,
+    "kind": "case",
+    "formFactor": "E-ATX",
+    "sizeMm": null,
+    "why": "Common 4U case with 6 x 5.25\" bays for hot-swap cages.",
+    "rankSources": [],
+    "drives": "6 x 5.25\" external, 4 x 3.5\" and 2 x 2.5\" internal (retailer text).",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "Manual with dimensions and bay positions."
+  },
+  {
+    "rank": 24,
+    "id": "hpe-proliant-ml350-gen9",
+    "name": "HPE ProLiant ML350 Gen9",
+    "maker": "HPE",
+    "year": 2014,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Large tower with 8 to 24 hot-plug LFF bays.",
+    "rankSources": [],
+    "drives": "8 hot-plug LFF (tower) or SFF (rack), upgradable to 24 LFF; layout not viewed.",
+    "view": "front",
+    "references": [
+      {
+        "what": "QuickSpecs (front view listed, not rendered)",
+        "url": "https://cdn.shopify.com/s/files/1/0248/8539/5502/files/HPE_ProLiant_ML350_Generation9_Gen9_-c04346270.pdf",
+        "page": null,
+        "local": "node_modules/.refs/hpe-proliant-ml350-gen9/guide.pdf",
+        "gives": [
+          "counts"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Verified front layout, dimensions."
+  },
+  {
+    "rank": 25,
+    "id": "norco-rpc-4220",
+    "name": "Norco RPC-4220",
+    "maker": "Norco",
+    "year": null,
+    "kind": "case",
+    "formFactor": "EEB / CEB / ATX",
+    "sizeMm": null,
+    "why": "Cheaper 20-bay sibling of the RPC-4224 in older Unraid/FreeNAS builds.",
+    "rankSources": [
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/11/"
+    ],
+    "drives": "20 x 3.5\" hot-swap front bays (5 rows x 4 columns expected, not verified).",
+    "view": "front",
+    "references": [
+      {
+        "what": "Retailer listing, no manual found",
+        "url": "https://www.newegg.com/p/N82E16811219033",
+        "page": null,
+        "local": null,
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Manual, drawing, size, layout."
+  }
+]

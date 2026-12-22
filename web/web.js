@@ -56,14 +56,17 @@ function validate({version,components}) {
       throw new Error('Invalid profile');
     }
     ids.add(p.id);
-    const isCase = p.kind === 'case' && Array.isArray(p.formFactors) && Array.isArray(p.mount) &&
-        p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive);
+    const isCase = p.kind === 'case' && Array.isArray(p.formFactors) && (p.mount === undefined || Array.isArray(p.mount) &&
+        p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive));
     if (p.panel && !validPanel(p,new Set())) throw new Error('Invalid port panel');
     if (isCase && !p.sockets) continue;
     if (!isCase && !(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
         !(['carrier','kvm'].includes(p.kind) && positive(p.lanes))) throw new Error('Invalid part');
     const names = new Set();
     if (!Array.isArray(p.sockets)) throw new Error('Missing sockets');
+    if (!p.sockets.map(s => s.drive ?? p.drive).every(d => Array.isArray(d) && d.length === 2 && d.every(positive))) {
+      throw new Error('Invalid drive size');
+    }
     for (const s of [...p.sockets, ...(p.connectors ?? [])]) {
       if (typeof s.id !== 'string' || !/^[\w-]+$/.test(s.id) || s.id in Object.prototype || names.has(s.id) ||
           usbOnly(s.id) && p.kind !== 'kvm' ||

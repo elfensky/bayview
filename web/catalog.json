@@ -17,6 +17,8 @@
       ],
       "formFactors": [
         "ATX",
+        "mATX",
+        "Mini-ITX",
         "manual"
       ],
       "panel": {
@@ -66,7 +68,9 @@
       ],
       "turned": true,
       "formFactors": [
-        "ATX"
+        "ATX",
+        "mATX",
+        "Mini-ITX"
       ],
       "drive": [
         116,
@@ -376,6 +380,8 @@
       ],
       "formFactors": [
         "ATX",
+        "mATX",
+        "Mini-ITX",
         "manual"
       ],
       "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgMzAwIj4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjM1NiIgaGVpZ2h0PSIyOTYiIHJ4PSI4IiBmaWxsPSIjMTkyZDNiIiBzdHJva2U9IiM3OTkyYTQiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8L3N2Zz4K"
@@ -450,6 +456,45 @@
       "connectors": [],
       "sockets": [],
       "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjMwMSIgaGVpZ2h0PSIyNDAiIGZpbGw9IiMxOTJkM2IiIHN0cm9rZT0iIzc5OTJhNCIgcng9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxNzYiIHk9IjYiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjIiLz4KPHJlY3QgeD0iMTkwIiB5PSI2NCIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIzIi8+CjxyZWN0IHg9IjIwMyIgeT0iNzciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iIzQ2NjM3NSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMiIvPgo8cmVjdCB4PSIxNTAiIHk9IjE1OCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTcwIiB3aWR0aD0iMTM4IiBoZWlnaHQ9IjYiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxODIiIHdpZHRoPSIxMzgiIGhlaWdodD0iNiIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjE5NCIgd2lkdGg9IjEzOCIgaGVpZ2h0PSI2IiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIxIi8+Cjwvc3ZnPgo="
+    },
+    {
+      "id": "manual-system-board",
+      "kind": "board",
+      "name": "Built-in board",
+      "size": [
+        305,
+        244
+      ],
+      "formFactor": "built-in",
+      "connectors": [],
+      "sockets": [],
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjMwMSIgaGVpZ2h0PSIyNDAiIGZpbGw9IiMxOTJkM2IiIHN0cm9rZT0iIzc5OTJhNCIgcng9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxNzYiIHk9IjYiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjIiLz4KPHJlY3QgeD0iMTkwIiB5PSI2NCIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIzIi8+CjxyZWN0IHg9IjIwMyIgeT0iNzciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgZmlsbD0iIzQ2NjM3NSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMiIvPgo8L3N2Zz4K"
+    },
+    {
+      "id": "manual-matx-board",
+      "kind": "board",
+      "name": "Unlisted mATX motherboard",
+      "size": [
+        244,
+        244
+      ],
+      "formFactor": "mATX",
+      "connectors": [],
+      "sockets": [],
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDQgMjQ0Ij4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiMxOTJkM2IiIHN0cm9rZT0iIzc5OTJhNCIgcng9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSIxMTUiIHk9IjYiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjQiIGZpbGw9IiMzMjRjNWUiIHN0cm9rZT0iIzc4OTRhNiIgcng9IjIiLz4KPHJlY3QgeD0iMTI5IiB5PSI2NCIgd2lkdGg9IjYyIiBoZWlnaHQ9IjYyIiBmaWxsPSIjMzI0YzVlIiBzdHJva2U9IiM3ODk0YTYiIHJ4PSIzIi8+Cjwvc3ZnPgo="
+    },
+    {
+      "id": "manual-itx-board",
+      "kind": "board",
+      "name": "Unlisted Mini-ITX motherboard",
+      "size": [
+        170,
+        170
+      ],
+      "formFactor": "Mini-ITX",
+      "connectors": [],
+      "sockets": [],
+      "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzAgMTcwIj4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjE2NiIgaGVpZ2h0PSIxNjYiIGZpbGw9IiMxOTJkM2IiIHN0cm9rZT0iIzc5OTJhNCIgcng9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNCIvPgo8cmVjdCB4PSI0MSIgeT0iNiIgd2lkdGg9IjExMCIgaGVpZ2h0PSIyNCIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMiIvPgo8cmVjdCB4PSI1NSIgeT0iNjQiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgZmlsbD0iIzMyNGM1ZSIgc3Ryb2tlPSIjNzg5NGE2IiByeD0iMyIvPgo8L3N2Zz4K"
     }
   ]
 }

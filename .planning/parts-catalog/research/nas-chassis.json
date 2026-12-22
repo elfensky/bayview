@@ -1,0 +1,956 @@
+[
+  {
+    "rank": 1,
+    "id": "jonsbo-n3",
+    "name": "Jonsbo N3",
+    "maker": "Jonsbo",
+    "year": 2023,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      233,
+      262,
+      298
+    ],
+    "why": "Named best Mini-ITX and best-budget NAS case by WunderTech (Sep 2026) and rank 1 at ComputingForGeeks (Dec 2026).",
+    "rankSources": [
+      "https://www.wundertech.net/what-is-the-best-nas-case/",
+      "https://computingforgeeks.com/best-nas-case/",
+      "https://nascompares.com/?p=74542",
+      "https://lemmy.cronyakatsuki.xyz/post/41774"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8x 3.5\" bays behind a magnetic front panel, rubber-grommet mounting (no trays), SATA backplane with 8 LEDs, plus 1x 2.5\" bay on top. Rows x columns NOT stated in the manual or in the review text I read. Numbering order not stated by maker.",
+    "view": "front with the magnetic panel removed (needs a straight-on photo; manual only has isometric drawings)",
+    "references": [
+      {
+        "what": "Official manual (jonsbo.com), page 2 step 9: isometric front with 3.5\" bays, no numbering",
+        "url": "https://www.jonsbo.com/Upfiles/down/N3%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf",
+        "page": 2,
+        "local": "node_modules/.refs/jonsbo-n3/manual.pdf",
+        "gives": [
+          "bay count (8 + 1 SSD)"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Maker product page: 233 x 262 x 298 mm, 8x 3.5\" + 1x 2.5\"",
+        "url": "https://www.jonsbo.com/en/products/N3.html",
+        "page": null,
+        "local": null,
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "rows x columns and numbering of the 8 bays, bay pitch, bay size. Need a straight-on front photo with the panel off, or the backplane label order."
+  },
+  {
+    "rank": 2,
+    "id": "fractal-node-804",
+    "name": "Fractal Design Node 804",
+    "maker": "Fractal Design",
+    "year": 2015,
+    "kind": "case",
+    "formFactor": "mATX",
+    "sizeMm": [
+      344,
+      389,
+      307
+    ],
+    "why": "Headline \"best NAS case for most people\" and best mATX pick at WunderTech (Sep 2026); most common mATX answer in the NAS case roundups I could read.",
+    "rankSources": [
+      "https://www.wundertech.net/what-is-the-best-nas-case/",
+      "https://lemmy.cronyakatsuki.xyz/post/41774"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8x dedicated 3.5\" in two removable cages of 4 (right chamber, drives lie flat and stack in depth), 2x dedicated 2.5\", 2x extra positions for 3.5\" or 2.5\". Not hot-swap. Maker does not number the bays.",
+    "view": "right side (drive chamber); two cages visible side by side. Extra 2.5\"/3.5\" positions are on other panels (manual p.24-25).",
+    "references": [
+      {
+        "what": "Fractal Node 804 User guide V2, page 9 (printed 8): storage server build, side views with both drive cages",
+        "url": "https://www.fractal-design.com/app/uploads/2019/06/Node-304-Manual-V2.pdf",
+        "page": 9,
+        "local": "node_modules/.refs/fractal-node-804/manual.pdf",
+        "gives": [
+          "positions",
+          "counts"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Same guide page 4: spec table 389 x 344 x 307 mm, 8 + 2 + 2 drive positions",
+        "url": "https://www.fractal-design.com/app/uploads/2019/06/Node-304-Manual-V2.pdf",
+        "page": 4,
+        "local": "node_modules/.refs/fractal-node-804/manual.pdf",
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Coloured isometric/side drawings only, no dimensioned drawing of cage positions. Positions of the 2 extra and 2 SSD slots need pages 24-28. NOTE: the file at that fractal-design.com URL is the Node 804 guide although the file name says 304."
+  },
+  {
+    "rank": 3,
+    "id": "jonsbo-n5",
+    "name": "Jonsbo N5",
+    "maker": "Jonsbo",
+    "year": 2024,
+    "kind": "case",
+    "formFactor": "E-ATX",
+    "sizeMm": null,
+    "why": "Best ATX/E-ATX NAS case at WunderTech (Sep 2026), rank 7 at ComputingForGeeks (Dec 2026); the usual Unraid pick in roundups.",
+    "rankSources": [
+      "https://www.wundertech.net/what-is-the-best-nas-case/",
+      "https://computingforgeeks.com/best-nas-case/",
+      "https://nascompares.com/?p=74542"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "12x 3.5\" hot-swap on SATA backplanes split 8 + 4 (one SATA port per slot, per a German review), plus 2x 2.5\" (4 in an alternate layout). Rows x columns and numbering not found.",
+    "view": "front with panel removed (not confirmed)",
+    "references": [
+      {
+        "what": "NASCompares N5 review (text only, not opened for layout)",
+        "url": "https://nascompares.com/2024/10/04/jonsbo-n5-review/",
+        "page": null,
+        "local": null,
+        "gives": [],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Official manual not found on jonsbo.com (N5.html is a menu page, N5 manual URL pattern returned 404). Dimensions conflict between sources (473 mm depth in one table vs 355 x 403 x 350 mm in another). No layout, no numbering."
+  },
+  {
+    "rank": 4,
+    "id": "jonsbo-n2",
+    "name": "Jonsbo N2",
+    "maker": "Jonsbo",
+    "year": 2022,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      222.5,
+      222.5,
+      224
+    ],
+    "why": "Smallest-build pick at WunderTech (Sep 2026), rank 2 at ComputingForGeeks (Dec 2026).",
+    "rankSources": [
+      "https://www.wundertech.net/what-is-the-best-nas-case/",
+      "https://computingforgeeks.com/best-nas-case/",
+      "https://nascompares.com/?p=74542"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "5x 3.5\" in a single front column behind the front panel (as drawn in manual step 8; I counted the stack in the isometric, not measured), rubber-grommet mount, backplane, plus 1x 2.5\" above the PSU. Numbering not stated.",
+    "view": "front with panel removed (manual drawing is isometric only)",
+    "references": [
+      {
+        "what": "Official manual from jonsbo.com, page 2 step 8: isometric of front bays",
+        "url": "https://www.jonsbo.com/Upfiles/down/N2%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf",
+        "page": 2,
+        "local": "node_modules/.refs/jonsbo-n2/manual.pdf",
+        "gives": [
+          "bay count"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Bay pitch, exact size, numbering. Dimensions come from NASCompares table, not from the maker."
+  },
+  {
+    "rank": 5,
+    "id": "fractal-node-304",
+    "name": "Fractal Design Node 304",
+    "maker": "Fractal Design",
+    "year": 2012,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      250,
+      374,
+      210
+    ],
+    "why": "Long-time reference Mini-ITX NAS case in roundups; reviewed by AnandTech and TechPowerUp.",
+    "rankSources": [
+      "https://lemmy.cronyakatsuki.xyz/post/41774",
+      "https://anandtech.com/print/6470/fractal-design-node-304-mitx-case-review-paving-the-way-to-the-future",
+      "https://techpowerup.com/review/fractal-design-node-304"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "6x 3.5\"/2.5\" in 3 removable brackets of 2 drives each. Not hot-swap. Maker does not number them.",
+    "view": "top, cover off (not confirmed from a drawing)",
+    "references": [
+      {
+        "what": "Node 304 User guide V2, page 4 spec table 374 x 250 x 210 mm (LxWxH), 6 drive mounts; page 6 case overview lists 3x hard drive cage; page 8 storage build isometric",
+        "url": "https://edshop.edsystem.cz/fileshare/products/specification/cas/node-304-ma(550446).pdf",
+        "page": 4,
+        "local": "node_modules/.refs/fractal-node-304/manual.pdf",
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Isometric drawings only. No bracket positions in mm, no top-view drawing."
+  },
+  {
+    "rank": 6,
+    "id": "hpe-microserver-gen8",
+    "name": "HPE ProLiant MicroServer Gen8",
+    "maker": "HP / HPE",
+    "year": 2013,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Most-used second-hand home TrueNAS/FreeNAS box; the TrueNAS forum has install threads for it.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=713964"
+    ],
+    "osInstall": {
+      "verdict": "yes (community): TrueNAS forum thread on installing on a Gen8; boot caveat (boots from bay 1 if the USB stick is empty)",
+      "source": "https://www.truenas.com/community/goto/post?id=713964 (seen as a search result only, not opened)"
+    },
+    "drives": "4x LFF 3.5\" non-hot-plug SATA, behind the front door, in 1 row x 4 columns. Numbered 1-4 from LEFT to RIGHT. 1x optical bay on top.",
+    "view": "front, door open (shows all 4 bays)",
+    "references": [
+      {
+        "what": "HP ProLiant MicroServer Gen8 User Guide 718898-001, page 12 \"Drive numbering\": front drawing with bays 1 2 3 4",
+        "url": "https://archive.org/download/manualsonline-id-c4ba5d5c-ea05-49bd-aa3d-a053d3d77e6a/c4ba5d5c-ea05-49bd-aa3d-a053d3d77e6a.pdf",
+        "page": 12,
+        "local": "node_modules/.refs/hpe-microserver-gen8/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "numbering"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Dimensions not read (the guide has a spec section, not opened). The line drawing is not to scale."
+  },
+  {
+    "rank": 7,
+    "id": "ugreen-dxp4800-plus",
+    "name": "UGREEN NASync DXP4800 Plus",
+    "maker": "UGREEN",
+    "year": 2024,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      178,
+      257.5,
+      178
+    ],
+    "why": "Best-selling x86 consumer NAS of its generation; many TrueNAS/Unraid reports; Intel Pentium Gold 8505.",
+    "rankSources": [
+      "https://techpowerup.com/review/ugreen-nasync-dxp4800-plus/5.html",
+      "https://nascompares.com/?p=72792"
+    ],
+    "osInstall": {
+      "verdict": "yes (community): TrueNAS SCALE 25.10.1 installed on the internal 128 GB boot SSD; needs the it87_wdt watchdog driver, LEDs run at full power, no HDMI playback",
+      "source": "https://forums.truenas.com/t/ugreen-dxp4800-plus-setup-tips/62519"
+    },
+    "drives": "4x 3.5\" tool-less trays in 1 row x 4 columns on the front, numbered 01 02 03 04 LEFT to RIGHT (printed on the bezel in the manual drawing). Tray fits 2.5\" with screws. 2x M.2 slots under the bottom panel, 1 internal boot SSD.",
+    "view": "front (all 4 bays); M.2 slots need a bottom view",
+    "references": [
+      {
+        "what": "UGREEN DXP4800 Plus user manual, PDF page 4 (printed 3): front drawing with bay labels 01-04",
+        "url": "https://m.media-amazon.com/images/I/B1mvS%2BgCqkL.pdf",
+        "page": 4,
+        "local": "node_modules/.refs/ugreen-dxp4800-plus/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "numbering"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Same manual, spec page: L257.5 x W178 x H178 mm",
+        "url": "https://m.media-amazon.com/images/I/B1mvS%2BgCqkL.pdf",
+        "page": null,
+        "local": "node_modules/.refs/ugreen-dxp4800-plus/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Front drawing is a line drawing, no dimension of bay pitch. M.2 slot positions are on the board (manual p.9-11, not read). Dimension line read from text, page not checked."
+  },
+  {
+    "rank": 8,
+    "id": "jonsbo-n4",
+    "name": "Jonsbo N4",
+    "maker": "Jonsbo",
+    "year": 2024,
+    "kind": "case",
+    "formFactor": "mATX",
+    "sizeMm": [
+      286,
+      300,
+      228
+    ],
+    "why": "Rank 3 at ComputingForGeeks (Dec 2026); the mATX step up from the N2/N3.",
+    "rankSources": [
+      "https://computingforgeeks.com/best-nas-case/",
+      "https://nascompares.com/?p=74542"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8 slots numbered 1-8, \"a grid of 4 + 4\": 6x 3.5\" and 2x 2.5\". Only slots 1-4 sit on the SATA/SAS backplane (hot-swap); 5-8 are empty cavities needing direct SATA cables. Which slots are the 2.5\" ones is not stated.",
+    "view": "front with panel removed",
+    "references": [
+      {
+        "what": "Official manual from jonsbo.com, page 2 step 9: isometric front with 3.5\" and 2.5\" slots",
+        "url": "https://www.jonsbo.com/Upfiles/down/N4%E8%AF%B4%E6%98%8E%E4%B9%A6.pdf",
+        "page": 2,
+        "local": "node_modules/.refs/jonsbo-n4/manual.pdf",
+        "gives": [
+          "counts"
+        ],
+        "verified": true
+      },
+      {
+        "what": "NASCompares N4 review text: slots numbered 1-8, 1-4 on backplane",
+        "url": "https://nascompares.com/review/jonsbo-n4-nas-case-review/amp/",
+        "page": null,
+        "local": null,
+        "gives": [
+          "numbering"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Grid rows x columns, position of the 2.5\" slots, slot pitch."
+  },
+  {
+    "rank": 9,
+    "id": "silverstone-ds380",
+    "name": "SilverStone DS380 (SST-DS380B)",
+    "maker": "SilverStone",
+    "year": 2014,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      211,
+      360,
+      285
+    ],
+    "why": "Eight hot-swap bays in a small case; listed in roundups and in Unraid forum enclosure threads.",
+    "rankSources": [
+      "https://lemmy.cronyakatsuki.xyz/post/41774",
+      "https://forums.unraid.net/topic/8955-the-enclosure-thread/page/15/"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8x 3.5\"/2.5\" hot-swap trays (external, front) + 4x fixed 2.5\" internal. Arrangement of the 8 trays and the numbering NOT shown in the manual I opened.",
+    "view": "front (door open); not confirmed",
+    "references": [
+      {
+        "what": "DS380 manual page 2: spec table (211 W x 285 H x 360 D mm, 8 hot-swap + 4 internal 2.5\"); pages 4-9 exploded and isometric drawings only",
+        "url": "https://cdn.inet.se/pdf/6909327_0.pdf",
+        "page": 2,
+        "local": "node_modules/.refs/silverstone-ds380/manual.pdf",
+        "gives": [
+          "dimensions",
+          "counts"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Tray rows x columns, order of SATA ports 1-8, tray pitch. Need a straight-on front photo or the backplane label."
+  },
+  {
+    "rank": 10,
+    "id": "silverstone-cs382",
+    "name": "SilverStone CS382 (SST-CS382B)",
+    "maker": "SilverStone",
+    "year": 2021,
+    "kind": "case",
+    "formFactor": "mATX",
+    "sizeMm": null,
+    "why": "Rank 5 at ComputingForGeeks (Dec 2026); \"best TrueNAS case\" in several roundups.",
+    "rankSources": [
+      "https://computingforgeeks.com/best-nas-case/",
+      "https://www.manualslib.fr/manual/805781/Silverstone-Cs382.html"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8x 3.5\"/2.5\" hot-swap on a 2-PCB backplane, SATA connectors labelled SATA 1-4 and SATA 5-8; plus 1x 3.5\" and 2x 2.5\" internal. Physical arrangement of the 8 trays not found.",
+    "view": "front, door open",
+    "references": [
+      {
+        "what": "ManualsLib CS382 manual (page 7 shows SATA 1-4 / 5-8 labels); not downloaded",
+        "url": "https://manualslib.mx/manual/880158/Silverstone-Cs382.html?page=7",
+        "page": 7,
+        "local": null,
+        "gives": [
+          "numbering"
+        ],
+        "verified": false
+      }
+    ],
+    "drawable": "none",
+    "missing": "Manual PDF not downloaded (two attempts returned the wrong documents). Dimensions, tray layout."
+  },
+  {
+    "rank": 11,
+    "id": "hpe-microserver-gen10plus",
+    "name": "HPE ProLiant MicroServer Gen10 Plus",
+    "maker": "HPE",
+    "year": 2020,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Successor of the Gen8 as a home TrueNAS/Unraid box; in TrueNAS forum threads.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=713964"
+    ],
+    "osInstall": {
+      "verdict": "unverified: no source opened for this model; it is a standard x86 server with iLO-less UEFI",
+      "source": null
+    },
+    "drives": "4x LFF 3.5\" non-hot-plug in 2 rows x 2 columns, front. Numbered top to bottom in the left column first: 1 top-left, 2 bottom-left, 3 top-right, 4 bottom-right.",
+    "view": "front (bezel off)",
+    "references": [
+      {
+        "what": "HPE MicroServer Gen10 Plus User Guide P19356-001, page 13 \"Drive bay numbering\": front drawing with 1 2 / 3 4",
+        "url": "https://inquirecontent1.ingrammicro.com/User-Manual/1072411844.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/hpe-microserver-gen10plus/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "numbering"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Dimensions; the drawing is not to scale. Guide covers v1; a v2 (Sep 2023) exists."
+  },
+  {
+    "rank": 12,
+    "id": "asustor-flashstor-6-fs6706t",
+    "name": "ASUSTOR Flashstor 6 (FS6706T)",
+    "maker": "ASUSTOR",
+    "year": 2023,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "First all-NVMe consumer NAS; Jeff Geerling and ServeTheHome coverage; the Flashstor 12 Pro (FS6712X) has the same board layout.",
+    "rankSources": [
+      "https://www.jeffgeerling.com/blog/2023/how-i-installed-truenas-on-my-new-asustor-nas/",
+      "https://www.servethehome.com/a-quick-look-at-the-asustor-flashstor-6-fs6706t-nas/asustor-fs6706t-6x-m-2-ssd-hatch-2/"
+    ],
+    "osInstall": {
+      "verdict": "yes (Flashstor 12 shown; same platform): TrueNAS from a USB stick; ASUSTOR published its own TrueNAS guide",
+      "source": "https://www.jeffgeerling.com/blog/2023/how-i-installed-truenas-on-my-new-asustor-nas/ (search result only, not opened)"
+    },
+    "drives": "6x M.2 2280 NVMe slots, numbered 1-6 in one column on the bottom side (QIG drawing: 6 at top of the column ... 1 at the bottom). FS6712X adds slots 7-12 on the other side of the board, numbered 7 (bottom) to 12 (top).",
+    "view": "bottom, cover removed (slots 1-6); a second view for 7-12 on the 12-slot model",
+    "references": [
+      {
+        "what": "ASUSTOR FS67XX Quick Installation Guide, page 9: M.2 slot numbering photo 1-6 and 7-12; page 7 text \"numbered sequentially\"",
+        "url": "https://downloadgb.asustor.com/download/docs/QIG/FS67/ASUSTOR_FS67XX_QIG_ENU_20230208.pdf?20230512",
+        "page": 9,
+        "local": "node_modules/.refs/asustor-flashstor-6/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "numbering"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Photo, not a drawing; no dimensions or slot pitch. The guide does not state the case size."
+  },
+  {
+    "rank": 13,
+    "id": "terramaster-f4-424-pro",
+    "name": "TerraMaster F4-424 Pro",
+    "maker": "TerraMaster",
+    "year": 2024,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Most documented x86 TerraMaster for third-party OS: forum guides for TrueNAS and Proxmox; NASCompares guides for Unraid and TrueNAS.",
+    "rankSources": [
+      "https://forum.terra-master.com/en/viewtopic.php?p=43669",
+      "https://nascompares.com/guide/install-unraid-on-a-terramaster-nas-drive-a-step-by-step-guide/"
+    ],
+    "osInstall": {
+      "verdict": "yes (community, labelled not official): TrueNAS SCALE 24.10 installed; disable Secure Boot, VT-d; PCIe errors reported on 24.10.2; Unraid guide written on an F4-423",
+      "source": "https://forum.terra-master.com/en/viewtopic.php?p=43669"
+    },
+    "drives": "4x 3.5\" front trays, 2x M.2 NVMe. Arrangement (likely 1 x 4) and numbering NOT verified.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "No manual downloaded; the quick guide is a printed insert pointing to the website."
+  },
+  {
+    "rank": 14,
+    "id": "45homelab-hl15",
+    "name": "45HomeLab HL15",
+    "maker": "45HomeLab (45Drives)",
+    "year": 2023,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Open-design 15-bay server; talked about in homelab threads; StorageReview review.",
+    "rankSources": [
+      "https://www.storagereview.com/review/45homelab-hl15-storage-server-review-top-shelf-homelab-kit"
+    ],
+    "osInstall": {
+      "verdict": "yes (maker): manual page 6 says \"freedom to run any software you choose\"; manual covers TrueNAS and Proxmox setup",
+      "source": "https://45homelab.com/pdf/HL15%202.0%20USER%20MANUAL.pdf"
+    },
+    "drives": "15x 3.5\" hot-swap on a single 15-bay backplane (older units 3 x 5-bay). Index format \"row-column\": \"1-1, 1-2 ...\" per the manual (best practice: fill from 1-1 upward, drive back faces right). Grid size and where 1-1 is NOT shown in the text I read.",
+    "view": "front or top (not confirmed)",
+    "references": [
+      {
+        "what": "HL15 2.0 User Manual v1.2, page 21 text on index 1-1; manual has no bay diagram on pages 6-22 (rear panel only, p.22)",
+        "url": "https://45homelab.com/pdf/HL15%202.0%20USER%20MANUAL.pdf",
+        "page": 21,
+        "local": "node_modules/.refs/45homelab-hl15/manual.pdf",
+        "gives": [
+          "numbering"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "none",
+    "missing": "Grid rows x columns (3 x 5 assumed from \"1-1\" naming, not confirmed), dimensions, any drawing."
+  },
+  {
+    "rank": 15,
+    "id": "jonsbo-n6",
+    "name": "Jonsbo N6",
+    "maker": "Jonsbo",
+    "year": 2025,
+    "kind": "case",
+    "formFactor": "mATX",
+    "sizeMm": null,
+    "why": "Rank 4 at ComputingForGeeks (Dec 2026); NASCompares reviewed it.",
+    "rankSources": [
+      "https://computingforgeeks.com/best-nas-case/",
+      "https://nascompares.com/review/jonsbo-n6-nas-case-review/?noamp=mobile"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "9x 3.5\" bays (list figure). Layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "Everything except bay count; no manual found."
+  },
+  {
+    "rank": 16,
+    "id": "zimacube",
+    "name": "ZimaCube (Pro)",
+    "maker": "IceWhale / Zima",
+    "year": 2023,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Crowdfunded 6-bay x86 NAS with official docs for installing Unraid and TrueNAS.",
+    "rankSources": [
+      "https://www.zimaspace.com/docs/zimacube/install-unraid"
+    ],
+    "osInstall": {
+      "verdict": "yes (maker docs): Unraid install guide; TrueNAS, Unraid, PVE listed as supported; one user could not install TrueNAS on the NVMe that holds ZimaOS",
+      "source": "https://www.zimaspace.com/docs/zimacube/install-unraid"
+    },
+    "drives": "6x SATA 3.5\"/2.5\" bays + 1x 7th bay for 4x M.2 NVMe (maker spec text). Layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "No manual or drawing opened. Results mix ZimaCube and ZimaCube 2."
+  },
+  {
+    "rank": 17,
+    "id": "beelink-me-mini",
+    "name": "Beelink ME mini",
+    "maker": "Beelink",
+    "year": 2025,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Six-slot NVMe mini NAS, widely reviewed (TechRadar, NASCompares, Liliputing).",
+    "rankSources": [
+      "https://nascompares.com/review/beelink-me-mini-nas-review/amp/",
+      "https://www.techradar.com/computing/beelink-me-mini-nas-mini-pc-review"
+    ],
+    "osInstall": {
+      "verdict": "yes (owner reports): Proxmox 9 running TrueNAS, Unraid; ships with no OS; slot 1 power caveat",
+      "source": "https://www.virtualizationhowto.com/2025/05/beelink-me-mini-nas-review-ultra-compact-storage-with-24tb-potential/"
+    },
+    "drives": "6x M.2 NVMe, labelled SSD1-SSD6; slot 4 is the faster PCIe 3.0 x2 slot (others x1). Physical layout not read.",
+    "view": "top / bottom with cover off (not confirmed)",
+    "references": [],
+    "drawable": "none",
+    "missing": "No manual or photo measured."
+  },
+  {
+    "rank": 18,
+    "id": "truenas-mini-x-plus",
+    "name": "iXsystems TrueNAS Mini X+",
+    "maker": "iXsystems",
+    "year": 2019,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "The reference small TrueNAS appliance in forum threads; ships with TrueNAS.",
+    "rankSources": [
+      "https://www.truenas.com/truenas-mini"
+    ],
+    "osInstall": {
+      "verdict": "ships with TrueNAS; hardware is a standard Supermicro-board x86 box (so another OS can run, not tested by me)",
+      "source": "https://www.truenas.com/docs/files/MiniX+BSG/MiniX+BSG25111.pdf"
+    },
+    "drives": "5x 3.5\" hot-swap trays in 1 column x 5 rows (top to bottom), then 2x 2.5\" trays below in 1 column x 2 rows. Guide says: start loading from the TOP bay. Maker gives no printed numbers.",
+    "view": "front",
+    "references": [
+      {
+        "what": "Mini X+ Basic Setup Guide, PDF page 4 (printed 2) \"System Overview\": front photo with 5 x 3.5\" and 2 x 2.5\" bays; page 6 \"starting with the top bay\"",
+        "url": "https://www.truenas.com/docs/files/MiniX+BSG/MiniX+BSG25111.pdf",
+        "page": 4,
+        "local": "node_modules/.refs/truenas-mini-x-plus/manual.pdf",
+        "gives": [
+          "positions",
+          "counts"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Photo with perspective; no dimensions; the 2.5\" trays look stacked but the pitch is unknown."
+  },
+  {
+    "rank": 19,
+    "id": "jonsbo-n1",
+    "name": "Jonsbo N1",
+    "maker": "Jonsbo",
+    "year": 2022,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": null,
+    "why": "First Jonsbo N-series 5-bay Mini-ITX case; Tom's Hardware coverage.",
+    "rankSources": [
+      "https://www.tomshardware.com/uk/news/jonsbo-n1-itx-case"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "5x 3.5\" bays (vendor claim); layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "Manual not downloadable: jonsbo.com N1 manual URL pattern returned 404; manuall.co.uk page is HTML."
+  },
+  {
+    "rank": 20,
+    "id": "silverstone-cs380",
+    "name": "SilverStone CS380 (SST-CS380B)",
+    "maker": "SilverStone",
+    "year": 2016,
+    "kind": "case",
+    "formFactor": "ATX",
+    "sizeMm": null,
+    "why": "Rank 6 at ComputingForGeeks (Dec 2026): 8 hot-swap bays + 2x 5.25\".",
+    "rankSources": [
+      "https://computingforgeeks.com/best-nas-case/"
+    ],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8x 3.5\" hot-swap (list figure). Layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "Everything but the bay count."
+  },
+  {
+    "rank": 21,
+    "id": "dell-t30",
+    "name": "Dell PowerEdge T30",
+    "maker": "Dell",
+    "year": 2016,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": [
+      175,
+      454,
+      360
+    ],
+    "why": "Cheap second-hand tower used as TrueNAS/Unraid box; NASCompares/TrueNAS forum use (not opened).",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "unverified: standard x86 tower; Owner's Manual p.8 lists supported OS (Windows, Linux) but not TrueNAS/Unraid",
+      "source": "node_modules/.refs/dell-t30/manual.pdf p.8"
+    },
+    "drives": "4x 3.5\" in an internal cage + 2x in a lower hard-drive bay (Fig. 10: items 1 (4) and 6 (2)); non-hot-swap. Numbering not read.",
+    "view": "left side, cover off",
+    "references": [
+      {
+        "what": "Dell PowerEdge T30 Owner's Manual A01, page 42 Fig. 10 inside the system",
+        "url": "https://dl.dell.com/topicspdf/poweredge-t30_owners-manual_en-us.pdf",
+        "page": 42,
+        "local": "node_modules/.refs/dell-t30/manual.pdf",
+        "gives": [
+          "positions",
+          "counts"
+        ],
+        "verified": true
+      },
+      {
+        "what": "Same manual, page 16: chassis 175 x 454 x 360 mm (X x Z x Y)",
+        "url": "https://dl.dell.com/topicspdf/poweredge-t30_owners-manual_en-us.pdf",
+        "page": 16,
+        "local": "node_modules/.refs/dell-t30/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Photo only; cage and bay positions in mm; drive numbering (SATA port order). Note: another category may cover the T30."
+  },
+  {
+    "rank": 22,
+    "id": "aoostar-wtr-pro",
+    "name": "AOOSTAR WTR PRO",
+    "maker": "AOOSTAR",
+    "year": 2024,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Popular cheap 4-bay x86 NAS-PC; ships without NAS software.",
+    "rankSources": [
+      "https://manuals.plus/asin/B0FQJ8SDVP"
+    ],
+    "osInstall": {
+      "verdict": "yes (aggregated manual + Rocky Linux guide): ships with no NAS OS; Rocky installer needs basic graphics mode",
+      "source": "https://docs.rockylinux.org/guides/hardware/aoostar_wtr_pro_install/"
+    },
+    "drives": "4x SATA (sources differ: 3.5\" only or 2.5/3.5\") + 1x M.2 2280 NVMe, reached by removing a magnetic side cover. Layout and numbering not read.",
+    "view": "side",
+    "references": [],
+    "drawable": "none",
+    "missing": "No official manual; only third-party aggregator pages."
+  },
+  {
+    "rank": 23,
+    "id": "ugreen-dxp6800-pro",
+    "name": "UGREEN NASync DXP6800 Pro",
+    "maker": "UGREEN",
+    "year": 2024,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Larger sibling of the DXP4800 Plus; the TrueNAS guide in the forum thread was adapted from a DXP6800 Pro post.",
+    "rankSources": [
+      "https://forums.truenas.com/t/ugreen-dxp4800-plus-setup-tips/62519"
+    ],
+    "osInstall": {
+      "verdict": "yes (community): see the DXP4800 Plus thread, which cites a DXP6800 Pro guide",
+      "source": "https://forums.truenas.com/t/ugreen-dxp4800-plus-setup-tips/62519"
+    },
+    "drives": "6x 3.5\" + 2x M.2 (known from product name, not from a document I opened). Layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "No manual downloaded. The DXP4800 Plus manual (page 4) shows the family style: bays numbered 01.. left to right."
+  },
+  {
+    "rank": 24,
+    "id": "hpe-microserver-n54l",
+    "name": "HP ProLiant MicroServer N54L (N36L/N40L family)",
+    "maker": "HP",
+    "year": 2011,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "The classic FreeNAS box of 2011-2014; the N36L/N40L/N54L share the chassis.",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "unverified in this session; widely run with FreeNAS/NAS4Free",
+      "source": null
+    },
+    "drives": "4x LFF in a drive cage behind a front door + 1 optical bay; arrangement and numbering not read.",
+    "view": "front, door open",
+    "references": [],
+    "drawable": "none",
+    "missing": "No manual or photo obtained."
+  },
+  {
+    "rank": 25,
+    "id": "unas-nsc-810a",
+    "name": "U-NAS NSC-810A",
+    "maker": "U-NAS (Gooxi)",
+    "year": 2017,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": null,
+    "why": "Long-standing 8-bay Mini-ITX NAS case in TrueNAS forum builds.",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "8x 3.5\" hot-swap trays (vendor claim). Layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "Search found no manual. Rank is from memory of builds, not from a source I opened."
+  },
+  {
+    "rank": 26,
+    "id": "lian-li-pc-q25",
+    "name": "Lian Li PC-Q25",
+    "maker": "Lian Li",
+    "year": 2014,
+    "kind": "case",
+    "formFactor": "Mini-ITX",
+    "sizeMm": null,
+    "why": "Five-bay Mini-ITX cube used for small NAS builds.",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "n/a: empty case, any OS runs on the owner's board",
+      "source": null
+    },
+    "drives": "5x 3.5\" in two cages (claim, not verified). Layout and numbering not read.",
+    "view": "top, cover off",
+    "references": [],
+    "drawable": "none",
+    "missing": "No source opened. Rank is from memory, not evidence."
+  },
+  {
+    "rank": 27,
+    "id": "qnap-ts-473a",
+    "name": "QNAP TS-473A",
+    "maker": "QNAP",
+    "year": 2018,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Common x86 QNAP; owners replace QTS with another OS (not verified here).",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "unverified: no source found in this session",
+      "source": null
+    },
+    "drives": "4x 3.5\" front trays; arrangement 1 x 4 and numbering not verified.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "QNAP quick guide URL guess returned nothing."
+  },
+  {
+    "rank": 28,
+    "id": "lenovo-thinkserver-ts140",
+    "name": "Lenovo ThinkServer TS140",
+    "maker": "Lenovo",
+    "year": 2013,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "Cheap used tower with 4 LFF bays; FreeNAS builds.",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "unverified: no source found in this session",
+      "source": null
+    },
+    "drives": "4x 3.5\" internal; layout and numbering not read.",
+    "view": "side",
+    "references": [],
+    "drawable": "none",
+    "missing": "Manual download failed (URL guess)."
+  },
+  {
+    "rank": 29,
+    "id": "hpe-microserver-gen10",
+    "name": "HPE ProLiant MicroServer Gen10",
+    "maker": "HPE",
+    "year": 2017,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "AMD Opteron X3216 MicroServer between Gen8 and Gen10 Plus.",
+    "rankSources": [],
+    "osInstall": {
+      "verdict": "unverified: no source found in this session",
+      "source": null
+    },
+    "drives": "4x LFF 3.5\" non-hot-plug (claim); layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "Gen10 user guide not downloaded."
+  },
+  {
+    "rank": 30,
+    "id": "45homelab-hl4-hl8",
+    "name": "45HomeLab HL4 / HL8",
+    "maker": "45HomeLab",
+    "year": 2024,
+    "kind": "system",
+    "formFactor": "proprietary",
+    "sizeMm": null,
+    "why": "4- and 8-bay siblings of the HL15; an HL8 manual is linked from the maker's getting-started page.",
+    "rankSources": [
+      "https://45homelab.com/gettingstarted/hl4/"
+    ],
+    "osInstall": {
+      "verdict": "yes (maker): same open-software statement as the HL15",
+      "source": "https://45homelab.com/pdf/HL15%202.0%20USER%20MANUAL.pdf"
+    },
+    "drives": "HL4: 4 bays, HL8: 8 bays. Layout and numbering not read.",
+    "view": "front",
+    "references": [],
+    "drawable": "none",
+    "missing": "HL8 manual guessed URL returned nothing."
+  }
+]

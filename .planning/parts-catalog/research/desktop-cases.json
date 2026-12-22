@@ -1,0 +1,1136 @@
+[
+ {
+  "rank": 1,
+  "id": "fractal-define-r5",
+  "name": "Fractal Design Define R5",
+  "maker": "Fractal Design",
+  "year": 2013,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   232,
+   521,
+   451
+  ],
+  "why": "Long-run quiet-case staple for NAS and desktop builds with eight 3.5 inch trays; an official flat side view exists.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/fractal-design-define-r4/1.html",
+   "https://www.fractal-design.com/products/cases/define-series/define-r5/"
+  ],
+  "drives": "8 x 3.5 inch trays (also take 2.5 inch) in two cages, left-side view: 5 trays in the upper cage, 3 in the lower cage, stacked vertically; 2 x 2.5 inch SSD positions behind the motherboard tray; 2 x 5.25 inch bays at the top front. Not hot-swap.",
+  "view": "Left side with the side panel off (manual p26 shows exactly this view).",
+  "references": [
+   {
+    "what": "User guide PDF page 26 (printed 24): flat left-side view with both HDD cages, both 5.25 inch bays, PSU area",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/71a4f6dce42de5eadd99321fe41326234771b438.pdf",
+    "page": 26,
+    "local": "node_modules/.refs/fractal-define-r5/manual.pdf",
+    "gives": [
+     "positions",
+     "counts",
+     "proportions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "Product sheet: 8 x 3.5 inch + 2 x 2.5 inch; case 232 x 451 x 521 mm W x H x D without feet (232 x 462 x 531 with feet)",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/ef7bfec9dba59481748800f075e19087495e0b6b.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-define-r5/sheet.pdf",
+    "gives": [
+     "counts",
+     "dimensions"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "full",
+  "missing": "No dimensioned drive pitch: scale the p26 drawing against the 451 mm height."
+ },
+ {
+  "rank": 2,
+  "id": "corsair-4000d",
+  "name": "Corsair 4000D Airflow",
+  "maker": "Corsair",
+  "year": 2020,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   230,
+   453,
+   466
+  ],
+  "why": "Best-selling mainstream mid tower of the 2020s; low drive count.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/corsair-4000d-airflow/1.html"
+  ],
+  "drives": "2 x 3.5 inch HDD trays in a movable cage and 2 x 2.5 inch SSD trays behind the motherboard tray, per the parts list. Layout not confirmed.",
+  "view": "Left side with the side panel off (expected; positions not confirmed in a drawing).",
+  "references": [
+   {
+    "what": "Quick start guide: specification (L 453, W 230, H 466 mm) and parts list with 2 x HDD trays, 2 x SSD trays",
+    "url": "https://res.cloudinary.com/corsair-pwa/image/upload/corsairmedia/sys_master/productcontent/WW_4000D_4000D_Airflow_QSG_AB.pdf",
+    "page": null,
+    "local": "node_modules/.refs/corsair-4000d/manual.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp review, interior page (photos not downloaded)",
+    "url": "https://www.techpowerup.com/review/corsair-4000d-airflow/4.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "positions"
+    ],
+    "verified": false
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Tray positions: the manual has 3/4 views only. Take a left-panel-off interior photo from the TechPowerUp review."
+ },
+ {
+  "rank": 3,
+  "id": "nzxt-h510",
+  "name": "NZXT H510",
+  "maker": "NZXT",
+  "year": 2019,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   210,
+   428,
+   460
+  ],
+  "why": "Top seller of 2019-2021 on retail lists and a common PCPartPicker case; few drives.",
+  "rankSources": [
+   "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs"
+  ],
+  "drives": "2 drive bays per the NZXT spec page. Position and type not confirmed.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "H510/H510i manual (2 large pages, exploded view): not read in detail",
+    "url": "https://cdn-g.nzxt.com/dl/1621470808-h510ih510-manual-ver9-070720-web.pdf",
+    "page": null,
+    "local": "node_modules/.refs/nzxt-h510/manual.pdf",
+    "gives": [
+     "counts"
+    ],
+    "verified": false
+   },
+   {
+    "what": "NZXT specs page: height 460 mm with feet, width 210 mm, depth 428 mm, drive bays 2",
+    "url": "https://support.nzxt.com/hc/en-us/articles/37464879064347-H510-Series-Specs",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Drive positions are not confirmed by an opened drawing."
+ },
+ {
+  "rank": 4,
+  "id": "fractal-define-7-xl",
+  "name": "Fractal Design Define 7 XL",
+  "maker": "Fractal Design",
+  "year": 2019,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   240,
+   604,
+   566
+  ],
+  "why": "Top homelab full tower: 18 x 3.5 inch positions in Storage layout; named in the Wundertech best-NAS-case list.",
+  "rankSources": [
+   "https://www.wundertech.net/what-is-the-best-nas-case/",
+   "https://www.fractal-design.com/products/cases/define-series/define-7-xl/"
+  ],
+  "drives": "Storage layout: up to 18 x 3.5 inch positions (3 of them on multibrackets and top fan slots; 6 trays included) plus 5 x 2.5 inch; trays sit in two HDD cages. 2 x 5.25 inch bays. Not hot-swap.",
+  "view": "Left side with the side panel off, in Storage layout (manual p11 shows both sides as 3/4 views).",
+  "references": [
+   {
+    "what": "User guide PDF page 11: Server Build, 3/4 views of both sides, 18 x 3.5 inch and 5 x 2.5 inch",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/7ce020c5e180e631bda32a8b0343dfb000022af6.pdf",
+    "page": 11,
+    "local": "node_modules/.refs/fractal-define-7-xl/manual.pdf",
+    "gives": [
+     "counts",
+     "positions (rough)"
+    ],
+    "verified": true
+   },
+   {
+    "what": "User guide PDF page 7: exploded view of parts",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/7ce020c5e180e631bda32a8b0343dfb000022af6.pdf",
+    "page": 7,
+    "local": "node_modules/.refs/fractal-define-7-xl/manual.pdf",
+    "gives": [
+     "parts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "Product sheet: 604 x 240 x 566 mm L x W x H with feet; 590 x 240 x 548 without",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-define-7-xl/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "No flat side drawing. Tray pitch and cage positions need a straight-on photo or measurement of the 3/4 drawing."
+ },
+ {
+  "rank": 5,
+  "id": "fractal-node-804",
+  "name": "Fractal Design Node 804",
+  "maker": "Fractal Design",
+  "year": 2016,
+  "kind": "case",
+  "formFactor": "mATX",
+  "sizeMm": [
+   344,
+   389,
+   307
+  ],
+  "why": "Most recommended compact NAS case in homelab lists: 10 x 3.5 inch in a cube.",
+  "rankSources": [
+   "https://www.wundertech.net/what-is-the-best-nas-case/",
+   "https://www.fractal-design.com/products/cases/node-series/node-804/"
+  ],
+  "drives": "Two chambers. Up to 10 x 3.5 inch + 2 x 2.5 inch, or 8 x 3.5 inch + 4 x 2.5 inch: one drive cage in each chamber. Not hot-swap.",
+  "view": "No single view: left side (motherboard chamber) and right side (storage chamber) are both needed.",
+  "references": [
+   {
+    "what": "User guide PDF page 9: Storage Server Build, both chambers as 3/4 drawings, 10 x 3.5 inch + 2 x 2.5 inch",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/3b8e764ce0e5bf44d3f4d4ddf246006564afb6d5.pdf",
+    "page": 9,
+    "local": "node_modules/.refs/fractal-node-804/manual.pdf",
+    "gives": [
+     "counts",
+     "positions (rough)"
+    ],
+    "verified": true
+   },
+   {
+    "what": "User guide PDF page 4: specification",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/3b8e764ce0e5bf44d3f4d4ddf246006564afb6d5.pdf",
+    "page": 4,
+    "local": "node_modules/.refs/fractal-node-804/manual.pdf",
+    "gives": [
+     "dimensions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "Product sheet: 10 x 3.5 inch + 2 x 2.5 inch; case 344 x 307 x 389 mm W x H x D",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/90f9440b2d44236e922c56eadffe24af34f84939.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-node-804/sheet.pdf",
+    "gives": [
+     "counts",
+     "dimensions"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "No orthographic view of either chamber. Both sides need straight-on photos."
+ },
+ {
+  "rank": 6,
+  "id": "lian-li-o11-dynamic",
+  "name": "Lian Li PC-O11 Dynamic",
+  "maker": "Lian Li",
+  "year": 2018,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   275,
+   450,
+   450
+  ],
+  "why": "Defining dual-chamber showcase case; very common in PCPartPicker builds and on enthusiast lists.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/lian-li-pc-o11-dynamic/1.html"
+  ],
+  "drives": "TechPowerUp: 3 x 2.5/3.5 inch internal + 3 x 2.5 inch. The drive cages sit in the rear (right-side) chamber next to the PSU and on the floor.",
+  "view": "No single view: drives are in the back chamber; the left side shows only the motherboard chamber.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off, near straight on",
+    "url": "https://tpucdn.com/review/lian-li-pc-o11-dynamic/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/lian-li-o11-dynamic/tpu-innerside1.jpg",
+    "gives": [
+     "proportions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp back side with the drive and PSU cages",
+    "url": "https://tpucdn.com/review/lian-li-pc-o11-dynamic/images/innerside2a.jpg",
+    "page": null,
+    "local": "node_modules/.refs/lian-li-o11-dynamic/tpu-innerside2a.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 450 x 450 x 275 mm (order not labelled)",
+    "url": "https://www.techpowerup.com/review/lian-li-pc-o11-dynamic/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Dimension order unlabelled. No official Lian Li manual or drawing downloaded (only third-party mirrors found)."
+ },
+ {
+  "rank": 7,
+  "id": "fractal-define-7",
+  "name": "Fractal Design Define 7",
+  "maker": "Fractal Design",
+  "year": 2019,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   240,
+   547,
+   475
+  ],
+  "why": "Named in the Wundertech best-NAS-case list with 14 HDD positions; widely used quiet tower.",
+  "rankSources": [
+   "https://www.wundertech.net/what-is-the-best-nas-case/",
+   "https://www.fractal-design.com/products/cases/define-series/define-7/"
+  ],
+  "drives": "14 x 3.5/2.5 inch positions in Storage layout (6 trays included) plus 4 dedicated 2.5 inch positions; 1 x 5.25 inch bay. Not hot-swap.",
+  "view": "Left side with the side panel off (Storage layout).",
+  "references": [
+   {
+    "what": "User guide (layout pages not opened)",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/1c1c7c6003846c168c0eba00ab065ae154946a4f.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-define-7/manual.pdf",
+    "gives": [
+     "counts"
+    ],
+    "verified": false
+   },
+   {
+    "what": "Product sheet: 547 x 240 x 475 mm L x W x H; 14 positions",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/852dd68250fda2057eea5ec696e97507d568f1e7.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-define-7/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "No flat side drawing; positions need a photo."
+ },
+ {
+  "rank": 8,
+  "id": "fractal-define-r4",
+  "name": "Fractal Design Define R4",
+  "maker": "Fractal Design",
+  "year": 2012,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   232,
+   523,
+   464
+  ],
+  "why": "Predecessor of the R5; the quiet case most cited around 2012-2014.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/fractal-design-define-r4/1.html"
+  ],
+  "drives": "8 x 3.5/2.5 inch HDD trays in two cages (upper and lower, right of the left-side view) + 2 extra 2.5 inch SSD positions; 2 x 5.25 inch bays. Not hot-swap.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off, near straight on",
+    "url": "https://tpucdn.com/review/fractal-design-define-r4/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/fractal-define-r4/tpu-innerside1.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 232 x 464 x 523 mm W x H x D; 8 HDD trays + 2 SSD",
+    "url": "https://www.techpowerup.com/review/fractal-design-define-r4/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "full",
+  "missing": "No official manual downloaded. The photo has slight perspective; scale it against the 464 mm height. Tray count per cage to be counted on the photo."
+ },
+ {
+  "rank": 9,
+  "id": "fractal-meshify-c",
+  "name": "Fractal Design Meshify C",
+  "maker": "Fractal Design",
+  "year": 2017,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   212,
+   395,
+   440
+  ],
+  "why": "Popular compact airflow case of 2017-2021 on build lists and review round-ups.",
+  "rankSources": [
+   "https://www.fractal-design.com/products/cases/meshify-series/meshify-c/"
+  ],
+  "drives": "Product sheet: room for up to 5 drives; exact 3.5/2.5 split not confirmed.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "Product sheet: 395 x 212 x 440 mm; up to 5 drives",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/e937a3785948c044911a5bbc2282bce99a81e820.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-meshify-c/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "User guide (not read in detail)",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/08ea73445ffbd607b475bea97ac1ac4f00757bf5.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-meshify-c/manual.pdf",
+    "gives": [
+     "positions"
+    ],
+    "verified": false
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Drive split and positions unconfirmed. The product sheet dimension labels (L x W x H) are assumed."
+ },
+ {
+  "rank": 10,
+  "id": "phanteks-eclipse-p400",
+  "name": "Phanteks Eclipse P400",
+  "maker": "Phanteks",
+  "year": 2016,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   210,
+   470,
+   465
+  ],
+  "why": "Best-value tower 2016-2019 and one of the most used cases on PCPartPicker-style lists.",
+  "rankSources": [
+   "https://www.manualslib.com/manual/1236380/Eclipse-P400.html"
+  ],
+  "drives": "Manual lists HDD trays, a hard drive cage and Drop-N-Lock SSD brackets. Count not extracted.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "Full user manual (retailer mirror): specification 210 x 465 x 470 mm W x H x D; sections 11-13 on hard drive cage and SSD bracket",
+    "url": "https://cdn.inet.se/pdf/6912127_0.pdf",
+    "page": null,
+    "local": "node_modules/.refs/phanteks-eclipse-p400/manual.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Tray count and positions not read from a drawing."
+ },
+ {
+  "rank": 11,
+  "id": "corsair-5000d",
+  "name": "Corsair 5000D Airflow",
+  "maker": "Corsair",
+  "year": 2020,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   245,
+   520,
+   520
+  ],
+  "why": "Larger sibling of the 4000D, with a movable HDD cage.",
+  "rankSources": [
+   "https://www.corsair.com/ww/en/explorer/diy-builder/cases/5000d-core-airflow-case/"
+  ],
+  "drives": "Not extracted. Manual lists HDD/SSD trays and a movable cage.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "Manual (distributor copy): L 520, W 245, H 520 mm",
+    "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1066017367.pdf",
+    "page": null,
+    "local": "node_modules/.refs/corsair-5000d/manual.pdf",
+    "gives": [
+     "dimensions"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Drive counts and positions unconfirmed."
+ },
+ {
+  "rank": 12,
+  "id": "fractal-meshify-2",
+  "name": "Fractal Design Meshify 2",
+  "maker": "Fractal Design",
+  "year": 2020,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   240,
+   542,
+   474
+  ],
+  "why": "Airflow successor to the Meshify C; same storage options as the Define 7.",
+  "rankSources": [
+   "https://www.fractal-design.com/products/cases/meshify-series/meshify-2/"
+  ],
+  "drives": "14 x 3.5/2.5 inch positions (6 trays included) + 1 multibracket + 2 dedicated 2.5 inch brackets included (4 positions).",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "Product sheet: 542 x 240 x 474 mm L x W x H with feet",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/1b5e72d86317371ecfa754c2f99957b7ae3ce173.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-meshify-2/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "User guide (not read in detail)",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/64905769fe69681ebe7706fe05c96ba2b73b0c53.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-meshify-2/manual.pdf",
+    "gives": [
+     "positions"
+    ],
+    "verified": false
+   }
+  ],
+  "drawable": "partial",
+  "missing": "No flat side drawing."
+ },
+ {
+  "rank": 13,
+  "id": "nzxt-h440",
+  "name": "NZXT H440",
+  "maker": "NZXT",
+  "year": 2014,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   220,
+   475,
+   510
+  ],
+  "why": "Iconic 2014 silent case with no 5.25 inch bays; common in early PCPartPicker builds.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/nzxt-h440/1.html"
+  ],
+  "drives": "6 x 3.5/2.5 inch trays across the front + 2 x 2.5 inch positions.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/nzxt-h440/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/nzxt-h440/tpu-innerside1.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 220 x 510 x 475.3 mm; 6 x 2.5/3.5 + 2 x 2.5",
+    "url": "https://www.techpowerup.com/review/nzxt-h440/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "The trays are not clearly visible in the left photo. No manual downloaded."
+ },
+ {
+  "rank": 14,
+  "id": "corsair-obsidian-750d",
+  "name": "Corsair Obsidian 750D",
+  "maker": "Corsair",
+  "year": 2013,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": null,
+  "why": "Premium 2013-2016 full tower with two HDD cages.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/corsair-obsidian-750d/1.html"
+  ],
+  "drives": "8 x 2.5/3.5 inch internal in two cages at the bottom front + 4 x 2.5 inch; 3 x 5.25 inch bays at the top front.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off, near straight on",
+    "url": "https://tpucdn.com/review/corsair-obsidian-750d/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/corsair-obsidian-750d/tpu-innerside1.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 21.5 x 9.3 x 22 inch (order not labelled)",
+    "url": "https://www.techpowerup.com/review/corsair-obsidian-750d/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "full",
+  "missing": "Dimension order unlabelled: take it from the Corsair manual."
+ },
+ {
+  "rank": 15,
+  "id": "silverstone-ds380",
+  "name": "SilverStone DS380",
+  "maker": "SilverStone",
+  "year": 2014,
+  "kind": "case",
+  "formFactor": "Mini-ITX",
+  "sizeMm": [
+   211,
+   360,
+   285
+  ],
+  "why": "The classic 8 bay hot-swap NAS case in homelab and DataHoarder builds.",
+  "rankSources": [
+   "https://www.wundertech.net/what-is-the-best-nas-case/"
+  ],
+  "drives": "8 x 3.5/2.5 inch hot-swap bays on the front behind a door + 4 fixed 2.5 inch internal.",
+  "view": "Front (hot-swap bays); the 4 fixed 2.5 inch drives are not visible from the front.",
+  "references": [
+   {
+    "what": "Manual (distributor copy): hot-swap cage and backplane guide, not read in detail",
+    "url": "https://doc.moyo.ua/979723_1624101459.pdf",
+    "page": null,
+    "local": "node_modules/.refs/silverstone-ds380/manual.pdf",
+    "gives": [
+     "counts",
+     "positions"
+    ],
+    "verified": false
+   },
+   {
+    "what": "Datasheet (retailer mirror): 211 W x 285 H x 360 D mm; 8 hot-swap + 4 x 2.5 inch",
+    "url": "https://cdn.inet.se/pdf/6909327_0.pdf",
+    "page": null,
+    "local": "node_modules/.refs/silverstone-ds380/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Bay layout (rows x columns) not confirmed in a drawing."
+ },
+ {
+  "rank": 16,
+  "id": "corsair-carbide-200r",
+  "name": "Corsair Carbide 200R",
+  "maker": "Corsair",
+  "year": 2012,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   210,
+   497,
+   430
+  ],
+  "why": "Cheap 2012-2015 tower, frequent in budget builds.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/corsair-carbide-200r/1.html"
+  ],
+  "drives": "4 x 3.5 inch in a plastic cage at the front + 4 x 2.5 inch; 3 x 5.25 inch bays.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/corsair-carbide-200r/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/corsair-carbide-200r/tpu-innerside1.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 430 x 210 x 497 mm (H x W x L)",
+    "url": "https://www.techpowerup.com/review/corsair-carbide-200r/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "full",
+  "missing": "2.5 inch positions are not visible from this side."
+ },
+ {
+  "rank": 17,
+  "id": "phanteks-enthoo-pro",
+  "name": "Phanteks Enthoo Pro",
+  "maker": "Phanteks",
+  "year": 2014,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   235,
+   550,
+   535
+  ],
+  "why": "Cheap full tower 2014-2017, used for storage builds.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/phanteks-enthoo-pro/1.html"
+  ],
+  "drives": "6 x 3.5/2.5 inch trays + 1 x 2.5 inch; 3 x 5.25 inch bays.",
+  "view": "Left side with the side panel off (shows the 5.25 inch bays); the trays are reached from the right side.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/phanteks-enthoo-pro/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/phanteks-enthoo-pro/tpu-innerside1.jpg",
+    "gives": [
+     "positions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 235 x 535 x 550 mm W x H x D",
+    "url": "https://www.techpowerup.com/review/phanteks-enthoo-pro/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "No straight-on photo of the right side with the six trays."
+ },
+ {
+  "rank": 18,
+  "id": "fractal-node-304",
+  "name": "Fractal Design Node 304",
+  "maker": "Fractal Design",
+  "year": 2015,
+  "kind": "case",
+  "formFactor": "Mini-ITX",
+  "sizeMm": [
+   250,
+   374,
+   210
+  ],
+  "why": "The cheaper small NAS case: 6 x 3.5 inch in a Mini-ITX box.",
+  "rankSources": [
+   "https://www.fractal-design.com/products/cases/node-series/node-304/"
+  ],
+  "drives": "Up to 6 hard drives in modular brackets; some brackets are removable. Not hot-swap.",
+  "view": "Not confirmed (expected: top with lid off).",
+  "references": [
+   {
+    "what": "Product sheet: 250 x 210 x 374 mm; up to 6 hard drives",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/78df4d8ff40f886a8a869ccb44bd9a93ba6c15e5.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-node-304/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "User guide (not read in detail)",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/b24fe0620976bd1ccfe258b64ab36b78b6f7c870.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-node-304/manual.pdf",
+    "gives": [
+     "positions"
+    ],
+    "verified": false
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Dimension labels (W, H, D) assumed; layout unconfirmed."
+ },
+ {
+  "rank": 19,
+  "id": "fractal-define-r6",
+  "name": "Fractal Design Define R6",
+  "maker": "Fractal Design",
+  "year": 2016,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   233,
+   543,
+   465
+  ],
+  "why": "Direct successor of the R5; widely reviewed.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/fractal-design-define-r6/1.html"
+  ],
+  "drives": "6 x 3.5/2.5 inch trays + 2 x 2.5 inch; the trays are hidden behind a metal cover in the default layout.",
+  "view": "Left side with the side panel off; remove the cover to see the trays.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off (cover in place)",
+    "url": "https://tpucdn.com/review/fractal-design-define-r6/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/fractal-define-r6/tpu-innerside1.jpg",
+    "gives": [
+     "proportions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 543 x 233 x 465 mm (order not labelled)",
+    "url": "https://www.techpowerup.com/review/fractal-design-define-r6/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Tray positions are hidden under the cover."
+ },
+ {
+  "rank": 20,
+  "id": "nzxt-h7-flow",
+  "name": "NZXT H7 Flow",
+  "maker": "NZXT",
+  "year": 2022,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   230,
+   480,
+   505
+  ],
+  "why": "Current top NZXT tower on retail lists.",
+  "rankSources": [
+   "https://support.nzxt.com/hc/en-us/articles/35757121329691-H7-Flow-2024-Downloads"
+  ],
+  "drives": "2 x 3.5 inch HDD (cage) + 4+2 x 2.5 inch SSD, per the manual specification.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "H7 Flow RGB manual: 230 x 480 x 505 mm; 2.5 inch SSD 4+2; 3.5 inch HDD 2",
+    "url": "https://cdn-g.nzxt.com/dl/1681828205-case_h7-flow-rgb_digital-manual_v1_221228.pdf",
+    "page": null,
+    "local": "node_modules/.refs/nzxt-h7-flow/manual.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Positions not read from a drawing. Dimension labels as printed."
+ },
+ {
+  "rank": 21,
+  "id": "antec-p280",
+  "name": "Antec P280",
+  "maker": "Antec",
+  "year": 2012,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   231,
+   562,
+   526
+  ],
+  "why": "Silent tower of 2012 with many HDD bays; a sibling of the excluded P100 line.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/antec-p280/1.html"
+  ],
+  "drives": "7 x 3.5/2.5 inch tray bays in a column at the lower right + 2 x 2.5 inch; 3 x 5.25 inch bays.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/antec-p280/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/antec-p280/tpu-innerside1.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 526 H x 231 W x 562 D mm",
+    "url": "https://www.techpowerup.com/review/antec-p280/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "full",
+  "missing": "None known."
+ },
+ {
+  "rank": 22,
+  "id": "phanteks-enthoo-primo",
+  "name": "Phanteks Enthoo Primo",
+  "maker": "Phanteks",
+  "year": 2013,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   250,
+   600,
+   650
+  ],
+  "why": "Large full tower often used in enthusiast and storage builds.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/phanteks-enthoo-primo/1.html"
+  ],
+  "drives": "6 x 3.5/2.5 inch + 4 x 2.5 inch; 5 x 5.25 inch bays.",
+  "view": "Left side with the side panel off shows the 5.25 inch bays; the HDD cages are on the other side.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/phanteks-enthoo-primo/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/phanteks-enthoo-primo/tpu-innerside1.jpg",
+    "gives": [
+     "positions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 250 x 650 x 600 mm W x H x D",
+    "url": "https://www.techpowerup.com/review/phanteks-enthoo-primo/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "No straight-on photo of the HDD cage side."
+ },
+ {
+  "rank": 23,
+  "id": "cooler-master-cosmos-ii",
+  "name": "Cooler Master Cosmos II",
+  "maker": "Cooler Master",
+  "year": 2012,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   344,
+   664,
+   704
+  ],
+  "why": "The 2012 flagship ultra tower with very large HDD capacity.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/cooler-master-cosmos-ii/1.html"
+  ],
+  "drives": "13 x 3.5/2.5 inch internal (5 in the middle cage, 6 in the bottom cage, 2 in the X-dock) + 3 x 5.25 inch.",
+  "view": "Left side with the side panel off shows the middle cage; the bottom cage is partly hidden.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/cooler-master-cosmos-ii/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/cooler-master-cosmos-ii/tpu-innerside1.jpg",
+    "gives": [
+     "positions"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 344 x 704 x 664 mm",
+    "url": "https://www.techpowerup.com/review/cooler-master-cosmos-ii/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Bottom cage positions; the curved frame and handles."
+ },
+ {
+  "rank": 24,
+  "id": "be-quiet-silent-base-600",
+  "name": "be quiet! Silent Base 600",
+  "maker": "be quiet!",
+  "year": 2014,
+  "kind": "case",
+  "formFactor": "ATX",
+  "sizeMm": [
+   230,
+   493,
+   495
+  ],
+  "why": "Silent case rated well across 2014-2018; adds a fourth maker line.",
+  "rankSources": [
+   "https://www.techpowerup.com/review/be-quiet-silent-base-600/1.html"
+  ],
+  "drives": "3 x 3.5 inch + 3 x 2.5 inch internal; 3 x 5.25 inch bays.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "TechPowerUp left side, panel off",
+    "url": "https://tpucdn.com/review/be-quiet-silent-base-600/images/innerside1.jpg",
+    "page": null,
+    "local": "node_modules/.refs/be-quiet-silent-base-600/tpu-innerside1.jpg",
+    "gives": [
+     "positions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "TechPowerUp specification: 495 x 230 x 493 mm (order not labelled)",
+    "url": "https://www.techpowerup.com/review/be-quiet-silent-base-600/1.html",
+    "page": null,
+    "local": null,
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   }
+  ],
+  "drawable": "full",
+  "missing": "Dimension order unlabelled."
+ },
+ {
+  "rank": 25,
+  "id": "fractal-torrent",
+  "name": "Fractal Design Torrent",
+  "maker": "Fractal Design",
+  "year": 2021,
+  "kind": "case",
+  "formFactor": "E-ATX",
+  "sizeMm": [
+   242,
+   544,
+   530
+  ],
+  "why": "The airflow flagship of 2021; the most recent Fractal entry.",
+  "rankSources": [
+   "https://www.fractal-design.com/products/cases/torrent-series/torrent/"
+  ],
+  "drives": "Product sheet: 2 dedicated 3.5 inch + 4 dedicated 2.5 inch mounts; cage layout unconfirmed.",
+  "view": "Left side with the side panel off.",
+  "references": [
+   {
+    "what": "Product sheet: 544 x 242 x 530 mm L x W x H",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/03b86180d162fdc4ef0e881e1c9ea24e1fa6d846.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-torrent/sheet.pdf",
+    "gives": [
+     "dimensions",
+     "counts"
+    ],
+    "verified": true
+   },
+   {
+    "what": "User guide (not read in detail)",
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/af5f587352e8fa20cb09151326dae43796eebb44.pdf",
+    "page": null,
+    "local": "node_modules/.refs/fractal-torrent/manual.pdf",
+    "gives": [
+     "positions"
+    ],
+    "verified": false
+   }
+  ],
+  "drawable": "partial",
+  "missing": "Drive positions unconfirmed."
+ }
+]

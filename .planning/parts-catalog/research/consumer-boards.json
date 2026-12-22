@@ -1,0 +1,352 @@
+[
+  {
+    "rank": 1, "id": "msi-b450-tomahawk-max", "name": "MSI B450 TOMAHAWK MAX", "maker": "MSI", "year": 2019, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "Most recommended budget AM4 ATX board of 2019-2021 in build guides; MSI publishes a clean labelled top view.",
+    "rankSources": [],
+    "drives": "M.2: 1 socket 'M2_1' (Key M; PCIe 3.0 x4 on Ryzen 1000-3000, PCIe 3.0 x2 on Athlon; also SATA 6Gb/s); lengths 2242/2260/2280/22110. SATA: 6 ports; layout labels 'SATA1', 'SATA2', 'SATA▼3▲4', 'SATA▼5▲6'; SATA5 and SATA6 are unavailable when M2_1 is used. PCIe slots, top to bottom on the layout: 'PCI_E1' (PCIe 3.0 x16; x16, x8 on Ryzen with Radeon Graphics, x4 on Athlon), 'PCI_E2' (PCIe 2.0 x1), 'PCI_E3' (PCIe 2.0 x1), 'PCI_E4' (PCIe 2.0 x16 shape, x4 electrical, x2 when PCI_E2/PCI_E3 are used), 'PCI_E5' (PCIe 2.0 x1).",
+    "view": "top view (Overview of Components) shows all M.2, SATA and PCIe positions",
+    "references": [
+      {"what": "MSI quick start/user guide, 'Overview of Components' top view (PDF page 26; printed 26)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/B450TOMAHAWKMAX.pdf", "page": 26, "local": "node_modules/.refs/msi-b450-tomahawk-max/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specification table, PDF pages 16-17 (text read with pdftotext; also gives the 305 x 244 mm size on p19)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/B450TOMAHAWKMAX.pdf", "page": 17, "local": "node_modules/.refs/msi-b450-tomahawk-max/manual.pdf", "gives": ["counts", "lanes", "m2 lengths", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Layout is a simplified line drawing; the manual does not say it is to scale, so positions need a check against the 305 x 244 mm outline. Exact connector sizes are not given. The M.2 socket spacing is not given."
+  },
+  {
+    "rank": 2, "id": "msi-mag-b550-tomahawk", "name": "MSI MAG B550 TOMAHAWK", "maker": "MSI", "year": 2020, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "The default recommended B550 ATX board in build guides; has a PCPartPicker product page with a 4.6 average rating (seen in a search snippet).",
+    "rankSources": ["https://at.pcpartpicker.com/product/3Mxbt6/msi-mag-b550-tomahawk-atx-am4-motherboard-mag-b550-tomahawk"],
+    "drives": "M.2: 2 sockets, both Key M. 'M2_1' (from CPU; PCIe 4.0/3.0 x4 and SATA; 2242/2260/2280/22110). 'M2_2' (from B550 chipset; PCIe 3.0 x4; 2242/2260/2280). SATA: 6 ports, layout labels 'SATA▼5▲6', 'SATA▼1▲2', 'SATA▼3▲4'. PCIe slots top to bottom on the layout: 'M2_1', 'PCI_E1' (PCIe 4.0/3.0 x16), 'PCI_E2' (PCIe 3.0 x1), 'PCI_E3' (PCIe 3.0 x16 shape, x4 electrical), 'M2_2', 'PCI_E4' (PCIe 3.0 x1). If M2_2, PCI_E2 and PCI_E3 are used together, PCI_E3 is unavailable and M2_2 runs PCIe x2.",
+    "view": "top view (Overview of Components) shows all positions",
+    "references": [
+      {"what": "MSI user guide (multi-language file), 'Overview of Components' top view (PDF page 26; printed 13)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf", "page": 26, "local": "node_modules/.refs/msi-mag-b550-tomahawk/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specification table, PDF pages 17-18 and form factor p20 (text read)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB550TOMAHAWK.pdf", "page": 18, "local": "node_modules/.refs/msi-mag-b550-tomahawk/manual.pdf", "gives": ["counts", "lanes", "m2 lengths", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Layout is a simplified line drawing, not stated to be to scale. The file holds many languages in one PDF (357 pages); English is first. No M.2 socket spacing in mm."
+  },
+  {
+    "rank": 3, "id": "gigabyte-b450m-ds3h", "name": "GIGABYTE B450M DS3H", "maker": "Gigabyte", "year": 2018, "kind": "board",
+    "formFactor": "mATX", "sizeMm": [244, 215, null],
+    "why": "Very common cheap AM4 mATX board in budget and NAS/server builds; the manual has a clear labelled layout with M.2 length marks.",
+    "rankSources": [],
+    "drives": "M.2: 1 socket 'M2A_SOCKET' (Socket 3, M key; SATA and PCIe 3.0 x4/x2 SSD); the layout prints length marks 110, 80, 60, 42 beside it, i.e. 22110/2280/2260/2242. SATA: 4 ports 'SATA3' (3 stacked + 1). PCIe slots top to bottom: 'PCIEX16' (PCIe 3.0, x16), 'PCIEX1' (PCIe 2.0 x1), 'PCIEX4' (x16 shape, x4 electrical, PCIe 2.0).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "Manual Rev. 1101, 'B450M DS3H Motherboard Layout' (PDF page 4, printed 4)", "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b450m-ds3h_e_1101.pdf", "page": 4, "local": "node_modules/.refs/gigabyte-b450m-ds3h/manual.pdf", "gives": ["positions", "labels", "m2 lengths"], "verified": true},
+      {"what": "Specifications, PDF page 6 (text read; size 24.4 cm x 21.5 cm)", "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_b450m-ds3h_e_1101.pdf", "page": 6, "local": "node_modules/.refs/gigabyte-b450m-ds3h/manual.pdf", "gives": ["counts", "lanes", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Manual does not say the layout is to scale. SATA port labels (SATA3_0..3) are not printed on the layout; they are only 'SATA3' x4."
+  },
+  {
+    "rank": 4, "id": "asrock-b450m-pro4", "name": "ASRock B450M Pro4", "maker": "ASRock", "year": 2018, "kind": "board",
+    "formFactor": "mATX", "sizeMm": [244, 244, null],
+    "why": "One of the most used budget AM4 mATX boards; has two M.2 sockets and 4 SATA, common in budget NAS conversions.",
+    "rankSources": [],
+    "drives": "M.2: 'M2_1' Ultra M.2 (M Key, 2242/2260/2280, PCIe Gen3 x4; Gen3 x2 with Athlon), 'M2_2' (M Key, 2230/2242/2260/2280, SATA3 only; shares lanes with SATA3_3). SATA: 4 ports 'SATA3_1'..'SATA3_4' (legend items 9-12, upper/lower pairs). PCIe slots top to bottom: 'PCIE1' (PCIe 2.0 x1), 'PCIE2' (PCIe 3.0 x16; x16, x8 or x4 by CPU), 'PCIE3' (PCIe 2.0 x16 shape, x4).",
+    "view": "top view (Motherboard Layout) shows the positions",
+    "references": [
+      {"what": "ASRock manual, 1.3 Motherboard Layout picture (PDF page 13, printed 7) and numbered legend (PDF page 14)", "url": "https://download.asrock.com/Manual/B450M%20Pro4.pdf", "page": 13, "local": "node_modules/.refs/asrock-b450m-pro4/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications, PDF pages 9-10 (text read)", "url": "https://download.asrock.com/Manual/B450M%20Pro4.pdf", "page": 9, "local": "node_modules/.refs/asrock-b450m-pro4/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm is not printed; 244 x 244 is the nominal mATX size. Location of socket 'M2_2' is not shown on the layout page. The layout is an illustration, scale not stated."
+  },
+  {
+    "rank": 5, "id": "asus-rog-strix-b550-f-gaming", "name": "ASUS ROG STRIX B550-F GAMING (WI-FI)", "maker": "ASUS", "year": 2020, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "Highest-listed B550 board in the HWBot search result (1725 submissions, snippet only); very common in mid-range AM4 builds. The manual file is for the Wi-Fi model.",
+    "rankSources": ["https://hwbot.org/hardware/motherboards?key=dtk"],
+    "drives": "M.2: 'M.2_1' (Key M, PCIe 4.0 x4 and SATA; 2242/2260/2280/22110), 'M.2_2' (Key M, PCIe 3.0 x4 and SATA; same lengths; SATA6G_5/6 are disabled when it is used), plus 'M.2(WIFI)' (Key E). The board prints the length marks 22110/2280/2260/2242 beside each M.2 socket. SATA: 6 ports 'SATA6G_12', 'SATA6G_34', 'SATA6G_56'. PCIe slots in layout order: 'PCIEX16_1' (PCIe 4.0 x16), 'PCIEX1_1', 'PCIEX16_2' (PCIe 3.0, x4; x1 when an x1 slot is used), 'PCIEX1_2', 'PCIEX1_3' (all PCIe 3.0 x1).",
+    "view": "top view (Motherboard layout) shows all positions",
+    "references": [
+      {"what": "ASUS E16610 manual, 1.2 Motherboard layout (PDF page 14, printed 1-2)", "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-F_GAMING/E16610_ROG_STRIX_B550-F_GAMING_WI-FI_UM_WEB.pdf", "page": 14, "local": "node_modules/.refs/asus-rog-strix-b550-f-gaming/manual.pdf", "gives": ["positions", "labels", "dimensions", "m2 lengths"], "verified": true},
+      {"what": "Specification summary PDF page 6 and slot table PDF page 19 (text read)", "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/ROG_STRIX_B550-F_GAMING/E16610_ROG_STRIX_B550-F_GAMING_WI-FI_UM_WEB.pdf", "page": 6, "local": "node_modules/.refs/asus-rog-strix-b550-f-gaming/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "ASUS layout is an illustration with the 24.4 cm x 30.5 cm size lines; scale not stated. The non-Wi-Fi model and the Wi-Fi II model have other manuals (not downloaded)."
+  },
+  {
+    "rank": 6, "id": "asus-tuf-gaming-x570-plus", "name": "ASUS TUF GAMING X570-PLUS", "maker": "ASUS", "year": 2019, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "Popular X570 ATX board with 8 SATA and 2 M.2; common in storage-heavy AM4 builds.",
+    "rankSources": [],
+    "drives": "M.2: 2 sockets, Key M, 2242/2260/2280/22110, SATA and PCIe x4 each; the layout labels them 'M.2_1' and 'M.2_2'. The manual states both as 'PCIe 4.0 x4' in one table and 'M.2_1 4.0/3.0' in another, so the Gen per socket needs a check. SATA: 8 ports (X570 chipset). PCIe slots in layout order: 'PCIEX16_1' (PCIe 4.0/3.0 x16), 'PCIEX1_1', 'PCIEX16_2' (PCIe 4.0 x16 shape, max x4), 'PCIEX1_2', 'PCIEX1_3' (PCIe 4.0 x1).",
+    "view": "top view (Motherboard layout) shows all positions",
+    "references": [
+      {"what": "ASUS E15235 manual, 1.1.2 Motherboard layout with 24.4 cm x 30.5 cm size lines (PDF page 16, printed 1-2)", "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_X570-PLUS/E15235_TUF_GAMING_X570-PLUS_UM_WEB.pdf", "page": 16, "local": "node_modules/.refs/asus-tuf-gaming-x570-plus/manual.pdf", "gives": ["positions", "labels", "dimensions"], "verified": true},
+      {"what": "Specification summary PDF pages 8-10 and slot table PDF page 20 (text read)", "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketAM4/TUF_GAMING_X570-PLUS/E15235_TUF_GAMING_X570-PLUS_UM_WEB.pdf", "page": 8, "local": "node_modules/.refs/asus-tuf-gaming-x570-plus/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Scale of the illustration not stated. M.2 Gen per socket is stated two ways in the manual. SATA port labels not read."
+  },
+  {
+    "rank": 7, "id": "asrock-j5040-itx", "name": "ASRock J5040-ITX", "maker": "ASRock", "year": 2020, "kind": "board",
+    "formFactor": "Mini-ITX", "sizeMm": [170, 170, null],
+    "why": "The brief's named embedded NAS board; fanless Gemini Lake Refresh with 4 SATA, recommended in homelab NAS threads (the manual covers J5040-ITX and J4125-ITX).",
+    "rankSources": [],
+    "drives": "No M.2 for storage. 'M2' is a Key E socket for 2230 WiFi/BT only (no SATA M.2). SATA: 4 ports, 'SATA3_1', 'SATA3_2' (SoC) and 'SATA3_A1', 'SATA3_A2' (ASMedia ASM1061). PCIe: 1 slot 'PCIE1' (PCIe 2.0 x1).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock J5040-ITX/J4125-ITX manual, 1.3 Motherboard Layout (PDF page 10, printed 5) and legend page 11", "url": "https://download.asrock.com/Manual/J5040-ITX.pdf", "page": 10, "local": "node_modules/.refs/asrock-j5040-itx/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications, PDF pages 7-8 (text read)", "url": "https://download.asrock.com/Manual/J5040-ITX.pdf", "page": 8, "local": "node_modules/.refs/asrock-j5040-itx/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 170 x 170 is the nominal Mini-ITX size. Layout is an illustration, scale not stated. The CPU is soldered under the heatsink; heatsink outline is in the picture."
+  },
+  {
+    "rank": 8, "id": "asrock-j4105-itx", "name": "ASRock J4105-ITX", "maker": "ASRock", "year": 2018, "kind": "board",
+    "formFactor": "Mini-ITX", "sizeMm": [170, 170, null],
+    "why": "The brief's named embedded NAS board, older Gemini Lake generation of the J5040-ITX; widely used in small FreeNAS/Unraid builds (the manual covers J5005-ITX and J4105-ITX).",
+    "rankSources": [],
+    "drives": "No M.2 for storage. 'M2' is a Key E socket for 2230 WiFi/BT only. SATA: 4 ports, 'SATA3_1', 'SATA3_2' (SoC) and 'SATA3_A1', 'SATA3_A2' (ASMedia ASM1061). PCIe: 1 slot 'PCIE1' (PCIe 2.0 x1).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock J5005-ITX/J4105-ITX manual, 1.3 Motherboard Layout (PDF page 10, printed 5) and legend page 11", "url": "https://download.asrock.com/Manual/J4105-ITX.pdf", "page": 10, "local": "node_modules/.refs/asrock-j4105-itx/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications, PDF pages 7-8 (text read)", "url": "https://download.asrock.com/Manual/J4105-ITX.pdf", "page": 8, "local": "node_modules/.refs/asrock-j4105-itx/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 170 x 170 is nominal Mini-ITX. Illustration, scale not stated."
+  },
+  {
+    "rank": 9, "id": "asrock-n100dc-itx", "name": "ASRock N100DC-ITX", "maker": "ASRock", "year": 2023, "kind": "board",
+    "formFactor": "Mini-ITX", "sizeMm": [170, 170, null],
+    "why": "Current ASRock N100 NAS-class board (DC jack, passive); the N100 line is the most recommended low-power NAS CPU in the TrueNAS forum thread I could read.",
+    "rankSources": ["https://forums.truenas.com/t/smallest-efficient-x86-board-for-scale-to-be-used-as-a-remote-backup-for-single-16-tb-drive/32458/4"],
+    "drives": "M.2: 'M2_1' (Key M, 2280, PCIe Gen3 x2) and 'M2_WIFI1' (Key E, 2230, CNVio/PCIe; no SATA M.2). SATA: 2 ports 'SATA3_0', 'SATA3_1' (and a SATA power header 'SATA_PWR1'). PCIe: 1 slot 'PCIE1' (PCIe 3.0 x4 shape, runs x2).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock N100DC-ITX manual, 1.3 Motherboard Layout (PDF page 7, printed 4) and legend page 8", "url": "https://download.asrock.com/Manual/N100DC-ITX.pdf", "page": 7, "local": "node_modules/.refs/asrock-n100dc-itx/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications, PDF pages 5-6 (text read)", "url": "https://download.asrock.com/Manual/N100DC-ITX.pdf", "page": 5, "local": "node_modules/.refs/asrock-n100dc-itx/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 170 x 170 is nominal. Illustration, scale not stated. Only 2 SATA ports, so it is a small-NAS board."
+  },
+  {
+    "rank": 10, "id": "msi-z390-a-pro", "name": "MSI Z390-A PRO", "maker": "MSI", "year": 2018, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "Best-selling Z390 ATX board in the brief's candidate list; the main LGA1151 (8th/9th gen) entry.",
+    "rankSources": [],
+    "drives": "M.2: 'M2_1' (Key M, PCIe 3.0 x4 and SATA 6Gb/s; 2242/2260/2280; SATA2 is unavailable with an M.2 SATA device) and 'CNVI_1' (Key E, wireless module). SATA: 6 ports, layout labels 'SATA▼1▲2', 'SATA▼3▲4', 'SATA▼5▲6'. PCIe slots top to bottom: 'PCI_E1' (PCIe 3.0 x16, x16), 'PCI_E2' (x1), 'PCI_E3' (x1), 'PCI_E4' (PCIe 3.0 x16 shape, x4), 'PCI_E5' (x1), 'PCI_E6' (x1).",
+    "view": "top view (Overview of Components) shows all positions",
+    "references": [
+      {"what": "MSI Z390-A PRO manual, 'Overview of Components' top view (PDF page 23, printed 23)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/Z390-APRO.pdf", "page": 23, "local": "node_modules/.refs/msi-z390-a-pro/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specification table PDF pages 13-15 (text read; size on p15)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/Z390-APRO.pdf", "page": 13, "local": "node_modules/.refs/msi-z390-a-pro/manual.pdf", "gives": ["counts", "lanes", "m2 lengths", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Simplified line drawing, not stated to be to scale. Manual for the file has no M.2 socket spacing."
+  },
+  {
+    "rank": 11, "id": "msi-mag-b650-tomahawk-wifi", "name": "MSI MAG B650 TOMAHAWK WIFI", "maker": "MSI", "year": 2022, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [304, 243, null],
+    "why": "The main AM5 ATX recommendation in 2022-2025 builds; 3 M.2 sockets and 6 SATA.",
+    "rankSources": [],
+    "drives": "M.2: 3 sockets, Key M. 'M2_1' (CPU, PCIe 4.0 x4; 2280/22110), 'M2_2' (CPU, PCIe 4.0 x4; 2260/2280; unavailable with Ryzen 8500/8300), 'M2_3' (B650 chipset, PCIe 4.0 x4; 2260/2280; shares bandwidth with PCI_E2, runs x2 then). A Key E socket holds the pre-installed wireless module. SATA: 6 ports: layout labels 'SATA▼1▲2', 'SATA▼3▲4' (chipset) and 'SATA_A1', 'SATA_A2' (ASM1061). Left edge top to bottom on the layout: 'M2_1', 'PCI_E1' (PCIe 4.0 x16, CPU), 'PCI_E2' (PCIe 4.0 x16 shape, x2, chipset), 'M2_2', 'PCI_E3' (PCIe 3.0 x1, chipset); 'M2_3' sits near the right edge below the SATA ports.",
+    "view": "top view (Overview of Components) shows all positions",
+    "references": [
+      {"what": "MSI MAG B650 TOMAHAWK WIFI user guide (multi-language file), 'Overview of Components' top view (PDF page 28, printed 26)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB650TOMAHAWKWIFI.pdf", "page": 28, "local": "node_modules/.refs/msi-mag-b650-tomahawk-wifi/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specification table PDF pages 19-21 (text read; size 304 x 243 mm on p21)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGB650TOMAHAWKWIFI.pdf", "page": 19, "local": "node_modules/.refs/msi-mag-b650-tomahawk-wifi/manual.pdf", "gives": ["counts", "lanes", "m2 lengths", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Simplified line drawing, not stated to be to scale. Slot order comes from the picture only. The file is 453 pages (many languages); English first."
+  },
+  {
+    "rank": 12, "id": "asrock-x570-taichi", "name": "ASRock X570 Taichi", "maker": "ASRock", "year": 2019, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "In the brief's candidate list; the high-end X570 board with 3 M.2 and 8 SATA, common in home-server builds.",
+    "rankSources": [],
+    "drives": "M.2: 'M2_1' (Hyper M.2, Key M, 2242/2260/2280, SATA3 or PCIe Gen4 x4 (Gen3 x4 with Pinnacle Ridge/Picasso)), 'M2_2' (Hyper M.2, 2260/2280, PCIe Gen4 x4), 'M2_3' (Hyper M.2, 2230/2242/2260/2280/22110, SATA3 or PCIe Gen4 x4; PCIE5 is disabled when it is used), 'M2_WIFI_1' (Key E). SATA: 8 ports, layout labels 'SATA3_1_2', 'SATA3_3_4', 'SATA3_5_6', 'SATA3_7_8'. PCIe slots top to bottom: 'PCIE1' (PCIe 4.0 x16; x16 single, x8 dual), 'PCIE2' (PCIe 4.0 x1), 'PCIE3' (x16 shape, x8), 'PCIE4' (PCIe 4.0 x1), 'PCIE5' (PCIe 4.0 x16 shape, x4).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock X570 Taichi manual, 1.3 Motherboard Layout (PDF page 16, printed 8) and legend page 17", "url": "https://download.asrock.com/Manual/X570%20Taichi.pdf", "page": 16, "local": "node_modules/.refs/asrock-x570-taichi/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications, PDF pages 8-13 (text read)", "url": "https://download.asrock.com/Manual/X570%20Taichi.pdf", "page": 13, "local": "node_modules/.refs/asrock-x570-taichi/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. The M.2 install guides (PDF p52-60) may show socket positions in more detail but were not read."
+  },
+  {
+    "rank": 13, "id": "gigabyte-ga-z77x-ud3h", "name": "GIGABYTE GA-Z77X-UD3H", "maker": "Gigabyte", "year": 2012, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "In the brief's candidate list (GA-Z77X family); a standard LGA1155 build of 2012-2014; has an mSATA socket.",
+    "rankSources": [],
+    "drives": "No M.2. mSATA: 1 socket labelled 'mSATA' (SATA2_5 becomes unavailable when it is used). SATA: 8 internal ports: 2 x SATA 6Gb/s (Intel Z77, 'SATA3 0/1'), 4 x SATA 3Gb/s ('SATA2 2~5'), 2 x SATA 6Gb/s (Marvell 88SE9172); plus 2 eSATA on the rear. PCIe slots top to bottom on the layout: 'PCIEX1_1' (x1), 'PCIEX16' (PCIe 3.0, x16), 'PCIEX1_2' (x1), 'PCIEX1_3' (x1), 'PCIEX8' (PCIe 3.0, x8, shares with PCIEX16), 'PCI', 'PCIEX4' (x16 shape, x4).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "Manual Rev. 1003, 'GA-Z77X-UD3H Motherboard Layout' (PDF page 7, printed 7)", "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_ga-z77x-ud3h_e.pdf", "page": 7, "local": "node_modules/.refs/gigabyte-ga-z77x-ud3h/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF pages 10-12 (text read; size 30.5 cm x 24.4 cm)", "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_ga-z77x-ud3h_e.pdf", "page": 10, "local": "node_modules/.refs/gigabyte-ga-z77x-ud3h/manual.pdf", "gives": ["counts", "lanes", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "The Marvell SATA port labels are not read from the layout. Scale not stated. The file is 35 MB."
+  },
+  {
+    "rank": 14, "id": "asus-p8z77-v", "name": "ASUS P8Z77-V", "maker": "ASUS", "year": 2012, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "In the brief's candidate list; widely used LGA1155 enthusiast board.",
+    "rankSources": [],
+    "drives": "No M.2 or mSATA. SATA: 8 ports: 'SATA6G_1/2' (gray, Intel Z77, 6Gb/s), 'SATA3G_3-6' (blue, 3Gb/s), 'SATA6G_E1/E2' (navy blue, ASMedia, 6Gb/s). PCIe slots top to bottom: 'PCIe 2.0 x1_1', 'PCIe 3.0/2.0 x16_1' (x16, or x8 with x16_2), 'PCIe 2.0 x1_2', 'PCI_1', 'PCIe 3.0/2.0 x16_2' (x8), 'PCI_2', 'PCIe 2.0 x16_3' (black, x4; shares bandwidth with x1_1, x1_2 and SATA6G_E12).",
+    "view": "top view (Motherboard layout) shows all positions",
+    "references": [
+      {"what": "ASUS E7074 manual, 2.2.1 Motherboard layout (PDF page 26, printed 2-2) and slot list page 36", "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1155/P8Z77-V/E7074_P8Z77-V.pdf", "page": 26, "local": "node_modules/.refs/asus-p8z77-v/manual.pdf", "gives": ["positions", "labels", "dimensions"], "verified": true},
+      {"what": "Specification summary PDF pages 9-12 (text read; size 12 in x 9.6 in, 30.5 x 24.4 cm)", "url": "https://dlcdnets.asus.com/pub/ASUS/mb/LGA1155/P8Z77-V/E7074_P8Z77-V.pdf", "page": 9, "local": "node_modules/.refs/asus-p8z77-v/manual.pdf", "gives": ["counts", "lanes", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Scale of the illustration is not stated. No M.2."
+  },
+  {
+    "rank": 15, "id": "asrock-z77-extreme4", "name": "ASRock Z77 Extreme4", "maker": "ASRock", "year": 2012, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 218, null],
+    "why": "In the brief's candidate list; a popular value LGA1155 board with 8 internal SATA.",
+    "rankSources": [],
+    "drives": "No M.2. SATA: 8 internal ports: 'SATA3_A0_A1' (gray, Intel, 6Gb/s), 'SATA3_0_1' (gray, ASMedia, 6Gb/s), 'SATA2_2_3' and 'SATA2_4_5' (black, 3Gb/s); plus 'eSATA'. PCIe/PCI slots top to bottom: 'PCIE1' (PCIe 2.0 x1), 'PCIE2' (PCIe 3.0 x16), 'PCI1', 'PCIE3' (PCIe 3.0 x16; x16 single, x8/x8 dual), 'PCI2', 'PCIE4' (PCIe 2.0 x1).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock Z77 Extreme4 manual v1.2, 1.3 Motherboard Layout and legend (PDF page 13, printed 13)", "url": "https://download.asrock.com/Manual/Z77%20Extreme4.pdf", "page": 13, "local": "node_modules/.refs/asrock-z77-extreme4/manual.pdf", "gives": ["positions", "labels", "dimensions"], "verified": true},
+      {"what": "Specifications PDF page 6 (text read; ATX 12.0 in x 8.6 in, 30.5 cm x 21.8 cm)", "url": "https://download.asrock.com/Manual/Z77%20Extreme4.pdf", "page": 6, "local": "node_modules/.refs/asrock-z77-extreme4/manual.pdf", "gives": ["counts", "lanes", "dimensions"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "The layout picture in this manual is a small low-resolution image; label text is hard to read. Scale not stated. The manual shows 'SATA3' for the Intel and ASMedia pairs and the legend uses 'SATA3_A0_A1' and 'SATA3_0_1'; which pair is Intel was not confirmed."
+  },
+  {
+    "rank": 16, "id": "asus-sabertooth-990fx-r2", "name": "ASUS SABERTOOTH 990FX R2.0", "maker": "ASUS", "year": 2012, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "In the brief's candidate list; the main AM3+ ATX board with a thermal armor plate; long-lived in home servers. The file is the R2.0 revision (June 2012 manual).",
+    "rankSources": [],
+    "drives": "No M.2. SATA: 8 internal ports: 6 x SATA 6.0Gb/s (SB950) and 2 x SATA 6Gb/s (ASMedia), plus 2 eSATA 6Gb/s on the rear. PCIe/PCI slots top to bottom: 'PCIe 2.0 x16_1' (x16; dual x16/x16, triple x16/x8/x8), 'PCIe 2.0 x1_1', 'PCIe 2.0 x16_2', 'PCIe 2.0 x16_3', 'PCI', 'PCIe 2.0 x16_4' (black, x4).",
+    "view": "top view (Motherboard layout) shows all positions",
+    "references": [
+      {"what": "ASUS E7335 manual, 1.2.2 Motherboard layout (PDF page 20, printed 1-6) and slot list page 36", "url": "https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/ASUS/E7335_Sabertooth_990FX_R21401578309183.pdf", "page": 20, "local": "node_modules/.refs/asus-sabertooth-990fx-r2/manual.pdf", "gives": ["positions", "labels", "dimensions"], "verified": true},
+      {"what": "Specification summary PDF page 10 (text read; size 12 in x 9.6 in)", "url": "https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/ASUS/E7335_Sabertooth_990FX_R21401578309183.pdf", "page": 10, "local": "node_modules/.refs/asus-sabertooth-990fx-r2/manual.pdf", "gives": ["counts", "lanes", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "The PDF comes from a Newegg-hosted copy of the ASUS manual, not from an ASUS server. The SATA port labels were not read from the layout. The thermal armor plate hides parts on the real board; the layout shows the bare board. Scale not stated."
+  },
+  {
+    "rank": 17, "id": "gigabyte-ga-970a-ud3", "name": "GIGABYTE GA-970A-UD3", "maker": "Gigabyte", "year": 2011, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "In the brief's candidate list; the cheap AM3+ ATX board of 2011-2014 with 6 SATA and many slots.",
+    "rankSources": [],
+    "drives": "No M.2. SATA: 6 ports, layout labels 'SATA3_4'/'SATA3_5', 'SATA3_2'/'SATA3_3', 'SATA3_0'/'SATA3_1' (6 Gb/s, SB950). PCIe/PCI slots top to bottom on the layout: 'PCIEX1_1', 'PCIEX16' (x16), 'PCIEX1_2', 'PCIEX1_3', 'PCIEX4' (x16 shape, x4), 'PCI1', 'PCI2'. All PCIe slots are PCIe 2.0.",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "Manual Rev. 1002, 'GA-970A-UD3 Motherboard Layout' (PDF page 7, printed 7)", "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_ga-970a-ud3_e.pdf", "page": 7, "local": "node_modules/.refs/gigabyte-ga-970a-ud3/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 10 (text read; size 30.5 cm x 24.4 cm)", "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_ga-970a-ud3_e.pdf", "page": 10, "local": "node_modules/.refs/gigabyte-ga-970a-ud3/manual.pdf", "gives": ["counts", "lanes", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Scale not stated. The file is 25 MB. Release year taken from the manual copyright (2011)."
+  },
+  {
+    "rank": 18, "id": "asrock-z97-extreme4", "name": "ASRock Z97 Extreme4", "maker": "ASRock", "year": 2014, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "LGA1150 representative; the brief lists ASUS Z97-A but ASRock's manual gives a better layout plus an M.2 length table.",
+    "rankSources": [],
+    "drives": "M.2: 1 socket 'M2_1' (M.2_SSD (NGFF) Socket 3; SATA3 or PCIe Gen2 x2, 10 Gb/s; shares with SATA3_4, SATA3_5 and SATAE_1). The install guide has nut positions A-E for module lengths 3, 4.2, 6, 8, 11 cm (2230/2242/2260/2280/22110). SATA: 8 ports: 'SATA3_0'..'SATA3_5' (Intel Z97) and 'SATA3_A0', 'SATA3_A1' (ASMedia ASM1061), plus 1 SATA Express 'SATAE_1'. PCIe slots top to bottom: 'PCIE1' (PCIe 2.0 x1), 'PCIE2' (PCIe 3.0 x16), 'PCIE3' (x1), 'PCIE4' (x1), 'PCIE5' (PCIe 3.0 x16), 'PCIE6' (PCIe 3.0 x16). Lanes: single x16 (PCIE2); dual x8/x8 (PCIE2/PCIE5); triple x8/x4/x4 (PCIE2/PCIE5/PCIE6).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock Z97 Extreme4 manual, 1.3 Motherboard Layout (PDF page 13, printed 7) and legend page 14", "url": "https://download.asrock.com/Manual/Z97%20Extreme4.pdf", "page": 13, "local": "node_modules/.refs/asrock-z97-extreme4/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 8 (text read) and M.2 nut table (PDF pages ~33-35)", "url": "https://download.asrock.com/Manual/Z97%20Extreme4.pdf", "page": 8, "local": "node_modules/.refs/asrock-z97-extreme4/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. M.2 nut table page number is approximate (PDF text around line 1403 of the extract)."
+  },
+  {
+    "rank": 19, "id": "asrock-x99-extreme4", "name": "ASRock X99 Extreme4", "maker": "ASRock", "year": 2014, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "LGA2011-3 HEDT representative (brief candidate ASUS X99-A has no downloadable PDF found); 10 SATA and an Ultra M.2 socket.",
+    "rankSources": [],
+    "drives": "M.2: 1 socket 'Ultra M.2' (label 'M2_1' in the layout; SATA3 or PCIe Gen3 x4; shares with S_SATA3_2; PCIE5 is disabled when a PCIe M.2 module is used). Install guide has nut positions A-E for 2230/2242/2260/2280/22110. SATA: 10 ports in pairs 'S_SATA3_0_1', 'S_SATA3_2_3', 'SATA3_0_3', 'SATA3_1_4', 'SATA3_2_5', plus 1 eSATA. PCIe slots top to bottom: 'PCIE1' (PCIe 3.0 x16), 'PCIE2' (PCIe 2.0 x16 shape, x4), 'PCIE3' (PCIe 3.0 x16), 'PCIE4' (PCIe 2.0 x1), 'PCIE5' (PCIe 3.0 x16, x8). With a 28-lane CPU PCIE1/PCIE3/PCIE5 run x16/x8/x4.",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock X99 Extreme4 manual, 1.3 Motherboard Layout (PDF page 12, printed 6) and legend page 13", "url": "https://download.asrock.com/Manual/X99%20Extreme4.pdf", "page": 12, "local": "node_modules/.refs/asrock-x99-extreme4/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 8 (text read)", "url": "https://download.asrock.com/Manual/X99%20Extreme4.pdf", "page": 8, "local": "node_modules/.refs/asrock-x99-extreme4/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. No LGA2011 (X79) board in the list: no manual was downloaded for one."
+  },
+  {
+    "rank": 20, "id": "asrock-z170-extreme4", "name": "ASRock Z170 Extreme4", "maker": "ASRock", "year": 2015, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "In the brief's candidate list; it has a HWBot page (z170_extreme4) and is the LGA1151 6th/7th gen entry. The manual covers Z170 Extreme4+ and Z170 Extreme4.",
+    "rankSources": ["https://hwbot.org/hardware/motherboard/z170_extreme4/"],
+    "drives": "M.2: 1 socket 'Ultra M.2' (label 'M2_1'; SATA3 or PCIe Gen3 x4; shares lanes with SATA3_0, SATA3_1 and SATA_EXP_0). Install guide has nut positions A-E for 2230/2242/2260/2280/22110. SATA: 6 SATA3 (Z170) on layout labels 'SATA3_0_2', 'SATA3_1_3', 'SATA3_5_4' (with 'SATA_EXP2'), plus 3 SATA Express ('SATA_EXP_0_1', 'SATA_EXP2'). PCIe slots top to bottom: 'PCIE1' (PCIe 3.0 x1), 'PCIE2' (PCIe 3.0 x16), 'PCIE3' (x1), 'PCIE4' (PCIe 3.0 x16), 'PCIE5' (x1), 'PCIE6' (PCIe 3.0 x16). Lanes: single x16 (PCIE2); dual x8/x8; triple x8/x8/x4 (PCIE6).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock Z170 Extreme4 manual, 1.3 Motherboard Layout (PDF page 13, printed 7) and legend page 14", "url": "https://download.asrock.com/Manual/Z170%20Extreme4.pdf", "page": 13, "local": "node_modules/.refs/asrock-z170-extreme4/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 8 (text read)", "url": "https://download.asrock.com/Manual/Z170%20Extreme4.pdf", "page": 8, "local": "node_modules/.refs/asrock-z170-extreme4/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. The SATA label pairing on the legend (SATA3_5_4 with SATA_EXP2) needs a re-read on the picture."
+  },
+  {
+    "rank": 21, "id": "asrock-z490-phantom-gaming-4", "name": "ASRock Z490 Phantom Gaming 4", "maker": "ASRock", "year": 2020, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "LGA1200 representative (the brief names LGA1200 but none of its candidates is LGA1200); an inexpensive ATX board with 6 SATA.",
+    "rankSources": [],
+    "drives": "M.2: 'M2_2' Ultra M.2 (M Key, 2260/2280/22110, SATA3 or PCIe Gen3 x4; if SATA M.2 is used SATA3_1 is disabled, if PCIe M.2 is used SATA3_0 is disabled) and 'M2_WIFI1' (Key E, 2230). SATA: 6 ports 'SATA3_0'..'SATA3_5'. PCIe slots top to bottom: 'PCIE1' (PCIe 3.0 x1), 'PCIE2' (PCIe 3.0 x16; x16 single, x16/x4 dual), 'PCIE3' (x1), 'PCIE4' (PCIe 3.0 x16 shape, x4), 'PCIE5' (x1).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock Z490 Phantom Gaming 4 manual, 1.3 Motherboard Layout (PDF page 13, printed 7) and legend page 14", "url": "https://download.asrock.com/Manual/Z490%20Phantom%20Gaming%204.pdf", "page": 13, "local": "node_modules/.refs/asrock-z490-phantom-gaming-4/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 8 (text read)", "url": "https://download.asrock.com/Manual/Z490%20Phantom%20Gaming%204.pdf", "page": 8, "local": "node_modules/.refs/asrock-z490-phantom-gaming-4/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. The M.2 socket sits low on the right of the board; its label on the picture was read as 'M2_2'."
+  },
+  {
+    "rank": 22, "id": "asrock-x299-taichi", "name": "ASRock X299 Taichi", "maker": "ASRock", "year": 2017, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "LGA2066 HEDT representative with 3 M.2 and 10 SATA; used in storage-heavy workstations.",
+    "rankSources": [],
+    "drives": "M.2: 3 storage sockets 'M2_1' and 'M2_3' (Ultra M.2, 2230/2242/2260/2280, SATA3 or PCIe Gen3 x4) and 'M2_2' (Ultra M.2, 2230/2242/2260/2280/22110, SATA3 or PCIe Gen3 x4), plus 'M2_WIFI_1' (vertical Key E). A SATA M.2 in M2_1 disables SATA3_1, in M2_2 disables SATA3_0, in M2_3 disables SATA3_7. SATA: 10 ports: 'SATA3_0_1', 'SATA3_2_3', 'SATA3_4_5', 'SATA3_6_7' (chipset) and 'SATA3_A1_A2' (ASMedia ASM1061). PCIe slots top to bottom: 'PCIE1', 'PCIE2', 'PCIE3' (PCIe 3.0 x16), 'PCIE4' (PCIe 2.0 x1), 'PCIE5' (PCIe 3.0 x16). Lanes PCIE1/PCIE2/PCIE3/PCIE5: 44-lane CPU x16/x8/x16/x0 or x8/x8/x16/x8; 28-lane x16/x0/x8/x0 or x8/x0/x8/x8; 16-lane x16/x0/x0/x0 or x8/x0/x4/x0.",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock X299 Taichi manual, 1.3 Motherboard Layout (PDF page 13, printed 7) and legend page 14", "url": "https://download.asrock.com/Manual/X299%20Taichi.pdf", "page": 13, "local": "node_modules/.refs/asrock-x299-taichi/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 8 (text read)", "url": "https://download.asrock.com/Manual/X299%20Taichi.pdf", "page": 8, "local": "node_modules/.refs/asrock-x299-taichi/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. The slot order PCIE1/PCIE2/PCIE3/PCIE4/PCIE5 is taken from the picture."
+  },
+  {
+    "rank": 23, "id": "asrock-trx40-taichi", "name": "ASRock TRX40 Taichi", "maker": "ASRock", "year": 2019, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "sTRX4 Threadripper representative (3rd gen, the successor of TR4 X399); in the brief's TR4/sTRX4 range.",
+    "rankSources": [],
+    "drives": "M.2: 'M2_1' (Hyper M.2, Key M, 2260/2280, PCIe Gen4 x4) and 'M2_2' (Hyper M.2, 2260/2280/22110, SATA3 or PCIe Gen4 x4), plus 'M2_WIFI_1' (Key E, bundled WiFi 6 module). SATA: 8 ports: 'SATA3_1', 'SATA3_2', 'SATA3_3_4', 'SATA3_5_6', 'SATA3_7_8'. PCIe slots top to bottom: 'PCIE1' (PCIe 4.0 x16), 'PCIE2' (PCIe 4.0 x1), 'PCIE3' (PCIe 4.0 x16), 'PCIE4' (PCIe 4.0 x16). Lanes: single x16 (PCIE1); dual x16/x16 (PCIE1/PCIE3); triple x16/x16/x16 (PCIE1/PCIE3/PCIE4).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock TRX40 Taichi manual, 1.3 Motherboard Layout (PDF page 14, printed 7) and legend page 15", "url": "https://download.asrock.com/Manual/TRX40%20Taichi.pdf", "page": 14, "local": "node_modules/.refs/asrock-trx40-taichi/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 9 (text read)", "url": "https://download.asrock.com/Manual/TRX40%20Taichi.pdf", "page": 9, "local": "node_modules/.refs/asrock-trx40-taichi/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. The original TR4 (X399) generation is in hardware/ already (Gigabyte X399 AORUS PRO)."
+  },
+  {
+    "rank": 24, "id": "asrock-z690-steel-legend", "name": "ASRock Z690 Steel Legend", "maker": "ASRock", "year": 2021, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "LGA1700 representative (brief candidate MSI Z690-A had no manual URL found); 3 M.2 and 8 SATA. The manual covers Z690 Steel Legend and Z690 Steel Legend WiFi 6E.",
+    "rankSources": [],
+    "drives": "M.2: 'M2_1' (Hyper M.2, Key M, 2260/2280, PCIe Gen4 x4), 'M2_2' (Ultra M.2, Key M, 2230/2242/2260/2280, SATA3 or PCIe Gen3 x4; a SATA M.2 here disables SATA3_7), 'M2_3' (Hyper M.2, Key M, 2242/2260/2280/22110, PCIe Gen4 x4), plus a Key E socket for WiFi/BT (2230). SATA: 8 ports 'SATA3_0'..'SATA3_7'. PCIe slots top to bottom: 'PCIE1' (PCIe 3.0 x1), 'PCIE2' (x16; Gen5 x16), 'PCIE3' (x16 shape; Gen4 x4), 'PCIE4' (PCIe 3.0 x1), 'PCIE5' (x16 shape; Gen3 x4).",
+    "view": "top view (Motherboard Layout) shows all positions",
+    "references": [
+      {"what": "ASRock Z690 Steel Legend manual, 1.3 Motherboard Layout (PDF page 15, printed 7) and legend page 16", "url": "https://download.asrock.com/Manual/Z690%20Steel%20Legend.pdf", "page": 15, "local": "node_modules/.refs/asrock-z690-steel-legend/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specifications PDF page 10 (text read)", "url": "https://download.asrock.com/Manual/Z690%20Steel%20Legend.pdf", "page": 10, "local": "node_modules/.refs/asrock-z690-steel-legend/manual.pdf", "gives": ["counts", "lanes", "m2 lengths"], "verified": true}
+    ],
+    "drawable": "partial",
+    "missing": "Size in mm not printed; 305 x 244 is nominal ATX. Illustration, scale not stated. The Key E socket label on the picture was not read."
+  },
+  {
+    "rank": 25, "id": "msi-mag-z890-tomahawk-wifi", "name": "MSI MAG Z890 TOMAHAWK WIFI", "maker": "MSI", "year": 2024, "kind": "board",
+    "formFactor": "ATX", "sizeMm": [305, 244, null],
+    "why": "LGA1851 representative (Arrow Lake, 2024); the Tomahawk line is the brief's recurring MSI pick; 4 M.2 sockets.",
+    "rankSources": [],
+    "drives": "M.2: 4 sockets, Key M. 'M2_1' (CPU, PCIe 5.0 x4; 2260/2280), 'M2_2' (CPU, PCIe 4.0 x4; 2260/2280/22110), 'M2_3' (Z890 chipset, PCIe 4.0 x4; 2242/2260/2280), 'M2_4' (Z890 chipset, PCIe 4.0 x4 and SATA; 2242/2260/2280). A Key E socket holds the pre-installed WiFi module. SATA: 4 ports, layout labels 'SATA▼1▲2', 'SATA▼3▲4'. PCIe slots top to bottom on the layout: 'M2_1', 'PCI_E1' (PCIe 5.0 x16, CPU), 'M2_2', 'PCI_E2' (PCIe 4.0 x4 electrical, chipset), 'M2_3', 'PCI_E3' (PCIe 4.0 x4, chipset), 'M2_4' at the right edge.",
+    "view": "top view (Overview of Components) shows all positions",
+    "references": [
+      {"what": "MSI MAG Z890 TOMAHAWK WIFI English user guide, 'Overview of Components' top view (PDF page 28, printed 28)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGZ890TOMAHAWKWIFI_English.pdf", "page": 28, "local": "node_modules/.refs/msi-mag-z890-tomahawk-wifi/manual.pdf", "gives": ["positions", "labels"], "verified": true},
+      {"what": "Specification table PDF pages 16-19 (text read; size 244 mm x 305 mm on p19)", "url": "https://download-2.msi.com/archive/mnu_exe/mb/MAGZ890TOMAHAWKWIFI_English.pdf", "page": 16, "local": "node_modules/.refs/msi-mag-z890-tomahawk-wifi/manual.pdf", "gives": ["counts", "lanes", "m2 lengths", "dimensions"], "verified": true}
+    ],
+    "drawable": "full",
+    "missing": "Simplified line drawing, not stated to be to scale. The SATA port count (4) comes from the layout labels; the text spec lines for the count were not read. The layout page is printed rotated for some labels."
+  }
+]

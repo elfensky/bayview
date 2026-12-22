@@ -135,12 +135,13 @@ function surface(parent, [width,height]) {
     if (size) Object.assign(element.style,{width:100 * size[0] / width + '%',height:100 * size[1] / height + '%'});
   }];
 }
-// The case with its board, or only the board. `ports` opens the view of the USB ports.
+// The case with its board, or one of them. A front view has no mount, because the board is not visible there. `ports` opens the view of the USB ports.
 function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, ports) {
-  const inCase = base === chassis, turned = inCase && chassis.turned;
-  const onBase = s => inCase ? onBoard(chassis,board.size,s) : s;
+  const inCase = base === chassis, mounted = inCase && chassis.mount, turned = inCase && chassis.turned;
+  const onBoardView = !inCase || mounted;
+  const onBase = s => mounted ? onBoard(chassis,board.size,s) : s;
   const [width,height] = base.size;
-  const panels = [board.panel,inCase && chassis.panel].filter(Boolean).map(panel => ({panel,
+  const panels = [onBoardView && board.panel,inCase && chassis.panel].filter(Boolean).map(panel => ({panel,
     away:panel.side === 'Rear' ? turned ? 'left' : 'top' : turned ? 'right' : 'bottom',
     along:s => panel.side === 'Rear' ? onBase({x:s.along,y:0})[turned ? 'y' : 'x'] : s.along,
     used:panel.sockets.filter(s => placed.some(p => p.socket === s.id && p.state !== 'empty'))}));
@@ -153,19 +154,18 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
   const [art,at] = surface(figure,total);
   const put = (element,{x,y},size) => at(element,{x:x + left,y:y + top},size);
   placeImage(art,total,base,[left,top,width,height]);
-  if (inCase) {
-    const [x,y,w,h] = chassis.mount;
+  if (mounted) {
+    const [x,y,w,h] = seat(chassis,board.size);
     placeImage(art,total,board,[x + left,y + top,w,h],turned);
   }
-  const scale = inCase ? chassis.mount[2] / board.size[turned ? 1 : 0] : 1;
-  const spots = board.sockets.map(s => [s.id,s,board.drive]);
-  if (kvm) {
+  const spots = onBoardView ? board.sockets.map(s => [s.id,s,s.drive ?? board.drive]) : [];
+  if (kvm && onBoardView) {
     // The circuit board is in the slot. The parts are on the side away from the processor.
     const [w,h] = kvm.installed;
     spots.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
   }
-  for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),(turned ? [...size].reverse() : size).map(n => n * scale),caption);
-  if (inCase) for (const s of chassis.sockets ?? []) tile(s.id,s,chassis.drive);
+  for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),turned ? [...size].reverse() : size,caption);
+  if (inCase) for (const s of chassis.sockets ?? []) tile(s.id,s,s.drive ?? chassis.drive);
   function tile(socket, spot, [w,h], caption) {
     const button = driveButton(art,placed.find(p => p.socket === socket),pen,caption);
     if (caption) {
@@ -175,7 +175,7 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
     put(button,spot,[w,h]);
     if (h > w) button.classList.add('tall');
   }
-  if (card) put(node(art,'span','Card','port'),onBase({x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165}));
+  if (card && onBoardView) put(node(art,'span','Card','port'),onBase({x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165}));
   for (const {panel,away,along,used} of panels) {
     const places = spread(used.map(along),21,(turned ? height : width) - 11);
     // Of the 50 mm, 13 are the plug, which is in the port.
@@ -212,7 +212,7 @@ function cardDrawing(parent, part, config, placed, pen) {
   placeImage(art,part.size,part,[0,0,...part.size]);
   for (const s of part.sockets) {
     const button = driveButton(art,placed.find(p => p.socket === s.id),pen);
-    at(button,s,part.drive);
+    at(button,s,s.drive ?? part.drive);
     if (isKvm) button.classList.add('whole');
   }
   node(figure,'figcaption',part.name + ' in ' + (isKvm ? config.kvmSlot : config.connector));

@@ -40,6 +40,21 @@
       "id": "manual-atx-board",
       "kind": "board",
       "name": "Unlisted ATX motherboard"
+    },
+    {
+      "id": "manual-system-board",
+      "kind": "board",
+      "name": "Built-in board"
+    },
+    {
+      "id": "manual-matx-board",
+      "kind": "board",
+      "name": "Unlisted mATX motherboard"
+    },
+    {
+      "id": "manual-itx-board",
+      "kind": "board",
+      "name": "Unlisted Mini-ITX motherboard"
     }
   ]
 }

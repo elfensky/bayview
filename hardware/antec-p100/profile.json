@@ -14,9 +14,14 @@
   ],
   "turned": true,
   "formFactors": [
-    "ATX"
+    "ATX",
+    "mATX",
+    "Mini-ITX"
   ],
-  "drive": [116, 30],
+  "drive": [
+    116,
+    30
+  ],
   "sockets": [
     {
       "id": "Tray-1",
