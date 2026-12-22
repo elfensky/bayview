@@ -1,0 +1,10 @@
+{
+  "id": "amd-tr4",
+  "kind": "socket",
+  "name": "AMD TR4 / sTRX4",
+  "size": [
+    490,
+    328
+  ],
+  "sockets": []
+}

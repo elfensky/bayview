@@ -45,6 +45,10 @@ figcaption {margin-top:9px}
   background:linear-gradient(0deg,var(--led,#8a9094) 5px,transparent 5px),color-mix(in srgb,var(--led,#8a9094) 34%,#14191c)}
 .drive.tall span {transform:rotate(180deg)}
 .drive.tall small {display:none}
+.art .drive.behind {justify-content:flex-end;padding:0 0 4px;z-index:0;border:2px dashed var(--led,#6d777c)}
+.art .drive.behind:not(.bad,.warn) {background:color-mix(in srgb,var(--led,#8a9094) 18%,transparent);box-shadow:none}
+.drive.flat small {display:none}
+@container(max-width:480px) {.drive.low small {display:none}}
 .drive:hover {filter:brightness(1.2)}
 .drive.empty {background:#14191ccc;color:#c3cacd;box-shadow:inset 0 0 0 1px #6d777c}
 .drive.warn {background:var(--warn);color:#1c1206;font-weight:600}
@@ -154,19 +158,21 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
   const [art,at] = surface(figure,total);
   const put = (element,{x,y},size) => at(element,{x:x + left,y:y + top},size);
   placeImage(art,total,base,[left,top,width,height]);
+  let hidden = () => false;
   if (mounted) {
     const [x,y,w,h] = seat(chassis,board.size);
+    hidden = s => s.x > x && s.x < x + w && s.y > y && s.y < y + h;
     placeImage(art,total,board,[x + left,y + top,w,h],turned);
   }
   // A drive place behind the board is larger than an M.2 socket on it. The smaller target comes last, so both can be selected.
-  const behind = (inCase ? chassis.sockets ?? [] : []).map(s => [s.id,s,s.drive ?? chassis.drive]);
+  const own = (inCase ? chassis.sockets ?? [] : []).map(s => [s.id,s,s.drive ?? chassis.drive]);
   const spots = onBoardView ? board.sockets.map(s => [s.id,s,s.drive ?? board.drive]) : [];
   if (kvm && onBoardView) {
     // The circuit board is in the slot. The parts are on the side away from the processor.
     const [w,h] = kvm.installed;
     spots.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
   }
-  for (const [id,s,size] of behind) tile(id,s,size);
+  for (const [id,s,size] of own) tile(id,s,size).classList.toggle('behind',hidden(s));
   for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),turned ? [...size].reverse() : size,caption);
   function tile(socket, spot, [w,h], caption) {
     const button = driveButton(art,placed.find(p => p.socket === socket),pen,caption);
@@ -176,6 +182,9 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
     }
     put(button,spot,[w,h]);
     if (h > w) button.classList.add('tall');
+    // A low position has no room for two lines: an M.2 in a tower never, a tray not on a phone.
+    else if (h < width * .06) button.classList.add(h < width * .045 ? 'flat' : 'low');
+    return button;
   }
   if (card && onBoardView) put(node(art,'span','Card','port'),onBase({x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165}));
   for (const {panel,away,along,used} of panels) {

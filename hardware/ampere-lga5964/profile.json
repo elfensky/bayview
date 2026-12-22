@@ -1,0 +1,10 @@
+{
+  "id": "ampere-lga5964",
+  "kind": "socket",
+  "name": "Ampere LGA5964",
+  "size": [
+    549,
+    383
+  ],
+  "sockets": []
+}

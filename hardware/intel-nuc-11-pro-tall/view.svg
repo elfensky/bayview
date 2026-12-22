@@ -17,7 +17,7 @@
 <g>
 <title>Front ports</title>
 <rect x="100.1" y="214.1" width="26.7" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
-<rect x="134.1" y="214.1" width="26.5" height="28" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="134.1" y="221.9" width="26.5" height="20.2" fill="#525b60" stroke="#6d7579" rx="1"/>
 </g>
 <g>
 <title>Memory slots</title>
@@ -30,12 +30,12 @@
 </g>
 <g>
 <title>M.2 sockets</title>
-<rect x="167.7" y="68.7" width="36" height="152.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="167.7" y="61.6" width="36" height="160" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <rect x="165.7" y="215.6" width="40" height="12" fill="#0c0f11" stroke="#6d7579" rx="1"/>
-<circle cx="185.7" cy="68.7" r="6" fill="#0c0f11" stroke="#93a1a8"/>
-<rect x="120.6" y="128.7" width="36" height="72.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<circle cx="185.7" cy="61.6" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="120.6" y="128.7" width="36" height="84" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
 <rect x="118.6" y="122.7" width="40" height="12" fill="#0c0f11" stroke="#6d7579" rx="1"/>
-<circle cx="138.6" cy="201.6" r="6" fill="#0c0f11" stroke="#93a1a8"/>
+<circle cx="138.6" cy="212.7" r="6" fill="#0c0f11" stroke="#93a1a8"/>
 </g>
 <text x="87.7" y="142.4" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 87.7 142.4)">NUC11TNH</text>
 <g>

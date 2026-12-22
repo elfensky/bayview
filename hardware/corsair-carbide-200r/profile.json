@@ -15,7 +15,8 @@
   "turned": true,
   "formFactors": [
     "ATX",
-    "mATX"
+    "mATX",
+    "Mini-ITX"
   ],
   "drive": [
     101.6,

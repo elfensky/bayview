@@ -1,0 +1,10 @@
+{
+  "id": "amd-str5",
+  "kind": "socket",
+  "name": "AMD sTR5",
+  "size": [
+    482,
+    323
+  ],
+  "sockets": []
+}

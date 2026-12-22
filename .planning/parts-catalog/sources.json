@@ -76,7 +76,7 @@
    }
   ],
   "measured": "The face is 348 x 196 mm, scaled with the 105 mm hole distance of the 120 mm fans on the door. The drive opening is 227 x 106 mm.",
-  "leftOut": "No maker size was found; the review gives about 305 x 370 x 260 mm, which does not agree with the photo. The power supply is not visible from the front."
+  "leftOut": "The manual (page 9) prints 303 x 201 x 199 mm. The height agrees with the drawing, but no printed value agrees with the width of 348 mm that the straight front photo gives. The review gives about 305 x 370 x 260 mm, which does not agree with the photo. The power supply is not visible from the front."
  },
  {
   "id": "amd-am1",
@@ -183,8 +183,26 @@
     "what": "outline of the successor FM2b, 55.61 x 50.34 mm"
    }
   ],
-  "measured": "Processor 40 mm = 408 x 410 px (10.2 px/mm). Height 46.4 mm in the figure, 45.2 mm in the drawing (2.6 %).",
+  "measured": "Processor 40 mm = 408 x 410 px (10.2 px/mm). Height 46.4 mm in the figure, 45.2 mm in the drawing (2.6 %). Centre hole 4.5 x 5.5 mm, taller than wide, as on FM2 and FM2+.",
   "leftOut": "Single contacts, support posts. The FM1 specification of AMD was not found: the body length is that of AM3 and FM2+, the ASUS figure gives 49.3 mm, board pages give 45 to 53 mm."
+ },
+ {
+  "id": "amd-fm2",
+  "view": "top view, lever at the bottom, cam box at the right, as on a board page with the rear ports at the left",
+  "sources": [
+   {
+    "url": "https://dlcdnets.asus.com/pub/ASUS/mb/SocketFM2/A55M-E/E8265_A55M-E.pdf",
+    "page": 12,
+    "what": "flat drawing of the FM2 socket beside its processor"
+   },
+   {
+    "url": "https://www.amd.com/content/dam/amd/en/documents/archived-tech-docs/design-guides/52237_Socket_FM2b_Design_Spec_PUB.pdf",
+    "page": 12,
+    "what": "outline of the successor FM2b (FM2+), for the check"
+   }
+  ],
+  "measured": "10.24 px/mm from the 40 mm processor in both directions. Checks against FM2+: body 54.6 mm against 55.6 mm, height with lever 50.2 mm against 50.3 mm, centre hole 4.7 x 7.4 mm against 4.70 x 7.25 mm.",
+  "leftOut": "Single contacts (904, two fewer than FM2+), the four support posts. From above only the label tells FM2 from FM2+."
  },
  {
   "id": "amd-fm2-plus",
@@ -267,6 +285,47 @@
   "leftOut": "Contacts and their cut-out: the cap hides them."
  },
  {
+  "id": "amd-str5",
+  "view": "top view, lever or hinge as on a board page with the rear ports at the left",
+  "sources": [
+   {
+    "url": "https://download.asrock.com/Manual/TRX50%20WS.pdf",
+    "page": 11,
+    "what": "flat board layout, vector, TRX50: frame, load plate, finger openings, screws, cooler nuts, latch, cap"
+   },
+   {
+    "url": "https://download.asrock.com/Manual/WRX90%20WS%20EVO.pdf",
+    "page": 10,
+    "what": "WRX90: the same symbol"
+   }
+  ],
+  "measured": "10.36 px/mm from the board depth (305 mm). Checks: six slot steps read 122.9 mm against 121.9 mm. Frame 117.5 x 77.8 mm, against 118.8 x 78.2 mm for SP6.",
+  "leftOut": "Contacts and their cut-out: the cap hides them. No pin 1 mark on the page."
+ },
+ {
+  "id": "amd-tr4",
+  "view": "top view, lever or hinge as on a board page with the rear ports at the left",
+  "sources": [
+   {
+    "url": "https://download.gigabyte.com/FileList/Manual/mb_manual_x399-aorus-pro_1001_e.pdf",
+    "page": 7,
+    "what": "flat board layout, vector, Socket TR4: size of the frame, pin 1 mark"
+   },
+   {
+    "url": "https://download.asrock.com/Manual/TRX40%20Taichi.pdf",
+    "page": 14,
+    "what": "flat board layout, vector, sTRX4: load plate, finger openings, screws, cooler nuts, latch, cap"
+   },
+   {
+    "url": "https://download.asrock.com/Manual/WRX80%20Creator.pdf",
+    "page": 16,
+    "what": "sWRX8: the same symbol"
+   }
+  ],
+  "measured": "3.20 px/mm in both directions from the board size (244 x 305 mm) on the X399 page: frame 119.5 x 78.9 mm. The two drawings have the same proportions within 0.2 %. Check: the SP3 frame is 119 x 78 mm.",
+  "leftOut": "Contacts and their cut-out: the cap hides them. sWRX8 (WRX80) has the same shape, so it has no drawing of its own."
+ },
+ {
   "id": "ampere-lga4926",
   "view": "top view, lever or hinge as on a board page with the rear ports at the left",
   "sources": [
@@ -277,6 +336,19 @@
    }
   ],
   "measured": "8.64 px/mm in both directions from the board size (267 x 244 mm). Frame 120.5 x 85.4 mm.",
+  "leftOut": "Contacts and their cut-out: the dust cover hides them. No pin 1 mark on the page."
+ },
+ {
+  "id": "ampere-lga5964",
+  "view": "top view, lever or hinge as on a board page with the rear ports at the left",
+  "sources": [
+   {
+    "url": "https://download.asrock.com/Manual/AMPONED8-2TBCM.pdf",
+    "page": 13,
+    "what": "flat board layout, vector: frame, load plate with its dust cover, screws, posts, hinge"
+   }
+  ],
+  "measured": "9.01 px/mm across and 9.32 px/mm down from the board size (267 x 305 mm): the page is stretched 3.4 %, so each direction has its own scale. Checks: a x16 slot reads 89.3 mm, five slot steps 101.2 mm against 101.6 mm. Frame 131.9 x 92.8 mm.",
   "leftOut": "Contacts and their cut-out: the dust cover hides them. No pin 1 mark on the page."
  },
  {
@@ -484,7 +556,7 @@
     "what": "labels"
    }
   ],
-  "measured": "818 x 809 px = 244 x 244 mm; stretch 1.1 %. Slot pitch 20.4 mm.",
+  "measured": "818 x 809 px = 244 x 244 mm; stretch 1.1 %. Slot pitch 20.4 mm. Check against the ATX raster: slots 2.1 to 2.4 mm too near the lower board edge; below 3 mm, not corrected.",
   "leftOut": "Small connectors, headers, fans and other chips (by rule). p13 prints 17.0 cm (9.6 in), a misprint; p8 gives 24.4 cm. p32 gives other lanes for PCIE4 to PCIE6; the specification on p8 is used."
  },
  {
@@ -596,7 +668,7 @@
     "what": "close photo: order of the M.2 screws"
    }
   ],
-  "measured": "771 x 763 px = 244 x 244 mm; stretch 1.0 %. M2_1: the page draws the screws at 3/4 scale, so both ends come from the straight-on photo (2.016 and 2.009 px/mm, stretch 0.3 %; 79.5 mm for a 2280).",
+  "measured": "771 x 763 px = 244 x 244 mm; stretch 1.0 %. M2_1: the page draws the screws at 3/4 scale, so both ends come from the straight-on photo (2.016 and 2.009 px/mm, stretch 0.3 %; 79.5 mm for a 2280). Check against the ATX raster: slots -2.0, +0.5 and +1.8 mm; below 3 mm, not corrected.",
   "leftOut": "Small connectors, headers, fans and other chips (by rule). The photo shows the sibling W680D4U-2L2T/G5; the manual puts M2_1 at the same height on both."
  },
  {
@@ -606,7 +678,7 @@
    {
     "url": "https://download.asrock.com/Manual/X470D4U2-2T.pdf",
     "page": 12,
-    "what": "layout"
+    "what": "labels. The layout is not to scale"
    },
    {
     "url": "https://download.asrock.com/Manual/X470D4U2-2T.pdf",
@@ -621,24 +693,39 @@
    {
     "url": "https://www.servethehome.com/wp-content/uploads/2020/04/ASRock-Rack-X470D4U2-2T-Overview.jpg",
     "page": null,
-    "what": "perspective photo: which square is the chipset"
+    "what": "perspective photo: all positions, calculated from the 8 mounting holes"
    }
   ],
-  "measured": "888 x 888 px = 244 x 244 mm; stretch 0 %. Slot pitch 20.0 mm.",
-  "leftOut": "Small connectors, headers, fans and other chips (by rule). The page draws both 22110 cards 94 mm long, so the middle can be about 7 mm off. They lie 20.9 mm apart, so each is drawn 17.9 mm wide. The chipset square has no label on the page; the photo shows the heatsink there."
+  "measured": "Manual p12 is not to scale: slots 11 mm and M.2 lengths 16 mm off. All positions come from the photo. The 8 mATX mounting holes give the camera (error 0.6 px = 0.35 mm). Checks: board corners within 1.3 mm of 244 x 244, slots 61.3 / 41.1 / 20.7 mm against the raster 61.3 / 40.9 / 20.6, M.2 screws 80 to 110 mm = 31 mm.",
+  "leftOut": "Small connectors, headers, fans and other chips (by rule). The heights of tall parts (memory 6 mm, SATA and power 8 to 14 mm) are estimates; an error of 5 mm moves such a part by about 3 mm. Drive positions lie flat on the board and do not depend on them."
  },
  {
   "id": "asrock-rack-x570d4u",
   "view": "top",
   "sources": [
    {
+    "url": "https://www.servethehome.com/wp-content/uploads/2020/10/ASRock-Rack-X570D4U-2L2T-Overview.jpg",
+    "page": null,
+    "what": "straight-on photo of the sibling X570D4U-2L2T: all positions"
+   },
+   {
     "url": "https://download.asrock.com/Manual/X570D4U.pdf",
     "page": 13,
-    "what": "manual, motherboard layout"
+    "what": "labels, and which LAN ports only the 2L2T models have. The layout is not to scale"
+   },
+   {
+    "url": "https://download.asrock.com/Manual/X570D4U.pdf",
+    "page": 9,
+    "what": "M.2 lengths, network ports"
+   },
+   {
+    "url": "https://download.asrock.com/Manual/X570D4U.pdf",
+    "page": 7,
+    "what": "size"
    }
   ],
-  "measured": "2.238 pixels per mm at 130 dpi, both directions equal (244 x 244 mm).",
-  "leftOut": null
+  "measured": "Manual p13 is not to scale: slots 11 mm, M.2 5 to 7 mm and processor socket about 10 mm off. All positions come from the photo: outline 476.8 x 476.2 px = 244 mm, mounting holes 157.48 mm = 307.6 px and 154.94 mm = 303.2 px (stretch 0.2 %). M.2 screws 80 to 110 mm = 29.8 mm. Slots: photo 60.3 / 39.9 / 19.1 mm at their tops, drawn on the ATX raster 61.3 / 40.9 / 20.6.",
+  "leftOut": "Small connectors, headers, fans and other chips (by rule). LAN3 and LAN4 are only on the 2L2T models, so that port block of the photo is left out."
  },
  {
   "id": "asrock-z77-extreme4",
@@ -1147,6 +1234,19 @@
   "leftOut": "Key 0.89 mm wide, drawn 1 mm. A reverse type has the key on the other side."
  },
  {
+  "id": "ddr3-so-dimm-reverse",
+  "view": "top",
+  "sources": [
+   {
+    "url": null,
+    "page": "1",
+    "what": "Foxconn customer drawing 317-0000-1997, AS0A62*-H8RN, 204 pins, 8.0 mm reverse type: flat top view, 76.7 mm, 25.9 mm deep, key 9.00 mm from the centre. File ddr3-so-dimm/foxconn.pdf; its web address was not recorded."
+   }
+  ],
+  "measured": "23.9 px/mm from 76.7 mm. Checks: depth 25.9 mm, contact row 21.0 mm, key 9.0 mm from the centre.",
+  "leftOut": "Key 0.89 mm wide, drawn 1 mm. The outer arms taper towards the card end: drawn straight."
+ },
+ {
   "id": "ddr4-dimm",
   "view": "top",
   "sources": [
@@ -1173,17 +1273,53 @@
   "leftOut": "Key 0.92 mm wide, drawn 1 mm. A reverse type has the key on the other side."
  },
  {
-  "id": "ddr5-dimm",
+  "id": "ddr4-so-dimm-reverse",
+  "view": "top",
+  "sources": [
+   {
+    "url": "https://www.lcsc.com/product-detail/C3345079.html",
+    "page": "1",
+    "what": "Argosy D4AR0-26001, 260 pins, 5.2 mm reverse type: flat top view, 73.70 mm, 25.35 mm deep, key 3.50 mm from the centre"
+   }
+  ],
+  "measured": "21.8 px/mm from 73.70 mm. Checks: depth 25.3 mm against 25.35 mm, key 3.5 mm from the centre.",
+  "leftOut": "Key 0.92 mm wide, drawn 1 mm."
+ },
+ {
+  "id": "ddr5-camm2",
+  "view": "top",
+  "sources": [
+   {
+    "url": "https://www.techpowerup.com/328353/team-group-unveils-camm2-ddr5-memory-modules-at-7200-and-6400-mhz",
+    "page": null,
+    "what": "Flat product photo of the Team Group DDR5 CAMM2 module"
+   },
+   {
+    "url": "https://www.techpowerup.com/339721/innodisk-introduces-ddr5-and-lpddr5x-camm2-memory-modules-for-rugged-industrial-applications",
+    "page": null,
+    "what": "Flat photo of the Innodisk DDR5 CAMM2 module: same outline and holes, height 1.57 inch"
+   },
+   {
+    "url": "https://www.innodisk.com/upload/file/innodisk_camm2_lpcamm2_flyer.pdf",
+    "page": "2",
+    "what": "Size 4 x 7.8 cm"
+   }
+  ],
+  "measured": "17.2 px/mm from 78 mm. Checks: depth 39.9 mm against 1.57 inch = 39.9 mm, and 78 x 40.2 mm on the Innodisk photo.",
+  "leftOut": "The connector lies under the module, so the module in place is drawn. The photos do not tell which holes take a screw. The number and place of the chips differ per module."
+ },
+ {
+  "id": "ddr5-rdimm",
   "view": "top",
   "sources": [
    {
     "url": "https://www.farnell.com/cad/3794293.pdf",
     "page": "1",
-    "what": "TE 2355626, 288 pins, 1.1 V: flat top view, 145.50 mm latch closed, width 6.10 mm, key 3.875 mm from the centre"
+    "what": "TE 2355626, 288 pins: flat top view, 145.50 mm latch closed, width 6.10 mm, key 3.875 mm from the centre, key 1.40 mm"
    }
   ],
   "measured": "10.36 px/mm from 145.5 mm. Checks: width 5.9 mm against 6.10 mm maximum, key 76.6 mm.",
-  "leftOut": "Key width taken as 1.4 mm."
+  "leftOut": "The sheet does not name the module type. The key place is that of the RDIMM: a UDIMM has it 1.425 mm from the centre (see ddr5-udimm)."
  },
  {
   "id": "ddr5-so-dimm",
@@ -1197,6 +1333,29 @@
   ],
   "measured": "25.8 px/mm from 73.20 mm. Checks: depth 23.8 mm against 23.95 mm, key 1.25 mm from the centre.",
   "leftOut": "Key 0.94 mm wide, drawn 1 mm. The sheet is marked preliminary."
+ },
+ {
+  "id": "ddr5-udimm",
+  "view": "top",
+  "sources": [
+   {
+    "url": "https://www.kingston.com/datasheets/KVR48U40BS8-16.pdf",
+    "page": "2",
+    "what": "DDR5 UDIMM module drawing: length 133.35 mm, notch centre 68.10 mm, notch 1.50 mm"
+   },
+   {
+    "url": "https://www.farnell.com/cad/3794293.pdf",
+    "page": "1",
+    "what": "TE 2355626 DDR5 DIMM socket, 288 pins: flat top view of body and latches"
+   },
+   {
+    "url": "https://download.asrock.com/Manual/B650D4U.pdf",
+    "page": "14",
+    "what": "Board with UDIMM sockets: the key lies near the centre"
+   }
+  ],
+  "measured": "Key 1.425 mm from the centre (68.10 - 66.675 mm). Body and latches as the RDIMM socket: 10.36 px/mm from 145.5 mm.",
+  "leftOut": "No maker drawing of a UDIMM socket was opened: the body is that of the TE socket with the RDIMM key."
  },
  {
   "id": "dell-optiplex-3050-micro",
@@ -1219,7 +1378,7 @@
    }
   ],
   "measured": "Photo: 182.9 mm = 488 px and 177.8 mm = 461 px (stretch 2.9 %; the front bezel is off). Board: 5.6 px per mm in the crop from the 2280 screw (79 mm), checked with the 22 mm wide M.2 socket (22.7 mm) and the memory socket.",
-  "leftOut": "M.2 Wi-Fi socket, coin cell, speaker. The M.2 socket has no number on the board. The connector of the bay aligns the board with the chassis (about 3 mm)."
+  "leftOut": "M.2 Wi-Fi socket, coin cell, speaker. The board prints NGFF_SSD at the M.2 socket (p24), without a number. The connector of the bay aligns the board with the chassis (about 3 mm)."
  },
  {
   "id": "dell-optiplex-7010-mt",
@@ -1309,7 +1468,7 @@
    }
   ],
   "measured": "Board: 6.55 px per mm in the crop from the two pitches of the cooler holes (86.2 and 41.6 mm), checked with the 2280 screw (79 mm) and the 22 mm wide M.2 socket. Chassis: see dell-optiplex-3050-micro.",
-  "leftOut": "No straight photo of the 7040 with the bracket: the left view uses the 3050 Micro photo (same chassis model, same bracket in the manual), so its rear ports are left out. M.2 Wi-Fi socket, coin cell. The board prints SLOT2_M.2 at the SSD socket; the drawing calls it Slot-M2-1."
+  "leftOut": "No straight photo of the 7040 with the bracket: the left view uses the 3050 Micro photo (same chassis model, same bracket in the manual), so its rear ports are left out. M.2 Wi-Fi socket, coin cell. The board prints SLOT2_M.2 at the SSD socket, so the position is Slot-M2-2; SLOT1_M.2 is the Wi-Fi socket."
  },
  {
   "id": "dell-optiplex-7050-mt",
@@ -1419,7 +1578,7 @@
    }
   ],
   "measured": "Photo: 182.9 mm = 469 px and 177.8 mm = 446 px (stretch 2.3 %). Board: 5.4 px per mm in the crop from the two pitches of the cooler holes (86.2 and 41.6 mm), checked with the 2280 screw (79 mm).",
-  "leftOut": "M.2 Wi-Fi socket, coin cell, optional video board. No flat photo of the 7060 board itself: processor, memory and ports come from the 5060 Micro board. The M.2 socket has no number on the board."
+  "leftOut": "M.2 Wi-Fi socket, coin cell, optional video board. No flat photo of the 7060 board itself: processor, memory and ports come from the 5060 Micro board. The board prints \"M.2 PCIe/SATA4\" at the M.2 socket: 4 is the SATA port, not a slot number."
  },
  {
   "id": "dell-optiplex-7080-micro",
@@ -1433,7 +1592,7 @@
    {
     "url": "https://www.servethehome.com/wp-content/uploads/2021/04/Dell-OptiPlex-7080-Micro-Internal-without-2.5-in-tray.jpg",
     "page": null,
-    "what": "Same machine without the bracket: both M.2 SSD sockets, printed 1 and 2"
+    "what": "Same machine without the bracket: both M.2 SSD sockets, printed 1 and 2; position of socket 1 and of the 2.5 inch connector"
    },
    {
     "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1070154851.pdf",
@@ -1441,8 +1600,8 @@
     "what": "Flat board photo with connector list, size 182 x 178.56 mm, M.2 slots 2230/2280 and 2280"
    }
   ],
-  "measured": "Photo: 182 mm = 469 px and 178.6 mm = 444 px (stretch 3.6 %: the front bezel is off, the chassis alone is about 4 mm shorter). Board: 5.9 px per mm in the crop from the 2280 screws of both sockets (79 mm), checked with the 22 mm wide M.2 socket.",
-  "leftOut": "The chipset (not marked), M.2 Wi-Fi socket, coin cell. Slot-M2-1 and Slot-M2-2 follow the numbers 1 and 2 printed on the board. The photo shows the bracket without a drive: the drive place uses the connector and the middle line of the bracket. The models with a graphics card have no Slot-M2-2 and no bracket; they are not drawn."
+  "measured": "Photo: 182 mm = 469 px and 178.6 mm = 444 px (stretch 3.6 %: the front bezel is off, the chassis alone is about 4 mm shorter). Board: 5.9 px per mm in the crop from the 2280 screws of both sockets (79 mm), checked with the 22 mm wide M.2 socket. Two board versions: the guide shows IPCML-RN 65/DGFX REV X02 (SLOT1 for a graphics card), where socket 1 lies 23 mm nearer the rear. The drawing shows the board of the photographed machine, without SLOT1: socket 1 is measured there (2.57 px per mm), 5.8 mm nearer the rear than socket 2. The shared screws lie 121.6 mm (guide) and 121.2 mm (photo) apart, so the other parts come from the guide.",
+  "leftOut": "The chipset (not marked), M.2 Wi-Fi socket, coin cell. Slot-M2-1 and Slot-M2-2 follow the numbers 1 and 2 printed on the board; the board also prints M.2 PCIe SSD-3 at socket 1 and M.2 PCIe SSD-2 at socket 2. The photo shows the bracket without a drive: the drive place uses the connector and the middle line of the bracket. The models with a graphics card have no Slot-M2-2 and no bracket; they are not drawn."
  },
  {
   "id": "dell-optiplex-9020-sff",
@@ -1712,17 +1871,22 @@
   "sources": [
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/1c1c7c6003846c168c0eba00ab065ae154946a4f.pdf",
-    "page": "1, 10, 26, 45",
-    "what": "p1 flat left view, p10 build with six 3.5 inch and two 2.5 inch drives, p26 flat right view of cage and SSD brackets, p45 drive wall"
+    "page": "1, 4, 10, 11, 26, 35, 37, 45",
+    "what": "p1 flat left view, p4 counts, p10 build with a 5.25 inch drive, p11 filled storage layout, p35 2.5 inch places on the power supply cover, p37 highest tray level, p26 flat right view of cage and SSD brackets, p45 drive wall"
    },
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/852dd68250fda2057eea5ec696e97507d568f1e7.pdf",
     "page": 1,
     "what": "product sheet: sizes, trays in the box, board sizes"
+   },
+   {
+    "url": "https://support.fractal-design.com/support/solutions/articles/4000160756-define-7-xl-meshify-2-xl-how-many-accessories-do-i-need-to-get-to-install-the-maximum-amount-of-s",
+    "page": null,
+    "what": "largest number of trays, two 2.5 inch places on the power supply cover"
    }
   ],
-  "measured": "p1: 1.588 px/mm from the 533 mm body depth, checked with the height and the ATX hole pitch. p45: 1.5216 and p26: 2.518 px/mm; the tray screws of both agree within 0.5 mm.",
-  "leftOut": "Storage layout with the six trays that are in the box: four on the wall at levels 3 to 6, two in the cage, as on p10. The wall has eight levels; the four free levels are small marks. More trays are an extra purchase. The covers over trays and power supply are drawn as opened."
+  "measured": "p1: 1.588 px/mm from the 533 mm body depth, checked with the height and the ATX hole pitch. p45: 1.5216 and p26: 2.518 px/mm; the tray screws of both agree within 0.5 mm. p11: levels agree with p45 within 2 mm. 5.25 inch bay from p45: 41 mm high, lower edge 27 mm above the screw of Tray-1. Cover places from p11 left; the same measurement on the Meshify 2 gives the same distance from the ATX holes within 1 mm.",
+  "leftOut": "Eight tray levels on the wall and two in the cage, as filled on p11. The maker counts 11: the ninth wall level, above Tray-1, is left out because the 5.25 inch bay blocks it (p37 shows a tray there without the bay). Six trays are in the box, the rest is an extra purchase. A second cage (extra purchase) and drives on fan places (Multibracket) are not drawn. SSD-3 and SSD-4 lie flat on the power supply cover, so the drawing shows only their edge; the two brackets in the box fit behind the plate or there. The covers over trays and power supply are drawn as opened."
  },
  {
   "id": "fractal-define-7-xl",
@@ -1730,17 +1894,22 @@
   "sources": [
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/7ce020c5e180e631bda32a8b0343dfb000022af6.pdf",
-    "page": "1, 10, 11, 26, 47",
-    "what": "p1 flat left view, p10 build with six 3.5 inch and two 2.5 inch drives, p26 flat right view of cages and SSD brackets, p47 drive wall"
+    "page": "1, 4, 10, 11, 26, 35, 47",
+    "what": "p1 flat left view, p4 counts, p10 build with two 5.25 inch drives, p11 filled storage layout, p35 2.5 inch places on the power supply cover, p26 flat right view of cages and SSD brackets, p47 drive wall"
    },
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/5132765576dd5fff6c58e2e7fe06d7ff98f78ef7.pdf",
     "page": 1,
     "what": "product sheet: sizes, trays in the box, board sizes"
+   },
+   {
+    "url": "https://support.fractal-design.com/support/solutions/articles/4000160756-define-7-xl-meshify-2-xl-how-many-accessories-do-i-need-to-get-to-install-the-maximum-amount-of-s",
+    "page": null,
+    "what": "largest number of trays, three 2.5 inch places on the power supply cover"
    }
   ],
-  "measured": "p1: 1.598 px/mm from the 566 mm height, checked with the 590 mm body depth and the ATX hole pitch. p47: 1.412 and p26: 2.298 px/mm, both checked with body and hole pitch.",
-  "leftOut": "Storage layout with the six trays that are in the box: four on the wall below the 5.25 inch bays, two in the rear cage, as on p10. The second cage and the free wall levels hold trays that are an extra purchase. The covers over trays and power supply are drawn as opened."
+  "measured": "p1: 1.598 px/mm from the 566 mm height, checked with the 590 mm body depth and the ATX hole pitch. p47: 1.412 and p26: 2.298 px/mm, both checked with body and hole pitch. 5.25 inch bays from p47: 41 mm high each, the lower one ends 8 mm above the screw of the level over Tray-1. Cages: plate plane of p11 mapped to p26, error 2 mm. Cover places: a camera fitted to 19 points of p35; the 2.5 inch drives come out as 69.6 x 98.5 mm (69.9 x 100).",
+  "leftOut": "Tray-1 to Tray-9 on the wall, Tray-10 and Tray-11 in the cage below the wall, Tray-12 and Tray-13 in the rear cage. The maker counts 18: three of them are fan places with a Multibracket (p11) and are not drawn; the two highest of the eleven wall levels, above Tray-1, are left out because the 5.25 inch bays block them. Six trays are in the box, the rest is an extra purchase. SSD-3 to SSD-5 lie flat on the power supply cover, so the drawing shows only their edge; the two brackets in the box fit behind the plate or there. The covers over trays and power supply are drawn as opened."
  },
  {
   "id": "fractal-define-r4",
@@ -1794,17 +1963,22 @@
   "sources": [
    {
     "url": null,
-    "page": "10, 17, 27",
-    "what": "Fractal Design user guide, manual.pdf on disk from the earlier batch, address not recorded: p27 flat left view, p10 and p17 trays and drive direction"
+    "page": "12, 13, 17, 19, 27",
+    "what": "Fractal Design user guide, manual.pdf on disk from the earlier batch, address not recorded: p27 flat left view, p12 and p17 trays and drive direction, p13 place of the 5.25 inch bay, p19 2.5 inch places on the power supply cover"
    },
    {
     "url": "https://www.techpowerup.com/review/fractal-design-define-r6/1.html",
     "page": null,
     "what": "sizes and drive count (verified in the research); innerside2.jpg of this review, the right side with trays and 2.5 inch plates, was on disk from the earlier batch"
+   },
+   {
+    "url": "https://support.fractal-design.com/support/solutions/articles/4000114307-define-r6-e-atx-ssi-ceb-ssi-eeb-motherboard-support",
+    "page": null,
+    "what": "maker: boards up to 285 mm wide, E-ATX fits, SSI-EEB (330 mm) does not"
    }
   ],
-  "measured": "p27: 1.535 px/mm from the board holes, 1.533 to 1.536 across and 1.530 to 1.543 down. Checks: depth 535 mm (535 without the rear parts), height 463 mm (465). Photo: a camera fitted to the 8 board holes and the side frame of p27, all points within 2 px (about 1 mm). Checks: 3.5 inch dampers 92 mm apart (95), 2.5 inch screw holes 61.6 x 76.7 mm (61.7 x 76.6), tray pitch 33.6 mm.",
-  "leftOut": "The trays can move to other heights; they are drawn as in the photo, four above and two below. The 5.25 inch place at the top: no flat picture shows it. The guide prints only ATX, Micro ATX and Mini ITX; E-ATX up to 285 mm comes from a search excerpt of the maker page, which no longer shows its specification. The covers over trays and power supply are drawn as opened. The 2.5 inch drives are drawn 2 mm narrower to keep them apart."
+  "measured": "p27: 1.535 px/mm from the board holes, 1.533 to 1.536 across and 1.530 to 1.543 down. Checks: depth 535 mm (535 without the rear parts), height 463 mm (465). Photo: a camera fitted to the 8 board holes and the side frame of p27, all points within 2 px (about 1 mm). Checks: 3.5 inch dampers 92 mm apart (95), 2.5 inch screw holes 61.6 x 76.7 mm (61.7 x 76.6), tray pitch 33.6 mm. Cover places: a camera fitted to 13 points of p19, largest error 7 px; the 2.5 inch drives come out as 69.5 x 97 mm (69.9 x 100), position error about 3 mm.",
+  "leftOut": "All ten tray levels below the 5.25 inch bay. The photo shows six trays, now Tray-1 to Tray-4, Tray-9 and Tray-10; Tray-5 to Tray-8 are the free levels between them, extra trays are an extra purchase. An eleventh level above Tray-1 is left out because the 5.25 inch bay blocks it. The bay itself is not drawn: no flat picture shows it. SSD-3 and SSD-4 lie flat on the power supply cover, so the drawing shows only their edge; the two brackets in the box fit behind the plate or there. SSI-CEB (267 mm) is not listed: the maker says that some standoff holes do not match. The covers over trays and power supply are drawn as opened. The 2.5 inch drives are drawn 2 mm narrower, and SSD-1 and SSD-2 11 mm shorter at the bottom, to keep them apart."
  },
  {
   "id": "fractal-meshify-2",
@@ -1812,17 +1986,27 @@
   "sources": [
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/64905769fe69681ebe7706fe05c96ba2b73b0c53.pdf",
-    "page": "1, 9, 24",
-    "what": "p1 flat left view, p24 flat right view of cage, tray screws and SSD brackets"
+    "page": "1, 4, 9, 24, 31, 38",
+    "what": "p1 flat left view, p4 counts, p9 filled storage layout, p24 flat right view of cage, tray screws and SSD brackets, p31 2.5 inch places on the power supply cover, p38 free tray levels"
    },
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/1b5e72d86317371ecfa754c2f99957b7ae3ce173.pdf",
     "page": 1,
     "what": "product sheet: sizes, trays in the box, board sizes"
+   },
+   {
+    "url": "https://support.fractal-design.com/support/solutions/articles/4000160756-define-7-xl-meshify-2-xl-how-many-accessories-do-i-need-to-get-to-install-the-maximum-amount-of-s",
+    "page": null,
+    "what": "largest number of trays, two 2.5 inch places on the power supply cover"
+   },
+   {
+    "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/1c1c7c6003846c168c0eba00ab065ae154946a4f.pdf",
+    "page": 37,
+    "what": "Define 7 guide, same tray wall: a tray in the highest level"
    }
   ],
-  "measured": "p1: 1.45 px/mm from the 474.5 mm height, checked with the ATX hole pitch (1.448) and the body depth. p24: 2.945 px/mm, checked with the height and the width of a 2.5 inch drive.",
-  "leftOut": "Six trays are in the box: two in the cage, four loose. The guide shows no build with all six, so the four loose trays are on the four lowest levels of the wall, the only levels that p24 shows flat. The levels above them are not drawn. The covers over trays and power supply are drawn as opened."
+  "measured": "p1: 1.45 px/mm from the 474.5 mm height, checked with the ATX hole pitch (1.448) and the body depth. p24: 2.945 px/mm, checked with the height and the width of a 2.5 inch drive. p9: levels 34 mm apart; board plate 2.997 px/mm, checked with the ATX holes in both directions; the levels agree with p24 within 3 mm. Cover places from p9 left; the same measurement on the Define 7 gives the same distance from the ATX holes within 1 mm.",
+  "leftOut": "All 11 tray places that the maker counts: nine on the wall, two in the cage. Six trays are in the box, the rest is an extra purchase. Tray-1: p9 shows its holes but no tray; the guide of the Define 7 (p37), with the same tray wall, shows a tray there. The wall also has a hole 17 mm below it for the same tray, so its height can differ by that amount. A second cage (extra purchase) and drives on fan places (Multibracket) are not drawn. SSD-3 and SSD-4 lie flat on the power supply cover, so the drawing shows only their edge; the two brackets in the box fit behind the plate or there. The covers over trays and power supply are drawn as opened."
  },
  {
   "id": "fractal-meshify-c",
@@ -1889,8 +2073,8 @@
   "sources": [
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/6f9ccb3a36843c7b3e696a62dfa5e7370db78da7.pdf",
-    "page": "1, 8, 26, 27",
-    "what": "p1 flat left view, p8 default build, p26 flat right view with the tray positions"
+    "page": "1, 4, 8, 26, 27",
+    "what": "p1 flat left view, p4 counts, p8 default build, p26 flat right view with three trays, p27 letters of the tray positions"
    },
    {
     "url": "https://assets.fractal-design.com/files/uxzbxy2o/production/23a01a08f4b1cecd7b3efda20f85d8dcee09d891.pdf",
@@ -1899,7 +2083,7 @@
    }
   ],
   "measured": "p1: 1.746 px/mm from the 469 mm height, checked with the depth and the ATX hole pitch. p26: 2.0 px/mm from depth and height. SSD centres from the screw holes, 61.5 x 76.5 mm.",
-  "leftOut": "Two trays are in the box; they are drawn in positions E (Tray-1) and D (Tray-2), as in the default build. Position A is not drawn. The power supply cover is drawn as opened."
+  "leftOut": "The three 3.5 inch places have the letters of the maker: A and D on the floor, E under the board plate. Two trays are in the box. The floor also has positions B and C; they are left out because a tray there overlaps A or D. Tray-A lies partly behind the front section of the side; it is drawn in full. It leaves room for a 280 mm front radiator only, and a tray in D or E limits the power supply to 140 or 155 mm. The maker gives the 2.5 inch places no letters. The power supply cover is drawn as opened."
  },
  {
   "id": "fractal-torrent",
@@ -1970,7 +2154,7 @@
     "what": "lanes, SATA ports, size 305 x 244 mm"
    }
   ],
-  "measured": "Vector edges of the layout page at 200 dpi. 3.585 and 3.493 px/mm: the page is stretched by 2.6 %, so each direction has its own scale. Slot steps 1.00-1.02 x 20.32 mm.",
+  "measured": "Vector edges of the layout page at 200 dpi. 3.585 and 3.493 px/mm: the page is stretched by 2.6 %, so each direction has its own scale. The page draws all slots 3.5 to 4.9 mm too near the processor (steps 1.00-1.02 x 20.32 mm, but shifted). They are drawn on the ATX raster: 142.5 / 122.2 / 101.9 / 81.6 / 61.3 / PCI 40.9 / 20.6 mm.",
   "leftOut": "Fan, USB and front panel headers, battery, slot latches, small chips. Neighbouring marks are trimmed to keep 3 mm gaps; drive positions are never trimmed. The board has no M.2 or mSATA socket, so it has no drive position. The PCI slot is drawn and labelled, but it is not in connectors."
  },
  {
@@ -2231,7 +2415,7 @@
    }
   ],
   "measured": "Outline 637.5 px for 482.6 mm, the standard 19 inch rack width (1.321 px/mm), and 118 px for 87.3 mm (1.352 px/mm): difference 2.3 %. The body between the ears is 584.5 px = 442 mm, documented 445.4 mm.",
-  "leftOut": "Buttons and the rear. The rear cages (2 x 2.5 inch or 3 x 3.5 inch) are options that exclude each other, so no rear position is drawn. The numbers 1 to 12 are those of the picture; with two drive boxes and no SAS expander the controller can show box and bay numbers."
+  "leftOut": "Buttons and the rear. The rear cages (2 x 2.5 inch or 3 x 3.5 inch) are options that exclude each other, so no rear position is drawn. The numbers 1 to 12 are those of the pictures with a SAS expander. Without it HPE numbers Tray-1 to Tray-8 as box 1 bays 1 to 8, and Tray-9 to Tray-12 as box 2 bays 1 to 4."
  },
  {
   "id": "hpe-proliant-ml350-gen9",
@@ -2608,8 +2792,8 @@
     "what": "Chassis STEP file: size 117 x 112 mm, lid, brackets and the four drive pins"
    }
   ],
-  "measured": "Board: hole spacing 95.0 mm = 811 px and 90.8 mm = 772 px (stretch 0.4 %). Bay: the four pins in the STEP file are 76.6 x 61.7 mm apart, the hole pattern of a 2.5 inch drive.",
-  "leftOut": "The STEP file has no SATA card, only its two screws; the card is drawn where NUC12WSH has it on the same screws. The M.2 and memory brackets over the drive are drawn as feet only. The Wi-Fi socket is left out. In the Dual LAN version a LAN card uses Slot-M2-2."
+  "measured": "Board: hole spacing 95.0 mm = 811 px and 90.8 mm = 772 px (stretch 0.4 %). Bay: the four pins in the STEP file are 76.6 x 61.7 mm apart, the hole pattern of a 2.5 inch drive. The M.2 screws in the figure are not to scale (76 and 36 mm from the sockets); the cards are drawn 80 and 42 mm long (p12) from the socket.",
+  "leftOut": "The front port beside the screw of Slot-M2-2 is drawn 4 mm shorter, so that it does not touch the screw. The STEP file has no SATA card, only its two screws; the card is drawn where NUC12WSH has it on the same screws. The M.2 and memory brackets over the drive are drawn as feet only. The Wi-Fi socket is left out. In the Dual LAN version a LAN card uses Slot-M2-2."
  },
  {
   "id": "intel-nuc-12-pro-tall",
@@ -2719,7 +2903,7 @@
    }
   ],
   "measured": "2.971 px/mm from the printed 481 mm, 2.949 px/mm from the printed 178 mm (0.7 %).",
-  "leftOut": "The four internal 2.5 inch places have no drawing. No source prints bay numbers."
+  "leftOut": "The four internal 2.5 inch places have no drawing. No source numbers the ten bays: the backplane prints HDD1 and HDD2 on each board of two drives."
  },
  {
   "id": "jonsbo-n2",
@@ -2837,7 +3021,7 @@
    }
   ],
   "measured": "1082 px for 482 mm (19 inch front with latches, 2.245 px/mm), 194 px for 87 mm (2.230 px/mm), 0.7 %.",
-  "leftOut": "Versions with 8 x 3.5 inch and 2.5 inch bays. Optional rear bays (2 x 3.5 or 2 x 2.5 inch): no flat view of them. USB ports and status lights."
+  "leftOut": "Versions with 8 x 3.5 inch and 2.5 inch bays. Optional rear kits: 2 x 3.5 inch (bays 12 and 13) and 2 x 2.5 inch (bays 28 and 29), flat views on PDF page 230 of the guide. USB ports and status lights."
  },
  {
   "id": "lenovo-thinkcentre-m710q",
@@ -3320,13 +3504,18 @@
     "what": "Straight photo of the storage side"
    },
    {
+    "url": "https://www.servethehome.com/wp-content/uploads/2024/01/Minisforum-MS-01-Mediatek-RZ616-WiFi.jpg",
+    "page": null,
+    "what": "Printed names M.2_KEY-M1 (middle socket) and M.2_KEY-M2 (beside the Wi-Fi card)"
+   },
+   {
     "url": "https://www.techradar.com/computing/hands-on-minisforum-ms-01-review",
     "page": null,
     "what": "189 x 196 x 48 mm, PCIe x16 slot with 8 lanes, M.2 lengths of the three slots"
    }
   ],
   "measured": "196 mm = 749 px and 189 mm = 720 px (stretch 0.3 %). The 2280 and 22110 screws are 113 px = 29.6 mm apart (30 mm expected).",
-  "leftOut": "The fan plate, the Wi-Fi card, the U.2 adapter and the M.2/U.2 switch. A 2.5 inch U.2 drive on the adapter uses Slot-M2-1. No source prints slot numbers: they follow the MS-A2 order. One review says that all three slots take 22110; the specification table gives 2280 for slot 1."
+  "leftOut": "The fan plate, the Wi-Fi card, the U.2 adapter and the M.2/U.2 switch. A 2.5 inch U.2 drive on the adapter uses Slot-M2-0. The board prints numbers 1 and 2 only; 0 for the third socket follows from them. One review says that all three slots take 22110; the specification table gives 2280 for slot 0."
  },
  {
   "id": "minisforum-ms-01-board",
@@ -3809,6 +3998,24 @@
   "leftOut": "Retention ridge on one side: optional in the specification."
  },
  {
+  "id": "pcie-x1-open",
+  "view": "top",
+  "sources": [
+   {
+    "url": "https://tecsmith.github.io/homeassistant-pc-switch/specs/pci-express-card-electromechanical-specification-revision-2.pdf",
+    "page": "68",
+    "what": "PCI Express CEM 2.0, Figure 5-1: body length per width, key centre 14.50 mm from the body end, channel lengths 11.65 mm and A, body width 7.50 mm maximum, contact pitch"
+   },
+   {
+    "url": "https://www.tti.com/content/dam/tti-commons/supplier/amphenol/doc/amphenol-fci-pci-express-gen-4-5-card-edge-connectors-ap.pdf",
+    "page": "3, 4",
+    "what": "Amphenol: open wall version with 36 positions (x1)"
+   }
+  ],
+  "measured": "Dimensions from the table (A 7.65, B 25.00 mm), no pixel measurement. The open end is drawn as on the x4 slot, which was checked on a photo.",
+  "leftOut": "No flat picture of an open x1 slot was opened."
+ },
+ {
   "id": "pcie-x16",
   "view": "top",
   "sources": [
@@ -3843,6 +4050,24 @@
   ],
   "measured": "Photo 8.29 px/mm from the 89 mm body. Checks in the same photo: key 14.4 mm, x1 slot 25.6 mm, x4 slot 41 mm.",
   "leftOut": "No maker drawing of a shell was found. Shells of other makers can differ. The card latch is left out."
+ },
+ {
+  "id": "pcie-x16-x1",
+  "view": "top",
+  "sources": [
+   {
+    "url": "https://tecsmith.github.io/homeassistant-pc-switch/specs/pci-express-card-electromechanical-specification-revision-2.pdf",
+    "page": "68",
+    "what": "PCI Express CEM 2.0, Figure 5-1: body length per width, key centre 14.50 mm from the body end, channel lengths 11.65 mm and A, body width 7.50 mm maximum, contact pitch"
+   },
+   {
+    "url": "https://www.farnell.com/cad/4484109.pdf",
+    "page": "1",
+    "what": "Amphenol CEM01641001460X: key centre 14.50 mm, channel 11.65 mm, body width 7.40 mm: agrees with the CEM figure"
+   }
+  ],
+  "measured": "Body of the x16 slot. The contacts stop where those of the x1 connector stop (table: A = 7.65 mm after the key, 36 positions).",
+  "leftOut": "A board can also have all contacts in place and connect only 1 lane: then the slot looks like a full x16."
  },
  {
   "id": "pcie-x16-x4",
@@ -3963,6 +4188,24 @@
   "leftOut": "No maker drawing of the open wall was opened."
  },
  {
+  "id": "pcie-x8-x4",
+  "view": "top",
+  "sources": [
+   {
+    "url": "https://tecsmith.github.io/homeassistant-pc-switch/specs/pci-express-card-electromechanical-specification-revision-2.pdf",
+    "page": "68",
+    "what": "PCI Express CEM 2.0, Figure 5-1: body length per width, key centre 14.50 mm from the body end, channel lengths 11.65 mm and A, body width 7.50 mm maximum, contact pitch"
+   },
+   {
+    "url": "https://www.farnell.com/cad/4484109.pdf",
+    "page": "1",
+    "what": "Amphenol CEM01641001460X: key centre 14.50 mm, channel 11.65 mm, body width 7.40 mm: agrees with the CEM figure"
+   }
+  ],
+  "measured": "Body of the x8 slot. The contacts stop where those of the x4 connector stop (table: A = 21.65 mm after the key, 64 positions).",
+  "leftOut": "A board can also have all contacts in place and connect only 4 lanes: then the slot looks like a full x8."
+ },
+ {
   "id": "phanteks-eclipse-p400",
   "view": "left side, panel off, rear at the left",
   "sources": [
@@ -3992,11 +4235,26 @@
    {
     "url": "https://www.techpowerup.com/review/phanteks-enthoo-primo/1.html",
     "page": null,
-    "what": "specification: 250 x 650 x 600 mm, 6 x 3.5/2.5 inch + 4 x 2.5 inch, 5 x 5.25 inch, E-ATX (verified in the research)"
+    "what": "specification: 250 x 650 x 600 mm, 6 x 3.5/2.5 inch + 4 x 2.5 inch, 5 x 5.25 inch, E-ATX and SSI-EEB"
+   },
+   {
+    "url": "https://www.techpowerup.com/review/phanteks-enthoo-primo/4.html",
+    "page": null,
+    "what": "two brackets for four 2.5 inch drives, free place for a third bracket behind the board"
+   },
+   {
+    "url": "https://tpucdn.com/review/phanteks-enthoo-primo/images/instssd2.jpg",
+    "page": null,
+    "what": "a drive in its bracket, second row of screw holes"
+   },
+   {
+    "url": "https://bit-tech.net/reviews/tech/cases/phanteks-enthoo-primo-review/2/",
+    "page": null,
+    "what": "four SSDs in the two brackets behind the 5.25 inch bays"
    }
   ],
-  "measured": "Right side rectified from eight ATX holes, largest error 0.3 mm. With that scale the outline is 595 x 651 mm; the maker says 600 x 650 mm. Mirrored to the left side. Left photo for the 5.25 inch bays: pitch 43.3 mm.",
-  "leftOut": "The trays are behind a steel cover and come out on the right side; the cover is drawn as opened. The four extra 2.5 inch places are left out: no source that could be opened shows them. The power supply stands behind the board side, so it is not drawn. Drive height in the tray has an error of about 6 mm; order and pitch are certain. Seven slot screws are visible, the eighth is behind the fan. A board deeper than 314 mm would reach the wall between board and drives; no source says how it fits."
+  "measured": "Right side rectified from eight ATX holes, largest error 0.3 mm. With that scale the outline is 595 x 651 mm; the maker says 600 x 650 mm. Mirrored to the left side. Left photo for the 5.25 inch bays: pitch 43.3 mm. SSD brackets: height from the rectified photo, 74 mm each. Board depth: the left photo, rectified from the board holes (left.py), shows the board side free up to 333 mm from the rear edge of the board, so 330 mm fits.",
+  "leftOut": "The trays are behind a steel cover and come out on the right side; the cover is drawn as opened. The two brackets for 2.5 inch drives are behind the 5.25 inch bays and hold two drives each, one behind the other, so a view from the rear shows them beside the case: SSD-1 and SSD-2 above, SSD-3 and SSD-4 below, the outer drive first. Count, order and height are certain; the 15 mm between the two drives of a bracket is from a photo in perspective, error 4 mm. A third bracket (extra purchase) behind the board is not drawn. The power supply stands behind the board side, so it is not drawn. Drive height in the tray has an error of about 6 mm; order and pitch are certain. Seven slot screws are visible, the eighth is behind the fan. A board deeper than about 256 mm needs the cable cover beside the board removed; the front edge of an SSI-EEB board then lies behind the flange of the wall."
  },
  {
   "id": "phanteks-enthoo-pro",
@@ -4108,10 +4366,15 @@
     "url": "https://www.qnap.com/en/product/ts-473a/specs/hardware",
     "page": null,
     "what": "size 180.2 x 199.3 x 279.6 mm"
+   },
+   {
+    "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1078215920.pdf",
+    "page": "11-12",
+    "what": "TS-x73A user guide, drive numbering"
    }
   ],
   "measured": "3.843 px/mm across (199.3 mm) and 3.812 px/mm down (180.2 mm without the feet): 0.8 %.",
-  "leftOut": "No printed bay numbers seen: counted left to right. The two M.2 sockets and the two PCIe slots are inside; no flat source shows them, so there is no board part."
+  "leftOut": "Bay numbers 1 to 4 are those of the user guide. The two M.2 sockets (slot 1 at the top and slot 2 at the bottom of the right side) and the two PCIe slots are inside and not drawn."
  },
  {
   "id": "rock-5b-plus",
@@ -4318,10 +4581,15 @@
     "url": "https://techpowerup.com/226540/silverstone-announces-the-case-storage-series-cs380-chassis",
     "page": null,
     "what": "dimensions 215.3 x 487.5 x 426.5 mm (W x D x H)"
+   },
+   {
+    "url": "https://www.manualslib.mx/manual/439183/Silverstone-Cs380.html?page=21",
+    "page": 21,
+    "what": "manual, drawing of the hard drive backplane with SATA8 to SATA5 from top to bottom"
    }
   ],
   "measured": "Height of the bezel 412 mm = 735 px (feet measured in the side photo). Check: the 5.25 inch bay opening is 271 px for 149 mm, 2 % from the height scale. Tray pitch 29.7 mm, the same as in the DS380.",
-  "leftOut": "Feet and the bulge of the side panels: the drawing shows the bezel, 186 mm of the 215 mm width. No tray numbers in a source, so the count is top to bottom. No board area: the trays do not show in the side view."
+  "leftOut": "Feet and the bulge of the side panels: the drawing shows the bezel, 186 mm of the 215 mm width. Tray numbers follow the SATA numbers of the upper backplane in the manual (SATA8 at the top, SATA5 at the bottom). No source shows the lower backplane: Tray-4 to Tray-1 continue that order. No board area: the trays do not show in the side view."
  },
  {
   "id": "silverstone-cs381",
@@ -4385,7 +4653,7 @@
    }
   ],
   "measured": "Front: 2.32 px/mm wide and 2.31 px/mm high (1 %). Side: 3.38 and 3.44 px/mm (2 %). The row gaps agree in both pictures: 29.5 mm, with a wider step after tray 2 and tray 3.",
-  "leftOut": "Tray numbers: the manual names SATA5 to SATA8 on one backplane drawing only and does not tie them to trays, so the count is top to bottom. The length of the 2.5 inch positions is the part inside the cage. No board area: the board is upside down in this case, and the front is at the left in the only flat side photo."
+  "leftOut": "Tray numbers follow the SATA numbers of the upper backplane in the manual (SATA8 at the top, SATA5 at the bottom). No source shows the lower backplane: Tray-4 to Tray-1 continue that order. The length of the 2.5 inch positions is the part inside the cage. No board area: the board is upside down in this case, and the front is at the left in the only flat side photo."
  },
  {
   "id": "sliger-cx4712",
@@ -4656,7 +4924,7 @@
    }
   ],
   "measured": "1190 x 952 px at 200 dpi = 304.8 x 243.84 mm, printed. DDR4 slot 143.5 mm, slot pitch 20.4 mm. M.2: connector middle to MH10 and MH11 79 and 109 mm.",
-  "leftOut": "Small connectors, headers, fans, battery, network and management chips (by rule)."
+  "leftOut": "Small connectors, headers, fans, battery, network and management chips (by rule). The board prints only M.2 at the socket: Board-M2 is our name."
  },
  {
   "id": "supermicro-x11ssm-f",
@@ -4958,9 +5226,14 @@
     "url": "https://itsfoss.com/zimacube-review/",
     "page": null,
     "what": "second source for the size"
+   },
+   {
+    "url": "https://www.zimaspace.com/docs/hardware/7th-bay-install",
+    "page": null,
+    "what": "maker guide, sixth bay beside the seventh bay"
    }
   ],
   "measured": "3.049 px/mm across (240 mm) and 3.075 px/mm down (220 mm): 0.8 %.",
-  "leftOut": "No printed bay numbers seen: counted left to right. The 4 M.2 sockets sit sideways behind the perforated cover of the seventh bay and cannot be seen from the front: only the cover is drawn. The M.2 socket for the system drive and the PCIe x16 slot are inside: no flat source for a board part."
+  "leftOut": "The maker calls the right tray, next to the seventh bay, the sixth bay. The others are counted from the left. The 4 M.2 sockets sit sideways behind the perforated cover of the seventh bay and cannot be seen from the front: only the cover is drawn. The M.2 socket for the system drive and the PCIe x16 slot are inside: no flat source for a board part."
  }
 ]

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 549 383" font-family="sans-serif">
+<g>
+<title>Socket frame</title>
+<rect x="15.8" y="6" width="527.6" height="371" fill="#30373b" stroke="#81888a" rx="6"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M99.3 6.0L459.9 6.0L459.9 34.3L523.9 71.7L523.9 310.9L459.9 348.7L459.9 377.0L99.3 377.0L99.3 348.7L35.3 310.9L35.3 255.1L51.3 237.0L51.3 146.0L35.3 128.0L35.3 71.7L99.3 34.3Z" fill="#525b60" stroke="#81888a"/>
+</g>
+<g>
+<title>Finger openings</title>
+<rect x="174.3" y="53.7" width="50.6" height="33.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="334.2" y="53.7" width="50.6" height="33.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="174.3" y="296.3" width="50.6" height="33.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="334.2" y="296.3" width="50.6" height="33.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="109" y="153.3" width="28.4" height="76.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="421.7" y="153.3" width="28.9" height="76.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Dust cover</title>
+<rect x="126.8" y="74.3" width="306" height="234.5" fill="#30373b" stroke="#81888a" rx="6"/>
+<rect x="175.7" y="115.5" width="207.9" height="153.7" fill="#525b60" stroke="#81888a" rx="4"/>
+</g>
+<g>
+<title>Hinge</title>
+<rect x="6" y="156.3" width="45.3" height="70.4" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="22.9" y="174.8" width="17.8" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Load screws</title>
+<circle cx="279.6" cy="26.6" r="16.6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="279.6" cy="356.4" r="16.6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="55.3" cy="109.5" r="15.3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="503.9" cy="109.5" r="15.3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="55.3" cy="273.5" r="15.3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="503.9" cy="273.5" r="15.3" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Corner screws</title>
+<circle cx="77.5" cy="81.6" r="13.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="481.7" cy="81.6" r="13.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="77.5" cy="301.4" r="13.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="481.7" cy="301.4" r="13.5" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cooler posts</title>
+<circle cx="57.5" cy="27.9" r="12.2" fill="#525b60" stroke="#81888a"/>
+<circle cx="501.7" cy="27.9" r="12.2" fill="#525b60" stroke="#81888a"/>
+<circle cx="57.5" cy="356" r="12.2" fill="#525b60" stroke="#81888a"/>
+<circle cx="501.7" cy="356" r="12.2" fill="#525b60" stroke="#81888a"/>
+</g>
+<text x="279.6" y="197.3" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA5964</text>
+</svg>

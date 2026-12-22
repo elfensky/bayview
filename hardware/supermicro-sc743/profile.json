@@ -8,6 +8,7 @@
   ],
   "formFactors": [
     "ATX",
+    "mATX",
     "E-ATX"
   ],
   "drive": [
