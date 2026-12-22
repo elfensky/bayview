@@ -1,3 +1,5 @@
+import { usbOnly } from '../web/map.js';
+
 function visible(node) {
   return node?.checkVisibility({visibilityProperty:true, opacityProperty:true}) ?? false;
 }
@@ -195,7 +197,9 @@ const badStates = ['DEGRADED','FAULTED','OFFLINE','UNAVAIL','REMOVED'];
 export function driveHealth({disks,pools,boot,temps,alerts}) {
   const leaves = [...pools,...(boot ? [boot] : [])].flatMap(pool => {
     const flat = item => item.children?.length ? item.children.flatMap(flat) : [{...item,pool:pool.name}];
-    return Object.values(pool.topology ?? {}).flat().flatMap(flat);
+    const found = Object.values(pool.topology ?? {}).flat().flatMap(flat);
+    // TrueNAS gives no drives for a pool that it cannot open.
+    return found.length ? found : [{pool:pool.name,status:pool.status,unavail_disk:{name:'Pool ' + pool.name}}];
   });
   const used = new Set();
   function drive(disk, found) {
@@ -222,7 +226,52 @@ export function driveHealth({disks,pools,boot,temps,alerts}) {
   const drives = [...disks].sort(byName).map(disk => {
     const found = leaves.filter(l => l.disk ? l.disk === disk.name : l.unavail_disk?.serial && l.unavail_disk.serial === disk.serial);
     for (const l of found) used.add(l);
-    return drive(disk,found);
+    return {...drive(disk,found),listed:true};
   });
   return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
+}
+
+// `live` is false without a current reading. Then nothing looks healthy, and no drive counts as missing.
+export function placeDrives({slots,bindings,occupied,drives,live}) {
+  const known = drives.map((d,i) => ({...d,key:d.serial || d.name + i,...!live && {state:'unknown',note:'No reading'}}));
+  const placed = slots.map(socket => {
+    const serial = bindings[socket];
+    if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,note:occupied.includes(socket) ? 'Choose drive' : 'Empty'};
+    // A stick can be pulled out and a KVM can turn its virtual disk off, so an absent one is not a problem.
+    const away = live && usbOnly(socket) && {serial,name:socket === 'KVM' ? 'Virtual disk' : 'USB stick',temp:null,errors:null,state:'away',note:'Not connected'};
+    return {...known.find(d => d.serial === serial) ?? (away || {serial,name:live ? 'Missing' : 'Drive',temp:null,errors:null,
+      state:live ? 'bad' : 'unknown',note:live ? 'Not detected' : 'No reading'}),key:socket,socket};
+  });
+  return {placed,loose:known.filter(d => !d.serial || !Object.values(bindings).includes(d.serial))};
+}
+
+export function faults(items) {
+  return ['bad','warn'].flatMap(state => items.filter(i => i.state === state));
+}
+
+// A USB disk outside a pool, such as an installer stick, is not a drive of the NAS.
+export function driveFact(placed, loose) {
+  const counts = d => !['empty','away'].includes(d.state) && !(d.usb && d.state === 'unused');
+  loose = loose.filter(counts);
+  const all = [...placed.filter(counts),...loose];
+  if (!all.length) return {state:'unknown',text:'No drives found'};
+  const count = state => all.filter(d => d.state === state).length;
+  const [ok,unused] = ['ok','unused'].map(count);
+  const worst = ['bad','warn','unknown'].find(count);
+  if (worst) {
+    const n = count(worst);
+    return {state:worst,text:n + ' of ' + all.length + (n === 1 ? ' has ' : ' have ') +
+      {bad:'a problem',warn:'a warning',unknown:'no reading'}[worst]};
+  }
+  return {state:ok ? 'ok' : 'unused',text:[ok + ' of ' + all.length + ' online, no errors',
+    unused && '. ' + unused + ' not in a pool',loose.length && '. ' + loose.length + ' not placed'].filter(Boolean).join('') +
+    (unused || loose.length ? '.' : '')};
+}
+
+// TrueNAS reports no health for memory and processor, so `found` never looks healthy.
+export function machineFacts(info) {
+  const fact = text => text ? {state:'found',text,note:'No health reading'} : {state:'unknown',text:'No reading',note:''};
+  const {physmem,ecc_memory,model,physical_cores} = info ?? {};
+  return {memory:fact(physmem > 0 && Math.round(physmem / 1024**3) + ' GiB found' + (ecc_memory ? ', ECC' : '')),
+    cpu:fact(model && model + (physical_cores > 0 ? ', ' + physical_cores + ' cores' : ''))};
 }

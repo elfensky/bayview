@@ -2,7 +2,7 @@
 
 [![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
-See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. Open **Bayview** from the sidebar for the full system.
+See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. The **Dashboard** shows the case, the card and the KVM beside the TrueNAS widgets. Open **Bayview** from the sidebar for the full system.
 
 ## Install
 
@@ -55,13 +55,28 @@ The stick then shows at the edge of the case. Select it to open the view with it
 
 If you pull out a stick, its position becomes grey and does not count as a problem. A stick in a pool becomes red if the pool misses it. TrueNAS does not tell the port. If you move a stick, change its position in Bayview. Unlisted cases and motherboards have no USB ports.
 
+## See the whole system on the Dashboard
+
+Open **Dashboard**. Bayview is the first tile between the TrueNAS widgets and has their size. It shows the case with the board, the card and the drives in their sockets. TrueNAS keeps its own widget list, so you cannot move this tile or remove it with **Configure**.
+
+Select **Case**, **Card** or **KVM** for another drawing. Drives have the same colours as on the Storage page.
+
+- Blue memory and CPU marks mean "found". TrueNAS gives no health reading for them, so they are never green.
+- The memory size is the size that the system can use. It is a little less than the installed modules.
+- The outline of the card has the colour of its worst drive. Select the card to see its side view.
+- The card strip shows the slot, not the real size of the card.
+
+If a drive has a problem, the tile names it and opens the drawing with the worst one. If you selected another drawing, that one stays open and ⚠ marks the button of the drawing with the problem. The list also names drives without a socket. Select a part for its details and its TrueNAS report. **Back to overview** closes the details. The drawing also has signs: ⚠ for a problem or a warning, ? for no reading, and – for a drive outside a pool or a USB device that is not connected.
+
+A USB disk outside a pool, such as an installer stick or the virtual disk of a KVM, does not count in the title. To place a drive, use the Storage page or the configurator.
+
 ## View your system
 
 Bayview opens a read-only page in the TrueNAS content area. Select a hardware item for socket counts. Select a socket or drive for its identity, capacity, pool and available statistics. Only exact serial matches connect a report or selected VDEV to a drive. The report list also shows charts without usable serials.
 
 Select **Configurator** to set up hardware, assign drives or import a backup. Close the configurator to see your changes. Select **Back to TrueNAS**, press **Esc** or choose another sidebar destination to leave Bayview. The page uses the current TrueNAS URL and keeps the original page in place.
 
-The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage panel on 25.10.10, with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
+The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage and Dashboard panels on 25.10.10, with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
 ## Configure hardware
 
@@ -85,7 +100,7 @@ Use Bayview 0.3.0 or later with a current Tampermonkey version for assignment re
 
 ## Monitor drives
 
-The Bayview page collects its readings from the TrueNAS pages you visit. The panel on the Storage page does not need these steps.
+The Bayview page collects its readings from the TrueNAS pages you visit. The panels on the Storage page and the Dashboard do not need these steps.
 
 1. Visit **Storage → Disks**. Show Name, Serial, Disk Size and Pool. Model is optional. Clear filters and expand the list before assignment.
 2. Open **Bayview → Configurator**. Select the physical socket and the serial from the drive label. Select **Assign drive**. Use **Unassign** before changing a binding.
@@ -106,7 +121,7 @@ Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. Serve JSON
 
 The userscript bundles its own library and contacts no other server. If an import needs newer hardware, update the script.
 
-On the Storage page, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. It opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the Tampermonkey permission `unsafeWindow`.
+On the Storage page and the Dashboard, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. The Dashboard also reads `system.info` for memory and CPU, until it has one answer. The script opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the Tampermonkey permission `unsafeWindow`.
 
 If you installed version 0.1.0, export your layout before updating. If Tampermonkey lists both names, disable the old script and import the layout into Bayview.
 
@@ -130,7 +145,7 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 
 1. Copy a folder of the same kind under [hardware](hardware). Use a unique lowercase ID with hyphens.
 2. Draw an original SVG with the origin at the top left. Follow the drawing rules below. Use the SVG viewBox coordinates in the profile.
-3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left. A `kvm` part has one socket with the ID `KVM`. Set `installed` to its width and length in the PCIe slot, in mm.
+3. Add the ID, kind and display name to [the catalog](hardware/index.json). Keep socket IDs stable across revisions. A case can list drive trays as sockets. For a part with sockets, set `drive` to the width and height of one drive in SVG units. Set `turned` to true for a tower side view with the rear on the left. A `kvm` part has one socket with the ID `KVM`. Set `installed` to its width and length in the PCIe slot, in mm. A board can have `cpu`, one rectangle, and `memory`, a list of rectangles, each as `[x, y, width, height]` in SVG units. The Dashboard marks these places.
 
    A board or case can have a `panel` with USB ports. Draw it in `panel.svg` with three units per mm. Set `side` to `Rear` for a board or `Front` for a case. Start each socket ID with `Rear-USB-` or `Front-USB-`. Set `along` to the place of the port in the main view: `x`, or `y` for the front of a turned case. Set `upright` to true for vertical ports.
 4. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.

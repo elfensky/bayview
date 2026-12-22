@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart, positions, onBoard, spread, usbOnly } from './web/map.js';
+import { configuration, matchPart, positions, onBoard, marks, spread, usbOnly } from './web/map.js';
 import { serialReports, readVdevs } from './src/monitor.js';
-import { driveHealth, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
+import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
@@ -137,7 +137,7 @@ test('one launcher follows the Storage menu, falls back and disappears at logout
   let tick, launcher, menu, width = 240;
   const location = {pathname:'/ui/dashboard'};
   const title = {checkVisibility:()=>true};
-  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : menu,querySelectorAll:()=>[]};
+  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : s === 'ix-dashboard' ? null : menu,querySelectorAll:()=>[]};
   const body = {append(...nodes){
     for (const n of nodes) n.parentElement = body;
     launcher = nodes.at(-1);
@@ -393,8 +393,9 @@ test('numbered fallback works offline and retains the original layout format', (
 test('the script talks only to this NAS and only with fixed read calls', () => {
   const script = readFileSync('truenas-enclosure-map.user.js','utf8');
   assert.doesNotMatch(script,/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|EventSource|sendBeacon|new WebSocket|localStorage|sessionStorage|login_ex)\b/);
+  for (const file of ['src/dashboard.js','src/panel.js','src/userscript.js']) assert.doesNotMatch(readFileSync(file,'utf8'),/'[a-z_]+\.[a-z_]+'/,file);
   const calls = readFileSync('src/storage.js','utf8').match(/'[a-z_]+\.[a-z_]+'/g);
-  assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'"]);
+  assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'","'system.info'"]);
 });
 
 test('Disks stays stale on the same page and refreshes on a return visit', () => {
@@ -480,6 +481,14 @@ test('an alert warns only for the drive with that exact serial and never hides a
   alerts[0].formatted = null;
   assert.equal(driveHealth(nas({nas:{alerts}}))[0].note,'TrueNAS alert');
 });
+test('a pool that TrueNAS cannot open is a problem, also without its drives', () => {
+  const data = nas();
+  data.pools.push({name:'backup',status:'OFFLINE',topology:null});
+  const lost = driveHealth(data).at(-1);
+  assert.deepEqual([lost.name,lost.state,lost.note],['Pool backup','bad','Offline']);
+  data.pools.at(-1).status = 'ONLINE';
+  assert.equal(driveHealth(data).at(-1).state,'unknown');
+});
 test('a USB disk is known by its bus and keeps its pool errors', () => {
   const data = nas({a:{status:'FAULTED'}});
   data.disks[0].bus = data.disks[3].bus = 'USB';
@@ -499,6 +508,63 @@ test('repeated or placeholder serials cannot identify a drive', () => {
   data.disks[2].serial = 'N/A';
   assert.deepEqual(driveHealth(data).map(d=>d.serial),['','','','TEST-D']);
   assert.equal(states(data),'ok,ok,ok,unused');
+});
+
+const place = patch => placeDrives({slots:['S1','S2','S3'],bindings:{S1:'TEST-A',S2:'TEST-X'},occupied:['S3'],
+  drives:driveHealth(nas()),live:true,...patch});
+test('a placed drive keeps its reading and a lost one is a problem', () => {
+  const {placed,loose} = place();
+  assert.deepEqual(placed.map(p=>[p.socket,p.state,p.note]),
+    [['S1','ok','Online, no errors'],['S2','bad','Not detected'],['S3','empty','Choose drive']]);
+  assert.deepEqual(loose.map(d=>d.serial),['TEST-B','TEST-C','TEST-D']);
+});
+test('without a current reading nothing looks healthy or lost', () => {
+  const {placed,loose} = place({live:false});
+  assert.deepEqual(placed.map(p=>p.state),['unknown','unknown','empty']);
+  assert.ok(loose.every(d=>d.state === 'unknown' && d.note === 'No reading'));
+});
+test('faults name every bad drive first, placed or not', () => {
+  const list = [{key:'a',state:'warn'},{key:'b',state:'ok'},{key:'c',state:'bad'},{key:'d',state:'unknown'},{key:'e',state:'bad'}];
+  assert.deepEqual(faults(list).map(f=>f.key),['c','e','a']);
+  const {placed,loose} = placeDrives({slots:[],bindings:{},occupied:[],live:true,drives:driveHealth(nas({a:{status:'FAULTED'}}))});
+  assert.deepEqual(faults([...placed,...loose]).map(f=>f.serial),['TEST-A']);
+});
+test('the drive fact counts only what is known', () => {
+  const items = (...all) => all.map(state=>({state}));
+  const fact = (placed,loose = []) => driveFact(placed,loose);
+  assert.deepEqual(fact(items('ok','ok','empty')),{state:'ok',text:'2 of 2 online, no errors'});
+  assert.deepEqual(fact(items('ok'),items('unused')),{state:'ok',text:'1 of 2 online, no errors. 1 not in a pool. 1 not placed.'});
+  assert.deepEqual(fact(items('ok','bad','warn')),{state:'bad',text:'1 of 3 has a problem'});
+  assert.deepEqual(fact(items('ok','warn','warn')),{state:'warn',text:'2 of 3 have a warning'});
+  assert.deepEqual(fact(items('ok','unknown')),{state:'unknown',text:'1 of 2 has no reading'});
+  assert.deepEqual(fact(items('unused')),{state:'unused',text:'0 of 1 online, no errors. 1 not in a pool.'},'not green without a pool drive');
+  assert.deepEqual(fact([]),{state:'unknown',text:'No drives found'});
+});
+test('a USB disk outside a pool and an absent one do not count as drives of the NAS', () => {
+  const ok = {state:'ok'}, stick = {state:'unused',usb:true};
+  assert.deepEqual(driveFact([ok,{state:'away'},stick],[stick]),{state:'ok',text:'1 of 1 online, no errors'});
+  assert.deepEqual(driveFact([ok],[{state:'bad',usb:true}]),{state:'bad',text:'1 of 2 has a problem'},'a USB disk in a pool counts');
+});
+test('memory and processor are found, never healthy', () => {
+  const info = {physmem:134_900_000_000,ecc_memory:true,model:'Demo CPU',physical_cores:12};
+  assert.deepEqual(machineFacts(info),{memory:{state:'found',text:'126 GiB found, ECC',note:'No health reading'},
+    cpu:{state:'found',text:'Demo CPU, 12 cores',note:'No health reading'}});
+  assert.deepEqual(machineFacts({physmem:2**33,ecc_memory:false,model:'Demo CPU'}),{memory:{state:'found',text:'8 GiB found',note:'No health reading'},
+    cpu:{state:'found',text:'Demo CPU',note:'No health reading'}});
+  for (const fact of Object.values(machineFacts({})).concat(Object.values(machineFacts(null)))) assert.deepEqual(fact,{state:'unknown',text:'No reading',note:''});
+});
+test('marks follow the board into a rack case and a turned tower', () => {
+  const part = id => library.find(p=>p.id === id);
+  const board = part('gigabyte-x399-aorus-pro');
+  const find = (chassis,key) => marks(part(chassis),board,'PCIEX16_2').filter(m=>m.key === key);
+  assert.deepEqual(find('sliger-cx4150a','part:cpu'),[{key:'part:cpu',x:247,y:158.5,w:120,h:77}]);
+  assert.deepEqual(find('antec-p100','part:cpu'),[{key:'part:cpu',x:156.5,y:152,w:77,h:120}]);
+  assert.equal(find('sliger-cx4150a','part:memory').length,2);
+  assert.deepEqual(find('sliger-cx4150a','part:card'),[{key:'part:card',x:92,y:140,w:20,h:244}]);
+});
+test('a board without processor or memory positions has no marks', () => {
+  const board = {size:[305,244],connectors:[]};
+  assert.deepEqual(marks({mount:[0,0,305,244]},board,null),[]);
 });
 
 test('live readings use the open TrueNAS connection and never reuse an old answer', async () => {
@@ -547,19 +613,41 @@ test('live readings use the open TrueNAS connection and never reuse an old answe
   stop();
   await settle();
   assert.equal(timers.length,pending);
+  assert.ok(!main.sent.includes('system.info'),'only a caller that wants it reads the machine');
+  main.readyState = 1;
+  const machine = [], sent = main.sent.length;
+  const stopMachine = watchDrives(answer => machine.push(answer),['system.info',[]]);
+  refused.add('system.info');
+  await settle();
+  assert.equal(main.sent.slice(sent).join(),'disk.query,pool.query,boot.get_state,disk.temperatures,alert.list,system.info');
+  assert.equal(machine[0].drives.disks.length,0,'a refused machine reading keeps the drives');
+  assert.equal(machine[0].once,null);
+  refused.clear();
+  await again();
+  assert.equal(machine[1].once.length,0);
+  await again();
+  assert.equal(machine[2].once.length,0,'keeps the answer');
+  assert.equal(main.sent.filter(m=>m === 'system.info').length,2,'and does not ask again');
+  stopMachine();
+  const before = main.sent.length;
+  watchDrives(()=>{})();
+  await settle();
+  assert.deepEqual(main.sent.slice(before),['disk.query'],'a stopped watch sends no further calls');
 });
 
-test('the drive panel lives only on the Storage page and stops when it leaves', () => {
-  let tick, dashboard, made = 0, stopped = 0;
+test('each panel lives only on its own page and stops when it leaves', () => {
+  let tick, dashboard, home, made = 0, stopped = 0, homes = 0, homesStopped = 0;
   const location = {pathname:'/ui/storage',origin:'https://nas.invalid'};
   const page = () => ({prepend(host){host.parentElement=this;},querySelector:()=>null});
+  const grid = () => { const groups = page(); return {groups,querySelector:s=>s === ':scope > .groups' ? groups : null}; };
   const document = {
-    querySelector:()=>({querySelector:s=>s === 'ix-pools-dashboard' ? dashboard : null}),
+    querySelector:()=>({querySelector:s=>s === 'ix-pools-dashboard' ? dashboard : s === 'ix-dashboard' ? home : null}),
     createElement:()=>({style:{},setAttribute(){},remove(){this.parentElement=null;}}),
     body:{append(...nodes){for (const n of nodes) n.parentElement=this;}},
   };
   runInNewContext(readFileSync('src/userscript.js','utf8'),{shareConnection(){},document,location,library,readPage(){},
     isSignedIn:()=>location.pathname !== '/ui/signin',setInterval:run=>{tick=run;},
+    dashboardMap:host=>{homes++;return {host,render(){},stop(){homesStopped++;}};},
     storageMap:host=>{made++;return {host,render(){},stop(){stopped++;}};}});
   assert.equal(made,0,'waits for the page');
   dashboard = page();
@@ -577,4 +665,210 @@ test('the drive panel lives only on the Storage page and stops when it leaves', 
   location.pathname = '/ui/signin';
   tick();
   assert.deepEqual([made,stopped],[3,3],'stops at sign-out');
+  const counts = path => { location.pathname = path; tick(); tick(); return [made,stopped,homes,homesStopped]; };
+  home = {querySelector:()=>null};
+  assert.deepEqual(counts('/ui/dashboard'),[3,3,0,0],'waits for the widgets of TrueNAS');
+  home = grid();
+  assert.deepEqual(counts('/ui/dashboard'),[3,3,1,0],'opens once, between the widgets');
+  assert.deepEqual(counts('/ui/storage'),[4,3,1,1]);
+  assert.deepEqual(counts('/ui/dashboard/x'),[4,4,1,1]);
+  assert.deepEqual(counts('/ui/dashboard'),[4,4,2,1]);
+  home = grid();
+  assert.deepEqual(counts('/ui/dashboard'),[4,4,3,2],'follows a redrawn grid');
+  assert.deepEqual(counts('/ui/signin'),[4,4,3,3]);
+});
+
+// Runs the Dashboard panel in a page with only the parts that it uses.
+function dashboardPanel(layout, bindings = {}) {
+  let active = null;
+  class Node {
+    constructor(tag) { Object.assign(this,{tag,kids:[],style:{setProperty(){}},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){}}}); }
+    append(...nodes) { for (const n of nodes) n.parent = this; this.kids.push(...nodes); }
+    insertBefore(node,next) { node.parent = this; this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
+    replaceChildren() { this.kids = []; }
+    get lastChild() { return this.kids.at(-1); }
+    remove() { this.parent.kids = this.parent.kids.filter(k=>k !== this); }
+    insertAdjacentHTML() {}
+    setAttribute(name,value) { this.attributes[name] = value; }
+    focus() { active = this; }
+    scrollIntoView() {}
+    matches(selector) {
+      return selector === '[data-key]' ? !!this.dataset.key : selector[0] === '.' ? this.className.split(' ').includes(selector.slice(1)) : this.tag === selector;
+    }
+    closest(selector) { return this.matches(selector) ? this : this.parent?.closest(selector) ?? null; }
+    get all() { return this.kids.flatMap(k=>[k,...k.all]); }
+    get text() { return [this.textContent,...this.kids.map(k=>k.text)].filter(Boolean).join(' '); }
+    querySelectorAll(selector) {
+      return this.all.filter(n=>n.matches(selector));
+    }
+    querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
+  }
+  const fixed = {}, at = selector => fixed[selector] ??= new Node(selector);
+  const shadow = {set innerHTML(value) {},get activeElement() { return [...at('.view').all,...at('.tabs').all].includes(active) ? active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
+  let answer;
+  const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
+    .map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
+  runInNewContext(source + '\nwatchDrives = hook; dashboardMap(host,storage,()=>{});',{library,
+    document:{createElement:tag=>new Node(tag)},host:{attachShadow:()=>shadow},hook:run=>{ answer = run; },
+    storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings})}});
+  const view = at('.view');
+  return {view,focused:()=>shadow.activeElement,title:()=>at('h2').textContent,detail:()=>view.querySelector('.detail')?.text,list:()=>view.querySelector('.faults')?.text,
+    answer:(data,once = null)=>answer(data && {drives:driveHealth(data),at:0,alerts:true,once}),
+    tabs:()=>at('.tabs').kids.map(n=>n.textContent + (n.attributes['aria-pressed'] === 'true' ? '*' : '')),
+    tab:name=>{ const button = at('.tabs').kids.find(n=>n.textContent.endsWith(name)); button.focus(); button.onclick(); },
+    side:()=>at('.view').kids.at(-1).text,
+    press:key=>view.querySelectorAll('[data-key]').find(n=>n.dataset.key === key).onclick()};
+}
+const bound = {M2M_32G:'TEST-A',M2_1:'TEST-B',M2_2:'TEST-C'};
+test('the Dashboard panel waits, fills and turns grey without calling a drive missing', () => {
+  const panel = dashboardPanel(sample,bound);
+  assert.equal(panel.title(),'Waiting for TrueNAS');
+  assert.doesNotMatch(panel.view.text,/online|Not detected|No drives found/);
+  panel.answer(nas(),{physmem:2**36,model:'Demo CPU'});
+  assert.equal(panel.title(),'Drives: 3 of 4 online, no errors. 1 not in a pool. 1 not placed.');
+  assert.match(panel.view.text,/64 GiB found/);
+  assert.equal(panel.detail(),undefined,'stays short on a normal day');
+  panel.answer(null);
+  assert.equal(panel.title(),'No current reading');
+  assert.doesNotMatch(panel.view.text,/online|Not detected/);
+  assert.equal(panel.list(),undefined);
+});
+test('the widget names every fault, and a later one never moves the choice of the user', () => {
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(nas());
+  panel.answer(nas({a:{status:'FAULTED'}}));
+  assert.match(panel.list(),/a in M2M_32G Faulted/);
+  panel.press('part:memory');
+  assert.match(panel.detail(),/Memory/);
+  const both = nas({a:{status:'FAULTED'}});
+  both.boot.topology.data[0].status = 'OFFLINE';
+  panel.answer(both);
+  assert.match(panel.detail(),/Memory/);
+  assert.match(panel.title(),/2 of 4 have a problem/);
+  panel.press('part:memory');
+  assert.equal(panel.detail(),undefined,'a second press closes the details');
+  assert.match(panel.list(),/M2M_32G.*M2_2/);
+});
+test('the widget shows one drawing, and opens the one with the choice or the worst fault', () => {
+  const panel = dashboardPanel(sample,bound);
+  const drawings = p => p.view.all.filter(n=>n.tag === 'figure').map(n=>n.kids.at(-1).textContent);
+  panel.answer(nas());
+  assert.deepEqual([drawings(panel),panel.tabs()],[['Sliger CX4150a'],['Case*','Card']]);
+  panel.press('part:card');
+  assert.deepEqual([drawings(panel),panel.tabs()],[['ASUS Hyper M.2 X16 V2 in PCIEX16_1'],['Case','Card*']]);
+  panel.tab('Case');
+  assert.deepEqual(panel.tabs(),['Case*','Card']);
+  assert.match(panel.detail(),/ASUS Hyper/,'another drawing keeps the choice');
+  panel.answer({...nas(),temps:{a:50}});
+  assert.deepEqual([panel.tabs(),panel.focused()?.textContent],[['Case*','Card'],'Case'],'a new reading keeps drawing and focus');
+  const failed = dashboardPanel(sample,bound);
+  failed.answer({...nas(),boot:{name:'boot-pool',topology:{data:[{disk:'c',status:'OFFLINE',children:[]}]}}});
+  assert.match(failed.list(),/c in M2_2 Offline/);
+  assert.deepEqual(failed.tabs(),['Case','⚠ Card*']);
+  failed.tab('Case');
+  assert.match(failed.view.all.find(n=>n.dataset.key === 'part:card').text,/⚠/);
+  const plain = dashboardPanel({...sample,carrier:null,connector:null,occupied:[]});
+  assert.deepEqual(plain.tabs(),[],'one drawing needs no buttons');
+});
+test('the KVM has its own row and side view, and its disk may be absent', () => {
+  const panel = dashboardPanel(withKvm,{...bound,KVM:'TEST-U'});
+  panel.answer(nas());
+  assert.match(panel.side(),/KVM Virtual disk not connected/);
+  assert.equal(panel.list(),undefined,'not a problem');
+  assert.match(panel.title(),/3 of 4 online/);
+  panel.press('KVM');
+  assert.match(panel.view.text,/Sipeed NanoKVM PCIe in /);
+  assert.deepEqual(panel.tabs(),['Case','Card','KVM*']);
+  panel.press('KVM');
+  const data = nas();
+  data.disks.push({name:'u',serial:'TEST-U',bus:'USB',size:2**35,pool:null});
+  panel.answer(data);
+  assert.match(panel.side(),/Virtual disk connected/);
+  assert.match(panel.title(),/3 of 4 online/);
+  const empty = dashboardPanel(withKvm,bound);
+  empty.answer(nas());
+  assert.match(empty.view.text,/KVM No disk assigned/);
+  assert.doesNotMatch(dashboardPanel(sample,bound).view.text,/KVM/);
+});
+test('a fault is named without a layout, and a board without marks still has its facts', () => {
+  const bare = dashboardPanel();
+  bare.answer(nas({a:{status:'FAULTED'}}),{physmem:2**33});
+  assert.match(bare.list(),/a.*Faulted/);
+  assert.match(bare.view.text,/8 GiB found/);
+  const plain = dashboardPanel({version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:[]});
+  plain.answer(nas(),{physmem:2**33});
+  assert.match(plain.view.text,/8 GiB found/);
+  plain.press('part:memory');
+  assert.match(plain.detail(),/No health reading/);
+});
+test('a lost drive never links to the report of the disk that has its old name now', () => {
+  const lost = nas({a:{status:'REMOVED',disk:null,unavail_disk:{name:'a',serial:'TEST-LOST'}}});
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(lost);
+  assert.match(panel.list(),/^a Removed/);
+  panel.press('TEST-LOST');
+  assert.match(panel.detail(),/a Removed/);
+  assert.doesNotMatch(panel.detail(),/Open disk report/);
+  panel.press('M2M_32G');
+  assert.match(panel.detail(),/Open disk report/);
+});
+test('every state in the drawing of the case has a sign besides its colour', () => {
+  const panel = dashboardPanel({...sample,chassis:'antec-p100'},{'Tray-1':'TEST-A','Tray-2':'TEST-B','Tray-3':'TEST-C','Tray-4':'TEST-D'});
+  const label = key => panel.view.all.find(n=>n.dataset.key === key).kids[0].textContent;
+  panel.answer(nas({a:{status:'FAULTED'},nas:{alerts:[{level:'WARNING',args:{serial:'TEST-B'}}]}}));
+  assert.deepEqual(['Tray-1','Tray-2','Tray-3','Tray-4'].map(label),['⚠ a','⚠ b','c','– d']);
+  panel.answer(null);
+  assert.deepEqual(['Tray-1','Tray-3'].map(label),['? a','? c']);
+});
+test('an unassigned socket or card is never called empty, and the card has its own row', () => {
+  const panel = dashboardPanel({...sample,occupied:[]});
+  panel.answer(nas());
+  const row = panel.view.all.find(n=>n.dataset.row && n.dataset.key === 'part:card');
+  assert.match(row.text,/^Card No drives placed/);
+  row.onclick();
+  assert.match(panel.detail(),/No drives placed/);
+  panel.press('M2_1');
+  assert.match(panel.detail(),/No drive is assigned to this socket/);
+  assert.doesNotMatch(panel.view.text,/No drives found|has no drive/);
+});
+test('a new reading keeps the keyboard focus in the details', () => {
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(nas());
+  panel.press('M2M_32G');
+  assert.ok(panel.focused().matches('.detail'));
+  panel.answer(nas({nas:{temps:{a:40}}}));
+  assert.ok(panel.focused()?.matches('.detail'));
+  panel.view.querySelector('.detail').querySelector('a').focus();
+  panel.answer(nas({nas:{temps:{a:41}}}));
+  assert.equal(panel.focused()?.tag,'a');
+});
+test('a fault in another drawing marks its button while details are open', () => {
+  const panel = dashboardPanel(sample,bound);
+  panel.answer(nas());
+  panel.press('part:card');
+  panel.answer(nas({a:{status:'FAULTED'}}));
+  assert.deepEqual(panel.tabs(),['⚠ Case','Card*']);
+});
+test('the keyboard focus stays in the widget when its button is gone', () => {
+  const panel = dashboardPanel(sample,{...bound,'Rear-USB-1':'TEST-D'});
+  panel.answer(nas());
+  panel.tab('Card');
+  panel.press('M2_1');
+  panel.view.querySelector('.back').onclick();
+  assert.ok(panel.focused()?.matches('.row'),'the case has no button for a drive on the card');
+  panel.press('Rear-USB-1 in slot');
+  panel.view.querySelector('.back').onclick();
+  assert.equal(panel.focused()?.dataset.key,'Rear-USB-1 in slot');
+  panel.view.all.find(n=>n.dataset.key === 'M2M_32G').focus();
+  panel.answer({...nas(),boot:{name:'boot-pool',topology:{data:[{disk:'c',status:'OFFLINE',children:[]}]}}});
+  assert.ok(panel.focused()?.matches('.row'),'a fault opened another drawing');
+});
+test('a drive without a socket and without a reading is named, and a new reading keeps the scroll position', () => {
+  const panel = dashboardPanel(sample,{M2M_32G:'TEST-A'});
+  panel.answer({...nas(),boot:null});
+  assert.match(panel.side(),/c No reading/);
+  assert.equal(panel.list(),undefined,'not a fault');
+  panel.view.querySelector('.facts').scrollTop = 40;
+  panel.answer({...nas(),boot:null,temps:{a:44}});
+  assert.equal(panel.view.querySelector('.facts').scrollTop,40);
 });

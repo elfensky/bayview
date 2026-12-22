@@ -42,6 +42,10 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     p.panel.image = drawing(path + 'panel.svg',size);
   }
   if (p.sockets?.length) assert(p.drive?.length === 2 && p.drive.every(n => Number.isFinite(n) && n > 0));
+  for (const r of [...(p.cpu ? [p.cpu] : []), ...(p.memory ?? [])]) {
+    assert(r.length === 4 && r.every(Number.isFinite) && r[2] > 0 && r[3] > 0);
+    assert(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= p.size[0] && r[1] + r[3] <= p.size[1]);
+  }
   if (kind === 'kvm') {
     assert(p.lanes > 0 && p.sockets.length === 1 && p.sockets[0].id === 'KVM');
     assert(p.installed.length === 2 && p.installed.every(n => Number.isFinite(n) && n > 0));
@@ -63,7 +67,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.8.0
+// @version      0.9.0
 // @description  Map drive bays, PCIe cards, M.2 sockets and USB ports of TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -78,7 +82,7 @@ const header = `// ==UserScript==
 // @downloadURL  ${url}
 // ==/UserScript==`;
 const license = read('LICENSE').trim().split('\n').map(line => line ? '// ' + line : '//').join('\n');
-const code = ['web/map.js','src/monitor.js','src/overview.js','src/storage.js'].map(file => read(file).replace(/^export /gm, '')).join('\n');
+const code = ['web/map.js','src/monitor.js','src/overview.js','src/panel.js','src/storage.js','src/dashboard.js'].map(file => read(file).replace(/^export |^import .*\n/gm, '')).join('\n');
 const script = [header,license,"(() => {\n'use strict';",code,
   'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
 const target = slug + '.user.js';
