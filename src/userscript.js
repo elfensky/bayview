@@ -34,7 +34,7 @@ function showMonitor(container, config, slots) {
   container.replaceChildren(slot,' ',drive,' ',bind,' ',clear,status,details);
 
   function assignments() {
-    try { return JSON.parse(GM_getValue(key,'{}')); }
+    try { return checkedAssignments(JSON.parse(GM_getValue(key,'{}')),slots); }
     catch { return null; }
   }
   let choices = [];
