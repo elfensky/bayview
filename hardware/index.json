@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "id": "sliger-cx4150a",
+      "kind": "case",
+      "name": "Sliger CX4150a"
+    },
+    {
+      "id": "gigabyte-x399-aorus-pro",
+      "kind": "board",
+      "name": "Gigabyte X399 AORUS PRO"
+    },
+    {
+      "id": "asus-hyper-m2-x16-v2",
+      "kind": "carrier",
+      "name": "ASUS Hyper M.2 X16 V2"
+    }
+  ]
+}

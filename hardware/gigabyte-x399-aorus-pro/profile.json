@@ -1,0 +1,54 @@
+{
+  "id": "gigabyte-x399-aorus-pro",
+  "kind": "board",
+  "name": "Gigabyte X399 AORUS PRO",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX16_1",
+      "x": 141,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX8_1",
+      "x": 104,
+      "lanes": 8
+    },
+    {
+      "id": "PCIEX4",
+      "x": 85,
+      "lanes": 4
+    },
+    {
+      "id": "PCIEX16_2",
+      "x": 65,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX8_2",
+      "x": 24,
+      "lanes": 8
+    }
+  ],
+  "sockets": [
+    {
+      "id": "M2M_32G",
+      "x": 124,
+      "y": 105
+    },
+    {
+      "id": "M2Q_32G",
+      "x": 45,
+      "y": 105
+    },
+    {
+      "id": "M2P_32G",
+      "x": 38,
+      "y": 198
+    }
+  ]
+}

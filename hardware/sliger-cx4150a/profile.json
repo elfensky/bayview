@@ -1,0 +1,18 @@
+{
+  "id": "sliger-cx4150a",
+  "kind": "case",
+  "name": "Sliger CX4150a",
+  "size": [
+    432,
+    381
+  ],
+  "mount": [
+    27,
+    18,
+    305,
+    244
+  ],
+  "formFactors": [
+    "ATX"
+  ]
+}
