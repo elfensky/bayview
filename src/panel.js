@@ -107,9 +107,9 @@ function savedLayout(storage) {
   return {config,chassis,board,card,kvm,slots,bindings,problem};
 }
 
-function readingNote(latest, failed, problem) {
+function readingNotes(latest, failed, problem) {
   return [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
-    latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+    latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'];
 }
 
 // `signs` go before the name, so that colour is not the only signal.
@@ -201,7 +201,7 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
     link.style.left = 'min(' + link.style.left + ',100% - 36px)';
   }
   node(figure,'figcaption',base.name);
-  return {share,art,put};
+  return {share,size:total,art,put};
 }
 function cardDrawing(parent, part, config, placed, pen) {
   const isKvm = part.kind === 'kvm';

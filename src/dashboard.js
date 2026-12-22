@@ -1,17 +1,25 @@
+// The size of a TrueNAS widget.
 const dashboardStyle = `
+:host {margin:0;width:540px;max-width:100%;height:400px}
+section {display:flex;flex-direction:column;gap:10px;height:100%;padding:16px}
+header {margin:0}
+h2 {font-size:16px;line-height:1.35}
+.view {flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
+.drawing {width:var(--wide);align-self:center}
+.drawing figure {width:auto!important}
+.case .drive {line-height:1}
+.case .drive small,figcaption {display:none}
 .found {--led:var(--unused)}
-.map {width:auto;flex:0 1 auto}
-figure:first-child .drive {line-height:1}
-figure:first-child .drive small {display:none}
-.facts {flex:1 1 220px;min-width:0;display:grid;gap:4px;align-content:start}
-.faults {display:grid;gap:4px;margin-bottom:8px}
-.row {display:grid;grid-template-columns:11px minmax(0,1fr);gap:0 11px;align-items:center;width:100%;min-height:44px;padding:6px 10px;
-  border:0;border-radius:3px;background:transparent;text-align:left;line-height:1.35}
-button.row {cursor:pointer}
-button.row:hover {background:#8882}
+.facts {min-width:0;overflow-y:auto;display:grid;gap:2px;align-content:start}
+.facts:only-child {grid-column:1/-1}
+.facts > p {padding:5px 8px;font-size:12px}
+.faults {display:grid;gap:2px}
+.row {display:grid;grid-template-columns:11px minmax(0,1fr);gap:0 9px;align-items:center;width:100%;min-height:40px;padding:5px 8px;
+  border:0;border-radius:3px;background:transparent;text-align:left;line-height:1.3;cursor:pointer}
+.row:hover {background:#8882}
 .row::before {content:'';width:11px;height:11px;border-radius:50%;background:var(--led,#8a9094)}
-.row b {font-size:14px;font-weight:500}
-.row span,.row small {grid-column:2;font-size:13px;opacity:.8;overflow-wrap:anywhere}
+.row b {font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.row span {grid-column:2;font-size:12.5px;opacity:.8;overflow-wrap:anywhere}
 .faults .row {background:color-mix(in srgb,var(--led) 22%,transparent)}
 .faults .row::before {content:'⚠';width:auto;height:auto;border-radius:0;background:none;line-height:1}
 .mark {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;overflow:hidden;border-radius:3px;cursor:pointer;
@@ -21,10 +29,23 @@ button.row:hover {background:#8882}
 .mark.bad,.mark.warn {border-width:3px;font-weight:600}
 .mark.tall {writing-mode:vertical-rl}
 .mark:hover {filter:brightness(1.2)}
-.art .mark:focus-visible,.mark[aria-pressed=true],.row[aria-pressed=true] {outline:2px solid var(--fg1,#fff);outline-offset:2px}
-.art .mark:focus-visible,.mark[aria-pressed=true] {outline-color:#fff}
-.cards figure {width:auto!important}
-@container(max-width:640px) {.map {width:100%!important}}
+.art .mark:focus-visible,.mark[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
+.row:focus-visible {outline-offset:-2px}
+.detail {gap:8px;padding:0 4px}
+.detail dl {gap:6px 16px}
+.detail dd {font-size:13px}
+.detail dt,.detail p {font-size:12px}
+.back {justify-self:start;min-height:24px;padding:0;border:0;background:none;font-size:13px;text-decoration:underline;cursor:pointer}
+footer {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+footer small {flex:1;text-align:right;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
+.tabs {display:flex;gap:4px}
+footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
+.tabs .plain[aria-pressed=true] {background:var(--fg1,#fff);color:var(--bg2,#282828)}
+@media(max-width:600px) {
+  :host {height:auto}
+  .view {grid-template-columns:minmax(0,1fr)}
+  .drawing {width:100%}
+}
 `;
 
 // The drawing of the case has no room for words, so each state has a sign besides its colour.
@@ -33,31 +54,27 @@ const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']
 
 function dashboardMap(host, storage, configure) {
   const ui = host.attachShadow({mode:'closed'});
-  ui.innerHTML = '<style>' + panelStyle + dashboardStyle + '</style><section aria-label="Hardware in this NAS"><header><h2 role="status"></h2>' +
-    '<small></small><button class="plain"></button></header><div class="view"></div></section>';
-  const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
+  ui.innerHTML = '<style>' + panelStyle + dashboardStyle + '</style><section aria-label="Hardware in this NAS"><header><h2 role="status"></h2></header>' +
+    '<div class="view"></div><footer><div class="tabs"></div><small></small><button class="plain setup"></button></footer></section>';
+  const [title,view,tabs,seen,setup] = ['h2','.view','.tabs','footer small','.setup'].map(s => ui.querySelector(s));
   setup.onclick = configure;
-  let latest, failed = false, chosen, drawn;
+  let latest, failed = false, chosen, tab, drawn;
 
-  // A second press closes the details, or gives the choice back to the worst fault.
+  const keyed = () => [...view.querySelectorAll('[data-key]'),...tabs.querySelectorAll('[data-key]')];
+  // A second press closes the details.
   function choose(key) {
     chosen = chosen === key ? undefined : key;
+    tab = undefined;
     render();
-    const box = ui.querySelector('.detail');
-    box?.focus({preventScroll:true});
-    box?.scrollIntoView({block:'nearest'});
+    (view.querySelector('.detail') ?? keyed().findLast(b => b.dataset.key === key))?.focus({preventScroll:true});
   }
-  function row(parent, key, selected, {state,text,note}, name) {
-    const line = node(parent,key ? 'button' : 'div',null,'row ' + state);
-    if (key) {
-      line.dataset.key = key;
-      line.dataset.row = parent.className;
-      line.setAttribute('aria-pressed',String(selected === key));
-      line.onclick = () => choose(key);
-    }
+  function row(parent, key, {state,text}, name) {
+    const line = node(parent,'button',null,'row ' + state);
+    line.dataset.key = key;
+    line.dataset.row = parent.className;
+    line.onclick = () => choose(key);
     node(line,'b',name);
     node(line,'span',text);
-    if (note) node(line,'small',note);
   }
 
   function render() {
@@ -71,70 +88,87 @@ function dashboardMap(host, storage, configure) {
     const text = !latest ? 'Waiting for TrueNAS' : failed ? 'No current reading' : 'Drives: ' + drives.text;
     if (title.textContent !== text) title.textContent = text;
     title.className = drives.state;
-    seen.textContent = readingNote(latest,failed,problem);
+    const [trouble,time,limits] = readingNotes(latest,failed,problem);
+    seen.textContent = time || '';
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     const keys = [...all.map(d => d.key),...Object.keys(machineParts),card && 'part:card'];
     if (!keys.includes(chosen)) chosen = undefined;
     const selected = chosen ?? wrong[0]?.key;
-    const next = JSON.stringify([config,placed,loose,facts,drives,selected]);
+    const next = JSON.stringify([config,placed,loose,facts,selected,chosen,tab,trouble,limits]);
     if (next === drawn) return;
     drawn = next;
     const place = element => element && element.dataset.key + ' ' + element.dataset.row;
     const focused = place(ui.activeElement?.closest('[data-key]'));
     const [inDetail,onLink] = ['.detail','a'].map(s => ui.activeElement?.closest(s));
     view.replaceChildren();
+    tabs.replaceChildren();
 
     const onCard = placed.filter(p => card?.sockets.some(s => s.id === p.socket));
     const cardFact = onCard.some(p => p.state !== 'empty') ? driveFact(onCard,[]) : {state:'empty',text:'No drives placed'};
-    if (config) {
-      const map = node(view,'div',null,'map');
-      const parts = node(map,'div',null,'parts');
-      const pen = {selected,choose,signs};
-      const {share,art,put} = mainDrawing(parts,chassis,{config,chassis,board,kvm,placed},pen);
-      const side = selected === 'KVM' ? kvm : (selected === 'part:card' || onCard.some(p => p.key === selected)) && card;
-      const ratio = side ? side.size[0] / side.size[1] : 0;
-      if (side) {
-        const cards = node(parts,'div',null,'cards');
-        cards.style.flex = ratio + ' 1 0';
-        cardDrawing(cards,side,config,placed,pen);
-      }
-      map.style.width = (share + ratio) * 300 + 'px';
-      const drive = art.querySelector('.drive');
-      for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
-        const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
-        const name = machineParts[key]?.[0] ?? 'Card';
-        const button = document.createElement('button');
-        button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
-        button.textContent = (signs[state] ?? '') + name;
-        button.dataset.key = key;
-        button.setAttribute('aria-pressed',String(selected === key));
-        button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
-        put(button,{x,y},[w,h]);
-        button.onclick = () => choose(key);
-        art.insertBefore(button,drive);
-      }
-    }
-    const list = node(view,'div',null,'facts');
-    if (wrong.length) {
-      const box = node(list,'div',null,'faults');
-      for (const d of wrong) row(box,d.key,selected,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
-    }
-    row(list,null,selected,drives,'Drives');
-    if (card) row(list,'part:card',selected,cardFact,'Card');
     const disk = placed.find(p => p.socket === 'KVM');
-    if (disk) row(list,'KVM',selected,{state:disk.state,text:{empty:'No disk assigned',away:'Virtual disk not connected',
-      unused:'Virtual disk connected'}[disk.state] ?? disk.note},'KVM');
-    for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,selected,facts[fact],name);
-    if (selected) details(selected,all.find(d => d.key === selected),facts,config,card,cardFact);
-    [...view.querySelectorAll('[data-key]')].find(b => place(b) === focused)?.focus({preventScroll:true});
-    const box = inDetail && ui.querySelector('.detail');
+    if (config) drawing();
+    const list = node(view,'div',null,'facts');
+    if (chosen) details(list,all.find(d => d.key === chosen),facts,config,card,cardFact);
+    else {
+      if (wrong.length) {
+        const box = node(list,'div',null,'faults');
+        for (const d of wrong) row(box,d.key,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
+      }
+      if (card) row(list,'part:card',cardFact,'Card');
+      if (disk) row(list,'KVM',{state:disk.state,text:{empty:'No disk assigned',away:'Virtual disk not connected',
+        unused:'Virtual disk connected'}[disk.state] ?? disk.note},'KVM');
+      for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,facts[fact],name);
+      for (const note of [trouble,limits]) if (note) node(list,'p',note);
+    }
+    keyed().find(b => place(b) === focused)?.focus({preventScroll:true});
+    const box = inDetail && view.querySelector('.detail');
     (onLink && box?.querySelector('a') || box)?.focus({preventScroll:true});
+
+    function drawing() {
+      const parts = [['Case',chassis,[]],['Card',card,onCard],['KVM',kvm,[disk]]].filter(([,part]) => part);
+      const [shown,part] = parts.find(([name]) => name === tab) ??
+        parts.findLast(([name,,items]) => name === 'Case' || name === 'Card' && selected === 'part:card' || items.some(d => d.key === selected));
+      if (parts.length > 1) for (const [name,,items] of parts) {
+        const button = node(tabs,'button',(faults(items).length ? '⚠ ' : '') + name,'plain');
+        button.dataset.key = 'show ' + name;
+        button.setAttribute('aria-pressed',String(shown === name));
+        button.onclick = () => {
+          tab = name;
+          render();
+        };
+      }
+      const pen = {selected,choose,signs};
+      const frame = node(view,'div',null,'drawing ' + shown.toLowerCase());
+      let ratio = part.size[0] / part.size[1];
+      if (shown === 'Case') {
+        const {size,art,put} = mainDrawing(frame,chassis,{config,chassis,board,kvm,placed},pen);
+        ratio = size[0] / size[1];
+        const drive = art.querySelector('.drive');
+        for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
+          const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
+          const name = machineParts[key]?.[0] ?? 'Card';
+          const button = document.createElement('button');
+          button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
+          button.textContent = (signs[state] ?? '') + name;
+          button.dataset.key = key;
+          button.setAttribute('aria-pressed',String(selected === key));
+          button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
+          put(button,{x,y},[w,h]);
+          button.onclick = () => choose(key);
+          art.insertBefore(button,drive);
+        }
+      } else cardDrawing(frame,part,config,placed,pen);
+      // Room for a title of two lines above the drawing.
+      frame.style.setProperty('--wide',Math.min(300,268 * ratio) + 'px');
+    }
   }
 
-  function details(key, item, facts, config, card, cardFact) {
-    const box = node(view,'div',null,'detail');
+  function details(parent, item, facts, config, card, cardFact) {
+    const key = chosen;
+    const box = node(parent,'div',null,'detail');
     box.tabIndex = -1;
+    node(box,'button','Back to overview','back').onclick = () => choose(key);
     if (item && item.state !== 'empty') return void readings(box,item);
     if (item) {
       node(box,'h3',item.socket);

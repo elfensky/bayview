@@ -319,7 +319,10 @@ function launcher() {
 let panel;
 function pagePanel(root) {
   const element = {'/ui/storage':'ix-pools-dashboard','/ui/dashboard':'ix-dashboard'}[location.pathname.replace(/\/$/,'')];
-  const page = root && element && root.querySelector(element);
+  const isDashboard = element === 'ix-dashboard';
+  let page = root && element && root.querySelector(element);
+  // The first tile between the widgets. TrueNAS knows only its own widgets, so it never moves or saves this one.
+  if (isDashboard) page = page?.querySelector(':scope > .groups');
   if (panel && panel.host.parentElement !== page) {
     panel.stop();
     panel.host.remove();
@@ -330,8 +333,7 @@ function pagePanel(root) {
   const header = page.querySelector(':scope > ix-page-header');
   if (header) header.after(host);
   else page.prepend(host);
-  const open = element === 'ix-dashboard' ? dashboardMap : storageMap;
-  panel = open(host,controls.storage,controls.configure);
+  panel = (isDashboard ? dashboardMap : storageMap)(host,controls.storage,controls.configure);
 }
 
 function scan() {

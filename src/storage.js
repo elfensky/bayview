@@ -112,7 +112,7 @@ function storageMap(host, storage, configure) {
         warn:n === 1 ? 'has a warning' : 'have a warning',unknown:n === 1 ? 'has no reading' : 'have no reading'}[worst];
     if (title.textContent !== text) title.textContent = text;
     title.className = latest && !failed && all.length ? worst : '';
-    seen.textContent = readingNote(latest,failed,problem);
+    seen.textContent = readingNotes(latest,failed,problem).filter(Boolean).join(' ');
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;

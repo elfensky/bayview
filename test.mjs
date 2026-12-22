@@ -630,6 +630,7 @@ test('each panel lives only on its own page and stops when it leaves', () => {
   let tick, dashboard, home, made = 0, stopped = 0, homes = 0, homesStopped = 0;
   const location = {pathname:'/ui/storage',origin:'https://nas.invalid'};
   const page = () => ({prepend(host){host.parentElement=this;},querySelector:()=>null});
+  const grid = () => { const groups = page(); return {groups,querySelector:s=>s === ':scope > .groups' ? groups : null}; };
   const document = {
     querySelector:()=>({querySelector:s=>s === 'ix-pools-dashboard' ? dashboard : s === 'ix-dashboard' ? home : null}),
     createElement:()=>({style:{},setAttribute(){},remove(){this.parentElement=null;}}),
@@ -656,19 +657,23 @@ test('each panel lives only on its own page and stops when it leaves', () => {
   tick();
   assert.deepEqual([made,stopped],[3,3],'stops at sign-out');
   const counts = path => { location.pathname = path; tick(); tick(); return [made,stopped,homes,homesStopped]; };
-  home = page();
-  assert.deepEqual(counts('/ui/dashboard'),[3,3,1,0],'opens once on the Dashboard');
+  home = {querySelector:()=>null};
+  assert.deepEqual(counts('/ui/dashboard'),[3,3,0,0],'waits for the widgets of TrueNAS');
+  home = grid();
+  assert.deepEqual(counts('/ui/dashboard'),[3,3,1,0],'opens once, between the widgets');
   assert.deepEqual(counts('/ui/storage'),[4,3,1,1]);
   assert.deepEqual(counts('/ui/dashboard/x'),[4,4,1,1]);
   assert.deepEqual(counts('/ui/dashboard'),[4,4,2,1]);
-  assert.deepEqual(counts('/ui/signin'),[4,4,2,2]);
+  home = grid();
+  assert.deepEqual(counts('/ui/dashboard'),[4,4,3,2],'follows a redrawn grid');
+  assert.deepEqual(counts('/ui/signin'),[4,4,3,3]);
 });
 
 // Runs the Dashboard panel in a page with only the parts that it uses.
 function dashboardPanel(layout, bindings = {}) {
   let active = null;
   class Node {
-    constructor(tag) { Object.assign(this,{tag,kids:[],style:{},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){}}}); }
+    constructor(tag) { Object.assign(this,{tag,kids:[],style:{setProperty(){}},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){}}}); }
     append(...nodes) { for (const n of nodes) n.parent = this; this.kids.push(...nodes); }
     insertBefore(node,next) { node.parent = this; this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
     replaceChildren() { this.kids = []; }
@@ -690,7 +695,7 @@ function dashboardPanel(layout, bindings = {}) {
     querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
   }
   const fixed = {}, at = selector => fixed[selector] ??= new Node(selector);
-  const shadow = {set innerHTML(value) {},get activeElement() { return at('.view').all.includes(active) ? active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
+  const shadow = {set innerHTML(value) {},get activeElement() { return [...at('.view').all,...at('.tabs').all].includes(active) ? active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
   let answer;
   const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
     .map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
@@ -700,6 +705,9 @@ function dashboardPanel(layout, bindings = {}) {
   const view = at('.view');
   return {view,focused:()=>shadow.activeElement,title:()=>at('h2').textContent,detail:()=>view.querySelector('.detail')?.text,list:()=>view.querySelector('.faults')?.text,
     answer:(data,once = null)=>answer(data && {drives:driveHealth(data),at:0,alerts:true,once}),
+    tabs:()=>at('.tabs').kids.map(n=>n.textContent + (n.attributes['aria-pressed'] === 'true' ? '*' : '')),
+    tab:name=>{ const button = at('.tabs').kids.find(n=>n.textContent.endsWith(name)); button.focus(); button.onclick(); },
+    side:()=>at('.view').kids.at(-1).text,
     press:key=>view.querySelectorAll('[data-key]').find(n=>n.dataset.key === key).onclick()};
 }
 const bound = {M2M_32G:'TEST-A',M2_1:'TEST-B',M2_2:'TEST-C'};
@@ -716,49 +724,57 @@ test('the Dashboard panel waits, fills and turns grey without calling a drive mi
   assert.doesNotMatch(panel.view.text,/online|Not detected/);
   assert.equal(panel.list(),undefined);
 });
-test('the worst fault opens by itself, and a later one never moves the choice of the user', () => {
+test('the widget names every fault, and a later one never moves the choice of the user', () => {
   const panel = dashboardPanel(sample,bound);
   panel.answer(nas());
   panel.answer(nas({a:{status:'FAULTED'}}));
-  assert.match(panel.detail(),/a in M2M_32G Faulted/);
+  assert.match(panel.list(),/a in M2M_32G Faulted/);
   panel.press('part:memory');
   assert.match(panel.detail(),/Memory/);
   const both = nas({a:{status:'FAULTED'}});
   both.boot.topology.data[0].status = 'OFFLINE';
   panel.answer(both);
   assert.match(panel.detail(),/Memory/);
-  assert.match(panel.list(),/M2M_32G.*M2_2/);
   assert.match(panel.title(),/2 of 4 have a problem/);
   panel.press('part:memory');
-  assert.match(panel.detail(),/a in M2M_32G/,'a second press gives the choice back');
+  assert.equal(panel.detail(),undefined,'a second press closes the details');
+  assert.match(panel.list(),/M2M_32G.*M2_2/);
 });
-test('the side view of the card opens for the card and for a drive on it', () => {
+test('the widget shows one drawing, and opens the one with the choice or the worst fault', () => {
   const panel = dashboardPanel(sample,bound);
-  const figures = () => panel.view.all.filter(n=>n.tag === 'figure').length;
+  const drawings = p => p.view.all.filter(n=>n.tag === 'figure').map(n=>n.kids.at(-1).textContent);
   panel.answer(nas());
-  assert.equal(figures(),1);
+  assert.deepEqual([drawings(panel),panel.tabs()],[['Sliger CX4150a'],['Case*','Card']]);
   panel.press('part:card');
-  assert.equal(figures(),2);
-  assert.match(panel.view.text,/ASUS Hyper M\.2 X16 V2 in PCIEX16_1/);
+  assert.deepEqual([drawings(panel),panel.tabs()],[['ASUS Hyper M.2 X16 V2 in PCIEX16_1'],['Case','Card*']]);
+  panel.tab('Case');
+  assert.deepEqual(panel.tabs(),['Case*','Card']);
+  assert.match(panel.detail(),/ASUS Hyper/,'another drawing keeps the choice');
+  panel.answer({...nas(),temps:{a:50}});
+  assert.deepEqual([panel.tabs(),panel.focused()?.textContent],[['Case*','Card'],'Case'],'a new reading keeps drawing and focus');
   const failed = dashboardPanel(sample,bound);
   failed.answer({...nas(),boot:{name:'boot-pool',topology:{data:[{disk:'c',status:'OFFLINE',children:[]}]}}});
-  assert.match(failed.detail(),/c in M2_2 Offline/);
-  assert.equal(failed.view.all.filter(n=>n.tag === 'figure').length,2);
+  assert.match(failed.list(),/c in M2_2 Offline/);
+  assert.deepEqual(failed.tabs(),['Case','⚠ Card*']);
+  failed.tab('Case');
   assert.match(failed.view.all.find(n=>n.dataset.key === 'part:card').text,/⚠/);
+  const plain = dashboardPanel({...sample,carrier:null,connector:null,occupied:[]});
+  assert.deepEqual(plain.tabs(),[],'one drawing needs no buttons');
 });
 test('the KVM has its own row and side view, and its disk may be absent', () => {
   const panel = dashboardPanel(withKvm,{...bound,KVM:'TEST-U'});
-  const row = () => panel.view.all.find(n=>n.dataset.row && n.dataset.key === 'KVM');
   panel.answer(nas());
-  assert.match(row().text,/KVM Virtual disk not connected/);
+  assert.match(panel.side(),/KVM Virtual disk not connected/);
   assert.equal(panel.list(),undefined,'not a problem');
   assert.match(panel.title(),/3 of 4 online/);
   panel.press('KVM');
   assert.match(panel.view.text,/Sipeed NanoKVM PCIe in /);
+  assert.deepEqual(panel.tabs(),['Case','Card','KVM*']);
+  panel.press('KVM');
   const data = nas();
   data.disks.push({name:'u',serial:'TEST-U',bus:'USB',size:2**35,pool:null});
   panel.answer(data);
-  assert.match(row().text,/Virtual disk connected/);
+  assert.match(panel.side(),/Virtual disk connected/);
   assert.match(panel.title(),/3 of 4 online/);
   const empty = dashboardPanel(withKvm,bound);
   empty.answer(nas());
@@ -780,7 +796,9 @@ test('a lost drive never links to the report of the disk that has its old name n
   const lost = nas({a:{status:'REMOVED',disk:null,unavail_disk:{name:'a',serial:'TEST-LOST'}}});
   const panel = dashboardPanel(sample,bound);
   panel.answer(lost);
-  assert.match(panel.detail(),/^a Removed/);
+  assert.match(panel.list(),/^a Removed/);
+  panel.press('TEST-LOST');
+  assert.match(panel.detail(),/a Removed/);
   assert.doesNotMatch(panel.detail(),/Open disk report/);
   panel.press('M2M_32G');
   assert.match(panel.detail(),/Open disk report/);
@@ -796,7 +814,7 @@ test('every state in the drawing of the case has a sign besides its colour', () 
 test('an unassigned socket or card is never called empty, and the card has its own row', () => {
   const panel = dashboardPanel({...sample,occupied:[]});
   panel.answer(nas());
-  const row = panel.view.querySelector('.facts').kids.find(n=>n.dataset.key === 'part:card');
+  const row = panel.view.all.find(n=>n.dataset.row && n.dataset.key === 'part:card');
   assert.match(row.text,/^Card No drives placed/);
   row.onclick();
   assert.match(panel.detail(),/No drives placed/);
