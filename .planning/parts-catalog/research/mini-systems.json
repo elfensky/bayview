@@ -1,0 +1,446 @@
+[
+  {
+    "rank": 1, "id": "dell-optiplex-3050-micro", "name": "Dell OptiPlex 3050 Micro (also 5050/7050 Micro, 3060/5060/7060 Micro, 3070/5070/7070 Micro)", "maker": "Dell", "year": 2017, "kind": "system", "formFactor": "Micro (1L tiny)",
+    "sizeMm": [182.88, 177.8, 35.56],
+    "why": "Most recommended 1L used office PC for homelab; one chassis (regulatory model D10U) is listed on the 3050 manual and the 7070 Micro setup guide; 7050 and 3060 Micro are D10U in search snippets only; 5050/5060/5070/7060 not checked.",
+    "rankSources": [],
+    "drives": "One 2.5 inch SATA drive in a blue plastic bracket (the bracket has a front fan side), one M.2 2280 PCIe SSD connector on the board, one M.2 WLAN connector; no hot-swap.",
+    "view": "Top view with the cover removed (drive bracket sits over the left/front part of the board; M.2 SSD connector is on the board top near the centre). The 2.5 inch bracket and the M.2 slot are both visible from the top.",
+    "references": [
+      {"what": "Owner's Manual: installing 2.5-inch drive assembly and drive bracket (photos, no dimensions)", "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1056318113.pdf", "page": 12, "local": "node_modules/.refs/dell-optiplex-3050-micro/manual.pdf", "gives": ["counts", "orientation"], "verified": true},
+      {"what": "Owner's Manual: system board layout, M.2 SSD connector 8, hard drive connector 7 (photo of board)", "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1056318113.pdf", "page": 24, "local": "node_modules/.refs/dell-optiplex-3050-micro/manual.pdf", "gives": ["positions", "counts"], "verified": true},
+      {"what": "Specifications table: 35.56 x 182.88 x 177.80 mm", "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1056318113.pdf", "page": null, "local": "node_modules/.refs/dell-optiplex-3050-micro/manual.pdf", "gives": ["dimensions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No dimensioned drawing. Board and bracket positions need a measured straight-on photo. The manual gives only the overall size."
+  },
+  {
+    "rank": 2, "id": "lenovo-thinkcentre-m920q", "name": "Lenovo ThinkCentre M920q Tiny (also M720q)", "maker": "Lenovo", "year": 2018, "kind": "system", "formFactor": "Tiny (1L)",
+    "sizeMm": [179, 183, 37],
+    "why": "The most named TinyMiniMicro box for Proxmox/OPNsense; M720q and M920q share one 37 x 179 x 183 mm chassis in their two manuals; M710q/M910q (older chassis) have no manual in this set.",
+    "rankSources": [],
+    "drives": "One 2.5 inch storage drive in a bracket (7 mm or 9.5 mm), one M.2 SSD slot, one M.2 Wi-Fi slot, one PCIe riser slot (M920q); M720q has the same list. No hot-swap.",
+    "view": "Top view with cover off for the 2.5 inch bracket; the M.2 SSD slot is on the board bottom side (seen only with the board lifted), so no single flat view shows all positions.",
+    "references": [
+      {"what": "M920q User Guide and Hardware Maintenance Manual, 4th ed.: parts list, M.2 SSD slot, storage drive slot (text tables)", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/m920q_ughmm_en.pdf", "page": 10, "local": "node_modules/.refs/lenovo-thinkcentre-m920q/hmm.pdf", "gives": ["counts"], "verified": true},
+      {"what": "Same manual: storage drive bracket removal (isometric drawing)", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/m920q_ughmm_en.pdf", "page": 31, "local": "node_modules/.refs/lenovo-thinkcentre-m920q/hmm.pdf", "gives": ["orientation"], "verified": false},
+      {"what": "M720q equivalent manual", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/m720q_ughmm_en.pdf", "page": null, "local": "node_modules/.refs/lenovo-thinkcentre-m720q/hmm.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Positions inside the chassis are not dimensioned. Needs measured photo of the open case."
+  },
+  {
+    "rank": 3, "id": "hp-elitedesk-800-g3-mini", "name": "HP EliteDesk 800 G3 Desktop Mini (also ProDesk 600/400 G3 Mini; G4/G5 Mini not checked)", "maker": "HP", "year": 2017, "kind": "system", "formFactor": "Desktop Mini (1L)",
+    "sizeMm": null,
+    "why": "Among the most bought used 1L PCs for homelab (the TinyMiniMicro project covers it); the one service guide covers three G3 Mini models.",
+    "rankSources": [],
+    "drives": "One 2.5 inch SATA drive in a drive cage (front-left), one M.2 2280 NVMe slot under the drive cage, one M.2 WLAN slot. No hot-swap.",
+    "view": "Top view with the drive cage removed shows the M.2 slot; with the cage fitted the 2.5 inch drive is visible. No single view shows both.",
+    "references": [
+      {"what": "Maintenance and Service Guide: M.2 PCIe SSD located under the hard drive cage (photo of board, arrow at slot)", "url": "https://content.etilize.com/User-Manual/1038252531.pdf", "page": 42, "local": "node_modules/.refs/hp-elitedesk-800-g3-mini/msg.pdf", "gives": ["positions", "counts"], "verified": true}
+    ],
+    "drawable": "partial", "missing": "No dimensions of chassis or slots in the guide. Chassis size not given."
+  },
+  {
+    "rank": 4, "id": "intel-nuc8i5beh", "name": "Intel NUC Kit NUC8i5BEH (also NUC8i3BEH, NUC8i7BEH, Tall kits)", "maker": "Intel", "year": 2018, "kind": "system", "formFactor": "NUC 4x4 tall",
+    "sizeMm": null,
+    "why": "Bean Canyon is the NUC generation most used in homelabs; the Tall chassis has the 2.5 inch bay that the slim NUC8BEK lacks.",
+    "rankSources": ["https://www.storagereview.com/review/intel-nuc-10-nuc10i7fnh-review", "https://www.anandtech.com/show/15571"],
+    "drives": "One 2.5 inch SATA bay (tall chassis, via SATA connector J on the board), one M.2 connector for 2242 and 2280 (key M and B+M). No hot-swap.",
+    "view": "Top view of the board (board layout figure) for M.2 and SATA connector; the 2.5 inch bay lies below the board in the tall chassis, so it is not in the board view.",
+    "references": [
+      {"what": "NUC8i3BE/i5BE/i7BE TPS: Figure 17 board dimensions 101.6 x 101.6 mm with hole positions, dimensioned", "url": "https://verleih.fhstp.ac.at/upload/5c6145d3500f0.pdf", "page": 55, "local": "node_modules/.refs/intel-nuc8i5beh/tps.pdf", "gives": ["dimensions", "positions"], "verified": true},
+      {"what": "ASUS 3D chassis STEP: NUC8i7BEH/i5BEH/i3BEH chassis", "url": "https://km-ap.asus.com/uploads/AttachLibrarys/6f8f27cc-7dcd-49f2-9cb0-f21cc0405d38/20231129154928682_NUC8ixBEHChassisSTEP.zip", "page": null, "local": null, "gives": ["dimensions", "positions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Chassis outer size not in the TPS text (the STEP file gives it). M.2 and SATA connector coordinates need to be measured from the board figure. The 2.5 inch bay position is not in any PDF opened."
+  },
+  {
+    "rank": 5, "id": "dell-optiplex-7050-sff", "name": "Dell OptiPlex 7050 Small Form Factor (also 3050/3060 SFF; 3070/5070/7070 SFF not checked)", "maker": "Dell", "year": 2017, "kind": "system", "formFactor": "SFF",
+    "sizeMm": [92.71, 292.1, 290.06],
+    "why": "Common low-cost SFF NAS base; regulatory model D11S appears on the 7050 manual and the 3060 SFF guide, so 3050/3060/7050/7060 SFF share the chassis. Size is as stood upright (W x D x H).",
+    "rankSources": [],
+    "drives": "Either one 3.5 inch hard drive assembly, or two 2.5 inch drives in the bracket (with grommets for the second); one slim optical drive module; one M.2 PCIe SSD connector. No hot-swap.",
+    "view": "Top view with cover off (chassis lying flat shows drive cage and optical module).",
+    "references": [
+      {"what": "OptiPlex 7050 SFF Owner's Manual, Rev A03: hard drive assembly, optical drive, M.2 sections", "url": "https://pcserverandparts.com/content/Spec%20Sheets/Desktops/Dell%20OptiPlex%207050/OptiPlex%207050%20Small%20Form%20Factor%20-%20Owner%27s%20Manual.pdf", "page": null, "local": "node_modules/.refs/dell-optiplex-7050-sff/manual.pdf", "gives": ["counts", "dimensions"], "verified": false},
+      {"what": "OptiPlex 3060 SFF setup and specifications guide (same model D11S)", "url": "https://dl.dell.com/topicspdf/optiplex-3060-desktop_owners-manual4_en-us.pdf", "page": null, "local": "node_modules/.refs/dell-optiplex-3060-sff/manual.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No dimensioned interior drawing. Photos only."
+  },
+  {
+    "rank": 6, "id": "dell-optiplex-7050-mt", "name": "Dell OptiPlex 7050 Tower (also 3050/3060 Tower; 5050/7060/7070 Tower not checked)", "maker": "Dell", "year": 2017, "kind": "system", "formFactor": "MT (mini tower)",
+    "sizeMm": [154.0, 274.32, 350.52],
+    "why": "Cheap used mini tower with room for 3.5 inch drives; regulatory model D18M is on the 7050 Tower manual and the 3060 Tower guide. Size as stood upright (W x D x H).",
+    "rankSources": [],
+    "drives": "Specification: two 2.5 inch drives and one 3.5 inch drive; one optical drive bay; M.2 PCIe SSD connector on the board.",
+    "view": "Left side view with the side cover removed (cage faces the side).",
+    "references": [
+      {"what": "OptiPlex 7050 Tower Owner's Manual, Rev A01: removing 3.5-inch / 2.5-inch drive assemblies (section 2)", "url": "https://www.coloradosos.gov/pubs/elections/VotingSystems/DVS-DemocracySuite517/documentation/DellOptiplex7050desktopownersmanual.pdf", "page": null, "local": "node_modules/.refs/dell-optiplex-7050-mt/manual.pdf", "gives": ["counts", "dimensions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Positions of the 2.5 inch bracket versus the 3.5 inch cage not measured. Needs a straight-on photo."
+  },
+  {
+    "rank": 7, "id": "rpi-4b", "name": "Raspberry Pi 4 Model B", "maker": "Raspberry Pi", "year": 2019, "kind": "system", "formFactor": "SBC (85 x 56)",
+    "sizeMm": [85, 56, null],
+    "why": "Most used SBC in homelabs for DNS/Pi-hole and small services; boots from microSD or USB 3.0 drives.",
+    "rankSources": [],
+    "drives": "One microSD slot on the underside (short edge, left), two USB 3.0 ports and two USB 2.0 ports as drive hosts. No SATA or M.2.",
+    "view": "Top view for USB ports; the microSD slot is on the underside, so a bottom view shows it.",
+    "references": [
+      {"what": "Official mechanical drawing, dimensioned (top view, 85 x 56, holes, ports)", "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf", "page": 1, "local": "node_modules/.refs/rpi-4b/mech.pdf", "gives": ["dimensions", "positions"], "verified": true},
+      {"what": "Product datasheet", "url": "https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-datasheet.pdf", "page": null, "local": "node_modules/.refs/rpi-4b/datasheet.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "The microSD slot is on the underside and not in the top-view drawing. Board height not in the drawing."
+  },
+  {
+    "rank": 8, "id": "rpi-5", "name": "Raspberry Pi 5", "maker": "Raspberry Pi", "year": 2023, "kind": "system", "formFactor": "SBC (85 x 56)",
+    "sizeMm": [85, 56, null],
+    "why": "Current main Pi; has a PCIe 2.0 x1 FPC connector for NVMe through the M.2 HAT+.",
+    "rankSources": [],
+    "drives": "One microSD slot (underside), two USB 3.0 + two USB 2.0 ports, one 16-pin PCIe FPC connector (for an M.2 HAT).",
+    "view": "Top view shows USB ports and the PCIe FPC connector; microSD is on the underside.",
+    "references": [
+      {"what": "Official mechanical drawing with top and side view, dimensioned", "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf", "page": 1, "local": "node_modules/.refs/rpi-5/mech.pdf", "gives": ["dimensions", "positions"], "verified": true}
+    ],
+    "drawable": "full", "missing": "Underside microSD slot position not on the top view."
+  },
+  {
+    "rank": 9, "id": "minisforum-ms-01", "name": "Minisforum MS-01", "maker": "Minisforum", "year": 2024, "kind": "system", "formFactor": "Mini workstation (proprietary)",
+    "sizeMm": null,
+    "why": "The most discussed 2024 homelab mini PC (STH review, many forum threads): 10 GbE, PCIe slot, three NVMe positions.",
+    "rankSources": ["https://www.servethehome.com/minisforum-ms-01-review-the-10gbe-with-pcie-slot-mini-pc-intel/2", "https://www.techradar.com/computing/hands-on-minisforum-ms-01-review"],
+    "drives": "Three M.2 NVMe positions: one PCIe 4.0 x4 slot with M.2/U.2 switch (accepts 2280, 22110 or a 7 mm U.2 on the plate), plus two M.2 2280 slots (PCIe 3.0); one PCIe x16 low-profile slot. Counts from reviews, not from a manual opened here.",
+    "view": "Two views: top shows U.2/M.2 plate and slot; the other board side holds the other M.2 slots. No single view.",
+    "references": [
+      {"what": "Manual mirror (not downloadable here)", "url": "https://manuals.plus/asin/B0D12SPKJF", "page": null, "local": null, "gives": ["counts"], "verified": false},
+      {"what": "STH review photo: U.2 drive installed", "url": "https://www.servethehome.com/minisforum-ms-01-review-the-10gbe-with-pcie-slot-mini-pc-intel/minisforum-ms-01-u-2-drive-installed-switch-label-cannot-be-seen-2/", "page": null, "local": null, "gives": ["positions"], "verified": false}
+    ],
+    "drawable": "none", "missing": "No manual PDF, no dimension drawing opened. Chassis size not confirmed."
+  },
+  {
+    "rank": 10, "id": "lenovo-thinkcentre-m920x", "name": "Lenovo ThinkCentre M920x Tiny", "maker": "Lenovo", "year": 2018, "kind": "system", "formFactor": "Tiny (1L)",
+    "sizeMm": [179, 183, 37],
+    "why": "The Tiny with two M.2 SSD slots plus a 2.5 inch bay and a PCIe slot; popular as Proxmox node. Same size as M920q.",
+    "rankSources": [],
+    "drives": "One storage drive slot (2.5 inch), two M.2 SSD slots (slot 1 and slot 2, side by side on the board bottom), one M.2 Wi-Fi slot, one PCIe card slot.",
+    "view": "Board bottom view (Figure 3 shows both board sides) shows both M.2 slots; the 2.5 inch bay is a separate top view.",
+    "references": [
+      {"what": "M920x User Guide and Hardware Maintenance Manual: system board figure, bottom side with M.2 slots 15 and 16 and DIMMs (not dimensioned)", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/m920x_ughmm_en.pdf", "page": 9, "local": "node_modules/.refs/lenovo-thinkcentre-m920x/hmm.pdf", "gives": ["positions", "counts"], "verified": true}
+    ],
+    "drawable": "partial", "missing": "No dimensions for slot positions. They must be scaled from the figure using the 37 x 179 x 183 mm overall size."
+  },
+  {
+    "rank": 11, "id": "intel-nuc10-performance", "name": "Intel NUC 10 Performance NUC10i7FNH (also NUC10i5FNH, NUC10i3FNH)", "maker": "Intel", "year": 2019, "kind": "system", "formFactor": "NUC 4x4 tall",
+    "sizeMm": null,
+    "why": "Frost Canyon Tall: six-core NUC with a 2.5 inch bay; reviewed by AnandTech and StorageReview; popular used.",
+    "rankSources": ["https://www.anandtech.com/show/15571", "https://www.storagereview.com/review/intel-nuc-10-nuc10i7fnh-review"],
+    "drives": "One 2.5 inch SSD/HDD in a bay on a SATA daughter card, one M.2 slot for 42 mm or 80 mm SSD.",
+    "view": "Top view with the drive bay lifted; the bay sits over the board.",
+    "references": [
+      {"what": "User Guide NUC10i7FNH: Install a 2.5-inch SSD (isometric drawing, drive bay lifted)", "url": "https://kmpic.asus.com/images/nuc/NUC10FNH_UserGuide.pdf", "page": 6, "local": "node_modules/.refs/intel-nuc10-performance/guide.pdf", "gives": ["counts", "orientation"], "verified": true},
+      {"what": "ASUS 3D chassis STEP NUC10FNH", "url": "https://km-ap.asus.com/uploads/AttachLibrarys/6f8f27cc-7dcd-49f2-9cb0-f21cc0405d38/20231129164702164_NUC10FNH_STEP.zip", "page": null, "local": null, "gives": ["dimensions", "positions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Intel TPS could not be downloaded (Intel blocks fetch). Chassis size and slot coordinates missing from opened files."
+  },
+  {
+    "rank": 12, "id": "dell-optiplex-9020-sff", "name": "Dell OptiPlex 9020 Small Form Factor (also 7020/9010 SFF not checked)", "maker": "Dell", "year": 2013, "kind": "system", "formFactor": "SFF",
+    "sizeMm": null,
+    "why": "Classic Haswell-era office SFF that r/homelab and r/DataHoarder recommend as cheap host; regulatory model D07S.",
+    "rankSources": [],
+    "drives": "One 3.5 inch or two 2.5 inch drives in the drive bay, one slim optical drive; no M.2 in the manual text.",
+    "view": "Top view with cover off.",
+    "references": [
+      {"what": "OptiPlex 9020 SFF Owner's Manual D07S", "url": "https://pcserverandparts.com/content/Spec%20Sheets/Desktops/Dell%20OptiPlex%209020/Dell%20OptiPlex%209020%20Small%20Form%20Factor%20-%20Owner%27s%20Manual.pdf", "page": null, "local": "node_modules/.refs/dell-optiplex-9020-sff/manual.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Dimensions text not found in the extracted PDF text. Drive cage position not measured."
+  },
+  {
+    "rank": 13, "id": "rpi-3bplus", "name": "Raspberry Pi 3 Model B+", "maker": "Raspberry Pi", "year": 2018, "kind": "system", "formFactor": "SBC (85 x 56)",
+    "sizeMm": [85, 56, null],
+    "why": "Older, still very common Pi for light services.",
+    "rankSources": [],
+    "drives": "One microSD slot (underside), four USB 2.0 ports as drive hosts. No SATA/M.2.",
+    "view": "Top view for ports; microSD on the underside.",
+    "references": [
+      {"what": "Official mechanical drawing, dimensioned", "url": "https://datasheets.raspberrypi.com/rpi3/raspberry-pi-3-b-plus-mechanical-drawing.pdf", "page": 1, "local": "node_modules/.refs/rpi-3bplus/mech.pdf", "gives": ["dimensions", "positions"], "verified": true}
+    ],
+    "drawable": "full", "missing": "microSD slot is on the underside."
+  },
+  {
+    "rank": 14, "id": "hp-elitedesk-800-g4-sff", "name": "HP EliteDesk 800 G4 SFF (G3/G5 SFF and ProDesk 600 not checked)", "maker": "HP", "year": 2018, "kind": "system", "formFactor": "SFF",
+    "sizeMm": null,
+    "why": "Common used SFF with two NVMe slots and a 3.5 inch bay for a NAS.",
+    "rankSources": [],
+    "drives": "One 3.5 inch hard drive (guide has a 3.5 inch removal page), one 9.5 mm slim optical, two M.2 2280 SSD slots (SSD1, SSD2) and one M.2 2230 WLAN slot on the board.",
+    "view": "Top view with cover off.",
+    "references": [
+      {"what": "Maintenance and Service Guide HP EliteDesk 800 G4 SFF: board table listing M.2 SSD 2280 SSD1/SSD2", "url": "https://h10032.www1.hp.com/ctg/Manual/c06472102.pdf", "page": null, "local": "node_modules/.refs/hp-elitedesk-800-g4-sff/msg.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Dimensions are not in the guide. Positions need photo scaling."
+  },
+  {
+    "rank": 15, "id": "intel-nuc7i5bnh", "name": "Intel NUC Kit NUC7i5BNH (also NUC7i3BNH, NUC7i7BNH)", "maker": "Intel", "year": 2017, "kind": "system", "formFactor": "NUC 4x4 tall",
+    "sizeMm": null,
+    "why": "Baby Canyon, very common used NUC; Tall chassis with 2.5 inch bay. NUC5i5RYH/NUC6i5SYH use similar chassis but are not checked.",
+    "rankSources": [],
+    "drives": "One 2.5 inch SATA3 bay (up to 9.5 mm), one M.2 slot for 22x42 or 22x80.",
+    "view": "Top view with the bay lifted.",
+    "references": [
+      {"what": "Colfax NUC7i5BNH product brief", "url": "https://colfax-intl.com/downloads/nuc7i5bnh-brief.pdf", "page": null, "local": "node_modules/.refs/intel-nuc7i5bnh/brief.pdf", "gives": ["counts"], "verified": false},
+      {"what": "ASUS 3D chassis STEP NUC7i7BNH/i5BNH", "url": "https://km-ap.asus.com/uploads/AttachLibrarys/6f8f27cc-7dcd-49f2-9cb0-f21cc0405d38/20231129154548122_NUC7i57BNHCHASSISSTEP.ZIP", "page": null, "local": null, "gives": ["dimensions", "positions"], "verified": false}
+    ],
+    "drawable": "none", "missing": "Intel TPS fetch is blocked. No dimensioned drawing opened."
+  },
+  {
+    "rank": 16, "id": "intel-nuc-12-pro-tall", "name": "Intel/ASUS NUC 12 Pro Kit NUC12WSH (Wall Street Canyon Tall)", "maker": "Intel / ASUS", "year": 2022, "kind": "system", "formFactor": "NUC 4x4 tall",
+    "sizeMm": null,
+    "why": "Newest widely bought NUC lines for Proxmox; Tall version has the 2.5 inch bay.",
+    "rankSources": [],
+    "drives": "One 2.5 inch SATA SSD/HDD bay, M.2 slots (80 mm and 42 mm connectors per the user guide).",
+    "view": "Top view with cover off.",
+    "references": [
+      {"what": "NUC12WSH User Guide: install M.2 and 2.5-inch drive (page 12)", "url": "https://kmpic.asus.com/images/nuc/NUC12WSH_L6_UserGuide.pdf", "page": 12, "local": "node_modules/.refs/intel-nuc-12-pro-tall/guide.pdf", "gives": ["counts", "orientation"], "verified": false},
+      {"what": "ASUS 3D chassis STEP", "url": "https://kmpic.asus.com/images/nuc/NUC12WSH_STEP.zip", "page": null, "local": null, "gives": ["dimensions", "positions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No dimensioned PDF drawing; STEP file not opened."
+  },
+  {
+    "rank": 17, "id": "intel-nuc-13-pro-tall", "name": "Intel/ASUS NUC 13 Pro Kit NUC13ANH (Arena Canyon Tall)", "maker": "Intel / ASUS", "year": 2023, "kind": "system", "formFactor": "NUC 4x4 tall",
+    "sizeMm": null,
+    "why": "Latest Intel-designed NUC generation still sold as Tall kit; ASUS publishes chassis drawings.",
+    "rankSources": [],
+    "drives": "One 2.5 inch SATA SSD bay, M.2 slots: one 80 mm and one 42 mm (SATA) connector per the user guide.",
+    "view": "Top view with cover off.",
+    "references": [
+      {"what": "NUC13ANH/NUC13LCH User Guide, page 12: install a 2.5-inch drive", "url": "https://kmpic.asus.com/images/nuc/NUC13ANH_NUC13LCH_L6_UserGuide.pdf", "page": 12, "local": "node_modules/.refs/intel-nuc-13-pro-tall/guide.pdf", "gives": ["counts", "orientation"], "verified": false},
+      {"what": "ASUS 3D chassis STEP", "url": "https://kmpic.asus.com/images/nuc/NUC13ANH_NUC13LCH_STP.zip", "page": null, "local": null, "gives": ["dimensions", "positions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No flat dimensioned drawing opened."
+  },
+  {
+    "rank": 18, "id": "lenovo-thinkcentre-m720s", "name": "Lenovo ThinkCentre M720s SFF (M920s not checked)", "maker": "Lenovo", "year": 2018, "kind": "system", "formFactor": "SFF",
+    "sizeMm": [92.5, 290.5, 343.5],
+    "why": "Common used SFF with a 3.5 inch bay and M.2. Size from the manual as stood upright (W x D x H).",
+    "rankSources": [],
+    "drives": "One storage drive bay (3.5 or 2.5 inch with adapter), optional slim optical drive, one M.2 SSD slot.",
+    "view": "Top view with cover off.",
+    "references": [
+      {"what": "M720s User Guide and Hardware Maintenance Manual: dimensions text and drive replacement", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/m720s_ughmm_en.pdf", "page": null, "local": "node_modules/.refs/lenovo-thinkcentre-m720s/hmm.pdf", "gives": ["dimensions", "counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No positions measured."
+  },
+  {
+    "rank": 19, "id": "lenovo-thinkstation-p330-tiny", "name": "Lenovo ThinkStation P330 Tiny (also P340 Tiny not checked)", "maker": "Lenovo", "year": 2018, "kind": "system", "formFactor": "Tiny (1L)",
+    "sizeMm": [179, 183, 37],
+    "why": "Named in the brief; same board family as M920x with a Xeon/Core option.",
+    "rankSources": [],
+    "drives": "One 2.5 inch storage drive slot, one or two M.2 storage slots (slot 1 first), one M.2 Wi-Fi slot.",
+    "view": "Board bottom view for the M.2 slots, as for M920x.",
+    "references": [
+      {"what": "P330 Tiny Hardware Maintenance Manual: storage slot parts list", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/p330_tiny_hmm.pdf", "page": null, "local": "node_modules/.refs/lenovo-thinkstation-p330-tiny/hmm.pdf", "gives": ["counts", "dimensions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No dimensioned slot positions."
+  },
+  {
+    "rank": 20, "id": "protectli-fw4b", "name": "Protectli Vault FW4B", "maker": "Protectli", "year": 2018, "kind": "system", "formFactor": "Firewall appliance",
+    "sizeMm": [115, 107.5, 39],
+    "why": "The firewall box named most often with pfSense/OPNsense; official datasheet exists.",
+    "rankSources": [],
+    "drives": "One mSATA slot (Mini PCIe), one optional 2.5 inch SATA SSD via SATA header + power header; datasheet says no M.2.",
+    "view": "Top view with the lid off.",
+    "references": [
+      {"what": "FW4B datasheet, storage and dimensions (a measurement view section exists)", "url": "https://eu.protectli.com/wp-content/uploads/2025/02/FW4B-Datasheet-20250128.pdf", "page": null, "local": "node_modules/.refs/protectli-fw4b/datasheet.pdf", "gives": ["dimensions", "counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Datasheet has no internal layout drawing in the pages opened."
+  },
+  {
+    "rank": 21, "id": "protectli-vp2420", "name": "Protectli Vault VP2420", "maker": "Protectli", "year": 2021, "kind": "system", "formFactor": "Firewall appliance",
+    "sizeMm": [146, 127, 50],
+    "why": "Common 4-port Intel J6412 firewall; popular in forum build lists.",
+    "rankSources": [],
+    "drives": "One M.2 2280 key M (SATA), 16 GB eMMC, optional one 2.5 inch SATA SSD; M.2 Key E 2230 (Wi-Fi), M.2 3052 (LTE).",
+    "view": "Top view with lid off.",
+    "references": [
+      {"what": "VP2420 datasheet", "url": "https://eu.protectli.com/wp-content/uploads/2025/01/VP2420-Datasheet-20250115.pdf", "page": null, "local": "node_modules/.refs/protectli-vp2420/datasheet.pdf", "gives": ["dimensions", "counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No internal layout drawing opened."
+  },
+  {
+    "rank": 22, "id": "protectli-vp4650", "name": "Protectli Vault VP4650 (VP4630/VP4670 sibling)", "maker": "Protectli", "year": 2022, "kind": "system", "formFactor": "Firewall appliance",
+    "sizeMm": [191, 127, 69],
+    "why": "Bigger Protectli with M.2 NVMe and a 2.5 inch option.",
+    "rankSources": [],
+    "drives": "One M.2 2280 key M (PCIe 3.0 x4, NVMe or SATA), 16 GB eMMC, optional one 2.5 inch SATA SSD; M.2 2230 E-key and M.2 3052 B-key.",
+    "view": "Top view with lid off.",
+    "references": [
+      {"what": "VP4650 datasheet", "url": "https://eu.protectli.com/wp-content/uploads/2025/01/VP4650-Datasheet-20250106.pdf", "page": null, "local": "node_modules/.refs/protectli-vp4650/datasheet.pdf", "gives": ["dimensions", "counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No internal layout drawing opened."
+  },
+  {
+    "rank": 23, "id": "zimaboard-832", "name": "ZimaBoard 832", "maker": "IceWhale / Zima", "year": 2021, "kind": "system", "formFactor": "Single board server (fanless)",
+    "sizeMm": [138.7, 81.4, 34.9],
+    "why": "The popular Kickstarter homelab SBC; two SATA 3.0 ports and a PCIe 2.0 x4 slot.",
+    "rankSources": ["https://homenetworkguy.com/review/zimaboard-832/"],
+    "drives": "Two SATA 3.0 ports (one power connector shared; only one drive per supplied cable) and one PCIe 2.0 x4 slot; 32 GB eMMC on board.",
+    "view": "Top view of the board shows both SATA ports and the PCIe slot; the manual figure is an exploded product picture, not dimensioned.",
+    "references": [
+      {"what": "ZimaBoard User Manual: Name of the Parts figure and specification table (size 138.7 x 81.4 x 34.9)", "url": "https://www.zimaboard.com/download/ZimaBoard_User_Manual_220118.pdf", "page": 5, "local": "node_modules/.refs/zimaboard-832/manual.pdf", "gives": ["counts", "dimensions"], "verified": true}
+    ],
+    "drawable": "partial", "missing": "No dimensioned drawing, no hole positions. Port positions must be scaled from the manual picture."
+  },
+  {
+    "rank": 24, "id": "zimablade", "name": "ZimaBlade", "maker": "IceWhale / Zima", "year": 2023, "kind": "system", "formFactor": "Single board server",
+    "sizeMm": [107, 80, 23],
+    "why": "Cheaper successor to ZimaBoard; 2 SATA + PCIe x4. Size is from Notebookcheck/CNX, not the maker.",
+    "rankSources": ["https://www.notebookcheck.net/Zimablade-the-Raspberry-Pi-competitor-reviewed-a-home-server-for-everyone-thats-now-even-lighter-and-smaller.760760.0.html"],
+    "drives": "Two SATA 3.0 ports (shared power; one cable supplied) and one PCIe 2.0 x4 slot.",
+    "view": "Top view.",
+    "references": [
+      {"what": "ZimaBlade user manual (community upload; safety text only in the pages read)", "url": "https://community.zimaspace.com/uploads/short-url/6jZGrVosAsdouIh4OvTFTNyUd1Q.pdf", "page": null, "local": "node_modules/.refs/zimablade/manual.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "none", "missing": "No dimensioned drawing. Size not from the maker."
+  },
+  {
+    "rank": 25, "id": "odroid-h4", "name": "ODROID-H4 / H4+ / H4 Ultra", "maker": "Hardkernel", "year": 2023, "kind": "board", "formFactor": "SBC (120 x 120)",
+    "sizeMm": [120, 120, null],
+    "why": "Popular N97/N305 SBC for NAS builds: four SATA ports (H4+, H4 Ultra) and one M.2 NVMe. Kind is board, listed here because it sits in the SBC set.",
+    "rankSources": ["https://www.cnx-software.com/2024/04/16/odroid-h4-a-compact-alder-lake-n-series-sbc-with-up-to-dual-2-5gbe-and-four-sata-iii-ports/"],
+    "drives": "One M.2 NVMe (PCIe 3.0 x4), four SATA III ports (H4+/Ultra), eMMC socket.",
+    "view": "Top view.",
+    "references": [
+      {"what": "Getting Started with ODROID-H4 Series: specs table (120x120 mm), board layout section", "url": "https://cdn.shopify.com/s/files/1/0252/6615/9704/files/Getting_Started_with_Odroid_H4_Series.pdf", "page": null, "local": "node_modules/.refs/odroid-h4/started.pdf", "gives": ["dimensions", "counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "The wiki dimension drawing (wiki.odroid.com 'Board Layout & Dimensions') was not fetched."
+  },
+  {
+    "rank": 26, "id": "rpi-zero-2-w", "name": "Raspberry Pi Zero 2 W", "maker": "Raspberry Pi", "year": 2021, "kind": "system", "formFactor": "SBC (65 x 30)",
+    "sizeMm": [65, 30, null],
+    "why": "Small Pi for tiny services.",
+    "rankSources": [],
+    "drives": "One microSD slot, one micro USB data port (OTG).",
+    "view": "Top view; microSD slot on the top short edge.",
+    "references": [
+      {"what": "Official mechanical drawing (65 x 30, hole spacing)", "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-mechanical-drawing.pdf", "page": 1, "local": "node_modules/.refs/rpi-zero-2-w/mech.pdf", "gives": ["dimensions", "positions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Drawing not rendered in this session."
+  },
+  {
+    "rank": 27, "id": "rpi-cm4-io-board", "name": "Raspberry Pi Compute Module 4 IO Board", "maker": "Raspberry Pi", "year": 2020, "kind": "board", "formFactor": "CM4 carrier",
+    "sizeMm": null,
+    "why": "Reference carrier for CM4 (microSD for Lite, PCIe Gen 2 x1 socket for NVMe cards).",
+    "rankSources": [],
+    "drives": "One microSD socket (CM4Lite), one PCIe Gen 2 x1 socket, USB 2.0 ports.",
+    "view": "Top view.",
+    "references": [
+      {"what": "CM4IO datasheet chapter 3 mechanical diagram (dimensioned top view)", "url": "https://datasheets.raspberrypi.com/cm4io/cm4io-datasheet.pdf", "page": 10, "local": "node_modules/.refs/rpi-cm4-io-board/datasheet.pdf", "gives": ["dimensions", "positions"], "verified": true}
+    ],
+    "drawable": "full", "missing": "Numbers in the diagram are too small to read at the preview size; render at high dpi."
+  },
+  {
+    "rank": 28, "id": "rpi-5-m2-hat-plus", "name": "Raspberry Pi M.2 HAT+ (Standard and Compact)", "maker": "Raspberry Pi", "year": 2024, "kind": "board", "formFactor": "HAT",
+    "sizeMm": [65, 56.5, null],
+    "why": "The default NVMe add-on for Pi 5.",
+    "rankSources": [],
+    "drives": "One M.2 M key position: 2230 and 2242 (Standard), 2230 only (Compact).",
+    "view": "Top view.",
+    "references": [
+      {"what": "M.2 HAT+ product brief page 4: physical specification drawings, dimensioned", "url": "https://datasheets.raspberrypi.com/m2-hat-plus/raspberry-pi-m2-hat-plus-product-brief.pdf", "page": 4, "local": "node_modules/.refs/rpi-5-m2-hat-plus/brief.pdf", "gives": ["dimensions", "positions"], "verified": true}
+    ],
+    "drawable": "full", "missing": "Drive keep-out areas are not drawn on the physical specification."
+  },
+  {
+    "rank": 29, "id": "rock-5b-plus", "name": "Radxa ROCK 5B+", "maker": "Radxa", "year": 2024, "kind": "board", "formFactor": "Pico-ITX (100 x 72)",
+    "sizeMm": null,
+    "why": "Popular Rockchip SBC with two M.2 M-key sockets. ROCK 5B (older) has no usable drawing found.",
+    "rankSources": ["https://www.cnx-software.com/2024/07/27/radxa-rock-5b-plus-sbc-lpddr5-memory-emmc-flash-wifi-6-two-m-2-m-key-sockets-4g-lte-5g/"],
+    "drives": "Two M.2 M-key sockets (PCIe 3.0 2-lane), one M.2 B-key for 4G module, eMMC, microSD.",
+    "view": "Top and bottom: the brief puts M.2 sockets on different faces; no single view.",
+    "references": [
+      {"what": "ROCK 5B+ Product Brief rev 1.2: Mechanical Specification section", "url": "https://dl.radxa.com/rock5/5b%2B/docs/rad-doc-0114_radxa_rock5bp_product_brief__revision_1.2_gd4f9b5b.pdf", "page": null, "local": "node_modules/.refs/rock-5b-plus/brief.pdf", "gives": ["dimensions"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "Mechanical page not rendered."
+  },
+  {
+    "rank": 30, "id": "minisforum-ms-a2", "name": "Minisforum MS-A2", "maker": "Minisforum", "year": 2025, "kind": "system", "formFactor": "Mini workstation",
+    "sizeMm": null,
+    "why": "Successor to MS-01 reviewed by STH; three NVMe slots, U.2 adapter.",
+    "rankSources": ["https://www.servethehome.com/minisforum-ms-a2-review-an-almost-perfect-amd-ryzen-intel-10gbe-homelab-system/2/"],
+    "drives": "Three M.2 PCIe NVMe slots (2280/22110; one takes a U.2 7 mm drive on an adapter card). Two of the SSDs are on the back side, right.",
+    "view": "Two board sides. No single view.",
+    "references": [
+      {"what": "Polish quick guide: U.2 adapter installation steps (isometric pictures, not dimensioned)", "url": "https://www.mediaexpert.pl/products/files/81/8119289/Instrukcja-obslugi-MINISFORUM-MS-A2.pdf", "page": 8, "local": "node_modules/.refs/minisforum-ms-a2/manual.pdf", "gives": ["counts", "orientation"], "verified": true}
+    ],
+    "drawable": "none", "missing": "No dimensions, no layout drawing."
+  },
+  {
+    "rank": 31, "id": "beelink-me-mini", "name": "Beelink ME mini (N150)", "maker": "Beelink", "year": 2025, "kind": "system", "formFactor": "Cube NAS mini PC",
+    "sizeMm": [99, 99, 98],
+    "why": "Beelink's NAS-style cube with six NVMe slots, widely reviewed; size from reviews.",
+    "rankSources": ["https://www.techradar.com/computing/beelink-me-mini-nas-mini-pc-review", "https://liliputing.com/beelink-me-mini-review-the-mini-pc-makers-first-nas-supports-6-nvme-ssds/"],
+    "drives": "Six M.2 NVMe slots (reviewers: five PCIe 3.0 x1 and one x2); one CNX snippet says four, so the count must be checked.",
+    "view": "Unknown.",
+    "references": [
+      {"what": "CNX review (no manual PDF found)", "url": "https://www.cnx-software.com/2025/05/10/beelink-me-mini-compact-6-slot-ssd-nas-and-mini-pc-powered-by-an-intel-n150-twin-lake-soc/", "page": null, "local": null, "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "none", "missing": "No manual, no drawing, conflicting slot count."
+  },
+  {
+    "rank": 32, "id": "cwwk-topton-n305-4x25g", "name": "CWWK/Topton N305 4x 2.5GbE firewall mini PC", "maker": "CWWK / Topton", "year": 2023, "kind": "system", "formFactor": "Fanless firewall box",
+    "sizeMm": null,
+    "why": "The cheap Chinese N100/N305 firewall box that STH and r/homelab discuss; layout differs by batch.",
+    "rankSources": ["https://www.servethehome.com/almost-a-decade-in-the-making-our-fanless-intel-i3-n305-2-5gbe-firewall-review/"],
+    "drives": "One M.2 2280 NVMe slot, one SATA 3.0 for 2.5 inch; the STH unit had an expansion board with a second M.2, mSATA and a SATA port.",
+    "view": "Unknown.",
+    "references": [
+      {"what": "STH expansion board photo", "url": "https://www.servethehome.com/almost-a-decade-in-the-making-our-fanless-intel-i3-n305-2-5gbe-firewall-review/cwwk-n305-4x-2-5gbe-second-m-2-expansion-sata-board/", "page": null, "local": null, "gives": ["positions"], "verified": false}
+    ],
+    "drawable": "none", "missing": "No maker document, no dimensions. Variants differ."
+  },
+  {
+    "rank": 33, "id": "hp-z2-mini-g4", "name": "HP Z2 Mini G4 Workstation", "maker": "HP", "year": 2018, "kind": "system", "formFactor": "Mini workstation",
+    "sizeMm": null,
+    "why": "Named in the brief; the maintenance guide exists but was not downloadable here.",
+    "rankSources": [],
+    "drives": "Not read from a manual in this session.",
+    "view": "Unknown.",
+    "references": [
+      {"what": "Z2 Mini G4 Maintenance and Service Guide (manualsnet listing)", "url": "https://manualsnet.com/hp/entry-workstation-z2-mini-g4", "page": null, "local": null, "gives": [], "verified": false}
+    ],
+    "drawable": "none", "missing": "Everything. The kaas.hpcloud.hp.com copy found was a different product."
+  },
+  {
+    "rank": 34, "id": "hp-elitedesk-800-g6-mini", "name": "HP EliteDesk 800 G6 Desktop Mini", "maker": "HP", "year": 2020, "kind": "system", "formFactor": "Desktop Mini (1L)",
+    "sizeMm": null,
+    "why": "Newer HP Mini that is common on the used market.",
+    "rankSources": [],
+    "drives": "Not read in this session.",
+    "view": "Unknown.",
+    "references": [
+      {"what": "Maintenance and Service Guide (manualsnet listing)", "url": "https://manualsnet.com/hp/elitedesk-800-g6-mini", "page": null, "local": null, "gives": [], "verified": false}
+    ],
+    "drawable": "none", "missing": "Everything."
+  },
+  {
+    "rank": 35, "id": "dell-optiplex-7080-micro", "name": "Dell OptiPlex 7080 Micro (also 3080/5080 Micro not checked)", "maker": "Dell", "year": 2020, "kind": "system", "formFactor": "Micro (1L tiny)",
+    "sizeMm": [182, 178.56, 36],
+    "why": "Newer Micro with a different regulatory model (D14U) than 3050-7070; 3080 Micro share is unverified.",
+    "rankSources": [],
+    "drives": "Not read from the guide text in this session.",
+    "view": "Top view.",
+    "references": [
+      {"what": "OptiPlex 7080 Micro setup and specifications guide: dimensions table (182.00 x 36.00 x 178.56 mm)", "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1070154851.pdf", "page": null, "local": "node_modules/.refs/dell-optiplex-7080-micro/manual.pdf", "gives": ["dimensions"], "verified": false}
+    ],
+    "drawable": "none", "missing": "Drive positions not read."
+  },
+  {
+    "rank": 36, "id": "lenovo-thinkcentre-m90q-gen6", "name": "Lenovo ThinkCentre M70q / M90q Gen 6 Tiny", "maker": "Lenovo", "year": 2025, "kind": "system", "formFactor": "Tiny",
+    "sizeMm": null,
+    "why": "Current Tiny generation. Older M70q/M90q Gen 1-3 (2.5 inch plus two M.2) have no manual in this set.",
+    "rankSources": [],
+    "drives": "Two M.2 SSD slots (SSD1, SSD2) and one M.2 Wi-Fi slot per the board table; M70q and M90q boards differ.",
+    "view": "Unknown.",
+    "references": [
+      {"what": "M70q/M90q Gen 6 Hardware Maintenance Manual: system board tables (text only on the page seen)", "url": "https://download.lenovo.com/pccbbs/thinkcentre_pdf/m70q_m90q_gen_6_hmm.pdf", "page": 67, "local": "node_modules/.refs/lenovo-thinkcentre-m90q-gen6/hmm.pdf", "gives": ["counts"], "verified": false}
+    ],
+    "drawable": "partial", "missing": "No dimensions. Board figure page not found."
+  }
+]

@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import { usbOnly, validId } from './web/map.js';
+import { checkDrawing } from './rules.mjs';
 
 const read = file => readFileSync(file, 'utf8');
 const data = file => JSON.parse(read(file));
@@ -11,7 +12,7 @@ function drawing(file, size) {
   assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
   return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 }
-const library = data('hardware/index.json').components.map(({id, name, kind}) => {
+const all = data('hardware/index.json').components.map(({id, name, kind}) => {
   assert(validId(id) && !ids.has(id));
   ids.add(id);
   const path = 'hardware/' + id + '/';
@@ -19,7 +20,7 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
   assert.equal(p.id, id);
   assert.equal(p.kind, kind);
   assert.equal(p.name, name);
-  assert(['case','board','carrier','kvm'].includes(kind));
+  assert(['case','board','carrier','kvm','socket'].includes(kind));
   assert(p.size.length === 2 && p.size.every(n => Number.isFinite(n) && n > 0));
   const slots = new Set();
   for (const s of [...(p.sockets ?? []), ...(p.connectors ?? [])]) {
@@ -41,7 +42,10 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     }
     p.panel.image = drawing(path + 'panel.svg',size);
   }
-  if (p.sockets?.length) assert(p.drive?.length === 2 && p.drive.every(n => Number.isFinite(n) && n > 0));
+  for (const s of p.sockets ?? []) {
+    const drive = s.drive ?? p.drive;
+    assert(drive?.length === 2 && drive.every(n => Number.isFinite(n) && n > 0));
+  }
   for (const r of [...(p.cpu ? [p.cpu] : []), ...(p.memory ?? [])]) {
     assert(r.length === 4 && r.every(Number.isFinite) && r[2] > 0 && r[3] > 0);
     assert(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= p.size[0] && r[1] + r[3] <= p.size[1]);
@@ -50,12 +54,15 @@ const library = data('hardware/index.json').components.map(({id, name, kind}) =>
     assert(p.lanes > 0 && p.sockets.length === 1 && p.sockets[0].id === 'KVM');
     assert(p.installed.length === 2 && p.installed.every(n => Number.isFinite(n) && n > 0));
   }
+  if (!id.startsWith('manual-')) checkDrawing(p,read(path + 'view.svg'));
   return {...p,image:drawing(path + 'view.svg',p.size)};
 });
+// Sockets are a reference for board drawings. The app does not use them.
+const library = all.filter(p => p.kind !== 'socket');
 const boards = library.filter(p => p.kind === 'board');
 for (const c of library.filter(p => p.kind === 'case')) {
   assert(boards.some(b => c.formFactors.includes(b.formFactor)));
-  assert(c.mount.length === 4 && c.mount.every(Number.isFinite));
+  assert(!c.mount || c.mount.length === 4 && c.mount.every(Number.isFinite));
 }
 for (const a of library) {
   for (const b of library.filter(p => p.kind !== a.kind)) {

@@ -30,17 +30,22 @@ export function spread(places, step, end) {
 const middle = panel => panel.sockets.reduce((sum,s) => sum + s.along,0) / panel.sockets.length;
 
 // Board drawings have the rear edge at the top. A turned mount puts it on the left, for tower side views.
-export function onBoard({mount:[x,y,w,h],turned}, [width,height], s) {
-  return turned ? {x:x + s.y*w/height, y:y + (width-s.x)*h/width} : {x:x + s.x*w/width, y:y + s.y*h/height};
+// Cases and boards use mm. Every board size shares the rear corner at the processor side.
+export function seat({mount:[x,y,w],turned}, [width,height]) {
+  return turned ? [x,y,height,width] : [x + w - width,y,width,height];
+}
+export function onBoard(chassis, size, s) {
+  const [x,y] = seat(chassis,size);
+  return chassis.turned ? {x:x + s.y, y:y + size[0] - s.x} : {x:x + s.x, y:y + s.y};
 }
 
-// Where memory, processor and card sit in a drawing of the case. The card strip shows the slot, not the size of the card.
+// Where memory, processor and card sit in a drawing of the case, or of the board alone. The card strip shows the slot, not the size of the card.
 export function marks(chassis, board, connector) {
   const slot = board.connectors.find(c => c.id === connector);
   const parts = [...(board.memory ?? []).map(r => ['part:memory',r]),...(board.cpu ? [['part:cpu',board.cpu]] : []),
     ...(slot ? [['part:card',[slot.x-10,0,20,board.size[1]]]] : [])];
   return parts.map(([key,[x,y,w,h]]) => {
-    const [a,b] = [{x,y},{x:x+w,y:y+h}].map(p => onBoard(chassis,board.size,p));
+    const [a,b] = [{x,y},{x:x+w,y:y+h}].map(p => chassis ? onBoard(chassis,board.size,p) : p);
     return {key,x:(a.x+b.x)/2,y:(a.y+b.y)/2,w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)};
   });
 }
@@ -195,6 +200,8 @@ function setupFields(get, library, hints) {
     const chassis = find(library,'case',fields.chassis.value);
     options('board',byKind('board').filter(p => !chassis || chassis.formFactors.includes(p.formFactor)),
       data.board, 'Choose motherboard');
+    // A complete machine has one board of its own, so there is nothing to choose.
+    if (chassis && fields.board.length === 2) fields.board.selectedIndex = 1;
     const board = find(library,'board',fields.board.value);
     options('carrier',byKind('carrier').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)),
       data.carrier, 'No card');
@@ -225,8 +232,8 @@ function mapView(get, library) {
     chips.replaceChildren();
     figure.replaceChildren();
     const parts = {Case:chassis,Board:board,Card:card,KVM:kvm,Rear:board?.panel,Front:chassis?.panel};
-    const own = name => (name === 'Case' ? [chassis,board] : [parts[name]]).flatMap(p => p?.sockets ?? []).map(s => s.id);
-    view = parts[view] ? view : board?.sockets.length ? 'Board' : chassis ? 'Case' : board ? 'Board' : 'Card';
+    const own = name => (name === 'Case' && chassis.mount ? [chassis,board] : [parts[name]]).flatMap(p => p?.sockets ?? []).map(s => s.id);
+    view = parts[view] ? view : board?.sockets.length && (!chassis || chassis.mount) ? 'Board' : chassis ? 'Case' : board ? 'Board' : 'Card';
     const example = !parts[view];
     const part = parts[view] ?? library.find(p => p.kind === 'board');
     get('.caption').textContent = (example ? 'Example · ' : toggle ? '' : 'Preview · ') + part.name;
@@ -462,7 +469,9 @@ function draw(figure, view, parts, config, select, buttons) {
   const [width,height] = base.size;
   figure.style.aspectRatio = width + '/' + height;
   placeImage(figure,base.size,base,[0,0,width,height]);
-  if (view === 'Case' && board) placeImage(figure,base.size,board,chassis.mount,chassis.turned);
+  // A front view has no mount: the board is not visible there.
+  const mounted = view === 'Case' && chassis.mount;
+  if (mounted && board) placeImage(figure,base.size,board,seat(chassis,board.size),chassis.turned);
   function marker(slot, text, id, name) {
     const el = document.createElement('button');
     el.textContent = text;
@@ -476,16 +485,16 @@ function draw(figure, view, parts, config, select, buttons) {
     el.onclick = () => select(id,name);
     figure.append(el);
   }
-  const place = s => view === 'Case' ? onBoard(chassis,board.size,s) : s;
+  const place = s => mounted ? onBoard(chassis,board.size,s) : s;
   const pin = (s,at) => marker(at, s.id.replace('_32G','').replace(/^.+-USB-/,''), s.id);
   base.sockets?.forEach(s => pin(s,s));
-  if (view === 'Case') board?.sockets.forEach(s => pin(s,place(s)));
+  if (mounted) board?.sockets.forEach(s => pin(s,place(s)));
   for (const [name,id] of [['Card',config.connector],['KVM',config.kvmSlot]]) {
-    if (!parts[name] || !id || !['Case','Board'].includes(view)) continue;
+    if (!parts[name] || !id || !(mounted || view === 'Board')) continue;
     const connector = board.connectors.find(c => c.id === id);
     marker(place({x:connector.x,y:board.size[1]*(name === 'Card' ? 0.1 : 0.2)}), name + ' ›', null, name);
   }
-  if (parts.Rear && ['Case','Board'].includes(view)) marker(place({x:middle(parts.Rear),y:14}), 'Rear ›', null, 'Rear');
+  if (parts.Rear && (mounted || view === 'Board')) marker(place({x:middle(parts.Rear),y:14}), 'Rear ›', null, 'Rear');
   if (parts.Front && view === 'Case') {
     const along = middle(parts.Front);
     marker(chassis.turned ? {x:width - 30,y:along} : {x:along,y:height - 14}, 'Front ›', null, 'Front');

@@ -131,9 +131,10 @@ function storageMap(host, storage, configure) {
 
     if (config) {
       const inCase = !!(chassis.sockets?.length || chassis.panel);
-      const base = inCase ? chassis : (board.sockets.length || kvm || board.panel) && board;
+      const own = (board.sockets.length || kvm || board.panel) && board;
+      const bases = [inCase && chassis,(!inCase || !chassis.mount) && own].filter(Boolean);
       const parts = node(map,'div',null,'parts');
-      const share = base ? mainDrawing(parts,base,{config,chassis,board,card,kvm,placed},pen,ports).share : 0;
+      const share = bases.reduce((sum,base) => sum + mainDrawing(parts,base,{config,chassis,board,card,kvm,placed},pen,ports).share,0);
       if (card || kvm) {
         const cards = node(parts,'div',null,'cards');
         cards.style.flex = '.85 1 0';

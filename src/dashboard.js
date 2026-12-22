@@ -7,8 +7,8 @@ h2 {font-size:16px;line-height:1.35}
 .view {flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
 .drawing {width:var(--wide);align-self:center}
 .drawing figure {width:auto!important}
-.case .drive {line-height:1}
-.case .drive small,figcaption {display:none}
+:is(.case,.board) .drive {line-height:1}
+:is(.case,.board) .drive small,figcaption {display:none}
 .found {--led:var(--unused)}
 .facts {min-width:0;overflow-y:auto;display:grid;gap:2px;align-content:start}
 .facts:only-child {grid-column:1/-1}
@@ -136,7 +136,12 @@ function dashboardMap(host, storage, configure) {
     (onLink && box?.querySelector('a') || box)?.focus({preventScroll:true});
 
     function drawing() {
-      const parts = [['Case',chassis,placed.filter(p => p !== disk && !onCard.includes(p))],['Card',card,onCard],['KVM',kvm,[disk]]].filter(([,part]) => part);
+      const inMain = placed.filter(p => p !== disk && !onCard.includes(p));
+      // A front view does not show the board, so a board with drives has its own drawing.
+      const apart = !chassis.mount && !!board.sockets.length;
+      const onBoardOnly = p => apart && board.sockets.some(s => s.id === p.socket);
+      const parts = [['Case',chassis,inMain.filter(p => !onBoardOnly(p))],['Board',apart && board,inMain.filter(onBoardOnly)],
+        ['Card',card,onCard],['KVM',kvm,[disk]]].filter(([,part]) => part);
       const [shown,part] = parts.find(([name]) => name === tab) ??
         parts.findLast(([name,,items]) => name === 'Case' || name === 'Card' && selected === 'part:card' || items.some(d => d.key === selected));
       if (parts.length > 1) for (const [name,,items] of parts) {
@@ -151,11 +156,11 @@ function dashboardMap(host, storage, configure) {
       const pen = {selected,choose,signs};
       const frame = node(view,'div',null,'drawing ' + shown.toLowerCase());
       let ratio = part.size[0] / part.size[1];
-      if (shown === 'Case') {
-        const {size,art,put} = mainDrawing(frame,chassis,{config,chassis,board,kvm,placed},pen);
+      if (part === chassis || part === board) {
+        const {size,art,put} = mainDrawing(frame,part,{config,chassis,board,kvm,placed},pen);
         ratio = size[0] / size[1];
         const drive = art.querySelector('.drive');
-        for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
+        for (const {key,x,y,w,h} of part === board || chassis.mount ? marks(part === chassis && chassis,board,config.connector) : []) {
           const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
           const name = machineParts[key]?.[0] ?? 'Card';
           const button = document.createElement('button');

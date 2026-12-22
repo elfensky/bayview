@@ -1,0 +1,1082 @@
+[
+  {
+    "rank": 1,
+    "id": "asrock-rack-x570d4u",
+    "name": "ASRock Rack X570D4U-2L2T",
+    "maker": "ASRock Rack",
+    "year": 2020,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      244,
+      244,
+      null
+    ],
+    "why": "Most-named Ryzen board with IPMI for NAS builds; the manual covers X570D4U, X570D4U-2L2T and X570D4U-2L2T/BCM.",
+    "rankSources": [
+      "https://www.servethehome.com/asrock-rack-x570d4u-2l2t-review-amd-ryzen-server-motherboard/",
+      "https://boundbyflame.com/best-server-motherboards-for-home-lab-builds/",
+      "https://nascompares.com/answer/diy-nas-server-build-guide-for-2026-motherboards-cpus-and-hardware-planning/"
+    ],
+    "drives": "M.2: M2_1 (M-key, PCIe 4.0 x4 or SATA, 22110/2280/2260/2242, from CPU) and M2_2 (M-key, PCIe 4.0 x4 or SATA, 2280/2260/2242, from chipset). Slots as printed: PCIE6 (PCIe 4.0 x16, drops to x8 when PCIE4 is used), PCIE5 (PCIe 4.0 x1, chipset), PCIE4 (PCIe 4.0 x8, CPU). SATA: SATA_0 (DOM), SATA_1, SATA_2, SATA_3, SATA_4, SATA_5, SATA_6, SATA_7 (7 SATA 7-pin plus 1 DOM, SATA 6 Gb/s); SATAPWR1 is the DOM power jumper. No OCuLink, no SAS.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 13, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/X570D4U.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/asrock-rack-x570d4u/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 14, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/X570D4U.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/asrock-rack-x570d4u/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. Slot lane text uses SLOT6/SLOT5/SLOT4 in the spec table and PCIE6/PCIE5/PCIE4 on the drawing. Retail version with BCM or 1G-only LAN changes no storage position."
+  },
+  {
+    "rank": 2,
+    "id": "supermicro-x10srl-f",
+    "name": "Supermicro X10SRL-F",
+    "maker": "Supermicro",
+    "year": 2014,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": null,
+    "why": "Standard LGA2011-3 single-socket board, the most common used Xeon E5 v3/v4 NAS and virtualisation board.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "No M.2. Slots as printed: CPU SLOT2 (PCIe 3.0 x4 in x8), CPU SLOT3 (PCIe 3.0 x8), CPU SLOT4 (PCIe 3.0 x8 in x16), CPU SLOT5 (PCIe 3.0 x8), CPU SLOT6 (PCIe 3.0 x8 in x16), CPU SLOT7 (PCIe 3.0 x8), PCH SLOT1 (PCIe 2.0 x4 in x8). SATA: I-SATA 0-9 (Intel PCH, SATA 3.0 6 Gb/s); JSD1 and JSD2 are SATA DOM power.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "Quick Reference Guide Rev 1.1 (MNL-1585-QRG-110), page 1, Motherboard Layout and Features, mirror on the Supermicro reseller CDN",
+        "url": "https://cdn.shopify.com/s/files/1/0248/8539/5502/files/X10SRL-FMotherboard.pdf",
+        "page": 1,
+        "local": "node_modules/.refs/supermicro-x10srl-f/quick-reference.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The quick reference gives no board size (standard ATX 12 in x 9.6 in is not printed there) and no dimension lines. The full user manual could not be downloaded. Layout is an illustration."
+  },
+  {
+    "rank": 3,
+    "id": "supermicro-x11ssm-f",
+    "name": "Supermicro X11SSM-F",
+    "maker": "Supermicro",
+    "year": 2016,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      243.84,
+      243.84,
+      null
+    ],
+    "why": "Skylake/Kaby Lake Xeon E3 board with IPMI and 8 SATA; sold for years as the default E3 NAS board (X11SSL-F is the cut-down sibling).",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=177714"
+    ],
+    "drives": "No M.2. Slots: PCH SLOT4 and SLOT5 (PCIe 3.0 x4 in x8; SLOT4 on X11SSM only), CPU SLOT6 (PCIe 3.0 x8 in x16), CPU SLOT7 (PCIe 3.0 x8). SATA: I-SATA0 to I-SATA5 and I-SATA6, I-SATA7 (X11SSM only); I-SATA0 and I-SATA1 support SuperDOM. SATA 3.0.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "MNL-1785 manual PDF page 11, Figure 1-3 Motherboard Layout",
+        "url": "https://www.supermicro.com/manuals/motherboard/C236/MNL-1785.pdf",
+        "page": 11,
+        "local": "node_modules/.refs/supermicro-x11ssm-f/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "MNL-1785 manual PDF page 17, specifications (243.84 mm x 243.84 mm)",
+        "url": "https://www.supermicro.com/manuals/motherboard/C236/MNL-1785.pdf",
+        "page": 17,
+        "local": "node_modules/.refs/supermicro-x11ssm-f/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The manual says \"not drawn to scale\", so positions are approximate."
+  },
+  {
+    "rank": 4,
+    "id": "asrock-rack-romed8-2t",
+    "name": "ASRock Rack ROMED8-2T",
+    "maker": "ASRock Rack",
+    "year": 2020,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      244,
+      305,
+      null
+    ],
+    "why": "Standard single-socket EPYC SP3 ATX board with seven x16 slots, widely used for TrueNAS, Proxmox and GPU nodes.",
+    "rankSources": [
+      "https://www.servethehome.com/asrock-rack-romed8-2t-review-an-atx-amd-epyc-platform/asrock-rack-romed8-2t-ipmi-dashboard/",
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M2_1 (2230/2242/2260/2280, SATA3 or PCIe 4.0 x4) and M2_2 (2230/2242/2260/2280/22110, SATA3 or PCIe 4.0 x4). Slots: PCIE1 to PCIE7, all PCIe 4.0 x16 links; PCIE7 is a slot with latch (R1.03 and BCM only); PCIE2 shares lanes with M2_1, OCU1, OCU2 and SATA_4_7 through the PE8_SEL / PE16_SEL jumpers. Connectors: SATA_0_3 and SATA_4_7 (Mini-SAS HD, 4 SATA each), OCU1 and OCU2 (OCuLink x4).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 14, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/ROMED8-2T.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/asrock-rack-romed8-2t/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 15, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/ROMED8-2T.pdf",
+        "page": 15,
+        "local": "node_modules/.refs/asrock-rack-romed8-2t/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The PCIE7 latch note depends on the board revision (R1.03)."
+  },
+  {
+    "rank": 5,
+    "id": "supermicro-x10sl7-f",
+    "name": "Supermicro X10SL7-F",
+    "maker": "Supermicro",
+    "year": 2013,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      243.84,
+      243.84,
+      null
+    ],
+    "why": "Haswell Xeon E3 board with an onboard LSI 2308 giving 8 SAS/SATA ports plus 6 Intel ports; the FreeNAS favourite of 2013 to 2017.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=177714"
+    ],
+    "drives": "No M.2. Slots: PCH SLOT5 (PCIe 2.0 x4 in x8), CPU SLOT6 (PCIe 3.0 x8 in x16). SATA/SAS: I-SATA0, I-SATA1 (SATA 3.0 6 Gb/s), I-SATA2 to I-SATA5 (SATA 2.0 3 Gb/s), L-SAS0 to L-SAS7 (8 individual SAS connectors from the LSI 2308).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "MNL-1463 manual PDF page 11, X10SL7-F Motherboard Layout",
+        "url": "https://www.supermicro.com/manuals/motherboard/C222/MNL-1463.pdf",
+        "page": 11,
+        "local": "node_modules/.refs/supermicro-x10sl7-f/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "MNL-1463 manual PDF page 15, specifications (243.84 mm x 243.84 mm; manual calls it ATX)",
+        "url": "https://www.supermicro.com/manuals/motherboard/C222/MNL-1463.pdf",
+        "page": 15,
+        "local": "node_modules/.refs/supermicro-x10sl7-f/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The manual says \"not drawn to scale\", so positions are approximate. The manual labels the 9.6 in x 9.6 in size as ATX; it is micro-ATX."
+  },
+  {
+    "rank": 6,
+    "id": "supermicro-x10sdv-tln4f",
+    "name": "Supermicro X10SDV-TLN4F",
+    "maker": "Supermicro",
+    "year": 2015,
+    "kind": "board",
+    "formFactor": "Mini-ITX",
+    "sizeMm": null,
+    "why": "Xeon D-1540 Mini-ITX board; STH called the platform a must-get, and it set the low-power homelab standard.",
+    "rankSources": [
+      "https://www.servethehome.com/supermicro-x10sdv-tln4f-review-platform/supermicro-x10sdv-tln4f-rear-io-and-network/"
+    ],
+    "drives": "M.2: J21 (PCIe 3.0 x4 / SATA, shared with I-SATA0; holding screws SRW1 and SRW2). Slot: SLOT7 (PCIe 3.0 x16). SATA: I-SATA0 to I-SATA5 (Intel SATA; I-SATA0 supports SuperDOM). 6 SATA connectors.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "Quick Reference Guide Rev 1.0b (MNL-1726-QRG), page 1, Motherboard Layout and Features, mirror on the Supermicro reseller CDN",
+        "url": "https://cdn.shopify.com/s/files/1/0248/8539/5502/files/X10SDV-FMotherboard.pdf",
+        "page": 1,
+        "local": "node_modules/.refs/supermicro-x10sdv-tln4f/quick-reference.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "No board size in the quick reference (Mini-ITX is 170 mm x 170 mm by the standard, not printed here), no M.2 length, no dimension lines. The full manual MNL-1726 was not downloaded. The quick reference covers the whole Mini-ITX series; check the TLN4F row."
+  },
+  {
+    "rank": 7,
+    "id": "asrock-rack-e3c246d4u",
+    "name": "ASRock Rack E3C246D4U",
+    "maker": "ASRock Rack",
+    "year": 2019,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      244,
+      244,
+      null
+    ],
+    "why": "Reference Coffee Lake Xeon E-2100/2200 board with IPMI, 8 SATA and one M.2; common in Plex and NAS builds.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M2_1 (2230/2242/2260/2280, PCIe 3.0 x4 or SATA3; shares with SATA_0 on the C246). Slots: PCIE6 (PCIe 3.0 x16, auto x8 when PCIE4 is used), PCIE4 (PCIe 3.0 x8), PCIE5 (PCIe 3.0 x4). SATA: SATA_0 (DOM, shared with M.2), SATA_1 to SATA_7; SATA_PWR1 and SATAPWR1 for DOM power. No OCuLink, no SAS.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 13, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/E3C246D4U.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/asrock-rack-e3c246d4u/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 14, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/E3C246D4U.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/asrock-rack-e3c246d4u/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size."
+  },
+  {
+    "rank": 8,
+    "id": "supermicro-x9scm-f",
+    "name": "Supermicro X9SCM-F",
+    "maker": "Supermicro",
+    "year": 2011,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      243.84,
+      243.84,
+      null
+    ],
+    "why": "Sandy Bridge Xeon E3 board with IPMI; the 2011 to 2014 default for FreeNAS and ESXi labs.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=177714"
+    ],
+    "drives": "No M.2. Slots: Slot7 and Slot6 (PCIe 3.0/2.0 x8), Slot5 and Slot4 (PCIe 2.0 x4 in x8; the manual says Slot5 is on X9SCM(-F) only). SATA: I-SATA0, I-SATA1 (SATA-III 6 Gb/s), I-SATA2 to I-SATA5 (SATA-II 3 Gb/s). The manual covers X9SCM, X9SCM-F, X9SCL, X9SCL-F and X9SCL+-F.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 13, Motherboard Layout (Newegg mirror of the Supermicro manual)",
+        "url": "https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/SuperMicro/MNL_12701403688724994.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/supermicro-x9scm-f/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 17, specifications (243.84 mm x 243.84 mm)",
+        "url": "https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/SuperMicro/MNL_12701403688724994.pdf",
+        "page": 17,
+        "local": "node_modules/.refs/supermicro-x9scm-f/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The copy is a retailer mirror, not supermicro.com (supermicro.com blocks automated download). Layout is not to scale."
+  },
+  {
+    "rank": 9,
+    "id": "asrock-rack-w680d4u",
+    "name": "ASRock Rack W680D4U-2L2T",
+    "maker": "ASRock Rack",
+    "year": 2022,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      244,
+      244,
+      null
+    ],
+    "why": "Main IPMI board for 12th to 14th gen Intel Core with ECC; 4 OCuLink ports and 4 SATA in a micro-ATX board.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/",
+      "https://nascompares.com/answer/diy-nas-server-build-guide-for-2026-motherboards-cpus-and-hardware-planning/"
+    ],
+    "drives": "M.2: M2_1 (M-key, PCIe 3.0 x4 from chipset, 2280/2260/2242/2230). Slots: PCIE7 (PCIe 3.0 x1), PCIE6 (PCIe 4.0 x16, auto x8 when PCIE4 is used), PCIE4 (PCIe 4.0 x8). SATA: SATA_4, SATA_5, SATA_6, SATA_7 (the callout table prints them SATA3_x). OCuLink: OCU1, OCU2, OCU3, OCU4 (x4 each; one is PCIe 4.0 x4 from the CPU, one PCIe 4.0 x4 or 4 SATA, two PCIe 4.0 x4 from the chipset, per the spec table). The M.2 shares lanes with SLOT5 per the spec note.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 23, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/W680D4U-2L2T.pdf",
+        "page": 23,
+        "local": "node_modules/.refs/asrock-rack-w680d4u/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 24, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/W680D4U-2L2T.pdf",
+        "page": 24,
+        "local": "node_modules/.refs/asrock-rack-w680d4u/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 11, specification table (slots, M.2, OCuLink)",
+        "url": "https://download.asrock.com/Manual/W680D4U-2L2T.pdf",
+        "page": 11,
+        "local": "node_modules/.refs/asrock-rack-w680d4u/manual.pdf",
+        "gives": [
+          "lanes"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The manual is shared with Z690D4U-2L2T. Mapping of the four OCU labels to the CPU or chipset lanes is not printed on the drawing page."
+  },
+  {
+    "rank": 10,
+    "id": "supermicro-a2sdi-8c-hln4f",
+    "name": "Supermicro A2SDi-8C-HLN4F",
+    "maker": "Supermicro",
+    "year": 2017,
+    "kind": "board",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      170.18,
+      170.18,
+      null
+    ],
+    "why": "Atom C3000 Mini-ITX board with 12 SATA and one M.2; the successor of the C2750 NAS boards.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: JMD1 (PCIe 3.0 x2 or SATA, 2280/2242; not on the -2C model; holding screws SRW1 and SRW2). Slot: JPCIE1 (CPU SLOT7, PCIe 3.0 x4). SATA: I-SATA0 to I-SATA3 (I-SATA0 supports SuperDOM), I-SATA4-7 and I-SATA8-11 (two Mini-SAS connectors, 4 SATA each; mini-SAS names are read from the layout labels).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "MNL-1951 manual PDF page 13, Figure 1-5 Motherboard Layout",
+        "url": "https://www.supermicro.com/manuals/motherboard/Atom_on-chip/MNL-1951.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/supermicro-a2sdi-8c-hln4f/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "MNL-1951 manual PDF page 18, specifications (170.18 mm x 170.18 mm)",
+        "url": "https://www.supermicro.com/manuals/motherboard/Atom_on-chip/MNL-1951.pdf",
+        "page": 18,
+        "local": "node_modules/.refs/supermicro-a2sdi-8c-hln4f/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The manual says \"not drawn to scale\", so positions are approximate. The manual covers 2C/4C/8C/12C/16C variants; connector counts differ per variant."
+  },
+  {
+    "rank": 11,
+    "id": "asrock-rack-c2750d4i",
+    "name": "ASRock Rack C2750D4I",
+    "maker": "ASRock Rack",
+    "year": 2014,
+    "kind": "board",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      170,
+      170,
+      null
+    ],
+    "why": "The most used 12-SATA Avoton Mini-ITX NAS board; present in nearly every FreeNAS board list of 2014 to 2018.",
+    "rankSources": [
+      "https://www.truenas.com/community/goto/post?id=177714",
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "No M.2. One slot: PCIE1 (x8 mode). SATA from the Atom C2750: SATA_0, SATA_1 (SATA3 6 Gb/s) and SATA_2 to SATA_5 (SATA2 3 Gb/s); Marvell SE9172: SATA3_M0, SATA3_M1; Marvell SE9230: SATAIII_M0, SATAIII_M1, SATAIII_M2, SATAIII_M3. Twelve SATA connectors in total.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 12, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/C2750D4I.pdf",
+        "page": 12,
+        "local": "node_modules/.refs/asrock-rack-c2750d4i/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. Which labelled connector sits where is read from the drawing; the callout table page was not opened."
+  },
+  {
+    "rank": 12,
+    "id": "supermicro-x9srl-f",
+    "name": "Supermicro X9SRL-F",
+    "maker": "Supermicro",
+    "year": 2012,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      243.84,
+      304.8,
+      null
+    ],
+    "why": "Cheapest LGA2011 single-socket board with 7 slots; very common used buy for Xeon E5 v1/v2 homelabs.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "No M.2. Slots: SLOT7 (PCIe 3.0 x8 in x8), SLOT6 (PCIe 3.0 x8 in x16), SLOT5 (PCIe 3.0 x8 in x8), SLOT4 (PCIe 3.0 x8 in x16), SLOT3 (PCIe 3.0 x4 in x8), SLOT2 (PCIe 3.0 x4 in x8), SLOT1 (PCIe 2.0 x4 in x8). SATA: I-SATA0 to I-SATA5 (two SATA 3.0 6 Gb/s via PCH, four SATA 2.0 3 Gb/s via PCH) and S-SATA0 to S-SATA3 (four SATA 2.0 3 Gb/s via SCU); SATA DOM power labelled on the layout.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "MNL-1317 manual PDF page 15, Motherboard Layout",
+        "url": "https://www.supermicro.com/manuals/motherboard/C606_602/MNL-1317.pdf",
+        "page": 15,
+        "local": "node_modules/.refs/supermicro-x9srl-f/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "MNL-1317 manual PDF page 19, specifications (12.00 in x 9.6 in)",
+        "url": "https://www.supermicro.com/manuals/motherboard/C606_602/MNL-1317.pdf",
+        "page": 19,
+        "local": "node_modules/.refs/supermicro-x9srl-f/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The manual says \"not drawn to scale\", so positions are approximate. Rendered page 15 shows the layout with very small labels; use higher dpi."
+  },
+  {
+    "rank": 13,
+    "id": "supermicro-h12ssl-i",
+    "name": "Supermicro H12SSL-i",
+    "maker": "Supermicro",
+    "year": 2020,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      243.84,
+      304.8,
+      null
+    ],
+    "why": "EPYC 7002/7003 single-socket ATX board with 7 PCIe 4.0 slots and 2 M.2; the main Supermicro EPYC homelab board.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M.2-M1 and M.2-M2 (M-key, PCIe 4.0 x4, 2280 and 22110). Slots: PCIe Slot 1 to PCIe Slot 7 (five PCIe 4.0 x16 and two PCIe 4.0 x8; the block diagram on page 15 shows Slot 2 and Slot 4 as x8, read from text, confirm on the drawing). Connectors: I-SATA0/1, I-SATA2/3, I-SATA4/5, I-SATA6/7 (8 SATA 3.0 ports as printed on the drawing), JNVMe0/SATA0~7 and NVMe1/SATA8~15 (Slim SAS x8, SATA or NVMe; JNVMe1 on H12SSL-NT only), L-SAS0-3 and L-SAS4-7 (C and CT only), JSD1 and JSD2 (SATA DOM power).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "MNL-2314 manual PDF page 10, Figure 1-2 H12SSL-i/C/CT/NT Layout (third-party mirror janit.iki.fi)",
+        "url": "https://janit.iki.fi/useful/MNL-2314.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/supermicro-h12ssl-i/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "MNL-2314 manual PDF page 14, specifications (12.0 in x 9.6 in)",
+        "url": "https://janit.iki.fi/useful/MNL-2314.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/supermicro-h12ssl-i/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The manual says \"not drawn to scale\", so positions are approximate. The copy is a mirror, not supermicro.com. Per-slot lane widths come from the block diagram text, not from the layout page. Mapping of the SATA/NVMe labels to slim SAS connectors needs a second look at the drawing."
+  },
+  {
+    "rank": 14,
+    "id": "asrock-rack-e3c224d4i-14s",
+    "name": "ASRock Rack E3C224D4I-14S",
+    "maker": "ASRock Rack",
+    "year": 2014,
+    "kind": "board",
+    "formFactor": "Extended Mini-ITX",
+    "sizeMm": [
+      170,
+      213,
+      null
+    ],
+    "why": "Mini-ITX board with 14 drive ports through the onboard LSI 2308; a classic 12 to 14 drive NAS board.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "No M.2. One slot: PCIE1 (x8). Connectors: SATA_0_3 (Mini-SAS, Intel C224 SATA3), SAS_0_3 and SAS_4_7 (two Mini-SAS from the LSI 2308, 8 ports), SATA_4 and SATA_5 (Intel SATA2). 14 drive ports in total.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 12, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/E3C224D4I-14S.pdf",
+        "page": 12,
+        "local": "node_modules/.refs/asrock-rack-e3c224d4i-14s/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The callout table page was not opened."
+  },
+  {
+    "rank": 15,
+    "id": "asrock-rack-x470d4u2-2t",
+    "name": "ASRock Rack X470D4U2-2T",
+    "maker": "ASRock Rack",
+    "year": 2019,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      244,
+      244,
+      null
+    ],
+    "why": "First Ryzen board with IPMI and 10GbE; the X470D4U series started homelab Ryzen servers.",
+    "rankSources": [
+      "https://servethehome.com/asrock-rack-x470d4u-review-amd-ryzen-meet-server/4"
+    ],
+    "drives": "M.2: M2_1 (2242/2260/2280/22110, PCIe x4) and M2_2 (2242/2260/2280/22110, SATA or PCIe x2). Slots: PCIE6 (PCIe 3.0 x16, splittable x4/4/4/4, auto x8 when PCIE4 is used), PCIE4 (PCIe 3.0 x8), PCIE5 (PCIe 2.0 x1). SATA: SATA3_0 (DOM), SATA3_1, SATA3_2, SATA3_3, SATA3_4, SATA3_5; SATAPWR1 for DOM power.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 12, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/X470D4U2-2T.pdf",
+        "page": 12,
+        "local": "node_modules/.refs/asrock-rack-x470d4u2-2t/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 13, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/X470D4U2-2T.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/asrock-rack-x470d4u2-2t/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size."
+  },
+  {
+    "rank": 16,
+    "id": "supermicro-x11spi-tf",
+    "name": "Supermicro X11SPi-TF",
+    "maker": "Supermicro",
+    "year": 2017,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      243.84,
+      304.8,
+      null
+    ],
+    "why": "Single-socket Xeon Scalable ATX board with 10GbE, 10 SATA and one M.2; common in Scalable-based NAS builds.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M.2 (M-key, PCIe 3.0 x4, 2280 and 22110). Slots: SLOT1 (PCIe 3.0 x4 in x8, PCH), SLOT2 (PCIe 3.0 x8, CPU), SLOT3 and SLOT4 (PCIe 3.0 x8 or x16, CPU, auto-switch), SLOT6 (PCIe 3.0 x16, CPU). SATA: I-SATA0 to I-SATA7 (SATA 3.0 6 Gb/s), S-SATA0 and S-SATA1 (SATA DOM power).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "MNL-1900 manual PDF page 10, Figure 1-2 Motherboard Layout",
+        "url": "https://www.supermicro.com/manuals/motherboard/C620/MNL-1900.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/supermicro-x11spi-tf/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "MNL-1900 manual PDF page 16, specifications (12 in x 9.6 in, 304.8 mm x 243.84 mm)",
+        "url": "https://www.supermicro.com/manuals/motherboard/C620/MNL-1900.pdf",
+        "page": 16,
+        "local": "node_modules/.refs/supermicro-x11spi-tf/manual.pdf",
+        "gives": [
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The manual says \"not drawn to scale\", so positions are approximate."
+  },
+  {
+    "rank": 17,
+    "id": "asrock-rack-epycd8-2t",
+    "name": "ASRock Rack EPYCD8-2T",
+    "maker": "ASRock Rack",
+    "year": 2019,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      244,
+      305,
+      null
+    ],
+    "why": "First affordable EPYC 7001/7002 single-socket ATX board with 7 slots and 10GbE.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M2_1 (2242/2260/2280) and M2_2 (2260/2280/22110), SATA or PCIe x4. Slots: PCIE1, PCIE3, PCIE5, PCIE7 (PCIe 3.0 x16); PCIE2, PCIE4, PCIE6 (PCIe 3.0 x8). Connectors: SATA_0_3 and SATA_4_7 (Mini-SAS HD), 2 x OCuLink x4 (OCU1, OCU2), SATA DOM via SATAPWR1.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 13, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/EPYCD8-2T.pdf",
+        "page": 13,
+        "local": "node_modules/.refs/asrock-rack-epycd8-2t/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 14, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/EPYCD8-2T.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/asrock-rack-epycd8-2t/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The M.2 length text in the spec table (up to 22110 on both) differs from the callout table (M2_1 up to 2280); the callout table is used here."
+  },
+  {
+    "rank": 18,
+    "id": "gigabyte-mz32-ar0",
+    "name": "Gigabyte MZ32-AR0",
+    "maker": "Gigabyte",
+    "year": 2020,
+    "kind": "board",
+    "formFactor": "E-ATX",
+    "sizeMm": [
+      305,
+      330,
+      null
+    ],
+    "why": "Cheap EPYC 7002/7003 single-socket board with seven PCIe 4.0 slots and many Slim SAS ports; popular in used-server NAS builds.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M2_1 and M2_2 (M-key, PCIe Gen3 x4, 2242/2260/2280). Slots: PCIE_1 (x16 slot, Gen3 x16/x8), PCIE_2 (x8 slot, Gen3 x0/x8, shared with PCIE_1), PCIE_3 (x16, Gen4 x16), PCIE_4 (x16, Gen4 x16), PCIE_5 (x16, Gen4 x8), PCIE_6 (x16, Gen4 x16), PCIE_7 (x16, Gen4 x16, shared with 4 NVMe ports); MEZZ_1A/MEZZ_1B (OCP mezzanine). Connectors (all Slimline SAS 4i): SATA0, SATA1 (SATA 6 Gb/s, 8 SATA total), U2_0, U2_1, U2_2, U2_3 (NVMe, PCIe Gen4 x4), SLINK0 to SLINK3 (feed PCIE_7 switch).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual v3.0 PDF page 5, MZ32-AR0 Motherboard Layout with numbered callouts; page 6 callout table",
+        "url": "https://download.gigabyte.com/FileList/Manual/server_manual_MZ32-AR0_e_v3.0.pdf",
+        "page": 5,
+        "local": "node_modules/.refs/gigabyte-mz32-ar0/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual v3.0 PDF pages 10 and 11, specifications (E-ATX 305W x 330D mm)",
+        "url": "https://download.gigabyte.com/FileList/Manual/server_manual_MZ32-AR0_e_v3.0.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/gigabyte-mz32-ar0/manual.pdf",
+        "gives": [
+          "dimensions",
+          "lanes"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The layout has no dimension lines and no stated scale. Board size comes from the spec page."
+  },
+  {
+    "rank": 19,
+    "id": "asrock-rack-e3c226d2i",
+    "name": "ASRock Rack E3C226D2I",
+    "maker": "ASRock Rack",
+    "year": 2014,
+    "kind": "board",
+    "formFactor": "Mini-ITX",
+    "sizeMm": [
+      170,
+      170,
+      null
+    ],
+    "why": "Haswell Xeon E3 Mini-ITX board with IPMI and 6 SATA; a standard small-NAS board of the E3-1200 v3 era.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "No M.2. One slot: PCIE1 (PCIe 3.0 x16 slot, x16 mode). SATA: SATA_0 to SATA_5 (C226: 6 x SATA3 6 Gb/s).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 10, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/E3C226D2I.pdf",
+        "page": 10,
+        "local": "node_modules/.refs/asrock-rack-e3c226d2i/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The callout table page was not opened."
+  },
+  {
+    "rank": 20,
+    "id": "asrock-rack-b650d4u",
+    "name": "ASRock Rack B650D4U",
+    "maker": "ASRock Rack",
+    "year": 2023,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      244,
+      244,
+      null
+    ],
+    "why": "AM5 board with IPMI; first DDR5 ECC Ryzen 7000 option for NAS builds.",
+    "rankSources": [
+      "https://boundbyflame.com/best-server-motherboards-for-home-lab-builds/"
+    ],
+    "drives": "M.2: M2_1 (PCIe 5.0 x4 from CPU, 2280/2242) and M2_2 (PCIe 4.0 x4 from chipset, 2280/2242; B650D4U only). Slots: PCIE6 (PCIe 5.0 x16), PCIE7 (PCIe 5.0 x4), PCIE4 (PCIe 4.0 x1, chipset). SATA: SATA_0_1 and SATA_2_3 (stacked pairs, 4 SATA 6 Gb/s). OCuLink: OCU1, OCU2.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 14, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/B650D4U.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/asrock-rack-b650d4u/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 15, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/B650D4U.pdf",
+        "page": 15,
+        "local": "node_modules/.refs/asrock-rack-b650d4u/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The OCU1 and OCU2 lane widths were not read from the spec table."
+  },
+  {
+    "rank": 21,
+    "id": "supermicro-x13sae-f",
+    "name": "Supermicro X13SAE-F",
+    "maker": "Supermicro",
+    "year": 2022,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": null,
+    "why": "Alder/Raptor Lake W680 board with IPMI and three M.2 sockets; the Supermicro answer to the W680D4U.",
+    "rankSources": [
+      "https://nascompares.com/answer/diy-nas-server-build-guide-for-2026-motherboards-cpus-and-hardware-planning/"
+    ],
+    "drives": "M.2: PCI-E M.2-M1, PCI-E M.2-M2, PCI-E M.2-M3 (M-key, PCIe 4.0, 2280 only; the quick reference shows 2280 standoffs). Slots: CPU SLOT7 (PCIe 5.0 x16), CPU SLOT4 (PCIe 5.0 x8 in x16), PCH SLOT5 (PCIe 3.0 x4), PCH SLOT2 (PCIe 3.0 x4), SLOT1 (PCI 33 MHz). SATA: I-SATA0 to I-SATA7 (Intel SATA 3.0 6 Gb/s); JSD1 is SATA DOM power.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "Quick Reference Guide Rev 1.1b page 8, Motherboard Layout and Features",
+        "url": "https://www.supermicro.com/QuickRefs/motherboard/X13/QRG-2425.pdf",
+        "page": 8,
+        "local": "node_modules/.refs/supermicro-x13sae-f/quick-reference.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "No board size found (the full manual MNL-2425 is over 10 MB and was not downloaded). No dimension lines. Layout is an illustration."
+  },
+  {
+    "rank": 22,
+    "id": "asus-pro-ws-w680-ace-ipmi",
+    "name": "ASUS Pro WS W680-ACE IPMI",
+    "maker": "ASUS",
+    "year": 2022,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      244,
+      305,
+      null
+    ],
+    "why": "Only mainstream-brand W680 workstation board with a bundled IPMI card; 3 M.2 and 2 SlimSAS.",
+    "rankSources": [
+      "https://nascompares.com/answer/diy-nas-server-build-guide-for-2026-motherboards-cpus-and-hardware-planning/"
+    ],
+    "drives": "M.2: M.2_1 (PCIe 4.0 x4 from CPU, 2242/2260/2280), M.2_2 (PCIe 4.0 x4 from chipset, 2242/2260/2280), M.2_3 (PCIe 4.0 x4 from chipset, 2242/2260/2280/22110); a Key E socket also exists. Slots: PCIEX16(G5)_1 (x16, drops to x8 in dual-card mode), PCIEX16(G5)_2 (x8), PCIEX16(G3)_1 (x4), PCIEX16(G3)_2 (x4). SATA: SATA6G_1 to SATA6G_4 (6 Gb/s). SlimSAS ports (PCIe 4.0 x4 or 4 SATA each, cable bought separately; exact labels to be read from the drawing).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF pages 14 and 15, section 1.2 Motherboard layout with numbered callouts",
+        "url": "https://cdn.iceshop.nl/objects/mmo_107088126_1670850759_1457_20654.pdf",
+        "page": 14,
+        "local": "node_modules/.refs/asus-pro-ws-w680-ace-ipmi/manual.pdf",
+        "gives": [
+          "positions",
+          "counts"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF pages 19 to 25, expansion slots, M.2 slot and SATA text; page 10 form factor 305 mm x 244 mm",
+        "url": "https://cdn.iceshop.nl/objects/mmo_107088126_1670850759_1457_20654.pdf",
+        "page": 23,
+        "local": "node_modules/.refs/asus-pro-ws-w680-ace-ipmi/manual.pdf",
+        "gives": [
+          "lanes",
+          "lengths",
+          "dimensions"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "Printed M.2_x and SlimSAS labels are not extracted from the drawing; the manual copy is a retailer mirror. No dimension lines."
+  },
+  {
+    "rank": 23,
+    "id": "gigabyte-mc12-le0",
+    "name": "Gigabyte MC12-LE0",
+    "maker": "Gigabyte",
+    "year": 2021,
+    "kind": "board",
+    "formFactor": "mATX",
+    "sizeMm": [
+      244,
+      244,
+      null
+    ],
+    "why": "Cheapest AM4 (B550) server board with IPMI; used for small ECC Ryzen NAS builds.",
+    "rankSources": [
+      "https://boundbyflame.com/best-server-motherboards-for-home-lab-builds/"
+    ],
+    "drives": "M.2: M2M_1 (M-key, PCIe Gen3 x1 per the spec, 2242/2280). Slots: PCIEX16 (Slot_6, Gen4 x16, CPU), PCIEX4 (Slot_4, Gen4 x4, CPU). SATA: SATA_0_1, SATA_2_3 (SATA III 6 Gb/s, dual connectors), SATA5, SATA4 (single). 6 SATA total.",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual v1.0 PDF page 5, MC12-LE0 Motherboard Layout; page 6 callout table",
+        "url": "https://download.gigabyte.com/FileList/Manual/server_manual_MC12-LE0_e_v1.0.pdf",
+        "page": 5,
+        "local": "node_modules/.refs/gigabyte-mc12-le0/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual v1.0 PDF page 9, specifications (microATX 244W x 244D mm)",
+        "url": "https://download.gigabyte.com/FileList/Manual/server_manual_MC12-LE0_e_v1.0.pdf",
+        "page": 9,
+        "local": "node_modules/.refs/gigabyte-mc12-le0/manual.pdf",
+        "gives": [
+          "dimensions",
+          "lanes"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "The layout has no dimension lines and no stated scale."
+  },
+  {
+    "rank": 24,
+    "id": "asrock-rack-spc621d8",
+    "name": "ASRock Rack SPC621D8",
+    "maker": "ASRock Rack",
+    "year": 2022,
+    "kind": "board",
+    "formFactor": "ATX",
+    "sizeMm": [
+      244,
+      305,
+      null
+    ],
+    "why": "Single-socket Xeon Scalable board with seven PCIe 4.0 slots; used for large NAS and GPU builds.",
+    "rankSources": [
+      "https://www.servethehome.com/category/server-parts/motherboards/"
+    ],
+    "drives": "M.2: M2_1 (M-key, PCIe 3.0 x4 or SATA, 22110/2280/2242) and M2_2 (M-key, PCIe 3.0 x1 or SATA, 22110/2280/2242). Slots: PCIE1, PCIE3, PCIE5, PCIE7 (PCIe 4.0 x16; PCIE7/5/3 drop to x8 when PCIE6/4/2 are used); PCIE2, PCIE4, PCIE6 (PCIe 4.0 x8). Connectors: SATA_0_3 (Mini-SAS HD), SATA_4 and SATA_5 (SATA3 DOM), SATAPWR2, CPU1_HSBP1 (backplane PCIe hot-plug).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "manual PDF page 15, section 1.4 Motherboard Layout (top view with dimension lines)",
+        "url": "https://download.asrock.com/Manual/SPC621D8.pdf",
+        "page": 15,
+        "local": "node_modules/.refs/asrock-rack-spc621d8/manual.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "dimensions"
+        ],
+        "verified": true
+      },
+      {
+        "what": "manual PDF page 16, numbered callout table with the exact connector labels",
+        "url": "https://download.asrock.com/Manual/SPC621D8.pdf",
+        "page": 16,
+        "local": "node_modules/.refs/asrock-rack-spc621d8/manual.pdf",
+        "gives": [
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "full",
+    "missing": "Scale is not stated: check the printed dimension lines against the board size. The layout drawing shown is the 2L2T variant."
+  },
+  {
+    "rank": 25,
+    "id": "gigabyte-mz31-ar0",
+    "name": "Gigabyte MZ31-AR0",
+    "maker": "Gigabyte",
+    "year": 2017,
+    "kind": "board",
+    "formFactor": "unknown",
+    "sizeMm": null,
+    "why": "First-generation EPYC 7001 single-socket board with 7 slots; cheap on the used market.",
+    "rankSources": [],
+    "drives": "M.2: M2_SK (M.2 slot, Gen3 x4, length not printed). Slots: PCIE_1 (x16 slot, Gen3 x16), PCIE_2 (x8 slot, Gen3 x8), PCIE_3 (x16, Gen3 x16), PCIE_4 (x16, Gen3 x16), PCIE_5 (x16, Gen3 x8), PCIE_6 (x16, Gen3 x16), PCIE_7 (x8, Gen3 x8). Connectors: SLSAS_0 to SLSAS_3 (Slimline connector, SATA 6 Gb/s signal).",
+    "view": "top (one view shows every slot and connector)",
+    "references": [
+      {
+        "what": "Quick Reference Guide page 1, board drawing with numbered callouts",
+        "url": "https://download.gigabyte.com/FileList/Manual/server_qrg_mz31-ar0_e_v10.pdf",
+        "page": 1,
+        "local": "node_modules/.refs/gigabyte-mz31-ar0/quick-reference.pdf",
+        "gives": [
+          "positions",
+          "counts",
+          "labels"
+        ],
+        "verified": true
+      }
+    ],
+    "drawable": "partial",
+    "missing": "No board size, no M.2 length, no dimension lines. The full MZ31-AR0 manual was not found."
+  }
+]

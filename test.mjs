@@ -2,12 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart, positions, onBoard, marks, spread, usbOnly } from './web/map.js';
+import { configuration, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
+import { checkDrawing } from './rules.mjs';
 import { serialReports, readVdevs } from './src/monitor.js';
 import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
-const library = json('hardware/index.json').components.map(p => json('hardware/'+p.id+'/profile.json'));
+const library = json('hardware/index.json').components.filter(p => p.kind !== 'socket').map(p => json('hardware/'+p.id+'/profile.json'));
 const sample = { version:1, chassis:'sliger-cx4150a', board:'gigabyte-x399-aorus-pro',
   carrier:'asus-hyper-m2-x16-v2',connector:'PCIEX16_1',occupied:['M2M_32G','M2_1'] };
 
@@ -439,6 +440,27 @@ test('a turned board puts its rear edge left and its processor edge up', () => {
   assert.deepEqual(at(305,0,true),{x:16,y:67});
   assert.deepEqual(at(0,244,true),{x:260,y:372});
   assert.deepEqual(onBoard({mount:[27,18,305,244]},[305,244],{x:124,y:105}),{x:151,y:123});
+});
+test('a smaller board keeps its real size at the rear corner of the processor side', () => {
+  assert.deepEqual(seat({mount:[27,18,305,244]},[170,170]),[162,18,170,170]);
+  assert.deepEqual(onBoard({mount:[27,18,305,244]},[170,170],{x:170,y:0}),{x:332,y:18});
+  assert.deepEqual(seat({mount:[16,67,244,305],turned:true},[244,244]),[16,67,244,244]);
+  assert.deepEqual(onBoard({mount:[16,67,244,305],turned:true},[244,244],{x:244,y:10}),{x:26,y:67});
+});
+test('a complete machine and a front view use the built-in board and keep the layout format', () => {
+  const machine = {id:'test-nas',kind:'case',name:'Test NAS',size:[180,180],formFactors:['built-in'],drive:[30,120],sockets:[{id:'Tray-1',x:30,y:80}]};
+  const layout = {version:1,chassis:'test-nas',board:'manual-system-board',carrier:null,connector:null,occupied:['Tray-1']};
+  assert.deepEqual(configuration([...library,machine],layout),layout);
+  assert.throws(()=>configuration([...library,machine],{...layout,board:'manual-atx-board'}));
+});
+test('the drawing checker finds a position, a size and a colour that break the rules', () => {
+  const part = {id:'x',kind:'case',size:[50,50],sockets:[{id:'Tray-1',x:20,y:20}]};
+  const bay = '<rect x="10" y="10" width="20" height="20" fill="#3d4a51" stroke="#93a1a8"/>';
+  checkDrawing(part,bay);
+  for (const svg of ['',bay + bay,bay.replace('x="10"','x="25"'),bay + '<rect width="2" height="9" fill="#0c0f11"/>',
+    bay + '<rect width="9" height="9" fill="#ff0000"/>',bay + '<text font-size="7" fill="#e3e7e9">A</text>',bay + '<image/>']) {
+    assert.throws(()=>checkDrawing(part,svg));
+  }
 });
 
 const nas = (patch = {}) => {

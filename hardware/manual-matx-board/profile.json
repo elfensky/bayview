@@ -1,0 +1,12 @@
+{
+  "id": "manual-matx-board",
+  "kind": "board",
+  "name": "Unlisted mATX motherboard",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [],
+  "sockets": []
+}

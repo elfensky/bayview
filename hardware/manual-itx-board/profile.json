@@ -1,0 +1,12 @@
+{
+  "id": "manual-itx-board",
+  "kind": "board",
+  "name": "Unlisted Mini-ITX motherboard",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [],
+  "sockets": []
+}

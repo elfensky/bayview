@@ -1,0 +1,12 @@
+{
+  "id": "manual-system-board",
+  "kind": "board",
+  "name": "Built-in board",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "built-in",
+  "connectors": [],
+  "sockets": []
+}
