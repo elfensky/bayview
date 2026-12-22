@@ -1,0 +1,13 @@
+{
+  "id": "zimaboard-832",
+  "kind": "case",
+  "name": "ZimaBoard 832",
+  "size": [
+    257,
+    422
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "sockets": []
+}

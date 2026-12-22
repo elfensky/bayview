@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 393 677" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="11.4" y="297.8" width="30" height="11.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="316.1" y="297.8" width="25.6" height="11.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Left side, panel off</title>
+<rect x="2" y="2" width="389" height="300" fill="#2c3033" stroke="#81888a" rx="4"/>
+<rect x="21.6" y="24.4" width="309.5" height="264.5" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="348.3" y="8" width="42.7" height="294" fill="#30373b" stroke="#81888a" rx="5"/>
+</g>
+<rect x="24" y="27" width="244" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+<g>
+<title>Expansion slots</title>
+<rect x="9.2" y="181" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="9.2" y="200.7" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="9.2" y="220.5" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="9.2" y="240.2" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="9.2" y="259.9" width="10" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front fan</title>
+<rect x="306.3" y="45.5" width="23.8" height="117.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Two positions on the floor</title>
+<rect x="41.9" y="271.8" width="101" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="132.9" y="276.8" width="6" height="15" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="171.7" y="271.8" width="101" height="25" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="262.7" y="276.8" width="6" height="15" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="299.5" y="198.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">LEFT SIDE</text>
+<text x="376.9" y="150" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 376.9 150)">NODE 804</text>
+<g>
+<title>Top, cover off</title>
+<rect x="7" y="331" width="340" height="344" fill="#2c3033" stroke="#81888a" rx="4"/>
+<rect x="16" y="334" width="322" height="152" fill="#15191c" stroke="#6d7579" rx="1"/>
+<rect x="16" y="492" width="322" height="180" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="349" y="331" width="42" height="344" fill="#30373b" stroke="#81888a" rx="12"/>
+</g>
+<g>
+<title>Two cages with four drives each</title>
+<rect x="39.7" y="335" width="115" height="150" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="46.7" y="337" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="137.7" y="342" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="46.7" y="376" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="137.7" y="381" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="46.7" y="415" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="137.7" y="420" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="46.7" y="454" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="137.7" y="459" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="177.9" y="335" width="115" height="150" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="184.9" y="337" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="275.9" y="342" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="184.9" y="376" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="275.9" y="381" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="184.9" y="415" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="275.9" y="420" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="184.9" y="454" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="275.9" y="459" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Two 2.5 inch positions in the front panel</title>
+<rect x="360" y="487" width="14" height="67" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364" y="544" width="6" height="6" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="360" y="557" width="14" height="69" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="364" y="616" width="6" height="6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="177" y="559.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">TOP</text>
+<text x="177" y="609.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOARD SIDE</text>
+</svg>

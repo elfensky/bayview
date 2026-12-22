@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 484 198" font-family="sans-serif">
+<g>
+<title>Front</title>
+<rect x="0.5" y="0.5" width="482.4" height="87.3" fill="#2c3033" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Rack ears</title>
+<rect x="0.5" y="0.5" width="20.4" height="87.3" fill="#22272a" stroke="#81888a" rx="2"/>
+<rect x="460.9" y="0.5" width="22" height="87.3" fill="#22272a" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>12 drive bays, 3.5 inch</title>
+<rect x="27.6" y="2.1" width="104.4" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="31.6" y="6.1" width="10" height="16.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.3" y="2.1" width="104.4" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="139.3" y="6.1" width="10" height="16.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.5" y="2.1" width="104.4" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.5" y="6.1" width="10" height="16.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="353.7" y="2.1" width="103.7" height="24.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="357.7" y="6.1" width="10" height="16.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.6" y="30.1" width="104.4" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="31.6" y="34.1" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.3" y="30.1" width="104.4" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="139.3" y="34.1" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.5" y="30.1" width="104.4" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.5" y="34.1" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="353.7" y="30.1" width="103.7" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="357.7" y="34.1" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="27.6" y="58.6" width="104.4" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="31.6" y="62.6" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="135.3" y="58.6" width="104.4" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="139.3" y="62.6" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="244.5" y="58.6" width="104.4" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="248.5" y="62.6" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="353.7" y="58.6" width="103.7" height="25.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="357.7" y="62.6" width="10" height="17.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="7.2" y="44" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 7.2 44)">FRONT</text>
+<text x="468.4" y="44" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 468.4 44)">R730xd</text>
+<g>
+<title>Rear</title>
+<rect x="0.5" y="109.5" width="482.4" height="87.3" fill="#2c3033" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Rack ears, rear side</title>
+<rect x="0.5" y="109.5" width="22" height="87.3" fill="#22272a" stroke="#81888a" rx="2"/>
+<rect x="460.9" y="109.5" width="22" height="87.3" fill="#22272a" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>PCIe slot covers</title>
+<rect x="40.5" y="115.9" width="66.7" height="14.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="40.5" y="138.2" width="66.7" height="14.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="40.5" y="158.9" width="66.7" height="14.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="133.1" y="115.9" width="97.3" height="14.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="133.1" y="136.6" width="97.3" height="14.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="267.2" y="115.9" width="98" height="14.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power supplies</title>
+<rect x="269.9" y="155.3" width="91.8" height="39.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="315.8" y="178.4" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+<rect x="364.8" y="155.3" width="91.8" height="39.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="410.7" y="178.4" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">PSU</text>
+</g>
+<g>
+<title>2 rear drive bays, 2.5 inch</title>
+<rect x="264.8" y="133.8" width="78.4" height="17.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="268.8" y="137.8" width="10" height="9.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="349.6" y="133.8" width="78.4" height="17.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="353.6" y="137.8" width="10" height="9.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="8" y="153.3" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 8 153.3)">REAR</text>
+</svg>

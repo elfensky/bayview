@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 328" font-family="sans-serif">
+<g>
+<title>Bolster plate</title>
+<path d="M27.0 6.0L457.9 6.0L461.9 10.0L461.9 318.1L457.9 322.1L10.0 322.1L6.0 318.1L6.0 27.5Z" fill="#30373b" stroke="#81888a"/>
+<path d="M61.9 29.0L407.5 29.0L407.5 121.4L418.0 121.4L418.0 207.2L407.5 207.2L407.5 298.6L61.9 298.6Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cover over the two contact halves</title>
+<rect x="68.4" y="45" width="162.3" height="237.2" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="237.2" y="45" width="161.3" height="237.2" fill="#525b60" stroke="#81888a" rx="2"/>
+<circle cx="152.3" cy="163.8" r="49.9" fill="#30373b" stroke="#81888a"/>
+<circle cx="316.1" cy="163.8" r="49.9" fill="#30373b" stroke="#81888a"/>
+</g>
+<g>
+<title>Heatsink posts</title>
+<circle cx="39.5" cy="48.4" r="14" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="429" cy="48.4" r="14" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="39.5" cy="279.2" r="14" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="429" cy="279.2" r="14" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Plate screws</title>
+<circle cx="51.9" cy="73.9" r="10" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="417" cy="83.9" r="10" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="51.9" cy="253.2" r="10" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="417" cy="243.7" r="10" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="234.2" cy="27.5" r="10" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="234.2" cy="300.1" r="10" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Spring wires</title>
+<path d="M16.0 45.0L16.0 32.5L28.5 19.0L193.3 19.0L215.7 40.0" fill="none" stroke="#6d7579" stroke-width="7.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M451.9 45.0L451.9 32.5L439.5 19.0L274.7 19.0L252.2 40.0" fill="none" stroke="#6d7579" stroke-width="7.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M16.0 283.2L16.0 295.6L28.5 309.1L193.3 309.1L215.7 288.1" fill="none" stroke="#6d7579" stroke-width="7.0" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M451.9 283.2L451.9 295.6L439.5 309.1L274.7 309.1L252.2 288.1" fill="none" stroke="#6d7579" stroke-width="7.0" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="152.3" y="168" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA4189</text>
+</svg>

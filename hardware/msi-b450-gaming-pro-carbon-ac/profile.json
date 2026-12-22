@@ -1,0 +1,57 @@
+{
+  "id": "msi-b450-gaming-pro-carbon-ac",
+  "kind": "board",
+  "name": "MSI B450 GAMING PRO CARBON AC",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 123,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 101.7,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 81.3,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E4",
+      "x": 61.5,
+      "lanes": 4
+    },
+    {
+      "id": "PCI_E5",
+      "x": 40.3,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    108.8
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 147.5,
+      "y": 99.9
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 37,
+      "y": 114.8,
+      "drive": [
+        22,
+        79.6
+      ]
+    }
+  ]
+}

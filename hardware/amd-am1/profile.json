@@ -1,0 +1,10 @@
+{
+  "id": "amd-am1",
+  "kind": "socket",
+  "name": "AMD AM1",
+  "size": [
+    227,
+    192
+  ],
+  "sockets": []
+}

@@ -1,0 +1,33 @@
+{
+  "id": "gigabyte-b550i-aorus-pro-ax",
+  "kind": "board",
+  "name": "Gigabyte B550I AORUS PRO AX",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [
+    {
+      "id": "PCIEX16",
+      "x": 8.1,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    18,
+    78.7
+  ],
+  "sockets": [
+    {
+      "id": "M2A_CPU",
+      "x": 30.7,
+      "y": 84.3
+    },
+    {
+      "id": "M2B_SB",
+      "x": 51.7,
+      "y": 84.9
+    }
+  ]
+}

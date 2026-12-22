@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 219 446" font-family="sans-serif">
+<g>
+<title>Front, tower position</title>
+<rect x="0.5" y="0.5" width="218" height="445" fill="#2c3033" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Control panel</title>
+<rect x="3.8" y="4.4" width="24.2" height="436.7" fill="#15191c" stroke="#6d7579" rx="1"/>
+<text x="11.7" y="205.5" font-size="12" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 11.7 205.5)">ML350 Gen9</text>
+</g>
+<g>
+<title>Optical drive</title>
+<rect x="13.1" y="263.3" width="12.6" height="132.2" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Covers of the optional drive cages</title>
+<rect x="33.4" y="8.8" width="51.6" height="428.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="94.9" y="8.8" width="51.6" height="428.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>8 drive bays, 3.5 inch</title>
+<rect x="152" y="8.8" width="23.7" height="103.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="156" y="12.8" width="15.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="178.9" y="8.8" width="24.8" height="103.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="182.9" y="12.8" width="16.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="152" y="117.7" width="23.7" height="102.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="156" y="121.7" width="15.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="178.9" y="117.7" width="24.8" height="102.8" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="182.9" y="121.7" width="16.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="152" y="224.4" width="23.7" height="104.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="156" y="228.4" width="15.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="178.9" y="224.4" width="24.8" height="104.4" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="182.9" y="228.4" width="16.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="152" y="333.3" width="23.7" height="103.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="156" y="337.3" width="15.7" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="178.9" y="333.3" width="24.8" height="103.9" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="182.9" y="337.3" width="16.8" height="10" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+</svg>

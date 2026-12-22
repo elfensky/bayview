@@ -1,0 +1,78 @@
+{
+  "id": "fractal-define-7-xl",
+  "kind": "case",
+  "name": "Fractal Design Define 7 XL",
+  "size": [
+    594,
+    570
+  ],
+  "mount": [
+    21,
+    99,
+    330,
+    305
+  ],
+  "turned": true,
+  "formFactors": [
+    "E-ATX",
+    "ATX",
+    "mATX",
+    "Mini-ITX",
+    "SSI-CEB",
+    "SSI-EEB"
+  ],
+  "drive": [
+    117,
+    30
+  ],
+  "sockets": [
+    {
+      "id": "Tray-1",
+      "x": 408,
+      "y": 153.4
+    },
+    {
+      "id": "Tray-2",
+      "x": 408,
+      "y": 187.4
+    },
+    {
+      "id": "Tray-3",
+      "x": 408,
+      "y": 221.4
+    },
+    {
+      "id": "Tray-4",
+      "x": 408,
+      "y": 256.1
+    },
+    {
+      "id": "Tray-5",
+      "x": 315.8,
+      "y": 476.1
+    },
+    {
+      "id": "Tray-6",
+      "x": 315.8,
+      "y": 510
+    },
+    {
+      "id": "SSD-1",
+      "x": 76.2,
+      "y": 334.8,
+      "drive": [
+        68,
+        99
+      ]
+    },
+    {
+      "id": "SSD-2",
+      "x": 146,
+      "y": 334.8,
+      "drive": [
+        68,
+        99
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 192" font-family="sans-serif">
+<g>
+<title>Lever</title>
+<rect x="6" y="171" width="203.2" height="8.8" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="210.8" y="171" width="10" height="15" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Socket body</title>
+<rect x="26" y="6" width="194.8" height="165" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Contacts</title>
+<path d="M33.8 16.0L173.9 16.0L173.9 156.0L33.8 156.0Z" fill="#30373b" stroke="#6d7579"/>
+<rect x="95.8" y="72" width="16" height="28" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M36.4 18.6L46.0 18.6L36.4 28.2Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cam box</title>
+<rect x="187.2" y="6" width="33.6" height="165" fill="#30373b" stroke="#81888a" rx="2"/>
+<text x="199.1" y="88.2" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 199.1 88.2)">AM1</text>
+</g>
+</svg>

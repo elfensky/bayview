@@ -1,0 +1,52 @@
+{
+  "id": "msi-mpg-b550-gaming-plus",
+  "kind": "board",
+  "name": "MSI MPG B550 GAMING PLUS",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 122.7,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 81,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 61.7,
+      "lanes": 4
+    },
+    {
+      "id": "PCI_E4",
+      "x": 20.6,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    108.3
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 143.4,
+      "y": 99.3
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 41.2,
+      "y": 113.4,
+      "drive": [
+        22,
+        79.8
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "asrock-rack-e3c224d4i-14s",
+  "kind": "board",
+  "name": "ASRock Rack E3C224D4I-14S",
+  "size": [
+    213,
+    170
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 50.4,
+      "lanes": 8
+    }
+  ],
+  "sockets": []
+}

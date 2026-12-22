@@ -1,0 +1,10 @@
+{
+  "id": "intel-lga4710",
+  "kind": "socket",
+  "name": "Intel LGA4710",
+  "size": [
+    492,
+    344
+  ],
+  "sockets": []
+}

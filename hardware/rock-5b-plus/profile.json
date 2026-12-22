@@ -1,0 +1,41 @@
+{
+  "id": "rock-5b-plus",
+  "kind": "case",
+  "name": "Radxa ROCK 5B+",
+  "size": [
+    319,
+    504
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    35,
+    36.2
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 27,
+      "y": 390.5
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 180.3,
+      "y": 319.4,
+      "drive": [
+        240,
+        54
+      ]
+    },
+    {
+      "id": "Slot-M2-1",
+      "x": 180.3,
+      "y": 386.9,
+      "drive": [
+        240,
+        54
+      ]
+    }
+  ]
+}

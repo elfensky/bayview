@@ -1,0 +1,23 @@
+{
+  "id": "rpi-cm4-io-board",
+  "kind": "case",
+  "name": "Raspberry Pi CM4 IO Board",
+  "size": [
+    492,
+    286
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    41.5,
+    50.2
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 372.2,
+      "y": 256
+    }
+  ]
+}

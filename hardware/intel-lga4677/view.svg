@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 327" font-family="sans-serif">
+<g>
+<title>Bolster plate</title>
+<path d="M476.6 6.0L480.5 9.8L480.5 317.2L476.6 321.0L9.8 321.0L6.0 317.2L6.0 26.0L26.0 6.0Z" fill="#30373b" stroke="#81888a"/>
+<path d="M416.5 29.9L416.5 121.5L425.6 121.5L425.6 205.5L416.5 205.5L416.5 297.2L70.0 297.2L70.0 29.9Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Socket body</title>
+<rect x="80" y="43.7" width="327" height="239.6" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Contacts</title>
+<rect x="248.5" y="57.1" width="144.2" height="213.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="94.3" y="57.1" width="144.2" height="215.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="175.5" y="129.2" width="115.5" height="25.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="175.5" y="172.6" width="115.5" height="25.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Spring wires</title>
+<path d="M222.2 18.4L29.9 18.4L17.0 22.7L12.7 32.7L17.0 42.8L29.9 47.1L51.8 47.1" fill="none" stroke="#6d7579" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M222.2 308.6L29.9 308.6L17.0 304.3L12.7 294.3L17.0 284.3L29.9 280.0L51.8 280.0" fill="none" stroke="#6d7579" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M264.2 18.4L456.6 18.4L469.5 22.7L473.8 32.7L469.5 42.8L456.6 47.1L434.6 47.1" fill="none" stroke="#6d7579" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M264.2 308.6L456.6 308.6L469.5 304.3L473.8 294.3L469.5 284.3L456.6 280.0L434.6 280.0" fill="none" stroke="#6d7579" stroke-width="9.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<title>Heatsink posts</title>
+<circle cx="426" cy="77.6" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="426" cy="249.4" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="60.9" cy="71.9" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="60.9" cy="255.2" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Load studs</title>
+<circle cx="243.2" cy="28" r="8.6" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="243.2" cy="299.1" r="8.6" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Plate screws</title>
+<circle cx="353" cy="29.4" r="9.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="353" cy="297.6" r="9.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="163.5" cy="29.4" r="9.5" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="163.5" cy="297.6" r="9.5" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="137.3" y="168.9" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA4677</text>
+</svg>

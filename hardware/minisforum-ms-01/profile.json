@@ -1,0 +1,41 @@
+{
+  "id": "minisforum-ms-01",
+  "kind": "case",
+  "name": "Minisforum MS-01",
+  "size": [
+    189,
+    196
+  ],
+  "formFactors": [
+    "minisforum-ms-01"
+  ],
+  "drive": [
+    18,
+    80.2
+  ],
+  "sockets": [
+    {
+      "id": "Slot-M2-1",
+      "x": 89.1,
+      "y": 64.2
+    },
+    {
+      "id": "Slot-M2-2",
+      "x": 111.9,
+      "y": 77.6,
+      "drive": [
+        18,
+        108.5
+      ]
+    },
+    {
+      "id": "Slot-M2-3",
+      "x": 135,
+      "y": 77.6,
+      "drive": [
+        18,
+        108.5
+      ]
+    }
+  ]
+}

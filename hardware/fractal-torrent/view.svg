@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 534" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="19.7" y="482.7" width="48.9" height="48.9" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+<rect x="435.6" y="482.7" width="55" height="48.9" fill="#1b1f22" stroke="#4e565a" rx="2"/>
+</g>
+<rect x="18.5" y="45.4" width="480.7" height="437.3" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="27.1" y="61.9" width="462.4" height="411" fill="#15191c" stroke="#0f1213" rx="1"/>
+<g>
+<title>Top cap</title>
+<rect x="2" y="2" width="543.1" height="43.4" fill="#22272a" stroke="#81888a" rx="4"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="499.2" y="45.4" width="45.9" height="474" fill="#22272a" stroke="#81888a" rx="3"/>
+<rect x="506.6" y="60.7" width="31.2" height="443.4" fill="#121618" stroke="#4b5357" rx="3"/>
+</g>
+<g>
+<title>Rear fan vent</title>
+<rect x="20.3" y="127.4" width="11" height="154.7" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Bottom fan vents</title>
+<rect x="38.1" y="458.9" width="420.2" height="11" fill="#454b50" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="20.3" y="285.6" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="20.3" y="305.9" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="20.3" y="326.2" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="20.3" y="346.5" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="20.3" y="366.8" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="20.3" y="387.1" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+<rect x="20.3" y="407.5" width="11" height="16.2" fill="#5a6266" stroke="#15191c" rx="1"/>
+</g>
+<g>
+<title>Board area</title>
+<rect x="38" y="134" width="330" height="305" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+</g>
+<g>
+<title>Cable openings</title>
+<rect x="80.3" y="107.2" width="83.2" height="36.7" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="285.2" y="84" width="85" height="52" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="284.6" y="158" width="51.4" height="118" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+<rect x="284.6" y="300.5" width="51.4" height="118" fill="#0c0f11" stroke="#4b5357" rx="12"/>
+</g>
+<g>
+<title>ATX power supply</title>
+<rect x="28" y="20" width="150" height="84" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="103" y="65.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<g>
+<title>Drive places behind the plate</title>
+<rect x="47.4" y="279.5" width="101.6" height="147" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="177.1" y="279.5" width="101.6" height="147" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="385.6" y="88.5" width="100" height="70" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="385.6" y="182.2" width="100" height="70" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="385.6" y="276.2" width="100" height="70" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+<rect x="385.6" y="370.3" width="100" height="70" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="4 4"/>
+</g>
+<text x="340" y="19.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">TORRENT</text>
+<circle cx="33.8" cy="57.7" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="487" cy="55.2" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="33.8" cy="475.4" r="3" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="487" cy="472.9" r="3" fill="#0c0f11" stroke="#6d7579"/>
+</svg>

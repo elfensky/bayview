@@ -1,0 +1,33 @@
+{
+  "id": "asrock-z77-extreme4",
+  "kind": "board",
+  "name": "ASRock Z77 Extreme4",
+  "size": [
+    305,
+    218
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 144.8,
+      "lanes": 1
+    },
+    {
+      "id": "PCIE2",
+      "x": 123.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE3",
+      "x": 61.2,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE4",
+      "x": 21,
+      "lanes": 1
+    }
+  ],
+  "sockets": []
+}

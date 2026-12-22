@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 487 325" font-family="sans-serif">
+<g>
+<title>Socket frame</title>
+<rect x="6" y="6" width="475" height="312.9" fill="#30373b" stroke="#81888a" rx="4"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M76.4 6.0L410.2 6.0L410.2 35.4L418.0 56.5L459.3 109.0L462.3 119.5L462.3 205.7L459.3 218.4L415.8 268.8L410.2 288.6L410.2 318.9L76.4 318.9L76.4 206.6L7.3 206.6L7.3 118.3L76.4 118.3Z" fill="#525b60" stroke="#81888a"/>
+</g>
+<g>
+<title>Finger openings</title>
+<rect x="134.2" y="50.6" width="40.4" height="14.3" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="203.3" y="50.6" width="80.4" height="14.3" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="334.6" y="46.4" width="60.4" height="232.1" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="134.2" y="258.3" width="40.4" height="16" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+<rect x="203.3" y="258.3" width="80.4" height="16" fill="#0c0f11" stroke="#6d7579" rx="3"/>
+</g>
+<g>
+<title>Cap over the contacts</title>
+<rect x="105.1" y="58.6" width="276" height="207.7" fill="#30373b" stroke="#81888a" rx="6"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M383.2 27.0L402.3 27.0L402.3 45.5Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Hinge spring</title>
+<rect x="13.8" y="146" width="20.4" height="32.8" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Latch</title>
+<rect x="467.1" y="106.1" width="12.6" height="112.7" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Load screws</title>
+<circle cx="51.2" cy="88.4" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="51.2" cy="236" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="433.2" cy="162.4" r="15.8" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Corner screws</title>
+<circle cx="59.5" cy="43.8" r="12" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="426.7" cy="43.8" r="12" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="59.5" cy="280.6" r="12" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="426.7" cy="280.6" r="12" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cooler nuts</title>
+<circle cx="29" cy="31.7" r="11.1" fill="#525b60" stroke="#81888a"/>
+<circle cx="29" cy="292.8" r="11.1" fill="#525b60" stroke="#81888a"/>
+<circle cx="449.3" cy="70.3" r="11.1" fill="#525b60" stroke="#81888a"/>
+<circle cx="449.3" cy="254.5" r="11.1" fill="#525b60" stroke="#81888a"/>
+</g>
+<text x="242.9" y="167.3" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">SP6</text>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "id": "supermicro-x13sae-f",
+  "kind": "board",
+  "name": "Supermicro X13SAE-F",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 142.4,
+      "lanes": 16
+    },
+    {
+      "id": "SLOT5",
+      "x": 102,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT4",
+      "x": 82.1,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT2",
+      "x": 41,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    79.2
+  ],
+  "sockets": [
+    {
+      "id": "M2-M1",
+      "x": 37,
+      "y": 184.7
+    },
+    {
+      "id": "M2-M2",
+      "x": 62.4,
+      "y": 108.5,
+      "drive": [
+        22,
+        79.4
+      ]
+    },
+    {
+      "id": "M2-M3",
+      "x": 162.3,
+      "y": 99,
+      "drive": [
+        22,
+        78.9
+      ]
+    }
+  ]
+}

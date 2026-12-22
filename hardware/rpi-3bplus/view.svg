@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 244" font-family="sans-serif">
+<rect x="14" y="6" width="340" height="224" fill="#1f282c" stroke="#81888a" rx="12"/>
+<g>
+<title>Mounting holes</title>
+<circle cx="28.1" cy="20.1" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="259.9" cy="20.1" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="28.1" cy="215.6" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="259.9" cy="215.6" r="5.4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>GPIO header</title>
+<rect x="41.8" y="9.9" width="204.3" height="19.7" fill="#30373b" stroke="#6d7579" rx="2"/>
+<text x="144" y="23.2" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">GPIO</text>
+</g>
+<g>
+<title>Processor</title>
+<rect x="94" y="75.4" width="55.7" height="56.4" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="102.9" y="84.3" width="37.8" height="38.5" fill="#525b60" stroke="#6d7579" rx="2"/>
+<text x="121.8" y="107.4" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">CPU</text>
+</g>
+<g>
+<title>Network port</title>
+<rect x="276.4" y="157.8" width="85.9" height="62.7" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="357.4" y="157.8" width="5" height="62.7" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="316.9" y="192.7" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">LAN</text>
+</g>
+<g>
+<title>USB ports</title>
+<rect x="290.5" y="15.5" width="71.9" height="52.8" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="357.4" y="15.5" width="5" height="52.8" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="323.9" y="45.4" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">USB 2</text>
+<rect x="290.5" y="87.4" width="71.9" height="52.8" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="357.4" y="87.4" width="5" height="52.8" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="323.9" y="117.3" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">USB 2</text>
+</g>
+<g>
+<title>Power and display ports</title>
+<rect x="41.1" y="210.6" width="30.3" height="24" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="41.1" y="229.6" width="30.3" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<rect x="113" y="186.7" width="57.8" height="49.3" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="113" y="231" width="57.8" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+<text x="141.9" y="212.4" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">HDMI</text>
+</g>
+<g>
+<title>Audio jack</title>
+<rect x="213.7" y="179.7" width="28.2" height="59.9" fill="#525b60" stroke="#6d7579" rx="2"/>
+<rect x="213.7" y="234.5" width="28.2" height="5" fill="#0c0f11" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>microSD slot on the underside</title>
+<rect x="2.8" y="92.8" width="63.2" height="48.4" fill="#3d4a51" stroke="#93a1a8" rx="2" stroke-dasharray="6 4"/>
+<rect x="58" y="98.8" width="5" height="36.4" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<text x="150" y="165.9" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">RASPBERRY PI 3 B+</text>
+</svg>

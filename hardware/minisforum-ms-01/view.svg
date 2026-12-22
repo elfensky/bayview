@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 189 196" font-family="sans-serif">
+<g>
+<title>Rear ports</title>
+<rect x="84.4" y="0" width="13.1" height="3.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="67.1" y="0" width="12.6" height="3.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="50.9" y="0" width="11.5" height="3.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="38.3" y="0" width="7.3" height="3.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Chassis</title>
+<rect x="4.8" y="2.9" width="179.3" height="176.9" fill="#2c3033" stroke="#81888a" rx="2"/>
+<path d="M179.8 16.8L179.8 122.9L155.7 122.9L155.7 157.5L19.4 157.5L19.4 16.8Z" fill="#1f282c" stroke="#6d7579"/>
+</g>
+<g>
+<title>Heat sink</title>
+<rect x="147.1" y="69.7" width="32" height="52.2" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>M.2 sockets</title>
+<rect x="80.1" y="24.1" width="18" height="80.2" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="79.1" y="20.6" width="20" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="89.1" cy="104.3" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="102.9" y="23.3" width="18" height="108.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="101.9" y="19.8" width="20" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="111.9" cy="131.8" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="126" y="23.3" width="18" height="108.5" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="125" y="19.8" width="20" height="7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="135" cy="131.8" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<g>
+<title>Front panel</title>
+<rect x="1" y="179.8" width="187" height="15.2" fill="#30373b" stroke="#81888a" rx="2"/>
+<text x="94.5" y="190.8" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">FRONT</text>
+</g>
+<text x="48.3" y="98.9" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">MS-01</text>
+</svg>

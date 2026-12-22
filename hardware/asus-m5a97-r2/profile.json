@@ -1,0 +1,33 @@
+{
+  "id": "asus-m5a97-r2",
+  "kind": "board",
+  "name": "ASUS M5A97 R2.0",
+  "size": [
+    305,
+    229
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX16_1",
+      "x": 122.6,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX1_1",
+      "x": 102.4,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX1_2",
+      "x": 82.3,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX16_2",
+      "x": 61.6,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

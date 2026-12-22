@@ -1,0 +1,23 @@
+{
+  "id": "supermicro-x10sl7-f",
+  "kind": "board",
+  "name": "Supermicro X10SL7-F",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "SLOT6",
+      "x": 61.2,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT5",
+      "x": 40,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

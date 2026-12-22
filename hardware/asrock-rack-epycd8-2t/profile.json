@@ -1,0 +1,67 @@
+{
+  "id": "asrock-rack-epycd8-2t",
+  "kind": "board",
+  "name": "ASRock Rack EPYCD8-2T",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIE7",
+      "x": 142.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE6",
+      "x": 122.8,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE5",
+      "x": 102.2,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE4",
+      "x": 82,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE3",
+      "x": 60.8,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE2",
+      "x": 40.5,
+      "lanes": 8
+    },
+    {
+      "id": "PCIE1",
+      "x": 20.6,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    78.7,
+    17.9
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 85.6,
+      "y": 193.5
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 71.9,
+      "y": 172.5,
+      "drive": [
+        106,
+        17.9
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "msi-b450-tomahawk-max",
+  "kind": "board",
+  "name": "MSI B450 TOMAHAWK MAX",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 122.8,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 102.7,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E3",
+      "x": 82.2,
+      "lanes": 1
+    },
+    {
+      "id": "PCI_E4",
+      "x": 62.4,
+      "lanes": 4
+    },
+    {
+      "id": "PCI_E5",
+      "x": 41.2,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    109
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 147.4,
+      "y": 100
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "asrock-rack-b650d4u",
+  "kind": "board",
+  "name": "ASRock Rack B650D4U",
+  "size": [
+    244,
+    244
+  ],
+  "formFactor": "mATX",
+  "connectors": [
+    {
+      "id": "PCIE7",
+      "x": 81.3,
+      "lanes": 4
+    },
+    {
+      "id": "PCIE6",
+      "x": 61.1,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE4",
+      "x": 20.2,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    79.3
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 41,
+      "y": 127.1
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 191.9,
+      "y": 52.8,
+      "drive": [
+        79.5,
+        22
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "asrock-n100dc-itx",
+  "kind": "board",
+  "name": "ASRock N100DC-ITX",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 7.5,
+      "lanes": 2
+    }
+  ],
+  "drive": [
+    22,
+    79.5
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 47,
+      "y": 86.5
+    }
+  ]
+}

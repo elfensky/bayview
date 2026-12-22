@@ -1,0 +1,57 @@
+{
+  "id": "asus-rog-strix-b550-f-gaming",
+  "kind": "board",
+  "name": "ASUS ROG STRIX B550-F GAMING (WI-FI)",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX16_1",
+      "x": 122.7,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX1_1",
+      "x": 80.6,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX16_2",
+      "x": 61.4,
+      "lanes": 4
+    },
+    {
+      "id": "PCIEX1_2",
+      "x": 39.9,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX1_3",
+      "x": 20.3,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    109.6
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 140.3,
+      "y": 91.2
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 34.8,
+      "y": 155,
+      "drive": [
+        22,
+        109.5
+      ]
+    }
+  ]
+}

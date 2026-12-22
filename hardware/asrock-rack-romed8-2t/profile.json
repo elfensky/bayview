@@ -1,0 +1,67 @@
+{
+  "id": "asrock-rack-romed8-2t",
+  "kind": "board",
+  "name": "ASRock Rack ROMED8-2T",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIE7",
+      "x": 142.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE6",
+      "x": 122.8,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE5",
+      "x": 102.1,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE4",
+      "x": 81.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE3",
+      "x": 60.6,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE2",
+      "x": 40.5,
+      "lanes": 16
+    },
+    {
+      "id": "PCIE1",
+      "x": 20.4,
+      "lanes": 16
+    }
+  ],
+  "drive": [
+    78.4,
+    18.2
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 85.3,
+      "y": 193.1
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 71.9,
+      "y": 171.9,
+      "drive": [
+        105.3,
+        18.2
+      ]
+    }
+  ]
+}

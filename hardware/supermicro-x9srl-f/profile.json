@@ -1,0 +1,48 @@
+{
+  "id": "supermicro-x9srl-f",
+  "kind": "board",
+  "name": "Supermicro X9SRL-F",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 142.6,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT6",
+      "x": 122.2,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT5",
+      "x": 102,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT4",
+      "x": 81.7,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT3",
+      "x": 61.4,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT2",
+      "x": 41,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT1",
+      "x": 20.7,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

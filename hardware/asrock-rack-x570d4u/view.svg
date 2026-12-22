@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 244" font-family="sans-serif">
+<rect x="1" y="1" width="242" height="242" fill="#1f282c" stroke="#81888a" rx="2"/>
+<g>
+<title>Rear ports</title>
+<rect x="202.4" y="0.9" width="33.5" height="26.8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="181.4" y="0.9" width="15.2" height="29.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="160.9" y="0.9" width="15.6" height="29.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="146.6" y="0.9" width="7.6" height="22.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="127.4" y="0.9" width="15.2" height="36.6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Memory slots</title>
+<rect x="221.2" y="55" width="6.3" height="130.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="221.2" y="55" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="221.2" y="177.5" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="211.8" y="55" width="6.3" height="130.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="211.8" y="55" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="211.8" y="177.5" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="202.9" y="55" width="6.3" height="130.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="202.9" y="55" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="202.9" y="177.5" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="193.5" y="55" width="6.3" height="130.5" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="193.5" y="55" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="193.5" y="177.5" width="6.3" height="8" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Processor socket</title>
+<rect x="127.8" y="82.7" width="53.6" height="13.9" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="127.8" y="157.8" width="53.6" height="14.3" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="136.3" y="107.7" width="42.5" height="42.9" fill="#30373b" stroke="#6d7579" rx="3"/>
+<rect x="141.7" y="111.3" width="31.7" height="36.6" fill="#525b60" stroke="#6d7579" rx="2"/>
+<text x="157.5" y="133.4" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">AM4</text>
+</g>
+<g>
+<title>PCIe slots</title>
+<rect x="67.5" y="28.2" width="9.4" height="92.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="69" y="74.4" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 69 74.4)">PCIE6</text>
+<rect x="46.9" y="28.2" width="9.8" height="27.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="27.3" y="28.2" width="9.4" height="62.1" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<text x="28.8" y="59.2" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 28.8 59.2)">PCIE4</text>
+</g>
+<g>
+<title>M.2 sockets</title>
+<rect x="94.3" y="188.3" width="67" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="90.8" y="187.3" width="7" height="24" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="161.3" cy="199.3" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+<rect x="131.8" y="212.4" width="57.6" height="22" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="128.3" y="211.4" width="7" height="24" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<circle cx="189.5" cy="223.4" r="3.5" fill="#0c0f11" stroke="#93a1a8"/>
+</g>
+<g>
+<title>Chipset</title>
+<rect x="30.8" y="173.4" width="53.2" height="33.1" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="57.6" y="193.1" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">X570</text>
+</g>
+<g>
+<title>SATA ports</title>
+<rect x="118.9" y="223.4" width="6.3" height="13.9" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="99.7" y="216.7" width="6.3" height="13.9" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="78.7" y="218.1" width="12.5" height="12.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="23.2" y="218.1" width="13.9" height="12.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="4.5" y="210" width="6.3" height="14.3" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="4.5" y="225.2" width="6.3" height="14.7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Power connectors</title>
+<rect x="230.1" y="179.2" width="9.8" height="49.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+<rect x="172.5" y="52.7" width="18.8" height="11.2" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<text x="46" y="240.8" font-size="8" fill="#e3e7e9" text-anchor="middle" font-weight="600">X570D4U</text>
+</svg>

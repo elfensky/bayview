@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318 288" font-family="sans-serif">
+<g>
+<title>Socket frame</title>
+<rect x="13.9" y="52.3" width="292.7" height="229.1" fill="#30373b" stroke="#81888a" rx="3"/>
+</g>
+<g>
+<title>Lever</title>
+<path d="M24.4 16.1L42.1 11.1L74.7 44.7L287.8 44.7L301.6 58.4L301.6 277.0" fill="none" stroke="#6d7579" stroke-width="9.8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g>
+<title>Load plate</title>
+<path d="M56.9 66.3L260.4 66.3L260.4 100.7L270.1 107.9L270.1 128.9L288.6 135.4L288.6 197.5L270.1 204.0L270.1 224.6L260.4 232.9L260.4 266.9L56.9 266.9L56.9 245.2L36.7 235.4L36.7 213.8L54.8 213.8L54.8 119.5L36.7 119.5L36.7 96.3L56.9 88.0Z" fill="#525b60" stroke="#81888a"/>
+</g>
+<g>
+<title>Cap over the contacts</title>
+<path d="M85.5 95.3L231.1 95.3L240.5 104.6L240.5 137.2L245.6 137.2L245.6 196.4L240.5 196.4L240.5 228.9L231.1 238.3L85.5 238.3L76.1 228.9L76.1 196.4L69.6 196.4L69.6 137.2L76.1 137.2L76.1 104.6Z" fill="#30373b" stroke="#6d7579"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M77.9 246.3L77.9 260.7L92.4 260.7Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Hinge</title>
+<rect x="6" y="100.7" width="30.7" height="19.9" fill="#525b60" stroke="#81888a" rx="1"/>
+<rect x="6" y="212.7" width="30.7" height="19.9" fill="#525b60" stroke="#81888a" rx="1"/>
+<rect x="6.7" y="159.9" width="24.6" height="13.4" fill="#525b60" stroke="#81888a" rx="1"/>
+</g>
+<g>
+<title>Lever hooks</title>
+<rect x="290.4" y="106.1" width="22" height="24.6" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="290.4" y="202.9" width="22" height="25.3" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="295.1" y="140.8" width="16.3" height="52" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="39.2" cy="80.8" r="13" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="279.5" cy="80.8" r="13" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="39.2" cy="252.8" r="13" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="279.5" cy="252.8" r="13" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<text x="158.1" y="171.7" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">AM5</text>
+</svg>

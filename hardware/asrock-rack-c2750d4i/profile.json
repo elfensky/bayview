@@ -1,0 +1,18 @@
+{
+  "id": "asrock-rack-c2750d4i",
+  "kind": "board",
+  "name": "ASRock Rack C2750D4I",
+  "size": [
+    170,
+    170
+  ],
+  "formFactor": "Mini-ITX",
+  "connectors": [
+    {
+      "id": "PCIE1",
+      "x": 7.2,
+      "lanes": 8
+    }
+  ],
+  "sockets": []
+}

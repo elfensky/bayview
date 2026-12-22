@@ -1,0 +1,23 @@
+{
+  "id": "rpi-5",
+  "kind": "case",
+  "name": "Raspberry Pi 5",
+  "size": [
+    370,
+    242
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    63.4,
+    47.5
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 39,
+      "y": 117.4
+    }
+  ]
+}

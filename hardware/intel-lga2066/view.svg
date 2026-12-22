@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 369" font-family="sans-serif">
+<g>
+<title>Load mechanism frame</title>
+<path d="M25.0 6.0L76.7 16.5L293.3 16.5L345.0 6.0L357.2 10.8L364.0 24.7L362.3 33.5L337.3 88.9L337.3 286.2L362.3 335.9L364.0 344.7L357.2 358.6L345.0 363.4L293.3 352.9L76.7 352.9L25.0 363.4L12.2 358.6L6.0 344.7L8.0 335.9L32.7 284.8L32.7 88.9L8.0 33.5L6.0 24.7L12.2 10.8Z" fill="#30373b" stroke="#81888a"/>
+<rect x="52.8" y="79" width="263.4" height="211.5" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Cap over the contacts</title>
+<rect x="64.8" y="103.1" width="240.5" height="162.4" fill="#30373b" stroke="#6d7579" rx="1"/>
+<path d="M107.9 111.6L262.1 111.6L262.1 145.7L291.0 145.7L291.0 223.5L262.1 223.5L262.1 257.5L107.9 257.5L107.9 223.5L79.2 223.5L79.2 145.7L107.9 145.7Z" fill="#30373b" stroke="#81888a"/>
+</g>
+<g>
+<title>Load plates</title>
+<path d="M64.8 69.0L79.0 69.0L127.2 67.6L137.2 56.2L138.6 48.3L232.3 48.3L232.8 56.2L242.2 67.6L305.2 69.0L305.2 106.5L277.7 106.5L277.7 80.9L269.2 72.4L167.0 72.4L154.2 93.2L100.3 93.2L93.2 100.3L93.2 106.5L64.8 106.5Z" fill="#525b60" stroke="#81888a"/>
+<path d="M64.8 300.7L64.8 263.2L93.2 263.2L93.2 289.0L101.1 296.7L204.4 296.7L218.1 276.3L272.0 276.3L277.7 269.2L277.7 263.5L305.2 263.5L305.2 300.7L290.5 300.7L253.6 309.2L117.3 309.2L108.8 300.7Z" fill="#525b60" stroke="#81888a"/>
+</g>
+<g>
+<title>Screws</title>
+<circle cx="92.3" cy="46.3" r="16.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="277.7" cy="46.3" r="16.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="92.3" cy="323.7" r="16.7" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="277.7" cy="323.7" r="16.7" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cooler studs</title>
+<circle cx="25" cy="24.7" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="345" cy="24.7" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="25" cy="344.7" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+<circle cx="345" cy="344.7" r="11.4" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Two levers</title>
+<rect x="28.7" y="50" width="17" height="15.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="324.8" y="304.4" width="16.2" height="15" fill="#525b60" stroke="#6d7579" rx="1"/>
+<path d="M36.7 44.9L36.7 71.9L31.0 86.1L33.5 120.1L41.2 134.3L54.8 331.6L63.3 343.0" fill="none" stroke="#6d7579" stroke-width="10.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M302.7 25.0L315.4 37.2L328.2 225.2L335.9 242.2L338.7 281.9L333.6 296.1L333.6 323.1" fill="none" stroke="#6d7579" stroke-width="10.2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="185.1" y="189.5" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA2066</text>
+</svg>

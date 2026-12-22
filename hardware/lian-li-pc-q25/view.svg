@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 370 284" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="31" y="269" width="30" height="12" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="306.2" y="269" width="30" height="12" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Side, panel off</title>
+<rect x="2" y="2" width="366" height="268" fill="#2c3033" stroke="#81888a" rx="5"/>
+<rect x="14" y="12" width="334" height="248" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<rect x="7" y="42" width="170" height="170" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+<g>
+<title>Expansion slots</title>
+<rect x="5" y="207.9" width="9" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="5" y="228.5" width="9" height="14" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Top fan</title>
+<rect x="38.3" y="13" width="120" height="25" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front fan</title>
+<rect x="312.9" y="58" width="25" height="140" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Cage with five hot-swap positions</title>
+<rect x="179" y="18.3" width="131.6" height="194" fill="#30373b" stroke="#6d7579" rx="2"/>
+<rect x="190.9" y="26.6" width="102" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="282.9" y="31.6" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="190.9" y="62.5" width="102" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="282.9" y="67.5" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="190.9" y="98.3" width="102" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="282.9" y="103.3" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="190.9" y="134.2" width="102" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="282.9" y="139.2" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="190.9" y="168.8" width="102" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="282.9" y="173.8" width="6" height="16" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Floor plate</title>
+<rect x="35.2" y="238.1" width="299.1" height="6" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Floor positions</title>
+<rect x="47.2" y="211.1" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="138.2" y="214.1" width="6" height="20" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="222.8" y="211.1" width="101" height="26" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="313.8" y="214.1" width="6" height="20" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="152.2" y="227.1" width="67.2" height="10" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="209.3" y="230.1" width="6" height="4" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<text x="354.9" y="70" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 354.9 70)">FRONT</text>
+<text x="354.9" y="200" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 354.9 200)">PC-Q25</text>
+</svg>

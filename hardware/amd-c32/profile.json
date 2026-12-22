@@ -1,0 +1,10 @@
+{
+  "id": "amd-c32",
+  "kind": "socket",
+  "name": "AMD C32",
+  "size": [
+    308,
+    266
+  ],
+  "sockets": []
+}

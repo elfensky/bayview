@@ -1,0 +1,48 @@
+{
+  "id": "supermicro-x10srl-f",
+  "kind": "board",
+  "name": "Supermicro X10SRL-F",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "SLOT7",
+      "x": 142.5,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT6",
+      "x": 122.6,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT5",
+      "x": 101.5,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT4",
+      "x": 82.1,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT3",
+      "x": 61.2,
+      "lanes": 8
+    },
+    {
+      "id": "SLOT2",
+      "x": 41,
+      "lanes": 4
+    },
+    {
+      "id": "SLOT1",
+      "x": 21,
+      "lanes": 4
+    }
+  ],
+  "sockets": []
+}

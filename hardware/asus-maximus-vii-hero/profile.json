@@ -1,0 +1,53 @@
+{
+  "id": "asus-maximus-vii-hero",
+  "kind": "board",
+  "name": "ASUS MAXIMUS VII HERO",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCIEX1_1",
+      "x": 143,
+      "lanes": 1
+    },
+    {
+      "id": "PCIE_X16_X8_1",
+      "x": 121.9,
+      "lanes": 16
+    },
+    {
+      "id": "PCIEX1_2",
+      "x": 80.9,
+      "lanes": 1
+    },
+    {
+      "id": "PCIE_X8_2",
+      "x": 60.8,
+      "lanes": 8
+    },
+    {
+      "id": "PCIEX1_3",
+      "x": 40.4,
+      "lanes": 1
+    },
+    {
+      "id": "PCIEX4_3",
+      "x": 20.3,
+      "lanes": 4
+    }
+  ],
+  "drive": [
+    22,
+    80
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2",
+      "x": 149.7,
+      "y": 109
+    }
+  ]
+}

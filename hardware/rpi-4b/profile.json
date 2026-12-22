@@ -1,0 +1,23 @@
+{
+  "id": "rpi-4b",
+  "kind": "case",
+  "name": "Raspberry Pi 4 Model B",
+  "size": [
+    370,
+    244
+  ],
+  "formFactors": [
+    "built-in"
+  ],
+  "drive": [
+    63.4,
+    50.1
+  ],
+  "sockets": [
+    {
+      "id": "microSD",
+      "x": 33.6,
+      "y": 116.4
+    }
+  ]
+}

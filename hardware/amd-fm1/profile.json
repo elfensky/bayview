@@ -1,0 +1,10 @@
+{
+  "id": "amd-fm1",
+  "kind": "socket",
+  "name": "AMD FM1",
+  "size": [
+    249,
+    213
+  ],
+  "sockets": []
+}

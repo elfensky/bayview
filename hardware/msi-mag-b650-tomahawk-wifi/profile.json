@@ -1,0 +1,56 @@
+{
+  "id": "msi-mag-b650-tomahawk-wifi",
+  "kind": "board",
+  "name": "MSI MAG B650 TOMAHAWK WIFI",
+  "size": [
+    305,
+    244
+  ],
+  "formFactor": "ATX",
+  "connectors": [
+    {
+      "id": "PCI_E1",
+      "x": 123,
+      "lanes": 16
+    },
+    {
+      "id": "PCI_E2",
+      "x": 61.6,
+      "lanes": 2
+    },
+    {
+      "id": "PCI_E3",
+      "x": 21.1,
+      "lanes": 1
+    }
+  ],
+  "drive": [
+    22,
+    108.3
+  ],
+  "sockets": [
+    {
+      "id": "Board-M2_1",
+      "x": 143.5,
+      "y": 95.8
+    },
+    {
+      "id": "Board-M2_2",
+      "x": 39.2,
+      "y": 77.5,
+      "drive": [
+        22,
+        78
+      ]
+    },
+    {
+      "id": "Board-M2_3",
+      "x": 39.2,
+      "y": 168.9,
+      "drive": [
+        22,
+        78
+      ]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 455 409" font-family="sans-serif">
+<g>
+<title>Feet</title>
+<rect x="59" y="385.3" width="77.6" height="21.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+<rect x="376" y="385.3" width="77" height="21.7" fill="#30373b" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Side, panel off</title>
+<rect x="59" y="2" width="394" height="389.9" fill="#2c3033" stroke="#81888a" rx="3"/>
+<rect x="76" y="17.7" width="361.3" height="359.8" fill="#15191c" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Front door</title>
+<rect x="2" y="2" width="56.4" height="389.9" fill="#30373b" stroke="#81888a" rx="8"/>
+</g>
+<g>
+<title>Board area, upside down</title>
+<rect x="196" y="36" width="244" height="244" fill="#1b2024" stroke="#535b60" rx="2" stroke-dasharray="4 4"/>
+<text x="318" y="161.5" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">BOARD</text>
+</g>
+<g>
+<title>5.25 inch bay</title>
+<rect x="76" y="23.7" width="112.1" height="38" fill="#2a2f33" stroke="#6d7579" rx="1"/>
+<text x="131.7" y="45.9" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600">5.25"</text>
+</g>
+<g>
+<title>Tray cage</title>
+<rect x="76" y="119.5" width="120.6" height="235.6" fill="#15191c" stroke="#6d7579" rx="2"/>
+</g>
+<g>
+<title>Eight trays</title>
+<rect x="78.4" y="126.3" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="130.3" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="155" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="159" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="183.6" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="187.6" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="212.2" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="216.2" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="240.8" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="244.8" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="269.5" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="273.5" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="298.1" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="302.1" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="78.4" y="326.7" width="115.8" height="25.3" fill="#3d4a51" stroke="#93a1a8" rx="2"/>
+<rect x="81.4" y="330.7" width="8" height="17.3" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Fans of the cage</title>
+<rect x="199" y="145.4" width="16.4" height="88" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="199" y="256.3" width="16.4" height="88" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Expansion slots</title>
+<rect x="422.7" y="35.1" width="14.5" height="14.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="422.7" y="55" width="14.5" height="14.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="422.7" y="74.3" width="14.5" height="14.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="422.7" y="93.6" width="14.5" height="14.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+<rect x="422.7" y="112.9" width="14.5" height="14.5" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Rear fan</title>
+<rect x="414.2" y="140" width="22.4" height="119.9" fill="#525b60" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>ATX power supply</title>
+<rect x="229.3" y="279.2" width="207.9" height="98.2" fill="#30373b" stroke="#6d7579" rx="1"/>
+<text x="333.6" y="332.5" font-size="11" fill="#e3e7e9" text-anchor="middle" font-weight="600">ATX PSU</text>
+</g>
+<text x="27" y="108.1" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(-90 27 108.1)">FRONT</text>
+<text x="27" y="276.8" font-size="10" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(-90 27 276.8)">CS382</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "id": "intel-lga1150",
+  "kind": "socket",
+  "name": "Intel LGA1150",
+  "size": [
+    253,
+    312
+  ],
+  "sockets": []
+}

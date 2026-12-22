@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 249 213" font-family="sans-serif">
+<g>
+<title>Lever</title>
+<rect x="6" y="191.7" width="222.3" height="10.4" fill="#525b60" stroke="#81888a" rx="2"/>
+<rect x="230.9" y="187.1" width="12.3" height="20.2" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Socket body</title>
+<rect x="20.9" y="6" width="222.3" height="181.1" fill="#525b60" stroke="#81888a" rx="2"/>
+</g>
+<g>
+<title>Contacts</title>
+<path d="M182.1 20.3L193.8 32.1L193.8 168.9L182.1 180.6L44.3 180.6L33.9 173.4L33.9 27.5L41.1 20.3Z" fill="#30373b" stroke="#6d7579"/>
+<rect x="104.1" y="86.1" width="18.8" height="28.7" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Pin 1 mark</title>
+<path d="M25.5 11.2L33.9 11.2L25.5 19.7Z" fill="#0c0f11" stroke="#6d7579"/>
+</g>
+<g>
+<title>Cam box</title>
+<rect x="210.7" y="6" width="32.5" height="181.1" fill="#30373b" stroke="#81888a" rx="2"/>
+<text x="222.1" y="96.6" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600" transform="rotate(90 222.1 96.6)">FM2+</text>
+</g>
+</svg>

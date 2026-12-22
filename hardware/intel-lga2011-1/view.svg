@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 221" font-family="sans-serif">
+<g>
+<title>Socket body</title>
+<rect x="238" y="143.4" width="12" height="20.7" fill="#525b60" stroke="#6d7579" rx="1"/>
+<path d="M6.0 6.0L239.8 6.0L239.8 209.4L233.9 215.3L6.0 215.3Z" fill="#525b60" stroke="#81888a"/>
+<rect x="13.9" y="14.2" width="217.7" height="193.2" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Contacts</title>
+<path d="M31.5 16.2L113.8 16.2L115.9 30.2L134.7 30.2L135.8 16.2L201.8 16.2L211.2 23.3L226.5 30.2L226.5 43.0L218.9 49.3L218.9 67.2L227.0 69.2L227.0 141.1L218.9 145.7L206.1 138.6L167.1 138.6L167.1 73.3L40.4 73.3L29.7 63.4L29.7 49.3L22.6 43.0L22.6 23.8L31.5 23.8Z" fill="#30373b" stroke="#6d7579"/>
+<path d="M19.0 78.7L27.7 75.3L41.7 90.6L78.7 90.6L78.7 147.7L201.5 147.7L212.5 156.4L212.5 179.4L222.7 181.9L222.7 194.7L207.4 204.9L141.1 204.9L132.2 195.2L126.3 187.0L113.1 195.2L111.8 204.9L35.3 204.9L19.0 195.2L19.0 183.2L25.9 181.9L25.9 151.3L19.0 152.6Z" fill="#30373b" stroke="#6d7579"/>
+<rect x="84" y="82" width="77.8" height="57.6" fill="#0c0f11" stroke="#6d7579" rx="1"/>
+</g>
+<g>
+<title>Orientation posts</title>
+<circle cx="17" cy="54.7" r="3.2" fill="#525b60" stroke="#6d7579"/>
+<circle cx="17" cy="170.7" r="3.2" fill="#525b60" stroke="#6d7579"/>
+<circle cx="228.6" cy="54.7" r="3.2" fill="#525b60" stroke="#6d7579"/>
+<circle cx="228.6" cy="170.7" r="3.2" fill="#525b60" stroke="#6d7579"/>
+</g>
+<text x="119.4" y="176.6" font-size="14" fill="#e3e7e9" text-anchor="middle" font-weight="600">LGA2011-1</text>
+</svg>
