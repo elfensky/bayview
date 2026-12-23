@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { frontView, memorySummary, configuration, upgrade, hardware, ports, socketName, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
 import { mount } from './web/wizard.js';
@@ -313,9 +313,9 @@ test('numbered fallback works offline and still opens the first layout format', 
 test('the script talks only to this NAS and only with fixed read calls', () => {
   const script = readFileSync('truenas-enclosure-map.user.js','utf8');
   assert.doesNotMatch(script,/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|EventSource|sendBeacon|new WebSocket|localStorage|sessionStorage|login_ex)\b/);
-  for (const file of ['src/dashboard.js','src/panel.js','src/userscript.js']) assert.doesNotMatch(readFileSync(file,'utf8'),/'[a-z_]+\.[a-z_]+'/,file);
-  const calls = readFileSync('src/storage.js','utf8').match(/'[a-z_]+\.[a-z_]+'/g);
-  assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'","'system.info'"]);
+  // The whole script, so that a new source file cannot add a call. 'enclosure.json' is the name of the download.
+  const calls = [...script.matchAll(/(['"`])([a-z_]+\.[a-z_]+)\1/g)].map(m => m[2]);
+  assert.deepEqual(calls.sort(),['alert.list','boot.get_state','disk.query','disk.temperatures','enclosure.json','pool.query','system.info']);
 });
 
 const tower = {version:2,chassis:'antec-p100',board:'manual-atx-board',cards:[],occupied:['Tray-1','Tray-7']};
@@ -1260,4 +1260,9 @@ test('a changed userscript has a higher version, because managers ignore the sam
   const version = text => text.match(/^\/\/ @version +(\S+)$/m)[1];
   assert(version(script).localeCompare(version(published),'en',{numeric:true}) > 0,
     'Increment the version in build.mjs above ' + version(published));
+});
+
+test('each hardware folder is in the catalog, except the fan illustrations', () => {
+  const folders = readdirSync('hardware',{withFileTypes:true}).filter(f => f.isDirectory() && f.name !== 'fans').map(f => f.name);
+  assert.deepEqual(folders.sort(),json('hardware/index.json').components.map(p => p.id).sort());
 });
