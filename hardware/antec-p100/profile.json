@@ -19,8 +19,8 @@
     "Mini-ITX"
   ],
   "drive": [
-    116,
-    30
+    80,
+    22
   ],
   "sockets": [
     {
@@ -60,15 +60,44 @@
     }
   ],
   "panel": {
-    "name": "Antec P100 front ports, left side",
+    "name": "Antec P100 front",
     "side": "Front",
     "upright": true,
-    "size": [440,132],
+    "size": [
+      660,
+      1452
+    ],
     "sockets": [
-      {"id":"Front-USB-1","x":84,"y":72,"along":35},
-      {"id":"Front-USB-2","x":144,"y":72,"along":35},
-      {"id":"Front-USB-3","x":204,"y":72,"along":35},
-      {"id":"Front-USB-4","x":264,"y":72,"along":35}
+      {
+        "id": "Front-USB-1",
+        "x": 120,
+        "y": 105,
+        "along": 35
+      },
+      {
+        "id": "Front-USB-2",
+        "x": 180,
+        "y": 105,
+        "along": 35
+      },
+      {
+        "id": "Front-USB-3",
+        "x": 240,
+        "y": 105,
+        "along": 35
+      },
+      {
+        "id": "Front-USB-4",
+        "x": 300,
+        "y": 105,
+        "along": 35
+      }
+    ],
+    "crop": [
+      36,
+      33,
+      440,
+      132
     ]
   }
 }

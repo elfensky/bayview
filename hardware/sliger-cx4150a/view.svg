@@ -32,24 +32,6 @@
 <rect x="375" y="303" width="26" height="5" fill="#0c0f11" stroke="none" rx="2.5"/>
 </g>
 <g>
-<title>Front fans</title>
-<rect x="22.5" y="341" width="119" height="25" fill="#0c0f11" stroke="#6d7579" rx="2"/>
-<rect x="64" y="345" width="36" height="17" fill="#30373b" stroke="none" rx="1"/>
-<rect x="22.5" y="341" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
-<rect x="22.5" y="361" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
-<rect x="142.5" y="341" width="119" height="25" fill="#0c0f11" stroke="#6d7579" rx="2"/>
-<rect x="184" y="345" width="36" height="17" fill="#30373b" stroke="none" rx="1"/>
-<rect x="142.5" y="341" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
-<rect x="142.5" y="361" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
-<rect x="262.5" y="341" width="119" height="25" fill="#0c0f11" stroke="#6d7579" rx="2"/>
-<rect x="304" y="345" width="36" height="17" fill="#30373b" stroke="none" rx="1"/>
-<rect x="262.5" y="341" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
-<rect x="262.5" y="361" width="119" height="5" fill="#525b60" stroke="#6d7579" rx="2"/>
-<text x="82" y="356.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FAN</text>
-<text x="202" y="356.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FAN</text>
-<text x="322" y="356.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">FAN</text>
-</g>
-<g>
 <title>Front panel</title>
 <rect x="1" y="366" width="430" height="14" fill="#22272a" stroke="#81888a" rx="2"/>
 <text x="216" y="376.5" font-size="9" fill="#e3e7e9" text-anchor="middle" font-weight="600">SLIGER CX4150a</text>

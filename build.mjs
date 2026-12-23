@@ -6,8 +6,7 @@ import { checkDrawing } from './rules.mjs';
 const read = file => readFileSync(file, 'utf8');
 const data = file => JSON.parse(read(file));
 const ids = new Set();
-function drawing(file, size) {
-  const svg = read(file);
+function drawing(file, size, svg = read(file)) {
   assert(svg.includes('viewBox="0 0 ' + size.join(' ') + '"'));
   assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
   return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
@@ -40,6 +39,12 @@ const all = data('hardware/index.json').components.map(({id, name, kind}) => {
       assert(s.x >= 0 && s.x <= size[0] && s.y >= 0 && s.y <= size[1]);
       assert(s.along >= 0 && s.along <= p.size[p.turned ? 1 : 0]);
     }
+    if (p.panel.crop) {
+      const [x,y,w,h] = p.panel.crop;
+      assert(x >= 0 && y >= 0 && x+w <= size[0] && y+h <= size[1]);
+      assert(sockets.every(s => s.x >= x && s.x <= x+w && s.y >= y && s.y <= y+h));
+      assert.equal(size[p.turned ? 1 : 0],3*p.size[p.turned ? 1 : 0]);
+    }
     p.panel.image = drawing(path + 'panel.svg',size);
   }
   for (const s of p.sockets ?? []) {
@@ -59,8 +64,29 @@ const all = data('hardware/index.json').components.map(({id, name, kind}) => {
     assert(p.lanes > 0 && p.sockets.length === 1 && p.sockets[0].id === 'KVM');
     assert(p.installed.length === 2 && p.installed.every(n => Number.isFinite(n) && n > 0));
   }
-  if (!id.startsWith('manual-')) checkDrawing(p,read(path + 'view.svg'));
-  return {...p,image:drawing(path + 'view.svg',p.size)};
+  const file = path + 'view.svg';
+  let svg = read(file);
+  if (!id.startsWith('manual-')) {
+    const bays = checkDrawing(p,svg);
+    // Keep storage overlays inside the actual recess, even when the profile describes the full drive.
+    bays.forEach(([x,y,w,h],i) => {
+      const slot = p.sockets[i], [width,height] = slot.drive ?? p.drive;
+      if (width !== w || height !== h) slot.drive = [w,h];
+      slot.x = x + w/2;
+      slot.y = y + h/2;
+    });
+  }
+  if (kind === 'board') {
+    const slots = svg.split('<title>Memory slots</title>')[1]?.split('</g>')[0] ?? '';
+    const rects = [...slots.matchAll(/<rect x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/g)];
+    // The first rectangle of each set is the slot. The next two are its clips.
+    if (p.memorySlots) {
+      p.dimms = rects.filter((_,i) => i % 3 === 0).map(m => m.slice(1).map(Number));
+      assert.equal(p.dimms.length,p.memorySlots.count,id);
+    }
+    svg = svg.replace(/<text [^>]+>[^<]+<\/text>/g,'');
+  }
+  return {...p,image:drawing(file,p.size,svg)};
 });
 // Sockets are a reference for board drawings. The app does not use them.
 const library = all.filter(p => p.kind !== 'socket');
@@ -79,7 +105,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.11.0
+// @version      0.12.0
 // @description  Map drive bays, PCIe cards, M.2 sockets and USB ports of TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -94,7 +120,7 @@ const header = `// ==UserScript==
 // @downloadURL  ${url}
 // ==/UserScript==`;
 const license = read('LICENSE').trim().split('\n').map(line => line ? '// ' + line : '//').join('\n');
-const code = ['web/map.js','web/wizard.js','src/monitor.js','src/overview.js','src/panel.js','src/storage.js','src/dashboard.js'].map(file => read(file).replace(/^export |^import .*\n/gm, '')).join('\n');
+const code = ['web/map.js','web/wizard.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js'].map(file => read(file).replace(/^export |^import .*\n/gm, '')).join('\n');
 const script = [header,license,"(() => {\n'use strict';",code,
   'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
 const target = slug + '.user.js';

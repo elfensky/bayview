@@ -1,7 +1,4 @@
-const samples = new Map();
-const vdevSamples = new Map();
-const staleAfter = 5 * 60 * 1000;
-let current, controls, hints;
+let controls, hints;
 const active = () => {
   const root = document.querySelector('ix-root');
   return root && isSignedIn(root, location.pathname) ? root : null;
@@ -48,55 +45,7 @@ function within(record, ids, key = 0) {
   return Object.fromEntries(Object.entries(record).filter(entry => ids.includes(entry[key])));
 }
 
-const bayIcon = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
-  '<path fill-rule="evenodd" d="M3 3h18v8H3zM6 6v2h2V6zm5 0v2h7V6zM3 13h18v8H3zm3 3v2h2v-2zm5 0v2h7v-2z"/></svg>';
-
-function placeLauncher(root, button) {
-  const menu = root.querySelector('ix-navigation mat-nav-list');
-  const drawer = menu?.closest('mat-sidenav') ?? menu;
-  const rect = menu && visible(menu) && drawer.getBoundingClientRect();
-  if (!rect || rect.right <= 0 || rect.width <= 0 || rect.left >= window.innerWidth) {
-    if (button.parentElement !== document.body) document.body.append(button);
-    if (button.className === 'bayview-floating') return;
-    button.className = 'bayview-floating';
-    button.textContent = 'Bayview';
-    button.style.cssText = 'position:fixed;bottom:18px;right:22px;z-index:1100;padding:9px 14px;font:14px system-ui;color:white;background:#007da8;border:1px solid #00aadd;border-radius:3px;cursor:pointer';
-    return;
-  }
-  const storage = menu.querySelector('a[name="Storage-menu"],a[href="/ui/storage"],a[href="/ui/storage/"]');
-  const row = storage?.closest('mat-nav-list > div');
-  if (row && row.nextElementSibling !== button) row.after(button);
-  else if (!row && button.parentElement !== menu) menu.append(button);
-  const compact = rect.width < 120;
-  const mode = compact ? 'bayview-compact' : 'bayview-expanded';
-  if (button.className !== mode) {
-    button.className = mode;
-    button.innerHTML = compact ? bayIcon : bayIcon + '<span>Bayview</span>';
-    button.style.cssText = 'display:flex;align-items:center;width:100%;height:48px;box-sizing:border-box;' +
-      'border:0;border-bottom:1px solid #8882;cursor:pointer;background:transparent;color:inherit;font:inherit;text-align:left;' +
-      (compact ? 'justify-content:center;padding:0' : 'padding:0 16px;gap:20px');
-  }
-  if (compact || !storage?.querySelector) return;
-  const icon = storage.querySelector('ix-icon')?.getBoundingClientRect();
-  const text = storage.querySelector(':scope > span');
-  const label = text?.getBoundingClientRect();
-  if (!icon?.width || !label?.width) return;
-  const left = icon.left + icon.width / 2 - 12;
-  button.style.paddingLeft = Math.max(0,left - button.getBoundingClientRect().left) + 'px';
-  button.style.gap = Math.max(0,label.left - left - 24) + 'px';
-  button.style.font = getComputedStyle(text).font;
-}
-
-// Lives in the page host, so TrueNAS gets its own styles back when the host is removed.
-const openStyle = `<style>
-mat-sidenav-content main {isolation:isolate}
-button[aria-label=Bayview] {box-shadow:inset 6px 0 var(--primary,#00aadd)}
-.bayview-floating {display:none}
-ix-navigation .highlighted {border-left-color:transparent!important}
-ix-navigation .highlighted ix-icon {color:inherit!important;fill:currentColor!important}
-</style>`;
-
-function launcher() {
+function configurator() {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', 'Bayview');
@@ -106,16 +55,6 @@ function launcher() {
   close.textContent = 'Close configurator';
   close.style.cssText = 'min-height:44px;background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
   close.onclick = () => { if (mayClose()) dialog.close(); };
-  const launch = document.createElement('button');
-  launch.type = 'button';
-  launch.title = 'Bayview';
-  launch.setAttribute('aria-label','Bayview');
-  launch.onmouseenter = () => {
-    if (launch.className !== 'bayview-floating') launch.style.background = 'var(--hover-bg, #8883)';
-  };
-  launch.onmouseleave = () => {
-    if (launch.className !== 'bayview-floating') launch.style.background = 'transparent';
-  };
   const storage = {
     get: () => GM_getValue(key, ''),
     // Without a list of positions, the answer also has the drives on cards that are not in the layout.
@@ -175,68 +114,13 @@ function launcher() {
     editor = mount(box, library, {...storage,hints}, answer => watchDrives(answer,machine));
     dialog.showModal();
   }
-  let page;
-  function leave() {
-    if (!page) return;
-    page.events.abort();
-    page.main.inert = page.inert;
-    page.host.remove();
-    launch.removeAttribute('aria-current');
-    page = undefined;
-  }
-  function sync() {
-    if (!page) return false;
-    if (location.href !== page.url || !page.main.isConnected || !page.host.isConnected) {
-      leave();
-      return false;
-    }
-    page.host.style.top = page.main.offsetTop + 'px';
-    page.host.style.height = page.main.offsetHeight + 'px';
-    page.view?.age();
-    return true;
-  }
   dialog.onclose = () => {
     editor?.stop();
     editor = undefined;
-    if (active()) page?.view.render();
     panel?.render();
   };
-  launch.onclick = () => {
-    const root = active();
-    if (!root) return;
-    scan();
-    root.querySelector('.overlay.isdark')?.click();
-    if (page) return;
-    const main = root.querySelector('mat-sidenav-content main');
-    if (!main) return configure();
-    const host = document.createElement('section');
-    host.setAttribute('aria-label','Bayview');
-    host.innerHTML = openStyle;
-    const events = new AbortController();
-    page = {main,host,events,url:location.href,inert:main.inert};
-    main.after(host);
-    main.inert = true;
-    launch.setAttribute('aria-current','page');
-    sync();
-    const back = () => { leave(); launch.focus(); };
-    try {
-      page.view = overview(host,storage,configure,back);
-    } catch (error) {
-      leave();
-      throw error;
-    }
-    const options = {signal:events.signal};
-    root.addEventListener('click',event=>{
-      if (event.target.closest('ix-navigation a[href],ix-secondary-menu a[href]')) leave();
-    },{...options,capture:true});
-    window.addEventListener('resize',sync,options);
-    window.addEventListener('popstate',leave,options);
-    host.addEventListener('keydown',event=>{ if (event.key === 'Escape') back(); },options);
-    root.querySelector('mat-sidenav.mat-drawer-over.mat-drawer-opened')
-      ?.closest('mat-sidenav-container')?.querySelector('.mat-drawer-backdrop.mat-drawer-shown')?.click();
-  };
-  document.body.append(dialog, launch);
-  return {dialog,launch,leave,sync,storage,configure,stop:() => editor?.stop()};
+  document.body.append(dialog);
+  return {dialog,storage,configure,stop:() => editor?.stop()};
 }
 
 let panel;
@@ -263,41 +147,16 @@ function scan() {
   const root = active();
   if (!root) {
     pagePanel();
-    current = undefined;
-    controls?.leave();
     controls?.stop();
     controls?.dialog.remove();
-    controls?.launch.remove();
     controls = undefined;
-    samples.clear();
-    vdevSamples.clear();
     hints = undefined;
     return;
   }
-  controls ??= launcher();
-  placeLauncher(root, controls.launch);
+  controls ??= configurator();
   pagePanel(root);
-  if (controls.sync()) return;
-  const previous = current;
-  current = undefined;
   if (/^\/ui\/dashboard\/?$/.test(location.pathname) && root.querySelectorAll) {
     hints = hardwareLabels(root);
-  }
-  const page = readPage(root, location.pathname);
-  if (page) {
-    const [source,data,cards] = page;
-    current = source;
-    const observation = observe(source === 'Disks' && previous !== source ? undefined : samples.get(source),data,Date.now());
-    samples.set(source,cards ? {...observation,cards} : observation);
-    if (source === storageSource) {
-      const devices = readVdevs(root);
-      for (const device of devices) {
-        const serial = device.serial;
-        if (devices.filter(d => d.serial === serial).length === 1) {
-          vdevSamples.set(serial,observe(vdevSamples.get(serial),device,Date.now()));
-        } else vdevSamples.delete(serial);
-      }
-    }
   }
 }
 

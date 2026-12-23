@@ -2,7 +2,9 @@
 
 **See each drive in its physical socket, inside TrueNAS SCALE.** When a drive fails, you know which tray to open.
 
-![The Storage page with a faulted drive in tray 4 and a warning on an M.2 card](docs/images/storage.png)
+![Full Storage page with an Antec P100 and a fault in tray 4](docs/images/storage.png)
+
+The screenshots show Bayview with sample data in a simulated TrueNAS SCALE interface.
 
 ## Install
 
@@ -10,7 +12,7 @@
 
 1. Install [Violentmonkey](https://violentmonkey.github.io/get-it/). If Chrome or Edge asks, allow user scripts in the details of the extension.
 2. Select the button. Your userscript manager opens its install page.
-3. Reload your TrueNAS page. Open **Storage** and select **Set up hardware**.
+3. Reload your TrueNAS page. Open **Storage** or **Dashboard** and select **Set up hardware**.
 
 | [<img src="docs/icons/violentmonkey.svg" width="72" alt="">](https://violentmonkey.github.io/get-it/)<br>[Violentmonkey](https://violentmonkey.github.io/get-it/) | <img src="docs/icons/tampermonkey.svg" width="40" alt=""><br>Tampermonkey | <img src="docs/icons/greasemonkey.svg" width="40" alt=""><br>Greasemonkey |
 | :---: | :---: | :---: |
@@ -20,7 +22,7 @@ Do you change from Tampermonkey? [Move your layout first](docs/guide.md#move-fro
 
 ## Set up your hardware
 
-![The wizard, with a card in four PCIe slots and the list of cards open for the fifth](docs/images/wizard.png)
+![The configurator on the Storage page with the PCIe card list open](docs/images/wizard.png)
 
 Five steps, on a desktop or on a phone:
 
@@ -32,7 +34,15 @@ The library has 129 cases and complete systems, and 54 motherboards. Is your par
 
 ## See your system
 
-![The Dashboard tile, once with healthy drives and once with a faulted drive](docs/images/dashboard.png)
+The Dashboard shows the drive that needs attention. Select a drive for details or open **Edit hardware** to change its position.
+
+![Full Dashboard with a fault in tray 4, CPU model and usable memory](docs/images/dashboard.png)
+
+On Storage, the front of a rack case sits below the top view. The drive list shows capacity and temperature. Select **SD** on the NanoKVM card for its virtual disk.
+
+![Full Storage page with the Sliger CX4150a and its front panel](docs/images/storage-rack.png)
+
+TrueNAS reports the CPU model and usable RAM. Select **Motherboard → Edit memory slots** to record individual modules. [See the memory slot controls](docs/images/memory.png).
 
 | 🟢 | 🟠 | 🔴 | 🔵 | ⚪ |
 | :---: | :---: | :---: | :---: | :---: |

@@ -1,4 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 276" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1296 531" font-family="sans-serif">
+<rect x="2" y="2" width="1292" height="527" fill="#2c3033" stroke="#81888a" stroke-width="4" rx="8"/>
+<rect x="23" y="24" width="1071" height="483" rx="10" fill="#15191c" stroke="#535b60" stroke-width="4"/>
+<g fill="#454b50">
+<path d="M49 47h1018v10H49Z"/>
+<path d="M49 72h1018v10H49Z"/>
+<path d="M49 97h1018v10H49Z"/>
+<path d="M49 122h1018v10H49Z"/>
+<path d="M49 147h1018v10H49Z"/>
+<path d="M49 172h1018v10H49Z"/>
+<path d="M49 197h1018v10H49Z"/>
+<path d="M49 222h1018v10H49Z"/>
+<path d="M49 247h1018v10H49Z"/>
+<path d="M49 272h1018v10H49Z"/>
+<path d="M49 297h1018v10H49Z"/>
+<path d="M49 322h1018v10H49Z"/>
+<path d="M49 347h1018v10H49Z"/>
+<path d="M49 372h1018v10H49Z"/>
+<path d="M49 397h1018v10H49Z"/>
+<path d="M49 422h1018v10H49Z"/>
+<path d="M49 447h1018v10H49Z"/>
+<path d="M49 472h1018v10H49Z"/>
+</g>
+<rect x="415" y="223" width="284" height="86" rx="6" fill="#22272a" stroke="#6d7579" stroke-width="4"/>
+<text x="557" y="279" font-size="38" fill="#93a1a8" text-anchor="middle" font-weight="600">SLIGER</text>
+<g transform="translate(1116 127)">
 <rect x="1" y="1" width="178" height="274" fill="#2c3033" stroke="#81888a" rx="3"/>
 <g>
 <title>Power button</title>
@@ -11,5 +36,6 @@
 <rect x="75.5" y="129" width="41" height="20" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
 <rect x="75.5" y="175.5" width="41" height="20" fill="#3d4a51" stroke="#93a1a8" rx="1"/>
 <rect x="83" y="226.5" width="26" height="9" fill="#3d4a51" stroke="#93a1a8" rx="4"/>
+</g>
 </g>
 </svg>

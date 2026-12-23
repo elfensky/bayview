@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 132" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 1452" font-family="sans-serif">
+<rect x="3" y="3" width="654" height="1400" rx="14" fill="#22272a" stroke="#81888a" stroke-width="4"/>
+<rect x="42" y="1404" width="102" height="45" rx="6" fill="#15191c" stroke="#535b60" stroke-width="3"/>
+<rect x="516" y="1404" width="102" height="45" rx="6" fill="#15191c" stroke="#535b60" stroke-width="3"/>
+<rect x="22" y="188" width="616" height="1195" rx="8" fill="#30373b" stroke="#6d7579" stroke-width="4"/>
+<rect x="36" y="202" width="588" height="1167" rx="5" fill="#2c3033" stroke="#3a4145" stroke-width="3"/>
+<rect x="605" y="224" width="6" height="1115" rx="3" fill="#454b50"/>
+<circle cx="566" cy="105" r="37" fill="#15191c" stroke="#81888a" stroke-width="4"/>
+<circle cx="566" cy="105" r="27" fill="#454b50"/>
+<path d="M566 88v18M553 95a17 17 0 1 0 26 0" fill="none" stroke="#93a1a8" stroke-width="4"/>
+<text x="330" y="1294" font-size="35" fill="#81888a" text-anchor="middle" font-weight="600">Antec</text>
+<g transform="translate(36 33)">
 <rect x="1" y="1" width="438" height="130" fill="#2c3033" stroke="#81888a" rx="3"/>
 <g>
 <title>USB ports</title>
@@ -11,5 +22,6 @@
 <title>Audio ports</title>
 <circle cx="336" cy="72" r="10" fill="#0c0f11" stroke="#6d7579"/>
 <circle cx="399" cy="72" r="10" fill="#0c0f11" stroke="#6d7579"/>
+</g>
 </g>
 </svg>

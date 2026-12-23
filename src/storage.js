@@ -85,16 +85,17 @@ function storageMap(host, storage, configure) {
   // An empty port shows its number. A stick is seen from its end and is larger than its port.
   function portView(parent, panel, placed, pen) {
     const figure = node(parent,'figure',null,'ports');
-    const [art,at] = surface(node(figure,'div',null,'scroll'),panel.size);
-    art.style.width = panel.size[0] * 1.3 + 'px';
+    const [x,y,w,h] = panel.crop ?? [0,0,...panel.size];
+    const [art,at] = surface(node(figure,'div',null,'scroll'),[w,h]);
+    art.style.width = w * 1.3 + 'px';
     art.style.maxWidth = '100%';
-    art.style.minWidth = panel.size[0] * .95 + 'px';
-    placeImage(art,panel.size,panel,[0,0,...panel.size]);
+    art.style.minWidth = w * .95 + 'px';
+    placeImage(art,[w,h],panel,[-x,-y,...panel.size]);
     for (const s of panel.sockets) {
       const item = placed.find(p => p.socket === s.id);
       const button = driveButton(art,item,pen,item.state === 'empty' ? s.id.split('-').at(-1) : item.name);
       button.lastChild.remove();
-      at(button,s,panel.upright ? [...stickEnd].reverse() : stickEnd);
+      at(button,{x:s.x-x,y:s.y-y},panel.upright ? [...stickEnd].reverse() : stickEnd);
     }
     node(figure,'figcaption',panel.name + (panel.side === 'Rear' ? ', seen from behind' : ''));
   }
@@ -116,10 +117,12 @@ function storageMap(host, storage, configure) {
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
-    const next = JSON.stringify([config,placed,loose,cables,selected,side,message]);
+    const facts = machineFacts(latest?.once);
+    const next = JSON.stringify([config,placed,loose,cables,selected,side,message,facts]);
     if (next === drawn) return;
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
+    const scroll = view.querySelector('.drive-list')?.scrollTop;
     view.replaceChildren();
     const map = node(view,'div',null,'map');
     const pen = {selected,choose};
@@ -131,12 +134,12 @@ function storageMap(host, storage, configure) {
 
     if (config) {
       const inCase = !!(chassis.sockets?.length || chassis.panel);
-      const own = (board.sockets.length || cards.length || board.panel) && board;
+      const own = (board.sockets.length || cards.length || board.panel || board.cpu || board.memorySlots) && board;
       const bases = [inCase && chassis,(!inCase || !chassis.mount) && own].filter(Boolean);
       // A front view is wide, so its board and cards go in a row below it.
       const rows = bases.length > 1 ? 2 : 1;
       const [first,parts = first] = Array.from({length:rows},() => node(map,'div',null,'parts'));
-      const shares = bases.map((base,i) => mainDrawing(i ? parts : first,base,{chassis,board,cards,placed},pen,sides).share);
+      const shares = bases.map((base,i) => mainDrawing(i ? parts : first,base,{chassis,board,cards,placed,dimms:config.dimms,cpu:latest?.once?.model},pen,sides).share);
       const share = shares.at(-1) ?? 0;
       const drawn = cards.filter(c => c.sockets.length).sort((a,b) => (a.kind === 'kvm') - (b.kind === 'kvm'));
       if (drawn.length) {
@@ -147,6 +150,14 @@ function storageMap(host, storage, configure) {
       map.style.width = Math.max(rows > 1 ? shares[0] : 0,share + (drawn.length ? .85 : 0),.85) * 480 + 'px';
       const panel = [board.panel,chassis.panel].find(p => p?.side === side);
       if (panel) portView(map,panel,placed,pen);
+      const info = node(map,'div',null,'machine');
+      for (const [label,fact] of [['CPU',facts.cpu],['Memory',facts.memory]]) {
+        if (fact.state !== 'found') continue;
+        const line = node(info,'p');
+        node(line,'b',label);
+        node(line,'span',fact.text);
+      }
+      if (config.dimms) node(info,'small','Manual · ' + memorySummary(config.dimms));
     }
     for (const [items,text] of [
       [loose.filter(d => !d.usb),slots.some(id => !usbOnly(id)) ? 'Not placed. Select a free socket to say where a drive sits.' :
@@ -163,12 +174,32 @@ function storageMap(host, storage, configure) {
         button.insertAdjacentHTML('afterbegin',stickArt('right'));
       }
     }
-    details([...placed,...loose].find(d => d.key === selected),loose,config,slots,cables);
+    const sidebar = node(view,'div',null,'readings');
+    const assigned = placed.filter(d => d.state !== 'empty');
+    if (assigned.length) {
+      const table = node(sidebar,'div',null,'drive-list');
+      const heading = node(table,'div');
+      for (const text of ['Drive','Size','Temp.']) node(heading,'span',text);
+      for (const d of assigned) {
+        const row = node(table,'button',null,d.state);
+        row.dataset.key = 'reading ' + d.key;
+        row.title = socketName(d.socket) + ' · ' + d.note;
+        row.setAttribute('aria-label',[d.name,row.title,d.size,d.temp != null && d.temp + ' °C'].filter(Boolean).join(', '));
+        row.setAttribute('aria-pressed',String(selected === d.key));
+        row.onclick = () => choose(d.key);
+        const warning = ['bad','warn'].includes(d.state) ? '⚠ ' : '';
+        node(row,'span',warning + d.name);
+        node(row,'span',d.size || '—');
+        node(row,'span',d.temp == null ? '—' : d.temp + ' °C');
+      }
+      if (scroll) table.scrollTop = scroll;
+    }
+    details(sidebar,[...placed,...loose].find(d => d.key === selected),loose,config,slots,cables);
     [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
   }
 
-  function details(item, loose, config, slots, cables) {
-    const box = node(view,'div',null,'detail');
+  function details(sidebar, item, loose, config, slots, cables) {
+    const box = node(sidebar,'div',null,'detail');
     box.tabIndex = -1;
     if (message) node(box,'p',message).setAttribute('role','alert');
     if (!item) return void node(box,'p','Select a drive to see its readings.');
@@ -191,7 +222,7 @@ function storageMap(host, storage, configure) {
         known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
       const row = node(box,'div',null,'actions');
       for (const d of known) {
-        const button = node(row,'button',[d.name,...isPort ? [d.model,d.size] : [],d.serial].filter(Boolean).join(', '),'plain');
+        const button = node(row,'button',[d.name,isPort && d.model,d.size,d.serial].filter(Boolean).join(', '),'plain');
         button.title = [d.model,d.size].filter(Boolean).join(', ');
         button.onclick = () => place(d.serial);
       }
@@ -206,6 +237,6 @@ function storageMap(host, storage, configure) {
     failed = !result;
     if (result) latest = result;
     render();
-  });
+  },machine);
   return {host,render,stop};
 }

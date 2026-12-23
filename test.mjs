@@ -2,11 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, upgrade, hardware, ports, socketName, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
+import { frontView, memorySummary, configuration, upgrade, hardware, ports, socketName, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
 import { mount } from './web/wizard.js';
 import { checkDrawing } from './rules.mjs';
-import { serialReports, readVdevs } from './src/monitor.js';
-import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments, checkedCables } from './src/monitor.js';
+import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, isSignedIn, checkedAssignments, checkedCables } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.filter(p => p.kind !== 'socket').map(p => json('hardware/'+p.id+'/profile.json'));
@@ -100,38 +99,6 @@ test('unrelated UI pages remain untouched', () => {
     {document:{querySelector:()=>null}});
 });
 
-const headers = ['Pool','Disk Size','Serial','Name'];
-const row = (serial, name = 'sda') => ['example','1 TiB',serial,name];
-test('visible columns, optional model, no fallback to device or row index', () => {
-  const disks = inventory(headers,[row('TEST-A')]);
-  assert.deepEqual(disks,[{serial:'TEST-A',name:'sda',pool:'example',size:'1 TiB',model:''}]);
-  assert.deepEqual(inventory(['Name'],[['sda']]),[]);
-  assert.deepEqual(inventory(headers,[row('TEST-A'),row('TEST-A').slice(0,3)]),[]);
-  assert.equal(inventory([...headers,'Model'],[[...row('TEST-A'),'Demo']])[0].model,'Demo');
-});
-test('a serial survives renumbering but replacement, duplicates and placeholders cannot resolve', () => {
-  const read = (...rows) => inventory(headers, rows);
-  assert.equal(resolveDisk(read(row('TEST-A','sdb')),'TEST-A').name,'sdb');
-  for (const disks of [[],read(row('TEST-B')),read(row('TEST-A'),row('TEST-A','sdb')),
-    read(row('TEST-A'),row('TEST-B'))]) assert.equal(resolveDisk(disks,'TEST-A'),undefined);
-  for (const serial of ['','N/A','—','unknown','0000']) assert.equal(resolveDisk(read(row(serial)),serial),undefined);
-});
-test('unchanged samples age and partial refreshes replace old rows', () => {
-  const first = observe(null,['A','B'],10);
-  assert.equal(observe(first,['A','B'],50).at,10);
-  assert.deepEqual(observe(first,['B'],60),{data:['B'],at:60});
-});
-test('interval reports retain range, heading, units and statistic order', () => {
-  const table = 'Max\tMean\tMin\nReads\t4 MiB/s\t2 MiB/s\t0 B/s';
-  assert.match(report('Disk sda',table,'Last hour'),/Last hour.*Disk sda.*Max.*Mean.*Min.*4 MiB\/s/s);
-  assert.equal(report('Disk sda','Reads 5','Last hour'),null);
-});
-test('storage keeps visible health, errors and temperatures', () => {
-  const result = storageLines('Navigation\nTest pool A\nPool health\nONLINE\nAverage temperature\n32 °C\nsda ONLINE 0 0 0\nChecksum Errors\n2');
-  assert.match(result,/Test pool A\nPool health/);
-  assert.match(result,/ONLINE.*32 °C.*sda ONLINE 0 0 0.*Checksum Errors.*2/s);
-  assert.doesNotMatch(result,/Navigation/);
-});
 test('login and unrelated pages cannot write even with stale page chrome', () => {
   const root = {querySelector:()=>null,querySelectorAll:()=>[]};
   assert.equal(isSignedIn(root,'/ui/storage/disks'),false);
@@ -160,72 +127,25 @@ test('installer follows SPA sign-in and clears the monitor on logout', () => {
   location.pathname = '/ui/dashboard';
   tick();
   tick();
-  assert.equal(nodes.size,2);
+  assert.equal(nodes.size,1);
   location.pathname = '/ui/sessions/signin';
   tick();
   assert.equal(nodes.size,0);
 });
 
-test('one launcher follows the Storage menu, falls back and disappears at logout', () => {
-  let tick, launcher, menu, width = 240;
-  const location = {pathname:'/ui/dashboard'};
-  const title = {checkVisibility:()=>true};
-  const root = {querySelector:s=>s === 'ix-page-header h1' ? title : s === 'ix-dashboard' ? null : menu,querySelectorAll:()=>[]};
-  const body = {append(...nodes){
-    for (const n of nodes) n.parentElement = body;
-    launcher = nodes.at(-1);
-  }};
-  const document = {body,querySelector:()=>root,createElement:()=>({
-    style:{},setAttribute(){},remove(){this.parentElement=null;},
-  })};
-  runInNewContext(readFileSync('truenas-enclosure-map.user.js','utf8'),
-    {document,location,window:{innerWidth:1280},setInterval:fn=>{tick=fn;}});
-  const button = launcher;
-  function sidebar() {
-    const row = {after(node){
-      row.nextElementSibling = node;
-      node.parentElement = menu;
-      node.previousElementSibling = row;
-    }};
-    return {storageRow:row,checkVisibility:()=>true,getBoundingClientRect:()=>({width,right:width,left:0}),
-      closest:()=>null,querySelector:()=>({closest:()=>row}),append(node){node.parentElement=menu;}};
-  }
-  menu = sidebar();
-  tick();
-  assert.equal(button.parentElement,menu);
-  assert.equal(button.previousElementSibling,menu.storageRow);
-  assert.match(button.innerHTML,/<svg/);
-  assert.match(button.innerHTML,/Bayview/);
-  width = 60;
-  tick();
-  assert.match(button.innerHTML,/<svg/);
-  assert.doesNotMatch(button.innerHTML,/Bayview/);
-  assert.equal(button.title,'Bayview');
-  menu = sidebar();
-  tick();
-  assert.equal(button.parentElement,menu);
-  assert.equal(button.previousElementSibling,menu.storageRow);
-  menu.checkVisibility = ()=>false;
-  tick();
-  assert.equal(button.parentElement,body);
-  location.pathname='/ui/signin';
-  tick();
-  assert.equal(button.parentElement,null);
-});
-
 // The storage of the script on a NAS, with a map in place of Violentmonkey.
 function nasStorage(saved = new Map()) {
-  let launch, storage;
+  let storage;
   const nas = {saved,approve:false,writes:0,location:{pathname:'/ui/dashboard',origin:'https://one.invalid',host:'one.invalid'}};
   const document = {
     querySelector:()=>({querySelector:()=>null}),
     createElement:()=>({style:{},setAttribute(){},replaceChildren(){},showModal(){}}),
-    body:{append(...nodes){launch = nodes.at(-1); launch.parentElement = this;}},
+    body:{append(){}},
   };
   const source = ['web/map.js','src/monitor.js','src/userscript.js'].map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
   nas.open = () => {
-    runInNewContext(source.replace(/^function (isSignedIn|readPage)/gm,'function real_$1'),{
-      shareConnection(){},watchDrives(){},document,location:nas.location,library,setInterval(){},readPage(){},
+    runInNewContext(source.replace(/^function isSignedIn/m,'function real_isSignedIn') + '\ncontrols.configure();',{
+      shareConnection(){},watchDrives(){},document,location:nas.location,library,setInterval(){},
       isSignedIn:()=>nas.location.pathname === '/ui/dashboard',
       mount(panel,parts,local){storage = local;},
       confirm:()=>nas.approve,
@@ -236,7 +156,6 @@ function nasStorage(saved = new Map()) {
         for (const [key,value] of Object.entries(values)) saved.set(key,value);
       },
     });
-    launch.onclick();
     return nas.storage = storage;
   };
   nas.open();
@@ -297,120 +216,48 @@ test('another card keeps the drives elsewhere, and a drive has one place', () =>
   assert.throws(()=>storage.assignments(layout,slots),'a damaged record is a problem, not an empty one');
 });
 
-test('report cards keep headings and ignore hidden tables', () => {
-  const shown = innerText => ({innerText,checkVisibility:()=>true,closest:()=>null});
-  const table = shown('Max Mean Min\nTemperature 40 °C 35 °C 30 °C');
-  const hidden = {checkVisibility:()=>false};
-  const card = {querySelectorAll:()=>[{...shown('Disk sda'),parentElement:card}],contains:()=>true};
-  const root = {...shown('Last hour'),querySelector:()=>null,
-    querySelectorAll:s=>s.startsWith('table') ? [table,hidden] : []};
-  table.parentElement = card;
-  card.parentElement = root;
-  assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1],'Last hour\nDisk sda\n'+table.innerText);
-  root.innerText = 'Reads 12.34 MiB/s 11.22 MiB/s';
-  assert.match(readPage(root,'/ui/reportsdashboard/disk')[1],/^Range unavailable/);
-  const second = {...shown('Max Mean Min\nReads 5 4 3'),parentElement:card};
-  root.querySelectorAll = s=>s.startsWith('table') ? [table,second] : [];
-  assert.equal(readPage(root,'/ui/reportsdashboard/disk')[1].match(/Disk sda/g).length,2);
-});
-
-test('a trailing expansion control has no matching column header', () => {
-  const cell = innerText => ({innerText,checkVisibility:()=>true,classList:{contains:()=>false}});
-  const toggle = {...cell(''),classList:{contains:name=>name==='toggle-cell'}};
-  const row = {...cell(''),querySelectorAll:() => [...['', 'sda','TEST-A','1 TiB','demo'].map(cell),toggle]};
-  const list = {...cell(''),querySelectorAll:s=>s==='tr.row' ? [row] :
-    ['', 'Name','Serial','Disk Size','Pool'].map(cell)};
-  const root = {querySelector:()=>list};
-  assert.equal(readPage(root,'/ui/storage/disks')[1][0].serial,'TEST-A');
-});
-
-test('each report uses its own wrapped heading and separate Start and End lines', () => {
-  const tables = ['sda','sdb'].map((name,i)=>{
-    const heading = {innerText:'Disk I/O '+name,checkVisibility:()=>true};
-    const card = {innerText:'Start:2026-01-01 0'+i+':00:00\nEnd:2026-01-01 0'+(i+1)+':00:00',
-      querySelectorAll:()=>[heading]};
-    return {innerText:'Max Mean Min\nReads 3 2 1 MiB/s',checkVisibility:()=>true,closest:()=>card};
-  });
-  const root = {innerText:'',querySelector:()=>null,querySelectorAll:s=>s.startsWith('table') ? tables : []};
-  const data = readPage(root,'/ui/reportsdashboard/disk')[1];
-  assert.match(data,/Start:2026-01-01 00:00:00\nEnd:2026-01-01 01:00:00\nDisk I\/O sda/);
-  assert.match(data,/Start:2026-01-01 01:00:00\nEnd:2026-01-01 02:00:00\nDisk I\/O sdb/);
-});
-
-test('drive statistics require an exact serial in a unique report heading', () => {
-  const cards = ['Disk I/O sda | Serial: TEST-A','Temperature sdb | Serial: TEST-A',
-    'Disk I/O sda | Serial: TEST-AB','Temperature sda','Disk I/O sda | Serial: TEST-A | Serial: TEST-B']
-    .map(heading=>({heading}));
-  assert.deepEqual(serialReports(cards,'TEST-A'),cards.slice(0,2));
-  assert.deepEqual(serialReports(cards,''),[]);
-  const pipe = [{heading:'Disk I/O sda | Serial: TEST-A|1'}];
-  assert.deepEqual(serialReports(pipe,'TEST-A'),[]);
-  assert.deepEqual(serialReports(pipe,'TEST-A|1'),pipe);
-});
-
-test('VDEV errors stay within their selected panel and require one visible serial', () => {
-  const field = (label,value) => ({
-    checkVisibility:()=>true,
-    querySelectorAll:s=>[{checkVisibility:()=>true,innerText:s === '.label' ? label : value}],
-  });
-  const panel = (...fields)=>({checkVisibility:()=>true,querySelectorAll:()=>fields});
-  const serial = field('Serial:','TEST-A');
-  const errors = field('Read Errors:','0');
-  const root = {querySelectorAll:()=>[
-    panel(serial, errors, field('Checksum Errors:','2'),field('Model:','Example')),
-    panel(field('Serial:','TEST-B')),panel(errors),panel(serial,serial,errors),
-    {checkVisibility:()=>false},
-  ]};
-  assert.deepEqual(readVdevs(root),[{serial:'TEST-A',model:'Example',errors:['0',undefined,'2']}]);
-});
-
-test('sidebar opens a read-only page and restores TrueNAS on exit or route changes', () => {
-  const location = {href:'https://demo.invalid/ui/dashboard',pathname:'/ui/dashboard'};
-  let launch, tick, page, navigate, editor = 0, submenu = true, signedIn = true, stopped = 0;
-  const main = {isConnected:true,inert:false,after(host){host.isConnected=true;}};
-  const root = {querySelector:s=>s==='mat-sidenav-content main' ? main :
-    s==='.overlay.isdark' && submenu ? {click(){submenu=false;}} : null,
-    addEventListener(type,run,options){ if (type === 'click' && options.capture) navigate=run; }};
-  const document = {
-    querySelector:()=>root,
-    body:{append(dialog,button){launch=button;button.parentElement=this;}},
-    createElement:()=>({
-      style:{},setAttribute(){},removeAttribute(){},focus(){},replaceChildren(){},
-      addEventListener(){},showModal(){editor++;},remove(){this.isConnected=false;},
-    }),
-  };
+test('Storage and Dashboard open the configurator, also after a refresh and a new sign-in', () => {
+  let tick, page, configure, signedIn = true, opened = 0, stopped = 0, rendered = 0;
+  const location = {pathname:'/ui/storage',origin:'https://nas.invalid'}, body = new Set();
+  const redraw = () => { page = {prepend(host){host.parentElement = this;},querySelector:s=>s === ':scope > .groups' ? page : null}; };
+  const panel = (host,storage,run) => { configure = run; return {host,render(){rendered++;},stop(){}}; };
+  redraw();
   runInNewContext(readFileSync('src/userscript.js','utf8'),{
-    shareConnection(){},document,location,library,AbortController,window:{addEventListener(){}},
-    setInterval:fn=>{tick=fn;},isSignedIn:()=>signedIn,readPage(){},mount:()=>({changed:()=>false,stop(){stopped++;}}),pagePanel(){},
-    overview(host,storage,configure,back){
-      page={host,configure,back};
-      return {age(){}};
+    shareConnection(){},location,library,isSignedIn:()=>signedIn,setInterval:run=>{tick=run;},storageMap:panel,dashboardMap:panel,
+    mount:()=>({changed:()=>false,stop(){stopped++;}}),
+    document:{
+      querySelector:()=>({querySelector:s=>['ix-pools-dashboard','ix-dashboard'].includes(s) ? page : null}),
+      createElement:tag=>({tag,style:{},setAttribute(){},replaceChildren(){},showModal(){opened++;},remove(){body.delete(this);}}),
+      body:{append(...nodes){ for (const node of nodes) body.add(node); }},
     },
   });
-  launch.onclick();
-  assert.equal(editor,0);
-  assert.equal(submenu,false,'an open TrueNAS submenu does not cover Bayview');
-  assert.equal(main.inert,true);
-  assert.equal(page.host.isConnected,true);
-  assert.match(page.host.innerHTML,/mat-sidenav-content main \{isolation:isolate\}/);
-  assert.match(page.host.innerHTML,/\.bayview-floating \{display:none\}/,'the floating button does not cover the open page');
-  page.back();
-  assert.equal(main.inert,false);
-  assert.equal(page.host.isConnected,false);
-  launch.onclick();
-  location.href='https://demo.invalid/ui/storage';
-  tick();
-  assert.equal(main.inert,false);
-  assert.equal(page.host.isConnected,false);
-  launch.onclick();
-  navigate({target:{closest:()=>({})}});
-  assert.equal(page.host.isConnected,false,'submenu links close Bayview before TrueNAS removes them');
-  launch.onclick();
-  page.configure();
-  assert.equal(editor,1);
+  const tags = () => [...body].map(node=>node.tag);
+  let expected = 0;
+  for (const path of ['/ui/storage','/ui/dashboard']) {
+    location.pathname = path;
+    for (let i = 0; i < 2; i++) {
+      redraw();
+      configure = undefined;
+      tick();
+      configure();
+      assert.equal(opened,++expected,path);
+      [...body][0].onclose();
+      assert.deepEqual([stopped,rendered],[expected,expected],'the panel shows the saved layout');
+    }
+  }
+  assert.deepEqual(tags(),['dialog'],'no button outside the panels');
+  configure();
   signedIn = false;
   tick();
-  assert.equal(stopped,1,'the configurator reads nothing after the sign-out');
+  assert.equal(stopped,expected + 1,'the configurator reads nothing after the sign-out');
+  assert.deepEqual(tags(),[]);
+  configure();
+  assert.equal(opened,expected + 1,'an old button does nothing after the sign-out');
+  signedIn = true;
+  tick();
+  configure();
+  assert.equal(opened,expected + 2);
+  assert.deepEqual(tags(),['dialog']);
 });
 
 test('only unique exact model labels suggest parts and never a physical slot', () => {
@@ -439,8 +286,21 @@ test('dashboard reads visible, labelled model pairs only', () => {
 test('numbered fallback works offline and still opens the first layout format', () => {
   const data = json('web/catalog.json');
   assert.equal(data.version,1);
-  assert.deepEqual(data.components.map(({image,...p})=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p),
-    library.map(p=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p));
+  assert.deepEqual(data.components.map(({image,dimms,...p})=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p),
+    library.map(p=>{
+      const part = structuredClone(p);
+      if (p.panel) part.panel.image = undefined;
+      if (!p.id.startsWith('manual-')) {
+        const bays = checkDrawing(p,readFileSync('hardware/'+p.id+'/view.svg','utf8'));
+        for (const [i,[x,y,w,h]] of bays.entries()) {
+          const slot = part.sockets[i];
+          slot.x = x+w/2;
+          slot.y = y+h/2;
+          if (JSON.stringify(slot.drive ?? p.drive) !== JSON.stringify([w,h])) slot.drive = [w,h];
+        }
+      }
+      return part;
+    }));
   for (const part of data.components) assert.match(part.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
   for (const {panel} of data.components) if (panel) assert.match(panel.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
   const input = {version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:['Bay-8']};
@@ -455,31 +315,6 @@ test('the script talks only to this NAS and only with fixed read calls', () => {
   for (const file of ['src/dashboard.js','src/panel.js','src/userscript.js']) assert.doesNotMatch(readFileSync(file,'utf8'),/'[a-z_]+\.[a-z_]+'/,file);
   const calls = readFileSync('src/storage.js','utf8').match(/'[a-z_]+\.[a-z_]+'/g);
   assert.deepEqual(calls.sort(),["'alert.list'","'boot.get_state'","'disk.query'","'disk.temperatures'","'pool.query'","'system.info'"]);
-});
-
-test('Disks stays stale on the same page and refreshes on a return visit', () => {
-  let tick, now = 0;
-  const location = {pathname:'/ui/storage/disks'};
-  const root = {querySelector:()=>null};
-  const context = {
-    shareConnection(){}, location, observe, storageSource:'Storage', isSignedIn:()=>true, Date:{now:()=>now},
-    readPage:()=>location.pathname.endsWith('disks') ? ['Disks',[{serial:'TEST-A'}]] : undefined,
-    setInterval:fn=>{tick=fn;},
-    document:{
-      querySelector:()=>root,
-      createElement:()=>({style:{},setAttribute(){}}),
-      body:{append(){}},
-    },
-  };
-  runInNewContext(readFileSync('src/userscript.js','utf8') + '\nthis.sample = () => samples.get("Disks");',context);
-  now = 310000;
-  tick();
-  assert.equal(context.sample().at,0);
-  location.pathname = '/ui/dashboard';
-  tick();
-  location.pathname = '/ui/storage/disks';
-  tick();
-  assert.equal(context.sample().at,now);
 });
 
 const tower = {version:2,chassis:'antec-p100',board:'manual-atx-board',cards:[],occupied:['Tray-1','Tray-7']};
@@ -727,7 +562,7 @@ test('each panel lives only on its own page and stops when it leaves', () => {
     createElement:()=>({style:{},setAttribute(){},remove(){this.parentElement=null;}}),
     body:{append(...nodes){for (const n of nodes) n.parentElement=this;}},
   };
-  runInNewContext(readFileSync('src/userscript.js','utf8'),{shareConnection(){},document,location,library,readPage(){},
+  runInNewContext(readFileSync('src/userscript.js','utf8'),{shareConnection(){},document,location,library,
     isSignedIn:()=>location.pathname !== '/ui/signin',setInterval:run=>{tick=run;},
     dashboardMap:host=>{homes++;return {host,render(){},stop(){homesStopped++;}};},
     storageMap:host=>{made++;return {host,render(){},stop(){stopped++;}};}});
@@ -1292,4 +1127,68 @@ test('a damaged record of cables does not take the places', async () => {
   nas.storage.assign(p100,slotsOf(p100),'Tray-1','TEST-A');
   await load(page,p100);
   assert.doesNotMatch(page.text,/not a valid layout/);
+});
+
+test('the full front matches the side height or rack width, including space for sticks', () => {
+  const part = id => library.find(p => p.id === id);
+  const tower = frontView(part('antec-p100'));
+  assert.deepEqual(tower,{size:[755,484],front:[535,0,220,484]});
+  const rack = frontView(part('sliger-cx4150a'),54);
+  assert.deepEqual(rack,{size:[432,612],front:[0,435,432,177]});
+  assert.equal(frontView(part('supermicro-sc846')).front,undefined);
+});
+
+test('the NanoKVM overlay fits only the microSD rectangle, in every state', () => {
+  const panel = dashboardPanel(withKvm,{KVM:'TEST-A'});
+  const disk = () => panel.view.querySelectorAll('.drive').find(n => n.dataset.key === 'KVM');
+  panel.answer(nas());
+  panel.tab('KVM');
+  const bounds = {...disk().style};
+  assert.equal(bounds.width,100 * 45 / 195 + '%');
+  assert.equal(bounds.height,100 * 33 / 202 + '%');
+  assert.equal(bounds.left,100 * 81.5 / 195 + '%');
+  assert.equal(bounds.top,100 * 143.5 / 202 + '%');
+  panel.answer(nas({a:{status:'FAULTED'}}));
+  assert.match(disk().className,/bad/);
+  for (const key of ['width','height','left','top']) assert.equal(disk().style[key],bounds[key]);
+});
+
+test('manual memory entries preserve unknown and empty slots and never replace usable memory', () => {
+  const dimms = [null,16,0,16,null,null,null,null];
+  const saved = {...layout,dimms};
+  assert.deepEqual(configuration(library,saved),saved);
+  for (const bad of [null,{},[],[...dimms,0],...[-1,0.5,'8',true,1e9].map(n=>[n,...dimms.slice(1)])]) {
+    assert.throws(()=>configuration(library,{...layout,dimms:bad}));
+  }
+  assert.equal(memorySummary(dimms),'Slot 2: 16 GiB · Slot 3: empty · Slot 4: 16 GiB');
+  const panel = dashboardPanel(saved);
+  panel.answer(nas(),{physmem:31 * 2**30,model:'Example'});
+  panel.press('part:memory');
+  assert.match(panel.detail(),/31 GiB found.*Manual · Slot 2: 16 GiB · Slot 3: empty/);
+});
+
+test('the motherboard editor saves slot sizes and clears them for another board', () => {
+  const store = browser(JSON.stringify(layout)), page = wizard(store);
+  page.press('Change Motherboard');
+  page.press('Edit memory slots');
+  page.choose('dimm 1','32');
+  page.choose('dimm 2','0');
+  page.press('step Check');
+  page.press('Save layout');
+  assert.deepEqual(JSON.parse(store.text).dimms,[null,32,0,null,null,null,null,null]);
+  page.press('Change Motherboard');
+  page.press('manual-atx-board');
+  page.press('step Check');
+  page.press('Save layout');
+  assert(!('dimms' in JSON.parse(store.text)));
+});
+
+test('each memory position matches a drawn slot, in drawing order', () => {
+  for (const board of json('web/catalog.json').components.filter(p=>p.memorySlots)) {
+    const svg = readFileSync('hardware/'+board.id+'/view.svg','utf8');
+    assert.equal(board.dimms.length,board.memorySlots.count,board.id);
+    for (const [x,y,w,h] of board.dimms) {
+      assert(svg.includes('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'),board.id);
+    }
+  }
 });

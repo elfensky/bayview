@@ -19,13 +19,37 @@
     "manual"
   ],
   "panel": {
-    "name": "Sliger CX4150a front ports, right side",
+    "name": "Sliger CX4150a front",
     "side": "Front",
-    "size": [180,276],
+    "size": [
+      1296,
+      531
+    ],
     "sockets": [
-      {"id":"Front-USB-1","x":96,"y":139,"along":404},
-      {"id":"Front-USB-2","x":96,"y":185.5,"along":404},
-      {"id":"Front-USB-3","x":96,"y":231,"along":404}
+      {
+        "id": "Front-USB-1",
+        "x": 1212,
+        "y": 266,
+        "along": 404
+      },
+      {
+        "id": "Front-USB-2",
+        "x": 1212,
+        "y": 312.5,
+        "along": 404
+      },
+      {
+        "id": "Front-USB-3",
+        "x": 1212,
+        "y": 358,
+        "along": 404
+      }
+    ],
+    "crop": [
+      1116,
+      127,
+      180,
+      276
     ]
   }
 }
