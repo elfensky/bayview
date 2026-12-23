@@ -40,7 +40,7 @@ State: **built**, released in 0.7.0 on 2026-12-22. The owner approved step 1 the
 
 ## Plan
 
-**Constraints.** Node 26. No dependency. No new read call. Version 0.7.0. Follow the drawing rules in the README.
+**Constraints.** Node 26. No dependency. No new read call. Version 0.7.0. Follow the [drawing rules](../docs/contributing.md#drawing-rules).
 
 ### Task 1: part and layout
 Files: `hardware/sipeed-nanokvm-pcie/`, `hardware/index.json`, `build.mjs`, `web/web.js`, `web/map.js`, `test.mjs`.

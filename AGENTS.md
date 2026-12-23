@@ -27,7 +27,8 @@ This file holds only what is true of this repo. Personal project: commits as `el
 ## Branches
 
 `main` integrates and releases. There is no `develop`: a merge into `main` is a release when it changes the script.
-Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge. No ruleset protects `main`.
+Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge. On
+2026-12-23, GitHub does not delete merged branches here, and no ruleset protects `main`.
 
 ## This repo's own rules
 
@@ -44,7 +45,9 @@ Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge. 
 - Never use the session token (2026-12-22). TrueNAS destroys it when a second connection closes, and the next reload
   signs the user out.
 - Keep the script free of account data. Never copy a private machine snapshot into a profile.
-- Saved layouts and exported files of older versions stay readable. Write the new format only on **Save layout**.
+- Saved layouts and exported files of older versions stay readable. Write a new layout
+  format only on **Save layout** or after a confirmed import with serials. A drive that gets a place on the Storage page is
+  saved at once. Never change or delete a record of version 1.
 - Socket IDs in `hardware/` stay stable, because saved layouts use them.
 
 ## Docs
@@ -54,7 +57,7 @@ Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge. 
 | `src/storage.js` | `docs/hosting.md`, this file | The read calls and all network use |
 | `src/panel.js`, `src/dashboard.js`, `web/wizard.js` | `docs/guide.md`, `docs/images/` | Labels, colours, steps and screenshots |
 | `build.mjs`, the script header | `README.md`, `docs/guide.md` | Supported managers, installation and updates |
-| `hardware/`, `rules.mjs` | `docs/contributing.md`, `.planning/parts-catalog/` | Profile fields, drawing rules, sources and part counts |
+| `hardware/`, `rules.mjs` | `docs/contributing.md`, `README.md`, `.planning/parts-catalog/` | Profile fields, drawing rules, sources and part counts |
 | `web/web.js` | `docs/hosting.md` | How the website gets its catalog |
 
 ## Life cockpit
@@ -67,5 +70,5 @@ Roadmap: this repo owns its roadmap. `.planning/ROADMAP.md` is the one roadmap f
 roadmap file lives in this repo.
 Pages: /handbook-align-pages in this repo updates the architecture notes and publishes the roadmap and architecture pages (~/vault/knowledge/developer/stack/page-kit.md).
 
-Display: <https://projects.lav.ren/bayview/roadmap/> and <https://projects.lav.ren/bayview/architecture/>. Republish only
-on request, through the handbook-align-pages skill.
+Display: <https://projects.lav.ren/bayview/roadmap/> and <https://projects.lav.ren/bayview/architecture/>. The first
+pass of the handbook-align-pages skill makes them. Republish only on request, through that skill.
