@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { frontView, memorySummary, configuration, upgrade, hardware, ports, socketName, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
@@ -1246,4 +1247,17 @@ test('the compact Dashboard reserves a full front for a mapped front stick', () 
   assert.equal(fronts(withStick),1);
   assert.equal(fronts(storage),1);
   assert.match(storage.view.querySelector('.drive-list').text,/\? Drive/);
+});
+
+test('a changed userscript has a higher version, because managers ignore the same version', t => {
+  const file = 'truenas-enclosure-map.user.js';
+  const git = (...args) => spawnSync('git',args,{encoding:'utf8',maxBuffer:Infinity});
+  const base = git('merge-base','origin/main','HEAD');
+  if (base.status !== 0) return t.skip('origin/main is not available');
+  const [before,published] = [base.stdout.trim(),'origin/main'].map(ref => git('show',ref + ':' + file).stdout);
+  const script = readFileSync(file,'utf8');
+  if (script === before || script === published) return;
+  const version = text => text.match(/^\/\/ @version +(\S+)$/m)[1];
+  assert(version(script).localeCompare(version(published),'en',{numeric:true}) > 0,
+    'Increment the version in build.mjs above ' + version(published));
 });
