@@ -10,7 +10,7 @@ See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A h
 2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Violentmonkey.
 3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** below **Storage** in the sidebar.
 
-**Moving from Tampermonkey:** the layout does not move with the script. In the configurator, select **Include serials** and download the JSON. Disable the script in Tampermonkey, install it in Violentmonkey, then select **Import JSON**.
+**Moving from Tampermonkey:** the layout does not move with the script. In the configurator, select **Include serials** and download the JSON. Disable the script in Tampermonkey and install it in Violentmonkey. Reload the NAS page, open the configurator, then select **Import JSON**. Do this for each NAS address.
 
 The collapsed sidebar shows a server icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right.
 
