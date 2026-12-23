@@ -1,6 +1,6 @@
 # NanoKVM PCIe card and USB disks (2026-12-22)
 
-State: **approved** by the owner on 2026-12-22, for step 1.
+State: **built**, released in 0.7.0 on 2026-12-22. The owner approved step 1 the same day. Since 0.12.0, the position is the microSD card and not the whole card.
 
 ## Design
 
