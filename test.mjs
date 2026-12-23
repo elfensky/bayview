@@ -1253,7 +1253,7 @@ test('a changed userscript has a higher version, because managers ignore the sam
   const file = 'truenas-enclosure-map.user.js';
   const git = (...args) => spawnSync('git',args,{encoding:'utf8',maxBuffer:Infinity});
   const base = git('merge-base','origin/main','HEAD');
-  if (base.status !== 0) return t.skip('origin/main is not available');
+  if (base.status !== 0) return t.skip('no common commit with origin/main');
   const [before,published] = [base.stdout.trim(),'origin/main'].map(ref => git('show',ref + ':' + file).stdout);
   const script = readFileSync(file,'utf8');
   if (script === before || script === published) return;
