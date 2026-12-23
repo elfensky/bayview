@@ -381,12 +381,14 @@ export function mount(root, library, storage, watch) {
       heading('Which cards are in the PCIe slots?',board.connectors.length ? 'Select a dashed slot to add a card. Filled slots already have cards.' :
         'The catalog has no PCIe slots for this motherboard. Go to the next step.');
       const list = node(aside,'div',null,'list');
-      const rows = new Map();
       for (const c of board.connectors) {
         const card = cards.find(k => k.slot === c.id), isOpen = slot === c.id && !card;
-        const item = node(list,'div',null,'item' + (isOpen ? ' open' : ''));
-        rows.set(c.id,item);
+        const item = node(list,'div',null,'item' + (slot === c.id ? ' open' : ''));
         const text = node(item,'div');
+        if (card) {
+          text.dataset.key = 'installed ' + c.id;
+          text.tabIndex = -1;
+        }
         node(text,'b',card ? card.title : 'Empty');
         node(text,'small',[c.id,plural(c.lanes,'lane'),card && gives(card)].filter(Boolean).join(', '));
         if (card) button(item,'slot ' + c.id,'Remove','',() => remove(card)).setAttribute('aria-label','Remove ' + card.title + ' from ' + c.id);
@@ -405,9 +407,10 @@ export function mount(root, library, storage, watch) {
       }
       drawing(board,{slots:id => {
         const card = cards.find(k => k.slot === id);
-        return card ? {className:'used',note:card.title,run:() => {
-          rows.get(id).scrollIntoView({block:'nearest'});
-          for (const [slot,item] of rows) item.classList.toggle('open',slot === id);
+        return card ? {className:slot === id ? 'now' : 'used',note:card.title,run:() => {
+          slot = id;
+          render('installed ' + id);
+          ui.activeElement?.scrollIntoView({block:'nearest'});
         }} : {className:slot === id ? 'now' : 'free',note:'empty',run:() => toggle(id)};
       }});
     },
