@@ -35,7 +35,7 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 4. Run `node rules.mjs hardware/<id>` to check the drawing rules. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 
-Exclude hostnames, serial numbers, WWNs, user configurations, credentials and live telemetry. Keep SVGs self-contained. Do not include scripts, links, event handlers or embedded HTML.
+Exclude hostnames, serial numbers, WWNs, user configurations, credentials and live telemetry. Keep SVGs self-contained. Do not include scripts, links, event handlers or embedded HTML. Remove the XML declaration, comments and entities such as `&amp;`, because the website refuses them.
 
 ### Drawing rules
 

@@ -314,7 +314,7 @@ test('the script talks only to this NAS and only with fixed read calls', () => {
   const script = readFileSync('truenas-enclosure-map.user.js','utf8');
   assert.doesNotMatch(script,/\b(fetch|XMLHttpRequest|GM_xmlhttpRequest|EventSource|sendBeacon|new WebSocket|localStorage|sessionStorage|login_ex)\b/);
   // The whole script, so that a new source file cannot add a call. 'enclosure.json' is the name of the download.
-  const calls = [...script.matchAll(/(['"`])([a-z_]+\.[a-z_]+)\1/g)].map(m => m[2]);
+  const calls = [...script.matchAll(/(['"`])([a-z_]\w*(?:\.\w+)+)\1/g)].map(m => m[2]);
   assert.deepEqual(calls.sort(),['alert.list','boot.get_state','disk.query','disk.temperatures','enclosure.json','pool.query','system.info']);
 });
 
@@ -1271,8 +1271,8 @@ test('each hardware folder is in the catalog, except the fan illustrations', () 
 });
 
 test('each remote action in a workflow has a full commit SHA, because a tag can move', () => {
-  const folder = '.github/workflows/';
-  const uses = readdirSync(folder).flatMap(f => [...readFileSync(folder + f,'utf8').matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)].map(m => m[1]));
+  const files = readdirSync('.github',{recursive:true}).filter(f => /\.ya?ml$/.test(f));
+  const uses = files.flatMap(f => [...readFileSync('.github/' + f,'utf8').matchAll(/^\s*(?:-\s+)?["']?uses["']?:\s*["']?([^\s"'#]+)/gm)].map(m => m[1]));
   assert(uses.length);
   for (const action of uses) if (!action.startsWith('./')) assert.match(action,/@[0-9a-f]{40}$/);
 });
