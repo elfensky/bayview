@@ -59,7 +59,7 @@ footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
 `;
 
 // The drawing of the case has no room for words, so each state has a sign besides its colour.
-const signs = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– ',away:'– '};
+const signs = driveSigns;
 const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']};
 
 function dashboardMap(host, storage, configure) {
