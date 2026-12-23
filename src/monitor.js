@@ -36,6 +36,15 @@ export function checkedAssignments(bindings, slots) {
   return bindings;
 }
 
+// A cable goes from a drive to one port. Only a board without data has one name for several ports.
+export function checkedCables(cables, ends) {
+  if (!cables || typeof cables !== 'object' || Array.isArray(cables)) throw new Error('Invalid cables');
+  const used = Object.values(cables).filter(end => end !== 'Board');
+  if (!Object.entries(cables).every(([serial,end]) => validSerial(serial) && ends.includes(end)) ||
+      new Set(used).size !== used.length) throw new Error('Invalid cable');
+  return cables;
+}
+
 export function resolveDisk(disks, serial) {
   if (!validSerial(serial)) return;
   const matches = disks.filter(d => d.serial === serial);

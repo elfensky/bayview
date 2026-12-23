@@ -53,5 +53,9 @@
       149.4,
       35.6
     ]
-  ]
+  ],
+  "socket": "AM3+",
+  "memorySlots": {
+    "count": 4
+  }
 }

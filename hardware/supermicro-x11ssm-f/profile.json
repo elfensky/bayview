@@ -43,5 +43,9 @@
       35.8,
       143
     ]
-  ]
+  ],
+  "socket": "LGA1151",
+  "memorySlots": {
+    "count": 4
+  }
 }

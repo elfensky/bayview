@@ -67,5 +67,9 @@
       140.8,
       33
     ]
-  ]
+  ],
+  "socket": "AM4",
+  "memorySlots": {
+    "count": 4
+  }
 }

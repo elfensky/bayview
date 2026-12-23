@@ -17,7 +17,7 @@ export function checkDrawing(part, svg) {
     const a = attributes(tag);
     assert(['svg','g','title','rect','circle','path','text'].includes(name), say('tag ' + name));
     for (const colour of [a.fill,a.stroke].filter(Boolean)) {
-      assert(greys.has(colour) || colour === drive || colour === gold && ['carrier','kvm'].includes(part.kind), say('colour ' + colour));
+      assert(greys.has(colour) || colour === drive || colour === gold && ['carrier','kvm','card'].includes(part.kind), say('colour ' + colour));
     }
     if (a.fill === '#e3e7e9' || a.stroke === '#e3e7e9') assert(name === 'text', say('only text is bright'));
     if (name === 'text') assert(a['font-size'] >= 8, say('text is at least 8 units'));

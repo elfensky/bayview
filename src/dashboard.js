@@ -81,7 +81,7 @@ function dashboardMap(host, storage, configure) {
   }
 
   function render() {
-    const {config,chassis,board,card,kvm,slots,bindings,problem} = savedLayout(storage);
+    const {config,chassis,board,cards,slots,bindings,cables,problem} = savedLayout(storage);
     const live = !!latest && !failed;
     const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live});
     const all = [...placed,...loose];
@@ -95,10 +95,10 @@ function dashboardMap(host, storage, configure) {
     seen.textContent = time || '';
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
-    const keys = [...all.map(d => d.key),...Object.keys(machineParts),card && 'part:card'];
+    const keys = [...all.map(d => d.key),...Object.keys(machineParts),...cards.map(c => 'card:' + c.slot)];
     if (!keys.includes(chosen)) chosen = undefined;
     const selected = chosen ?? wrong[0]?.key;
-    const next = JSON.stringify([config,placed,loose,facts,selected,chosen,tab,trouble,limits]);
+    const next = JSON.stringify([config,placed,loose,cables,facts,selected,chosen,tab,trouble,limits]);
     if (next === drawn) return;
     drawn = next;
     const place = element => element && element.dataset.key + ' ' + element.dataset.row;
@@ -108,22 +108,28 @@ function dashboardMap(host, storage, configure) {
     view.replaceChildren();
     tabs.replaceChildren();
 
-    const onCard = placed.filter(p => card?.sockets.some(s => s.id === p.socket));
-    const cardFact = onCard.some(p => p.state !== 'empty') ? driveFact(onCard,[]) : {state:'empty',text:'No drives placed'};
+    // The KVM has a row and a place of its own.
+    const others = cards.filter(c => c.kind !== 'kvm').map(card => {
+      const items = placed.filter(p => card.sockets.some(s => s.id === p.socket));
+      const twin = cards.some(c => c !== card && c.short === card.short);
+      return {card,key:'card:' + card.slot,items,name:card.short + (twin ? ' ' + card.slot : ''),
+        fact:!card.sockets.length ? {state:'empty',text:card.title} : items.some(p => p.state !== 'empty') ? driveFact(items,[]) : {state:'empty',text:'No drives placed'}};
+    });
+    const kvm = cards.find(c => c.kind === 'kvm');
     const disk = placed.find(p => p.socket === 'KVM');
     if (config) drawing();
     const list = node(view,'div',null,'facts');
     // A list or details of the same part keep their place.
     const same = shownPart === chosen;
     shownPart = chosen;
-    if (chosen) details(list,all.find(d => d.key === chosen),facts,config,card,cardFact);
+    if (chosen) details(list,all.find(d => d.key === chosen),facts,others,cables);
     else {
       if (wrong.length) {
         const box = node(list,'div',null,'faults');
-        for (const d of wrong) row(box,d.key,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''));
+        for (const d of wrong) row(box,d.key,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + socketName(d.socket) : ''));
       }
       if (live) for (const d of loose) if (d.state === 'unknown') row(list,d.key,{state:d.state,text:d.note},d.name);
-      if (card) row(list,'part:card',cardFact,'Card');
+      for (const {card,key,fact,name} of others) if (card.sockets.length) row(list,key,fact,name);
       if (disk) row(list,'KVM',{state:disk.state,text:{empty:'No disk assigned',away:'Virtual disk not connected',
         unused:'Virtual disk connected'}[disk.state] ?? disk.note},'KVM');
       for (const [key,[name,fact]] of Object.entries(machineParts)) row(list,key,facts[fact],name);
@@ -136,14 +142,14 @@ function dashboardMap(host, storage, configure) {
     (onLink && box?.querySelector('a') || box)?.focus({preventScroll:true});
 
     function drawing() {
-      const inMain = placed.filter(p => p !== disk && !onCard.includes(p));
+      const inMain = placed.filter(p => p !== disk && !others.some(o => o.items.includes(p)));
       // A front view does not show the board, so a board with drives has its own drawing.
       const apart = !chassis.mount && !!board.sockets.length;
       const onBoardOnly = p => apart && board.sockets.some(s => s.id === p.socket);
       const parts = [['Case',chassis,inMain.filter(p => !onBoardOnly(p))],['Board',apart && board,inMain.filter(onBoardOnly)],
-        ['Card',card,onCard],['KVM',kvm,[disk]]].filter(([,part]) => part);
+        ...others.map(o => [o.name,o.items.length && o.card,o.items,o.key]),['KVM',kvm,[disk]]].filter(([,part]) => part);
       const [shown,part] = parts.find(([name]) => name === tab) ??
-        parts.findLast(([name,,items]) => name === 'Case' || name === 'Card' && selected === 'part:card' || items.some(d => d.key === selected));
+        parts.findLast(([name,,items,key]) => name === 'Case' || key && key === selected || items.some(d => d.key === selected));
       if (parts.length > 1) for (const [name,,items] of parts) {
         const button = node(tabs,'button',(faults(items).length ? '⚠ ' : '') + name,'plain');
         button.dataset.key = 'show ' + name;
@@ -154,45 +160,47 @@ function dashboardMap(host, storage, configure) {
         };
       }
       const pen = {selected,choose,signs};
-      const frame = node(view,'div',null,'drawing ' + shown.toLowerCase());
+      const frame = node(view,'div',null,'drawing ' + (part === chassis ? 'case' : part === board ? 'board' : 'card'));
       let ratio = part.size[0] / part.size[1];
       if (part === chassis || part === board) {
-        const {size,art,put} = mainDrawing(frame,part,{config,chassis,board,kvm,placed},pen);
+        const {size,art,put} = mainDrawing(frame,part,{chassis,board,cards,placed},pen);
         ratio = size[0] / size[1];
         const drive = art.querySelector('.drive');
-        for (const {key,x,y,w,h} of part === board || chassis.mount ? marks(part === chassis && chassis,board,config.connector) : []) {
-          const {state,text,note} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
-          const name = machineParts[key]?.[0] ?? 'Card';
+        for (const {key,x,y,w,h} of part === board || chassis.mount ? marks(part === chassis && chassis,board,cards) : []) {
+          const other = others.find(o => o.key === key);
+          const {state,text,note} = other ? other.fact : facts[machineParts[key][1]];
+          const name = other ? other.card.short : machineParts[key][0];
           const button = document.createElement('button');
-          button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
+          button.className = 'mark ' + state + (h > w ? ' tall' : '') + (other ? ' card' : '');
           button.textContent = (signs[state] ?? '') + name;
           button.dataset.key = key;
           button.setAttribute('aria-pressed',String(selected === key));
-          button.setAttribute('aria-label',[name,text,note].filter(Boolean).join(', '));
+          button.setAttribute('aria-label',[other?.name ?? name,text,note].filter(Boolean).join(', '));
           put(button,{x,y},[w,h]);
           button.onclick = () => choose(key);
           art.insertBefore(button,drive);
         }
-      } else cardDrawing(frame,part,config,placed,pen);
+      } else cardDrawing(frame,part,placed,pen);
       // Room for a title of two lines above the drawing.
       frame.style.setProperty('--wide',Math.min(300,268 * ratio) + 'px');
     }
   }
 
-  function details(parent, item, facts, config, card, cardFact) {
+  function details(parent, item, facts, others, cables) {
     const key = chosen;
     const box = node(parent,'div',null,'detail');
     box.tabIndex = -1;
     node(box,'button','Back to overview','back').onclick = () => choose(key);
-    if (item && item.state !== 'empty') return void readings(box,item);
+    if (item && item.state !== 'empty') return void readings(box,item,cables[item.serial]);
     if (item) {
-      node(box,'h3',item.socket);
+      node(box,'h3',socketName(item.socket));
       node(box,'p',item.note === 'Empty' ? 'No drive is assigned to this socket.' : 'This socket is in use, but Bayview does not know the drive.');
       return void reportLink(node(box,'div',null,'actions'),'Open Storage to place a drive','/ui/storage');
     }
-    if (key === 'part:card') {
-      node(box,'h3',card.name + ' in ' + config.connector);
-      return void node(box,'p',cardFact.text);
+    const other = others.find(o => o.key === key);
+    if (other) {
+      node(box,'h3',other.card.title + ' in ' + other.card.slot);
+      return void node(box,'p',other.card.sockets.length ? other.fact.text : 'Bayview has no reading for this card.');
     }
     const [name,fact] = machineParts[key];
     node(box,'h3',name);

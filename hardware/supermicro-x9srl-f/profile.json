@@ -64,5 +64,9 @@
       36.8,
       141.9
     ]
-  ]
+  ],
+  "socket": "LGA2011",
+  "memorySlots": {
+    "count": 8
+  }
 }

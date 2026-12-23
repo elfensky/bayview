@@ -1042,6 +1042,26 @@
       "name": "Sipeed NanoKVM PCIe"
     },
     {
+      "id": "graphics-card",
+      "kind": "card",
+      "name": "Graphics card"
+    },
+    {
+      "id": "hba-8-port",
+      "kind": "card",
+      "name": "HBA, 8 ports"
+    },
+    {
+      "id": "network-card",
+      "kind": "card",
+      "name": "Network card"
+    },
+    {
+      "id": "other-card",
+      "kind": "card",
+      "name": "Other card"
+    },
+    {
       "id": "amd-am1",
       "kind": "socket",
       "name": "AMD AM1"

@@ -36,6 +36,9 @@
   ],
   "cpu": [160, 102, 120, 77],
   "memory": [[150, 62, 142, 33], [150, 188, 142, 32]],
+  "socket": "TR4",
+  "memorySlots": {"count": 8, "type": "DDR4"},
+  "sata": {"count": 8, "area": [58, 227, 57, 17]},
   "drive": [22, 80],
   "sockets": [
     {

@@ -100,7 +100,7 @@ function storageMap(host, storage, configure) {
   }
 
   function render() {
-    const {config,chassis,board,card,kvm,slots,bindings,problem} = savedLayout(storage);
+    const {config,chassis,board,cards,slots,bindings,cables,problem} = savedLayout(storage);
     const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live:!!latest && !failed});
     const all = [...placed.filter(p => p.state !== 'empty'),...loose];
     const count = state => all.filter(d => d.state === state).length;
@@ -116,14 +116,14 @@ function storageMap(host, storage, configure) {
     setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
 
     selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
-    const next = JSON.stringify([config,placed,loose,selected,side,message]);
+    const next = JSON.stringify([config,placed,loose,cables,selected,side,message]);
     if (next === drawn) return;
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
     view.replaceChildren();
     const map = node(view,'div',null,'map');
     const pen = {selected,choose};
-    const ports = {side,toggle(name) {
+    const sides = {side,toggle(name) {
       side = side === name ? null : name;
       render();
       ui.querySelector('.ports')?.scrollIntoView({block:'nearest'});
@@ -131,19 +131,20 @@ function storageMap(host, storage, configure) {
 
     if (config) {
       const inCase = !!(chassis.sockets?.length || chassis.panel);
-      const own = (board.sockets.length || kvm || board.panel) && board;
+      const own = (board.sockets.length || cards.length || board.panel) && board;
       const bases = [inCase && chassis,(!inCase || !chassis.mount) && own].filter(Boolean);
       // A front view is wide, so its board and cards go in a row below it.
       const rows = bases.length > 1 ? 2 : 1;
       const [first,parts = first] = Array.from({length:rows},() => node(map,'div',null,'parts'));
-      const shares = bases.map((base,i) => mainDrawing(i ? parts : first,base,{config,chassis,board,card,kvm,placed},pen,ports).share);
+      const shares = bases.map((base,i) => mainDrawing(i ? parts : first,base,{chassis,board,cards,placed},pen,sides).share);
       const share = shares.at(-1) ?? 0;
-      if (card || kvm) {
-        const cards = node(parts,'div',null,'cards');
-        cards.style.flex = '.85 1 0';
-        for (const part of [card,kvm]) if (part) cardDrawing(cards,part,config,placed,pen);
+      const drawn = cards.filter(c => c.sockets.length).sort((a,b) => (a.kind === 'kvm') - (b.kind === 'kvm'));
+      if (drawn.length) {
+        const column = node(parts,'div',null,'cards');
+        column.style.flex = '.85 1 0';
+        for (const part of drawn) cardDrawing(column,part,placed,pen);
       }
-      map.style.width = Math.max(rows > 1 ? shares[0] : 0,share + (card || kvm ? .85 : 0),.85) * 480 + 'px';
+      map.style.width = Math.max(rows > 1 ? shares[0] : 0,share + (drawn.length ? .85 : 0),.85) * 480 + 'px';
       const panel = [board.panel,chassis.panel].find(p => p?.side === side);
       if (panel) portView(map,panel,placed,pen);
     }
@@ -162,11 +163,11 @@ function storageMap(host, storage, configure) {
         button.insertAdjacentHTML('afterbegin',stickArt('right'));
       }
     }
-    details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
+    details([...placed,...loose].find(d => d.key === selected),loose,config,slots,cables);
     [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
   }
 
-  function details(item, loose, config, slots) {
+  function details(item, loose, config, slots, cables) {
     const box = node(view,'div',null,'detail');
     box.tabIndex = -1;
     if (message) node(box,'p',message).setAttribute('role','alert');
@@ -183,7 +184,7 @@ function storageMap(host, storage, configure) {
       const isKvm = item.socket === 'KVM';
       const isPort = usbOnly(item.socket) && !isKvm;
       const known = loose.filter(d => d.serial && !failed && (d.usb || !usbOnly(item.socket)));
-      node(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which ' + (isPort ? 'USB disk' : 'drive') + ' is in ' + item.socket + '?');
+      node(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which ' + (isPort ? 'USB disk' : 'drive') + ' is in ' + socketName(item.socket) + '?');
       node(box,'p',isKvm ? known.length ? 'Select the USB disk that disappears when you turn off the virtual disk in the KVM.' :
         'There is no USB disk with a unique serial. Turn on the virtual disk in the KVM.' :
         isPort ? known.length ? 'Compare the model and size with the stick.' : 'There is no USB disk with a unique serial left to place.' :
@@ -196,8 +197,8 @@ function storageMap(host, storage, configure) {
       }
       return;
     }
-    const actions = readings(box,item);
-    if (item.socket) node(actions,'button','Remove from ' + item.socket,'plain').onclick = () => place(null);
+    const actions = readings(box,item,cables[item.serial]);
+    if (item.socket) node(actions,'button','Remove from ' + socketName(item.socket),'plain').onclick = () => place(null);
   }
 
   render();
