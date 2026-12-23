@@ -1,6 +1,6 @@
-import { configuration, find, hardware, matchPart, node, onBoard, percent, placeImage, ports, positions, seat, socketName, upgrade, usbOnly } from './map.js';
+import { boardDetails, componentStyle, frontView, memorySummary, configuration, find, hardware, matchPart, node, onBoard, percent, placeImage, ports, positions, seat, socketName, upgrade, usbOnly } from './map.js';
 
-const wizardStyle = `
+const wizardStyle = componentStyle + `
 :host {display:block;container-type:inline-size;color:#eff6fa;background:#172734;font:15px/1.4 system-ui;color-scheme:dark;overflow-wrap:anywhere;border-radius:10px}
 * {box-sizing:border-box;min-width:0}
 [hidden] {display:none!important}
@@ -39,6 +39,15 @@ figcaption {position:absolute;top:100%;left:0;right:0;padding-top:8px;text-align
 .pin {position:absolute;transform:translate(-50%,-50%);min-height:24px;min-width:24px;padding:2px 6px;font-size:12px;line-height:1.2;border-radius:14px;
   background:#101d28;box-shadow:0 1px 4px #000;white-space:nowrap}
 .pin.tall {writing-mode:vertical-rl;min-width:0;padding:6px 0}
+.pin.bay {min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:3px;box-shadow:none;font-size:clamp(9px,2.4cqw,12px)}
+.pin.bay span {display:block;max-inline-size:100%;text-overflow:ellipsis;overflow:hidden}
+.pin.bay:focus-visible {outline-offset:-3px}
+.pin.slot:not(:hover,:focus-visible,.now) {color:transparent;box-shadow:none;background:#83d9ff22;border:1px solid #83d9ff77}
+.pin.slot {padding:2px;min-width:0;min-height:0;border-radius:3px;z-index:1}
+.pin.slot:is(:hover,:focus-visible,.now) {z-index:2}
+figure {container-type:inline-size}
+.ram {display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+.ram select {padding:6px}
 .pin.free {border:2px solid #83d9ff}
 .pin.used {background:#46647a;opacity:1}
 .pin.now {background:#83d9ff;color:#092334;font-weight:650}
@@ -109,7 +118,7 @@ export function mount(root, library, storage, watch) {
 
   const steps = ['Case','Motherboard','Cards',...watch ? ['Drives'] : [],'Check'];
   let draft = {version:2,chassis:null,board:null,cards:[],occupied:[]}, drives = {}, cables = {};
-  let saved, last, latest, damaged = false, step = 0, view, slot, chosen, marked, search = '', serials = false;
+  let activeDimm, saved, last, latest, damaged = false, step = 0, view, slot, chosen, marked, search = '', serials = false;
 
   const parts = () => hardware(library,draft);
   const state = () => JSON.stringify([draft,drives,cables]);
@@ -160,7 +169,9 @@ export function mount(root, library, storage, watch) {
     const before = parts();
     const setBoard = value => {
       if (value === draft.board) return;
+      activeDimm = undefined;
       draft.board = value;
+      delete draft.dimms;
       draft.cards = [];
       cables = {};
     };
@@ -204,32 +215,51 @@ export function mount(root, library, storage, watch) {
   // `pin` gives the look of a position: class, words for a screen reader and what a press does.
   function drawing(base, {pin,boxes = [],slots} = {}) {
     const {chassis,board} = parts();
-    const [width,height] = base.size;
+    const {size,front} = frontView(base);
+    const [left,top,width,height] = base.crop ?? [0,0,...size];
     const figure = node(article.firstChild,'figure',null,base.side && 'panel');
     figure.style.aspectRatio = width + '/' + height;
     // A tall drawing must not fill more than one screen.
     figure.style.maxWidth = 'min(100%,' + Math.round(Math.min(640,520 * width / height)) + 'px)';
-    placeImage(figure,base.size,base,[0,0,width,height]);
+    if (base.crop) {
+      const crop = node(figure,'div');
+      Object.assign(crop.style,{position:'absolute',inset:0,overflow:'hidden'});
+      placeImage(crop,[width,height],base,[-left,-top,...base.size]);
+    } else placeImage(figure,size,base,[0,0,...base.size]);
+    if (front) placeImage(figure,size,base.panel,front);
     const mounted = base === chassis && chassis.mount && board;
-    if (mounted) placeImage(figure,base.size,board,seat(chassis,board.size),chassis.turned);
-    const at = (element, {x,y}) => Object.assign(element.style,{left:percent(x,width),top:percent(y,height)});
+    if (mounted) placeImage(figure,size,board,seat(chassis,board.size),chassis.turned);
+    const at = (element, {x,y}) => Object.assign(element.style,{left:percent(x-left,width),top:percent(y-top,height)});
+    if (mounted || base === board) boardDetails(figure,board,mounted && chassis,(element,place,[w,h]) => {
+      Object.assign(at(element,place),{width:percent(w,width),height:percent(h,height)});
+    },{dimms:draft.dimms,active:marked === 'Memory slots' ? activeDimm : undefined,slots:!slots});
     for (const box of boxes) Object.assign(at(node(figure,'i',null,'box'),box),{width:percent(box.w,width),height:percent(box.h,height)});
     function add(id, place, text, tall, {className,note,run}) {
       const element = button(figure,'pin ' + id,text,'pin ' + className + (tall ? ' tall' : ''),run);
       element.disabled = !run;
       element.setAttribute('aria-label',socketName(id) + ', ' + note);
       at(element,place);
+      element.title = socketName(id) + ' · ' + note;
+      return element;
     }
     // The name follows the long side of an upright drive. Else the names in a row of trays cover each other.
     const own = (part, place, turned) => {
       for (const s of part.sockets ?? []) {
         const [w,h] = s.drive ?? part.drive ?? [1,1];
-        add(s.id,place(s),s.id.split('/').at(-1).replace('_32G','').replace(/^.+-USB-/,''),turned ? w > 2 * h : h > 2 * w,pin(s.id));
+        const text = part.kind === 'kvm' ? 'SD' : s.id.split('/').at(-1).replace('_32G','').replace(/^.+-USB-/,'');
+        const button = add(s.id,place(s),part.side ? text : '',turned ? w > 2 * h : h > 2 * w,pin(s.id));
+        if (part.side) continue;
+        button.classList.add('bay');
+        node(button,'span',text);
+        Object.assign(button.style,{width:percent(turned ? h : w,width),height:percent(turned ? w : h,height)});
       }
     };
     if (pin) own(base,s => s);
     if (pin && mounted) own(board,s => onBoard(chassis,board.size,s),chassis.turned);
-    if (slots) for (const c of base.connectors) add(c.id,{x:c.x,y:height * .34},c.id,true,slots(c.id));
+    if (slots) for (const c of base.connectors) {
+      const pin = add(c.id,{x:c.x,y:height * .34},c.id,true,slots(c.id));
+      pin.classList.add('slot');
+    }
     node(figure,'figcaption',(base.title ?? base.name) + (base.slot ? ' in ' + base.slot : ''));
   }
 
@@ -320,7 +350,7 @@ export function mount(root, library, storage, watch) {
         picker('board',fits,draft.board,p => [p.formFactor === 'manual' ? '' : p.formFactor,p.connectors.length && plural(p.connectors.length,'PCIe slot'),
           p.sockets.length && plural(p.sockets.length,p.formFactor === 'manual' ? 'numbered position' : 'M.2 socket')].filter(Boolean).join(', '));
       }
-      if (board) drawing(board,{boxes:places(board)[marked] ?? []});
+      if (board) drawing(board,{boxes:marked === 'Memory slots' && activeDimm !== undefined ? [] : places(board)[marked] ?? []});
       else node(article.firstChild,'p','Choose a motherboard to see its drawing here.');
     },
     Cards() {
@@ -389,7 +419,7 @@ export function mount(root, library, storage, watch) {
         button(item,'change ' + name,'Change','',() => go(steps.indexOf(name))).setAttribute('aria-label','Change ' + name);
       }
       line('Case',[chassis.name]);
-      line('Motherboard',[board.name]);
+      line('Motherboard',[board.name],memorySummary(draft.dimms));
       line('Cards',cards.length ? cards.map(c => (c.title.trim() || c.name) + ' in ' + c.slot) : ['None']);
       if (watch) {
         const all = known(), left = all.filter(d => !placeOf(d.serial)).length;
@@ -542,6 +572,7 @@ export function mount(root, library, storage, watch) {
     const list = node(aside,'div',null,'list facts');
     for (const [name,value] of facts) {
       const row = button(list,'fact ' + name,'','fact',() => {
+        activeDimm = undefined;
         marked = marked === name ? undefined : name;
         render();
       });
@@ -551,6 +582,38 @@ export function mount(root, library, storage, watch) {
       row.setAttribute('aria-pressed',String(marked === name));
     }
     if (places(board)[facts[0][0]]?.length) node(aside,'p','Select a line to see it in the drawing.');
+    if (latest?.once?.model) node(aside,'p','CPU reported by TrueNAS: ' + latest.once.model);
+    if (board.memorySlots) {
+      if (marked === 'Memory slots') memoryEditor(board);
+      else button(aside,'memory','Edit memory slots','',() => { marked = 'Memory slots'; render(); });
+    }
+  }
+
+  function memoryEditor(board) {
+    node(aside,'p','Select the capacity of each module. The drawing highlights the selected slot. Leave unverified slots as Unknown.');
+    const grid = node(aside,'div',null,'ram');
+    const values = draft.dimms ?? Array(board.memorySlots.count).fill(null);
+    values.forEach((value,i) => {
+      const field = node(node(grid,'label','Slot ' + (i+1)),'select');
+      field.dataset.key = 'dimm ' + i;
+      for (const n of new Set([null,0,1,2,4,8,12,16,24,32,48,64,96,128,192,256,512,1024,value])) {
+        node(field,'option',n === null ? 'Unknown' : n === 0 ? 'Empty' : n + ' GiB').value = n ?? '';
+      }
+      field.value = value ?? '';
+      field.onfocus = () => {
+        if (activeDimm === i) return;
+        activeDimm = i;
+        article.firstChild.replaceChildren();
+        drawing(board);
+      };
+      field.onchange = () => {
+        activeDimm = i;
+        values[i] = field.value === '' ? null : Number(field.value);
+        if (values.every(n => n === null)) delete draft.dimms;
+        else draft.dimms = values;
+        render(field.dataset.key);
+      };
+    });
   }
 
   const ready = i => i === 0 || !!draft.chassis && (i === 1 || !!draft.board);
@@ -650,7 +713,7 @@ export function mount(root, library, storage, watch) {
   last = state();
   open();
   render();
-  const facts = result => JSON.stringify([result?.once?.system_product,result?.drives.map(d => [d.serial,d.name,d.model,d.size,d.usb,d.listed])]);
+  const facts = result => JSON.stringify([result?.once?.system_product,result?.once?.model,result?.drives.map(d => [d.serial,d.name,d.model,d.size,d.usb,d.listed])]);
   const stop = watch?.(result => {
     if (!result) return;
     const same = facts(result) === facts(latest);

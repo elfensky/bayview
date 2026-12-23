@@ -4,7 +4,7 @@
 
 ## Find Bayview
 
-Select **Bayview** below **Storage** in the sidebar. The collapsed sidebar shows a server icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right. The page must be an HTTPS page under `/ui/`.
+Open **Storage** or **Dashboard** in TrueNAS SCALE. Select **Set up hardware** or **Edit hardware**. Both buttons open the same configurator.
 
 ## Userscript managers
 
@@ -22,7 +22,7 @@ The layout does not move with the script. Do these steps for each NAS address.
 
 ## See drive health on the Storage page
 
-Open **Storage**. The Bayview panel is below the page title. It shows each part that holds drives.
+Open **Storage**. The Bayview panel is below the page title. The drive list shows capacity and temperature when available. Select a row or a drive for details. Point to a socket or use Tab to see its label.
 
 | Colour | Meaning |
 | --- | --- |
@@ -45,7 +45,7 @@ A drive is orange only if TrueNAS raises an alert with its serial. Bayview does 
 A KVM such as the NanoKVM PCIe can share its memory card with the NAS as a USB disk. TrueNAS shows it as a normal disk, for example `sda` with the model `USB_Mass_Storage`.
 
 1. Select **Edit hardware** or **Set up hardware**. In the step **Cards**, add the KVM to its PCIe slot.
-2. Select the KVM in the drawing. The whole card is one position.
+2. Select **SD** on the NanoKVM drawing. The dashed outline marks the microSD position.
 3. Select the USB disk that disappears when you turn off the virtual disk in the KVM.
 
 Do not add this disk to a pool. If you turn it off in the KVM, its position becomes grey and does not count as a problem. A NanoKVM can report the general serial `0123456789ABCDEF`. If two disks have the same serial, Bayview cannot tell them apart and does not assign them.
@@ -54,9 +54,9 @@ TrueNAS does not tell which disk belongs to a KVM, so Bayview does not guess. So
 
 ### USB sticks
 
-A listed motherboard has a view of its rear ports. A listed case has a view of its front ports.
+The Gigabyte X399 AORUS PRO has a rear port view. The Antec P100 and Sliger CX4150a have full front views.
 
-1. Select **Rear USB** or **Front USB** in the drawing. The ports have numbers.
+1. Select **Rear USB** or **Front USB** below the drawing. The ports have numbers.
 2. Select the port with the stick. Select the USB disk. Compare the model and size.
 
 The stick then shows at the edge of the case. Select it to open the view with its port. In the main drawing, sticks in ports above each other stand side by side. The port view shows the exact port.
@@ -69,8 +69,8 @@ Open **Dashboard**. Bayview is the first tile between the TrueNAS widgets and ha
 
 Select **Case**, **Board**, **Card** or **KVM** for another drawing. Two cards of the same type have their slot in the name. **Board** is there only if the case drawing shows the front. Drives have the same colours as on the Storage page.
 
-- Blue memory and CPU marks mean "found". TrueNAS gives no health reading for them, so they are never green.
-- The memory size is the size that the system can use. It is a little less than the installed modules.
+- TrueNAS reports the CPU model and usable memory. It gives no health reading for either.
+- Select **Memory** to see saved slot capacities. Usable memory can be less than the installed total.
 - The outline of a card has the colour of its worst drive. Select the card to see its side view.
 - A card without drives, such as a graphics card or an HBA, has a grey outline. Bayview has no reading for it.
 - The strip of a card shows the slot, not the real size of the card.
@@ -89,6 +89,14 @@ The configurator has five steps. It works on a desktop and on a phone. The drawi
 4. **Drives.** Select a drive, then its place in the drawing or in the list. A drive goes in a tray, an M.2 socket on the board or an M.2 socket on a card. A USB disk goes in a USB port or in the KVM. For a drive in the case, you can also select the port at the other end of its cable: a SATA port of the motherboard or a port of an HBA. This step is only on the NAS.
 5. **Check.** Compare the parts with your machine. Select **Change** to go back to a part. Select **Save layout**.
 
+### Memory slots
+
+On **Motherboard**, select **Edit memory slots**. Select a slot to highlight it in the drawing. The numbers follow the drawing and can differ from labels on the board. Select the module capacity in GiB, **Empty** or **Unknown**. Select **Check** and **Save layout**.
+
+Blue bars show modules you recorded. The selected slot turns yellow. TrueNAS reports total usable memory through this connection. It does not identify individual modules. The layout file includes manual slot entries. A different motherboard clears them.
+
+### Hardware selection
+
 Bayview suggests the case and the board if TrueNAS reports a name that is in the catalog. Compare the suggestion with your hardware. The website cannot see your NAS, so it suggests nothing.
 
 The numbers of lanes are electrical. A long slot can have few lanes, so a general card fits in each slot and shows a note. An exact model needs the number of lanes in its profile. Verify card clearance and PCIe bifurcation separately.
@@ -99,7 +107,7 @@ In the step **Check**, select a free position in the drawing to mark it as used 
 
 If you change the case, the drives on the board keep their places. If you change the board, the drives in the case keep theirs. If you remove a card, its drives lose their places and cables. Bayview asks first. Nothing changes on the NAS or in the saved layout until you select **Save layout**.
 
-Bayview opens your saved layout first. The website stores one layout per browser origin. The NAS script keeps its own layout for each NAS origin. Use **Import JSON** to transfer a layout. Version 0.11.0 reads older layouts, assignments and files. It saves them in a new format that older versions cannot read.
+Bayview opens your saved layout first. The website stores one layout per browser origin. The NAS script keeps its own layout for each NAS origin. Use **Import JSON** to transfer a layout. Bayview reads older layouts. Versions before 0.12.0 do not retain memory slot entries.
 
 ## Back up and restore
 
@@ -111,26 +119,8 @@ Select **Import JSON** on the destination NAS. For a file without serials, Bayvi
 
 The public configurator accepts only files without serials.
 
-## View your system
+## Reports and local data
 
-Bayview opens a read-only page in the TrueNAS content area. Select a hardware item for socket counts. Select a socket or drive for its identity, capacity, pool and available statistics. Only exact serial matches connect a report or selected VDEV to a drive. The report list also shows charts without usable serials.
+Select a drive, then **Open disk report** for interval statistics in TrueNAS. CPU and memory reports are available from the Dashboard tile. A missing drive has no report link.
 
-Select **Configurator** to set up hardware, assign drives or import a backup. Close the configurator to see your changes. Select **Back to TrueNAS**, press **Esc** or choose another sidebar destination to leave Bayview. The page uses the current TrueNAS URL and keeps the original page in place.
-
-The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage and Dashboard panels on 25.10.10, with temporary in-memory storage. The configurator was tested on 25.10.10 in the same way. Installation in a userscript manager and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in your userscript manager if desired. The launcher checks for TrueNAS page elements. The userscript manager handles updates.
-
-## Monitor drives
-
-The Bayview page collects its readings from the TrueNAS pages you visit. The panels on the Storage page and the Dashboard do not need these steps.
-
-1. Visit **Storage → Disks**. Show Name, Serial, Disk Size and Pool. Model is optional. Clear filters and expand the list.
-2. Visit **Storage** for pool health and aggregate temperatures. Expand **View VDEVs** for device status and ZFS errors. Select a device for details. Bayview shows excerpts in page order.
-3. Visit **Reporting → Disk** for interval statistics. Read Max, Mean and Min with the displayed range and units. These values describe the interval. They do not measure current activity.
-
-The script checks rendered TrueNAS pages every two seconds. Bayview pauses collection while the overview covers the source. Each source shows the latest visible subset in this tab. Selected VDEV error counts remain available per serial. The timestamp records when the observation changed. Unchanged observations become stale after five minutes. Reloading or signing out clears observations. Revisit the source to collect them again.
-
-A filter, pagination, a collapsed row or an unsupported page can hide data. Absence does not indicate drive loss or failure. A new device name with the same serial retains the assignment. A different serial requires manual verification. Bayview never matches reports to sockets by device name.
-
-The userscript manager stores assignments separately for each HTTPS origin, case and motherboard. Use a distinct origin for each NAS. Accounts in the same browser profile share these local settings. Manual occupancy remains independent. The public configurator has no monitor.
-
-The readers target English TrueNAS SCALE 25.10 pages. Hidden columns, different labels or custom chart markup can leave readings unavailable. Verify the source page and physical drive label before servicing hardware.
+The userscript manager stores assignments by HTTPS origin, case and motherboard. Use a distinct origin for each NAS. Accounts in the same browser profile share these settings. A new device name with the same serial retains the assignment. Verify the physical label before you replace a drive.

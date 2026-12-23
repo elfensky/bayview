@@ -106,6 +106,12 @@ export function configuration(library, input) {
   if (new Set(sorted.map(s => s.slot)).size !== sorted.length) throw new Error('Two cards in one slot');
   if (sorted.filter(s => find(library,'kvm',s.id)).length > 1) throw new Error('More than one KVM');
   const result = {version,chassis,board,cards:sorted,occupied};
+  if (input.dimms !== undefined) {
+    const {dimms} = input;
+    if (!Array.isArray(dimms) || dimms.length !== b.memorySlots?.count ||
+        !dimms.every(n => n === null || Number.isInteger(n) && n >= 0 && n <= 4096)) throw new Error('Unsupported memory layout');
+    if (dimms.some(n => n !== null)) result.dimms = [...dimms];
+  }
   const slots = positions(c,b,...hardware(library,result).cards);
   if (!Array.isArray(occupied) || new Set(occupied).size !== occupied.length ||
       !occupied.every(id => slots.includes(id))) throw new Error('Unknown or repeated socket');
@@ -122,6 +128,52 @@ export function matchPart(library, kind, labels = []) {
 }
 
 export const percent = (v, max) => (100*v/max) + '%';
+
+// Front panels use three drawing units per mm. Leave the space for USB sticks between the views.
+export function frontView(part, gap = 12) {
+  const [w,h] = part.size;
+  if (part.panel?.side !== 'Front' || !part.panel.crop) return {size:part.size};
+  const [a,b] = part.panel.size.map(n => n/3);
+  return part.turned ? {size:[w+gap+a,h],front:[w+gap,0,a,h]} : {size:[w,h+gap+b],front:[0,h+gap,w,b]};
+}
+
+export function memorySummary(dimms) {
+  return dimms?.map((size,i) => size === null ? '' : 'Slot ' + (i+1) + ': ' + (size ? size + ' GiB' : 'empty')).filter(Boolean).join(' · ');
+}
+
+export const componentStyle = `
+.component {position:absolute;transform:translate(-50%,-50%);border:0;padding:0;background:none;color:white;cursor:help}
+.component:focus-visible,.component:hover {outline:1px solid #91ddff;outline-offset:-1px;z-index:3}
+.component:is(:hover,:focus-visible)::after {content:attr(aria-label);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font:12px/1.3 system-ui;white-space:normal;width:max-content;max-width:min(170px,42cqw);overflow-wrap:anywhere;background:#101d28;border:1px solid #617c8f;padding:3px 6px;border-radius:4px;pointer-events:none}
+.module {position:absolute;transform:translate(-50%,-50%);background:#69bfdf;box-shadow:inset 0 0 0 1px #bde9ff;pointer-events:none}
+.module.empty {background:transparent;box-shadow:inset 0 0 0 1px #94a4aa}
+.module.active {background:#ffc977;box-shadow:none}
+`;
+
+// Slot numbers follow the drawing, independent of how the case turns the board.
+export function boardDetails(art, board, chassis, put, {dimms,active,cpu,slots = true} = {}) {
+  function area(element,[x,y,w,h]) {
+    const middle = {x:x+w/2,y:y+h/2};
+    put(element,chassis ? onBoard(chassis,board.size,middle) : middle,chassis?.turned ? [h,w] : [w,h]);
+  }
+  function label(box,name) {
+    const hint = node(art,'span',null,'component');
+    hint.tabIndex = 0;
+    hint.setAttribute('role','img');
+    hint.setAttribute('aria-label',name);
+    area(hint,box);
+  }
+  if (board.cpu) label(board.cpu,[board.socket,cpu].filter(Boolean).join(' · ') || 'CPU');
+  if (slots) for (const c of board.connectors) label([c.x-5,board.size[1]*.17,10,board.size[1]*.36],c.id);
+  for (const [i,box] of (board.dimms ?? []).entries()) {
+    const size = dimms?.[i];
+    if (size == null && i !== active) continue;
+    const mark = node(art,'i',null,'module' + (i === active ? ' active' : size ? '' : ' empty'));
+    area(mark,box);
+    if (slots) label(box,'Slot ' + (i+1) + ' · ' + (size == null ? 'Unknown' : size ? size + ' GiB' : 'Empty'));
+  }
+}
 
 export function placeImage(figure, [width,height], profile, [x,y,w,h], turned) {
   if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];

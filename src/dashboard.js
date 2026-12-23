@@ -6,6 +6,8 @@ header {margin:0}
 h2 {font-size:16px;line-height:1.35}
 .view {flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
 .drawing {width:var(--wide);align-self:center}
+.drawing .kvm-slot {color:transparent}
+.drawing .drive[aria-pressed=true] {outline-width:1px}
 .drawing figure {width:auto!important}
 :is(.case,.board) .drive {line-height:1}
 :is(.case,.board) .drive small,figcaption {display:none}
@@ -25,11 +27,16 @@ h2 {font-size:16px;line-height:1.35}
 .mark {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;overflow:hidden;border-radius:3px;cursor:pointer;
   border:1.5px solid var(--led,#8a9094);background:color-mix(in srgb,var(--led,#8a9094) 20%,#14191c);color:#fff;
   font-size:clamp(9px,3cqw,12px);line-height:1.1;white-space:nowrap}
+.mark:not(:hover,:focus-visible,[aria-pressed=true]) {color:transparent;background:transparent;border-color:transparent}
 .mark.card {background:#14191c}
+.mark.card:not(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--led,#8a9094);background:#14191c99}
+.mark.card:is(.bad,.warn):not(:hover,:focus-visible,[aria-pressed=true]) {color:white}
+.art .module {z-index:1}
+
 .mark.bad,.mark.warn {border-width:3px;font-weight:600}
 .mark.tall {writing-mode:vertical-rl}
 .mark:hover {filter:brightness(1.2)}
-.art .mark:focus-visible,.mark[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
+.art .mark:focus-visible,.mark[aria-pressed=true] {outline:2px solid #fff;outline-offset:-2px}
 .row:focus-visible {outline-offset:-2px}
 .detail {gap:6px;padding:0 4px}
 .detail dl {display:grid;gap:1px;line-height:1.35}
@@ -88,6 +95,7 @@ function dashboardMap(host, storage, configure) {
     const wrong = faults(all);
     const drives = live ? driveFact(placed,loose) : {state:'unknown',text:'No reading'};
     const facts = machineFacts(latest?.once);
+    if (config?.dimms) facts.memory.slots = 'Manual · ' + memorySummary(config.dimms);
     const text = !latest ? 'Waiting for TrueNAS' : failed ? 'No current reading' : 'Drives: ' + drives.text;
     if (title.textContent !== text) title.textContent = text;
     title.className = drives.state;
@@ -175,10 +183,14 @@ function dashboardMap(host, storage, configure) {
           button.textContent = (signs[state] ?? '') + name;
           button.dataset.key = key;
           button.setAttribute('aria-pressed',String(selected === key));
-          button.setAttribute('aria-label',[other?.name ?? name,text,note].filter(Boolean).join(', '));
+          button.title = [other?.name ?? name,key === 'part:cpu' && board.socket,text,note].filter(Boolean).join(', ');
+          button.setAttribute('aria-label',button.title);
           put(button,{x,y},[w,h]);
           button.onclick = () => choose(key);
           art.insertBefore(button,drive);
+        }
+        if ((part === board || chassis.mount) && config.dimms) {
+          boardDetails(art,{...board,cpu:null},part === chassis && chassis,put,{dimms:config.dimms,slots:false});
         }
       } else cardDrawing(frame,part,placed,pen);
       // Room for a title of two lines above the drawing.
@@ -204,7 +216,7 @@ function dashboardMap(host, storage, configure) {
     }
     const [name,fact] = machineParts[key];
     node(box,'h3',name);
-    for (const line of [facts[fact].text,facts[fact].note]) if (line) node(box,'p',line);
+    for (const line of [facts[fact].text,facts[fact].slots,facts[fact].note]) if (line) node(box,'p',line);
     reportLink(node(box,'div',null,'actions'),'Open ' + name + ' report','/ui/reportsdashboard/' + fact);
   }
 

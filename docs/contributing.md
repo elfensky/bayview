@@ -9,6 +9,7 @@ The configurator lists every part. [The catalog](../hardware/index.json) has the
 - **Rack cases and servers**: Supermicro, Rosewill, Norco, Inter-Tech, Sliger, Dell PowerEdge, HPE ProLiant, Lenovo System x, and the NetApp DS4246 and Dell MD1200 shelves
 - **Small and used systems**: Intel NUC, Raspberry Pi, ROCK 5B+, ODROID-H4, ZimaBoard, Protectli, Minisforum, Dell OptiPlex, HP EliteDesk, HPE MicroServer and Lenovo ThinkCentre
 - **Motherboards**: consumer boards of ASUS, ASRock, Gigabyte and MSI, and server boards of Supermicro, ASRock Rack and Gigabyte
+- **Fans** — [Noctua 120 mm illustrations](../hardware/fans/README.md). Keep them separate from case drawings.
 - **Cards**: a general graphics card, HBA, network card and other card, [ASUS Hyper M.2 X16 V2](../hardware/asus-hyper-m2-x16-v2) and [Sipeed NanoKVM PCIe](../hardware/sipeed-nanokvm-pcie)
 - **Sockets**: CPU, memory, PCIe and M.2. They are drawings for reference. The configurator does not show them.
 
@@ -28,7 +29,9 @@ The diagrams are approximate. Confirm physical labels and drive serials before r
 
    Name a socket after the label on the hardware, such as `M2_1` on a board. For drive bays, use `Tray-1` for a numbered bay, `R1C1` for a row and column, `SSD-1` for a 2.5 inch place and `Rear-1` for a bay at the rear.
 
-   A board or case can have a `panel` with USB ports. Draw it in `panel.svg` with three units per mm. Set `side` to `Rear` for a board or `Front` for a case. Start each socket ID with `Rear-USB-` or `Front-USB-`. Set `along` to the place of the port in the main view: `x`, or `y` for the front of a turned case. Set `upright` to true for vertical ports.
+   The build uses the outlined drive rectangles for display, including the microSD position on a KVM. Keep each socket centre within eight units of exactly one rectangle. Draw each memory slot as one rectangle with two clips in the **Memory slots** group. Preserve their order because it identifies saved modules.
+
+   A board or case can have a `panel` with USB ports. Draw it in `panel.svg` with three units per mm. Set `side` to `Rear` for a board or `Front` for a case. Start each socket ID with `Rear-USB-` or `Front-USB-`. Set `along` to the place of the port in the main view: `x`, or `y` for the front of a turned case. Set `upright` to true for vertical ports. Draw the full front at the same scale. Set `panel.crop` to the USB detail rectangle as `[x,y,width,height]`. Align a tower by height and a rack case by width.
 4. Run `node rules.mjs hardware/<id>` to check the drawing rules. Run `node build.mjs` and `npm test` with Node 26. Include the regenerated userscript and web catalog.
 5. Open a pull request with the model, revision and references. Include only artwork and data you have the right to publish.
 

@@ -38,6 +38,11 @@ function validPanel({kind,size,turned,panel}, names) {
   if (side !== {board:'Rear',case:'Front'}[kind] || typeof name !== 'string' || !name.trim() || !Array.isArray(panel.size) ||
       panel.size.length !== 2 || !panel.size.every(n => Number.isFinite(n) && n > 0) || !safeDrawing(panel.image) ||
       !Array.isArray(sockets) || !sockets.length) return false;
+  if (panel.crop) {
+    if (!Array.isArray(panel.crop) || panel.crop.length !== 4 || !panel.crop.every(Number.isFinite)) return false;
+    const [x,y,w,h] = panel.crop;
+    if (x < 0 || y < 0 || w <= 0 || h <= 0 || x+w > panel.size[0] || y+h > panel.size[1]) return false;
+  }
   return sockets.every(s => {
     const valid = typeof s.id === 'string' && /^[\w-]+$/.test(s.id) && s.id.startsWith(side + '-USB-') && !names.has(s.id) &&
       inside(s.x,panel.size[0]) && inside(s.y,panel.size[1]) && inside(s.along,size[turned ? 1 : 0]);
@@ -63,6 +68,7 @@ function validate({version,components}) {
     const count = n => Number.isInteger(n) && n > 0 && n <= 64;
     const text = value => typeof value === 'string' && value.trim() && value.length <= 40;
     const area = r => Array.isArray(r) && r.length === 4 && r.every(Number.isFinite);
+    if (p.dimms !== undefined && !(Array.isArray(p.dimms) && p.dimms.length === p.memorySlots?.count && p.dimms.every(area))) throw new Error('Invalid memory slots');
     if (p.cpu !== undefined && !area(p.cpu) || p.memory !== undefined && !(Array.isArray(p.memory) && p.memory.every(area))) throw new Error('Invalid area');
     if (p.kind === 'card' ? !positive(p.lanes) || !text(p.short) || p.sockets || p.ports !== undefined && !count(p.ports) :
         p.kind === 'board' && (p.socket !== undefined && !text(p.socket) || p.memorySlots && !(count(p.memorySlots.count) && (p.memorySlots.type === undefined || text(p.memorySlots.type))) ||

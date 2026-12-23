@@ -29,12 +29,13 @@ export function checkDrawing(part, svg) {
       drawn.push(['x','y','width','height'].map(key => Number(a[key])));
     }
   }
-  if (part.kind === 'kvm') return;
   const sockets = part.sockets ?? [];
   assert.equal(drawn.length, sockets.length, say('drive colour is for the ' + sockets.length + ' positions in the profile'));
-  for (const s of sockets) {
-    assert(drawn.some(([x,y,w,h]) => Math.abs(x + w / 2 - s.x) <= 8 && Math.abs(y + h / 2 - s.y) <= 8), say(s.id + ' is not on its drawn position'));
-  }
+  return sockets.map(s => {
+    const matches = drawn.filter(([x,y,w,h]) => Math.abs(x + w / 2 - s.x) <= 8 && Math.abs(y + h / 2 - s.y) <= 8);
+    assert.equal(matches.length,1,say(s.id + ' needs one drawn position'));
+    return matches[0];
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
