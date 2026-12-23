@@ -62,9 +62,11 @@ function validate({version,components}) {
     if (p.panel && !validPanel(p,new Set())) throw new Error('Invalid port panel');
     const count = n => Number.isInteger(n) && n > 0 && n <= 64;
     const text = value => typeof value === 'string' && value.trim() && value.length <= 40;
+    const area = r => Array.isArray(r) && r.length === 4 && r.every(Number.isFinite);
+    if (p.cpu !== undefined && !area(p.cpu) || p.memory !== undefined && !(Array.isArray(p.memory) && p.memory.every(area))) throw new Error('Invalid area');
     if (p.kind === 'card' ? !positive(p.lanes) || !text(p.short) || p.sockets || p.ports !== undefined && !count(p.ports) :
         p.kind === 'board' && (p.socket !== undefined && !text(p.socket) || p.memorySlots && !(count(p.memorySlots.count) && (p.memorySlots.type === undefined || text(p.memorySlots.type))) ||
-          p.sata && !(count(p.sata.count) && (!p.sata.area || p.sata.area.length === 4 && p.sata.area.every(Number.isFinite))))) {
+          p.sata && !(count(p.sata.count) && (p.sata.area === undefined || area(p.sata.area))))) {
       throw new Error('Invalid part data');
     }
     if (p.kind === 'card' || isCase && !p.sockets) continue;
