@@ -20,6 +20,16 @@ The layout does not move with the script. Do these steps for each NAS address.
 2. Disable the script in Tampermonkey. Install it in Violentmonkey.
 3. Reload the NAS page. Open the configurator and select **Import JSON**.
 
+## Update Bayview
+
+Violentmonkey looks for a new version once a day and installs it. You do not have to do anything. Your layout stays. An open NAS page keeps the old version until you reload it.
+
+- **Update now:** open the Violentmonkey dashboard and select **Check for updates** at Bayview. Then reload the NAS page.
+- **Get a message:** select **Notify script updates** in the Violentmonkey settings. It is off by default and applies to all your scripts.
+- **Stop automatic updates:** clear **Allow update** in the settings of the script.
+
+Bayview itself does not look for updates, because it contacts no server except your NAS.
+
 ## See drive health on the Storage page
 
 Open **Storage**. The Bayview panel is below the page title. The drive list shows capacity and temperature when available. Select a row or a drive for details. Point to a socket or use Tab to see its label.
