@@ -1,0 +1,8 @@
+{
+  "id": "network-card",
+  "kind": "card",
+  "name": "Network card",
+  "short": "LAN",
+  "lanes": 4,
+  "size": [270, 150]
+}

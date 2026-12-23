@@ -104,11 +104,8 @@ function overview(host, storage, configure, leave) {
       const saved = storage.get();
       if (saved) config = configuration(library,JSON.parse(saved));
     } catch { add(content,'p','Saved layout unavailable.'); }
-    const board = library.find(p => p.id === config?.board);
-    const card = library.find(p => p.id === config?.carrier);
-    const chassis = library.find(p => p.id === config?.chassis);
-    const kvm = library.find(p => p.id === config?.kvm);
-    const slots = positions(chassis,board,card,kvm);
+    const {chassis,board,cards} = hardware(library,config);
+    const slots = positions(chassis,board,...cards);
     if (config) {
       try { bindings = storage.assignments(config,slots); }
       catch {
@@ -193,10 +190,10 @@ function overview(host, storage, configure, leave) {
       initial ??= () => select(button,show,false);
     }
     if (config) {
-      for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],[card,config.connector],[kvm,config.kvmSlot]]) {
+      for (const [part,type] of [[chassis,'Case'],[board,'Motherboard'],...cards.map(c => [c,c.slot])]) {
         if (!part) continue;
         const ids = part === chassis ? slots : positions(part);
-        choice(parts,part.name,type,()=>{
+        choice(parts,part.title ?? part.name,type,()=>{
           add(detail,'h2',part.name);
           const facts = add(detail,'div',null,'facts');
           fact(facts,'Sockets',String(ids.length));
@@ -212,7 +209,7 @@ function overview(host, storage, configure, leave) {
         const disk = resolveDisk(disks,serial);
         const summary = !bindings ? 'Assignments unavailable' : serial ? disk?.name || 'Unverified' :
           config.occupied.includes(id) ? 'Occupied · unassigned' : 'Unassigned';
-        choice(list,id,summary,()=>inspect(id,serial,disk));
+        choice(list,socketName(id),summary,()=>inspect(socketName(id),serial,disk));
       }
     }
     add(list,'h2','Observed drives · ' + disks.length);
@@ -221,7 +218,7 @@ function overview(host, storage, configure, leave) {
     for (const disk of disks) {
       const socket = slots.find(id => bindings?.[id] && bindings[id] === disk.serial);
       const unique = resolveDisk(disks,disk.serial);
-      choice(list,disk.name || 'Unknown device',[disk.size,unique ? socket : 'Ambiguous identity'].filter(Boolean).join(' · '),
+      choice(list,disk.name || 'Unknown device',[disk.size,unique ? socket && socketName(socket) : 'Ambiguous identity'].filter(Boolean).join(' · '),
         ()=>inspect(disk.name,disk.serial,disk));
     }
     if (reports.length) {

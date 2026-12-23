@@ -79,5 +79,9 @@
       32.5,
       144.3
     ]
-  ]
+  ],
+  "socket": "LGA4189",
+  "memorySlots": {
+    "count": 8
+  }
 }

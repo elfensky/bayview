@@ -1,0 +1,9 @@
+{
+  "id": "hba-8-port",
+  "kind": "card",
+  "name": "HBA, 8 ports",
+  "short": "HBA",
+  "lanes": 8,
+  "ports": 8,
+  "size": [330, 150]
+}

@@ -88,27 +88,21 @@ function stickArt(away) {
     '<rect class="body" x=".75" y="13" width="16.5" height="36.25" rx="3" stroke-width="1.5"/></g></svg>';
 }
 
-function node(parent, tag, text, className) {
-  const element = document.createElement(tag);
-  if (text) element.textContent = text;
-  if (className) element.className = className;
-  parent.append(element);
-  return element;
-}
-
 function savedLayout(storage) {
-  let config, bindings = {}, problem = '';
+  let config, bindings = {}, cables = {}, problem = '';
   try {
     const saved = storage.get();
     if (saved) config = configuration(library,JSON.parse(saved));
   } catch { problem = 'The saved hardware could not be read.'; }
-  const [chassis,board,card,kvm] = [config?.chassis,config?.board,config?.carrier,config?.kvm].map(id => library.find(p => p.id === id));
-  const slots = positions(chassis,board,card,kvm);
+  const {chassis,board,cards} = hardware(library,config);
+  const slots = positions(chassis,board,...cards);
   if (config) {
-    try { bindings = storage.assignments(config,slots); }
-    catch { problem = 'The saved drive positions could not be read.'; }
+    try {
+      bindings = storage.assignments(config,slots);
+      cables = storage.cables(config,ports(board,cards));
+    } catch { problem = 'The saved drive positions could not be read.'; }
   }
-  return {config,chassis,board,card,kvm,slots,bindings,problem};
+  return {config,chassis,board,cards,slots,bindings,cables,problem};
 }
 
 function readingNotes(latest, failed, problem) {
@@ -122,9 +116,9 @@ function driveButton(parent, item, {selected,choose,signs = {bad:'⚠ '}}, capti
   const button = node(parent,'button',null,'drive ' + state);
   button.dataset.key = key;
   button.setAttribute('aria-pressed',String(selected === key));
-  button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
-  const label = node(button,'span',(signs[state] ?? '') + (caption ?? (state === 'empty' ? socket : name)));
-  label.title = socket || name;
+  button.setAttribute('aria-label',[socketName(socket ?? ''),name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
+  const label = node(button,'span',(signs[state] ?? '') + (caption ?? (state === 'empty' ? socket.split('/').at(-1) : name)));
+  label.title = socketName(socket ?? '') || name;
   node(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
   button.onclick = () => choose(key);
   return button;
@@ -139,8 +133,8 @@ function surface(parent, [width,height]) {
     if (size) Object.assign(element.style,{width:100 * size[0] / width + '%',height:100 * size[1] / height + '%'});
   }];
 }
-// The case with its board, or one of them. A front view has no mount, because the board is not visible there. `ports` opens the view of the USB ports.
-function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, ports) {
+// The case with its board, or one of them. A front view has no mount, because the board is not visible there. `sides` opens the view of the USB ports.
+function mainDrawing(parent, base, {chassis,board,cards,placed}, pen, sides) {
   const inCase = base === chassis, mounted = inCase && chassis.mount, turned = inCase && chassis.turned;
   const onBoardView = !inCase || mounted;
   const onBase = s => mounted ? onBoard(chassis,board.size,s) : s;
@@ -167,10 +161,12 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
   // A drive place behind the board is larger than an M.2 socket on it. The smaller target comes last, so both can be selected.
   const own = (inCase ? chassis.sockets ?? [] : []).map(s => [s.id,s,s.drive ?? chassis.drive]);
   const spots = onBoardView ? board.sockets.map(s => [s.id,s,s.drive ?? board.drive]) : [];
-  if (kvm && onBoardView) {
+  const kvm = onBoardView && cards.find(c => c.kind === 'kvm');
+  const slotX = card => board.connectors.find(c => c.id === card.slot).x;
+  if (kvm) {
     // The circuit board is in the slot. The parts are on the side away from the processor.
     const [w,h] = kvm.installed;
-    spots.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
+    spots.push(['KVM',{x:slotX(kvm) + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
   }
   for (const [id,s,size] of own) tile(id,s,size).classList.toggle('behind',hidden(s));
   for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),turned ? [...size].reverse() : size,caption);
@@ -186,7 +182,12 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
     else if (h < width * .06) button.classList.add(h < width * .045 ? 'flat' : 'low');
     return button;
   }
-  if (card && onBoardView) put(node(art,'span','Card','port'),onBase({x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165}));
+  if (sides && onBoardView) for (const card of cards) {
+    if (card === kvm) continue;
+    // The KVM covers the start of the next slot, so that label moves along its slot.
+    const away = kvm ? slotX(kvm) - slotX(card) : -1;
+    put(node(art,'span',card.short,'port'),onBase({x:slotX(card),y:away > 0 && away < kvm.installed[0] + 6 ? kvm.installed[1] + 14 : board.size[1] * .165}));
+  }
   for (const {panel,away,along,used} of panels) {
     const places = spread(used.map(along),21,(turned ? height : width) - 11);
     // Of the 50 mm, 13 are the plug, which is in the port.
@@ -202,11 +203,11 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
       put(button,turned ? {x:across,y:places[i]} : {x:places[i],y:across},turned ? [50,18] : [18,50]);
       if (!turned) button.classList.add('tall');
     });
-    if (!ports) continue;
+    if (!sides) continue;
     const link = node(art,'button',panel.side + ' USB ›','link');
     link.dataset.key = panel.side + ' ports';
-    link.setAttribute('aria-expanded',String(ports.side === panel.side));
-    link.onclick = () => ports.toggle(panel.side);
+    link.setAttribute('aria-expanded',String(sides.side === panel.side));
+    link.onclick = () => sides.toggle(panel.side);
     const centre = panel.sockets.reduce((sum,s) => sum + along(s),0) / panel.sockets.length;
     put(link,turned ? {x:away === 'left' ? 61 : width - 60,y:centre} : {x:centre,y:away === 'top' ? onBase({x:0,y:14}).y : height - 29});
     link.style.left = 'min(' + link.style.left + ',100% - 36px)';
@@ -214,7 +215,7 @@ function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, 
   node(figure,'figcaption',base.name);
   return {share,size:total,art,put};
 }
-function cardDrawing(parent, part, config, placed, pen) {
+function cardDrawing(parent, part, placed, pen) {
   const isKvm = part.kind === 'kvm';
   const figure = node(parent,'figure');
   // The KVM is one large target, so it leaves room for the others.
@@ -226,7 +227,7 @@ function cardDrawing(parent, part, config, placed, pen) {
     at(button,s,s.drive ?? part.drive);
     if (isKvm) button.classList.add('whole');
   }
-  node(figure,'figcaption',part.name + ' in ' + (isKvm ? config.kvmSlot : config.connector));
+  node(figure,'figcaption',part.title + ' in ' + part.slot);
 }
 function reportLink(parent, text, href) {
   const link = node(parent,'a',text,'plain');
@@ -239,14 +240,14 @@ function reportLink(parent, text, href) {
   };
 }
 
-function readings(box, item) {
-  node(box,'h3',item.name + (item.socket ? ' in ' + item.socket : ''));
+function readings(box, item, cable) {
+  node(box,'h3',item.name + (item.socket ? ' in ' + socketName(item.socket) : ''));
   node(box,'p',item.note);
   if (item.socket === 'KVM' && !item.pool) node(box,'p','This is the virtual disk of the KVM. Do not add it to a pool.');
   const list = node(box,'dl');
   const [read,write,checksum] = item.errors ?? [];
   for (const [label,value] of [['Pool',item.pool],['Temperature',item.temp !== null && item.temp + ' °C'],
-    ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Connection',item.usb && 'USB'],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
+    ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Connection',item.usb && 'USB'],['Cable',cable && (cable === 'Board' ? 'Motherboard' : socketName(cable))],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
     if (value === undefined || value === '' || value === false) continue;
     const pair = node(list,'div');
     node(pair,'dt',label);

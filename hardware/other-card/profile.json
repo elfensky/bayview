@@ -1,0 +1,8 @@
+{
+  "id": "other-card",
+  "kind": "card",
+  "name": "Other card",
+  "short": "Card",
+  "lanes": 1,
+  "size": [270, 150]
+}

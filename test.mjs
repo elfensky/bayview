@@ -2,18 +2,54 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { configuration, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
+import { configuration, upgrade, hardware, ports, socketName, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
+import { mount } from './web/wizard.js';
 import { checkDrawing } from './rules.mjs';
 import { serialReports, readVdevs } from './src/monitor.js';
-import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments } from './src/monitor.js';
+import { driveHealth, placeDrives, faults, driveFact, machineFacts, hardwareLabels, inventory, resolveDisk, observe, isSignedIn, report, storageLines, readPage, checkedAssignments, checkedCables } from './src/monitor.js';
 
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const library = json('hardware/index.json').components.filter(p => p.kind !== 'socket').map(p => json('hardware/'+p.id+'/profile.json'));
 const sample = { version:1, chassis:'sliger-cx4150a', board:'gigabyte-x399-aorus-pro',
   carrier:'asus-hyper-m2-x16-v2',connector:'PCIEX16_1',occupied:['M2M_32G','M2_1'] };
+const hyper = {slot:'PCIEX16_1',id:'asus-hyper-m2-x16-v2'}, nano = {slot:'PCIEX4',id:'sipeed-nanokvm-pcie'};
+const layout = { version:2, chassis:sample.chassis, board:sample.board, cards:[hyper], occupied:['M2M_32G','PCIEX16_1/M2_1'] };
 
 test('export contains hardware selections only', () => {
-  assert.deepEqual(configuration(library,{...sample,assignments:{M2_1:'TEST-A'},extra:'ignored'}),sample);
+  assert.deepEqual(configuration(library,{...layout,assignments:{M2_1:'TEST-A'},extra:'ignored'}),layout);
+});
+test('a version 1 layout opens as version 2 with the same positions', () => {
+  assert.deepEqual(configuration(library,sample),layout);
+  assert.deepEqual(configuration(library,withKvm),{...layout,cards:[hyper,nano],occupied:['PCIEX16_1/M2_1','KVM']});
+  assert.deepEqual(configuration(library,{...sample,carrier:null,connector:null,occupied:['M2Q_32G']}),{...layout,cards:[],occupied:['M2Q_32G']});
+  assert.deepEqual(upgrade(library,{...sample,assignments:{M2_1:'TEST-A',M2Q_32G:'TEST-B'}}).assignments,{'PCIEX16_1/M2_1':'TEST-A',M2Q_32G:'TEST-B'});
+  assert.equal(upgrade(library,{...sample,assignments:42}).assignments,42,'a bad backup is refused later, not repaired');
+});
+test('a layout has one card per slot, in the order of the board', () => {
+  const second = {slot:'PCIEX16_2',id:hyper.id}, other = {slot:'PCIEX8_1',id:'other-card',name:'Sound card'};
+  const full = {...layout,cards:[hyper,other,nano,second],occupied:['PCIEX16_1/M2_1','PCIEX16_2/M2_1']};
+  assert.deepEqual(configuration(library,{...full,cards:[second,nano,other,hyper]}),full);
+  configuration(library,{...layout,cards:[{slot:'PCIEX4',id:'hba-8-port'}],occupied:[]});
+  const parts = hardware(library,full);
+  assert.deepEqual(parts.cards.map(c=>[c.slot,c.title,c.short]),[['PCIEX16_1','ASUS Hyper M.2 X16 V2','Card'],['PCIEX8_1','Sound card','Card'],
+    ['PCIEX4','Sipeed NanoKVM PCIe','KVM'],['PCIEX16_2','ASUS Hyper M.2 X16 V2','Card']]);
+  assert.deepEqual(positions(...parts.cards).slice(0,5),['PCIEX16_1/M2_1','PCIEX16_1/M2_2','PCIEX16_1/M2_3','PCIEX16_1/M2_4','KVM']);
+  assert.equal(socketName('PCIEX16_1/M2_1'),'M2_1 (PCIEX16_1)');
+  assert.equal(socketName('Tray-1'),'Tray-1');
+  for (const cards of [[hyper,{...nano,slot:hyper.slot}],[{...hyper,slot:'PCIEX8_1'}],[{...hyper,slot:'x'}],[{slot:'PCIEX4'}],[null],{},undefined,
+    [nano,{...nano,slot:'PCIEX8_1'}],[{...other,name:' '}],[{...other,name:'x'.repeat(61)}],[{...other,name:7}],[{...hyper,id:sample.board}]]) {
+    assert.throws(()=>configuration(library,{...layout,occupied:[],cards}));
+  }
+});
+test('cable ends are the SATA ports of the board and the ports of the cards', () => {
+  const {board,cards} = hardware(library,{...layout,cards:[{slot:'PCIEX8_1',id:'hba-8-port'}]});
+  assert.deepEqual(ports({...board,sata:{count:2}},cards).slice(0,3),['SATA-1','SATA-2','PCIEX8_1/Port-1']);
+  assert.deepEqual(ports({...board,sata:undefined},[]),['Board'],'a board without data has one name for all its ports');
+  const ends = ['SATA-1','Board'];
+  assert.deepEqual(checkedCables({'TEST-A':'SATA-1','TEST-B':'Board','TEST-C':'Board'},ends),{'TEST-A':'SATA-1','TEST-B':'Board','TEST-C':'Board'});
+  for (const invalid of [null,[],42,{'TEST-A':'SATA-9'},{'TEST-A':'SATA-1','TEST-B':'SATA-1'},{'N/A':'Board'}]) {
+    assert.throws(()=>checkedCables(invalid,ends));
+  }
 });
 test('private backup accepts distinct assignments independent of manual occupancy', () => {
   const bindings = {M2_1:'TEST-A',M2_2:'TEST-B'};
@@ -31,30 +67,26 @@ test('a board can be used without a carrier', () => {
   configuration(library,{...sample,carrier:null,connector:null,occupied:['M2Q_32G']});
 });
 test('reject incompatible, unknown or duplicate choices', () => {
-  for (const patch of [{connector:'PCIEX4'},{board:'unknown'},{version:2},{occupied:['x']},
+  for (const patch of [{connector:'PCIEX4'},{board:'unknown'},{version:3},{occupied:['x']},
     {occupied:['M2_1','M2_1']},{carrier:null,connector:null}]) {
     assert.throws(() => configuration(library,{...sample,...patch}));
   }
 });
 const withKvm = {...sample,kvm:'sipeed-nanokvm-pcie',kvmSlot:'PCIEX4',occupied:['M2_1','KVM']};
-test('a KVM card has its own slot and one position, and layouts without it keep their form', () => {
-  assert.deepEqual(configuration(library,withKvm),withKvm);
-  assert.deepEqual(configuration(library,{...sample,kvm:null,kvmSlot:null}),sample);
+test('a KVM card of version 1 needs a slot of its own', () => {
   for (const patch of [{kvmSlot:'PCIEX16_1'},{kvmSlot:'unknown'},{kvmSlot:null},{kvm:null},{kvm:'unknown'},
     {kvm:sample.carrier},{carrier:'sipeed-nanokvm-pcie'}]) {
     assert.throws(()=>configuration(library,{...withKvm,...patch}));
   }
   assert.throws(()=>configuration(library,{...sample,occupied:['KVM']}));
-  const alone = {...withKvm,carrier:null,connector:null,kvmSlot:'PCIEX16_1',occupied:[]};
-  assert.deepEqual(configuration(library,alone),alone);
 });
 test('USB ports come with the board and the case and take only USB disks', () => {
   const ports = positions(...['sliger-cx4150a','gigabyte-x399-aorus-pro'].map(id=>library.find(p=>p.id === id))).filter(usbOnly);
   assert.equal(ports.filter(id=>id.startsWith('Rear-USB-')).length,10);
   assert.equal(ports.filter(id=>id.startsWith('Front-USB-')).length,3);
-  const used = {...sample,occupied:['M2_1','Rear-USB-3','Front-USB-1']};
+  const used = {...layout,occupied:['PCIEX16_1/M2_1','Rear-USB-3','Front-USB-1']};
   assert.deepEqual(configuration(library,used),used);
-  assert.throws(()=>configuration(library,{...sample,occupied:['Front-USB-4']}),'this case has three front ports');
+  assert.throws(()=>configuration(library,{...layout,occupied:['Front-USB-4']}),'this case has three front ports');
   assert.equal(usbOnly('KVM'),true);
   assert.equal(usbOnly('M2_1'),false);
 });
@@ -181,65 +213,88 @@ test('one launcher follows the Storage menu, falls back and disappears at logout
   assert.equal(button.parentElement,null);
 });
 
-test('private restore requires confirmation, writes both values and respects the NAS origin', () => {
-  let launch, storage, approve = false, writes = 0;
-  const saved = new Map();
-  const location = {pathname:'/ui/dashboard',origin:'https://one.invalid',host:'one.invalid'};
+// The storage of the script on a NAS, with a map in place of Tampermonkey.
+function nasStorage(saved = new Map()) {
+  let launch, storage;
+  const nas = {saved,approve:false,writes:0,location:{pathname:'/ui/dashboard',origin:'https://one.invalid',host:'one.invalid'}};
   const document = {
     querySelector:()=>({querySelector:()=>null}),
     createElement:()=>({style:{},setAttribute(){},replaceChildren(){},showModal(){}}),
     body:{append(...nodes){launch = nodes.at(-1); launch.parentElement = this;}},
   };
-  const start = () => runInNewContext(readFileSync('src/userscript.js','utf8'),{
-    shareConnection(){},checkedAssignments,document,location,library,setInterval(){},readPage(){},
-    isSignedIn:()=>location.pathname === '/ui/dashboard',
-    mount(panel,parts,local){storage = local;},
-    confirm:()=>approve,
-    GM_getValue:(key,fallback)=>saved.get(key) ?? fallback,
-    GM_setValue:(key,value)=>saved.set(key,value),
-    GM_setValues(values){
-      writes++;
-      for (const [key,value] of Object.entries(values)) saved.set(key,value);
-    },
-  });
-  start();
-  launch.onclick();
-  const slots = ['M2_1','M2_2'];
-  const assignment = {M2_1:'TEST-A'};
-  assert.equal(storage.restore(sample,slots,assignment),false);
-  assert.equal(writes,0);
-  approve = true;
-  assert.equal(storage.restore(sample,slots,assignment),true);
-  assert.equal(writes,1);
-  assert.deepEqual(JSON.parse(storage.get()),sample);
-  assert.equal(storage.assignments(sample,slots).M2_1,'TEST-A');
-  assert.throws(()=>storage.assign(sample,slots,'M2_1','TEST-B'),/already has a drive/);
-  assert.throws(()=>storage.assign(sample,slots,'M2_2','TEST-A'),/already in another socket/);
-  assert.throws(()=>storage.assign(sample,slots,'unknown','TEST-B'));
-  storage.assign(sample,slots,'M2_2','TEST-B');
-  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A',M2_2:'TEST-B'});
-  storage.assign(sample,slots,'M2_2',null);
-  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'});
-  const all = [...slots,'KVM'];
-  storage.assign(withKvm,all,'KVM','TEST-KVM');
-  assert.deepEqual({...storage.assignments(withKvm,all)},{M2_1:'TEST-A',KVM:'TEST-KVM'},'a KVM keeps the other assignments');
-  assert.deepEqual({...storage.assignments(sample,slots)},{M2_1:'TEST-A'},'a removed KVM does not block the others');
-  approve = true;
-  assert.equal(storage.restore(withKvm,all,{M2_1:'TEST-A',KVM:'TEST-KVM'}),true);
-  assert.deepEqual(JSON.parse(storage.get()),withKvm);
-  assert.equal(storage.assignments(withKvm,all).KVM,'TEST-KVM');
-  assert.equal(writes,2);
-  location.pathname = '/ui/signin';
-  assert.equal(storage.restore(sample,slots,assignment),false);
-  assert.throws(()=>storage.assignments(sample,slots));
-  assert.equal(writes,2);
-  location.pathname = '/ui/dashboard';
-  location.origin = 'https://two.invalid';
-  location.host = 'two.invalid';
-  start();
-  launch.onclick();
-  assert.equal(storage.get(),'');
-  assert.equal(Object.keys(storage.assignments(sample,slots)).length,0);
+  const source = ['web/map.js','src/monitor.js','src/userscript.js'].map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
+  nas.open = () => {
+    runInNewContext(source.replace(/^function (isSignedIn|readPage)/gm,'function real_$1'),{
+      shareConnection(){},watchDrives(){},document,location:nas.location,library,setInterval(){},readPage(){},
+      isSignedIn:()=>nas.location.pathname === '/ui/dashboard',
+      mount(panel,parts,local){storage = local;},
+      confirm:()=>nas.approve,
+      GM_getValue:(key,fallback)=>saved.get(key) ?? fallback,
+      GM_setValue:(key,value)=>saved.set(key,value),
+      GM_setValues(values){
+        nas.writes++;
+        for (const [key,value] of Object.entries(values)) saved.set(key,value);
+      },
+    });
+    launch.onclick();
+    return nas.storage = storage;
+  };
+  nas.open();
+  return nas;
+}
+const plain = value => JSON.parse(JSON.stringify(value));
+const slotsOf = config => { const {chassis,board,cards} = hardware(library,config); return positions(chassis,board,...cards); };
+const refuses = (run,text) => assert.throws(run,error=>text.test(error.message));
+test('private restore requires confirmation, writes everything at once and respects the NAS origin', () => {
+  const nas = nasStorage(), {storage} = nas, slots = slotsOf(layout);
+  const backup = {drives:{'PCIEX16_1/M2_1':'TEST-A'},cables:{'TEST-A':'SATA-1'}};
+  assert.equal(storage.restore(layout,backup),false);
+  assert.equal(nas.writes,0);
+  nas.approve = true;
+  assert.equal(storage.restore(layout,backup),true);
+  assert.equal(nas.writes,1);
+  assert.deepEqual(JSON.parse(storage.get()),layout);
+  assert.deepEqual(plain(storage.assignments(layout,slots)),backup.drives);
+  assert.deepEqual(plain(storage.cables(layout,['SATA-1'])),backup.cables);
+  assert.throws(()=>storage.restore(layout,{drives:{unknown:'TEST-A'},cables:{}}));
+  assert.throws(()=>storage.restore(layout,{drives:{},cables:{'TEST-A':'SATA-99'}}));
+  refuses(()=>storage.assign(layout,slots,'PCIEX16_1/M2_1','TEST-B'),/already has a drive/);
+  refuses(()=>storage.assign(layout,slots,'M2M_32G','TEST-A'),/already in another socket/);
+  assert.throws(()=>storage.assign(layout,slots,'unknown','TEST-B'));
+  storage.assign(layout,slots,'M2M_32G','TEST-B');
+  assert.deepEqual(plain(storage.assignments(layout,slots)),{...backup.drives,M2M_32G:'TEST-B'});
+  storage.assign(layout,slots,'M2M_32G',null);
+  assert.deepEqual(plain(storage.assignments(layout,slots)),backup.drives);
+  nas.location.pathname = '/ui/signin';
+  assert.equal(storage.restore(layout,backup),false);
+  assert.throws(()=>storage.assignments(layout,slots));
+  assert.throws(()=>storage.save(layout,backup));
+  assert.equal(nas.writes,1);
+  Object.assign(nas.location,{pathname:'/ui/dashboard',origin:'https://two.invalid',host:'two.invalid'});
+  const other = nas.open();
+  assert.equal(other.get(),'');
+  assert.deepEqual(plain(other.assignments(layout,slots)),{});
+});
+test('assignments of version 1 stay in their positions, and the old record stays too', () => {
+  const key = JSON.stringify([sample.chassis,sample.board,sample.carrier,sample.connector]), old = 'bindings:https://one.invalid:' + key;
+  const record = JSON.stringify({M2_1:'TEST-A',M2M_32G:'TEST-B',KVM:'TEST-K'});
+  const nas = nasStorage(new Map([['layout:https://one.invalid',JSON.stringify(sample)],[old,record]])), {storage} = nas;
+  const slots = slotsOf(layout), found = {'PCIEX16_1/M2_1':'TEST-A',M2M_32G:'TEST-B'};
+  assert.deepEqual(plain(storage.assignments(layout,slots)),found,'a KVM that is gone does not block the others');
+  assert.equal(nas.saved.size,2,'reading writes nothing');
+  storage.assign(layout,slots,'M2Q_32G','TEST-C');
+  assert.equal(nas.saved.get(old),record);
+  assert.deepEqual(plain(storage.assignments(layout,slots)),{...found,M2Q_32G:'TEST-C'});
+});
+test('another card keeps the drives elsewhere, and a drive has one place', () => {
+  const nas = nasStorage(), {storage} = nas, slots = slotsOf(layout), bare = {...layout,cards:[],occupied:[]};
+  storage.save(layout,{drives:{'PCIEX16_1/M2_1':'TEST-A',M2M_32G:'TEST-B'},cables:{}});
+  assert.deepEqual(plain(storage.assignments(bare,slotsOf(bare))),{M2M_32G:'TEST-B'});
+  storage.assign(bare,slotsOf(bare),'M2Q_32G','TEST-A');
+  assert.deepEqual(plain(storage.assignments(layout,slots)),{M2M_32G:'TEST-B',M2Q_32G:'TEST-A'},'not on the old card too');
+  assert.throws(()=>storage.save(layout,{drives:{M2M_32G:'TEST-A','PCIEX16_1/M2_1':'TEST-A'},cables:{}}));
+  nas.saved.set('bindings:https://one.invalid:' + JSON.stringify([sample.chassis,sample.board]),'[]');
+  assert.throws(()=>storage.assignments(layout,slots),'a damaged record is a problem, not an empty one');
 });
 
 test('report cards keep headings and ignore hidden tables', () => {
@@ -358,13 +413,13 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
 test('only unique exact model labels suggest parts and never a physical slot', () => {
   const name = 'ASUS Hyper M.2 X16 V2';
   const match = hints => matchPart(library,'carrier',hints);
-  assert.equal(match([' ASUS  Hyper M.2 X16 v2 ', name]).id,sample.carrier);
+  assert.equal(match([' ASUS  Hyper M.2 X16 v2 ', name]),sample.carrier);
+  assert.equal(matchPart(library,'board',['X399 AORUS PRO']),sample.board,'TrueNAS gives the product name without the manufacturer');
   for (const hints of [[],['ASUS Hyper'],['PCIEX16_1'],[name,'Another card'],['sda']]) {
-    assert.equal(match(hints).id,undefined);
+    assert.equal(match(hints),undefined);
   }
-  assert.equal(matchPart([...library,{...library.find(p => p.id === sample.carrier),id:'alternative'}],'carrier',[name]).id,undefined);
-  assert.equal(matchPart(library,'case',['Unlisted case']).id,undefined);
-  assert.equal(match([name]).connector,undefined);
+  assert.equal(matchPart([...library,{...library.find(p => p.id === sample.carrier),id:'alternative'}],'carrier',[name]),undefined);
+  assert.equal(matchPart(library,'case',['Unlisted case']),undefined);
 });
 
 test('dashboard reads visible, labelled model pairs only', () => {
@@ -378,7 +433,7 @@ test('dashboard reads visible, labelled model pairs only', () => {
   assert.deepEqual(hardwareLabels(root),{board:['Gigabyte X399 AORUS PRO'],case:[],carrier:[]});
 });
 
-test('numbered fallback works offline and retains the original layout format', () => {
+test('numbered fallback works offline and still opens the first layout format', () => {
   const data = json('web/catalog.json');
   assert.equal(data.version,1);
   assert.deepEqual(data.components.map(({image,...p})=>p.panel ? {...p,panel:{...p.panel,image:undefined}} : p),
@@ -386,9 +441,9 @@ test('numbered fallback works offline and retains the original layout format', (
   for (const part of data.components) assert.match(part.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
   for (const {panel} of data.components) if (panel) assert.match(panel.image,/^data:image\/svg\+xml;base64,[a-zA-Z0-9+/]+=*$/);
   const input = {version:1,chassis:'manual-case',board:'manual-board',carrier:null,connector:null,occupied:['Bay-8']};
-  assert.deepEqual(configuration(data.components,input),input);
+  assert.deepEqual(configuration(data.components,input),{version:2,chassis:'manual-case',board:'manual-board',cards:[],occupied:['Bay-8']});
   assert.throws(()=>configuration(data.components,{...input,occupied:['Bay-9']}));
-  assert.deepEqual(configuration(data.components,sample),sample);
+  assert.deepEqual(configuration(data.components,sample),layout);
 });
 
 test('the script talks only to this NAS and only with fixed read calls', () => {
@@ -424,7 +479,7 @@ test('Disks stays stale on the same page and refreshes on a return visit', () =>
   assert.equal(context.sample().at,now);
 });
 
-const tower = {version:1,chassis:'antec-p100',board:'manual-atx-board',carrier:null,connector:null,occupied:['Tray-1','Tray-7']};
+const tower = {version:2,chassis:'antec-p100',board:'manual-atx-board',cards:[],occupied:['Tray-1','Tray-7']};
 test('case trays are positions and stay tied to that case', () => {
   assert.deepEqual(configuration(library,tower),tower);
   assert.throws(()=>configuration(library,{...tower,occupied:['Tray-8']}));
@@ -449,7 +504,7 @@ test('a smaller board keeps its real size at the rear corner of the processor si
 });
 test('a complete machine and a front view use the built-in board and keep the layout format', () => {
   const machine = {id:'test-nas',kind:'case',name:'Test NAS',size:[180,180],formFactors:['built-in'],drive:[30,120],sockets:[{id:'Tray-1',x:30,y:80}]};
-  const layout = {version:1,chassis:'test-nas',board:'manual-system-board',carrier:null,connector:null,occupied:['Tray-1']};
+  const layout = {version:2,chassis:'test-nas',board:'manual-system-board',cards:[],occupied:['Tray-1']};
   assert.deepEqual(configuration([...library,machine],layout),layout);
   assert.throws(()=>configuration([...library,machine],{...layout,board:'manual-atx-board'}));
 });
@@ -578,15 +633,17 @@ test('memory and processor are found, never healthy', () => {
 test('marks follow the board into a rack case and a turned tower', () => {
   const part = id => library.find(p=>p.id === id);
   const board = part('gigabyte-x399-aorus-pro');
-  const find = (chassis,key) => marks(part(chassis),board,'PCIEX16_2').filter(m=>m.key === key);
+  const cards = [{slot:'PCIEX16_2',kind:'carrier'},{slot:'PCIEX4',kind:'kvm'}];
+  const find = (chassis,key) => marks(part(chassis),board,cards).filter(m=>m.key === key);
   assert.deepEqual(find('sliger-cx4150a','part:cpu'),[{key:'part:cpu',x:247,y:158.5,w:120,h:77}]);
   assert.deepEqual(find('antec-p100','part:cpu'),[{key:'part:cpu',x:156.5,y:152,w:77,h:120}]);
   assert.equal(find('sliger-cx4150a','part:memory').length,2);
-  assert.deepEqual(find('sliger-cx4150a','part:card'),[{key:'part:card',x:92,y:140,w:20,h:244}]);
+  assert.deepEqual(find('sliger-cx4150a','card:PCIEX16_2'),[{key:'card:PCIEX16_2',x:92,y:140,w:20,h:244}]);
+  assert.deepEqual(find('sliger-cx4150a','card:PCIEX4'),[],'the KVM is a drive position itself');
 });
 test('a board without processor or memory positions has no marks', () => {
   const board = {size:[305,244],connectors:[]};
-  assert.deepEqual(marks({mount:[0,0,305,244]},board,null),[]);
+  assert.deepEqual(marks({mount:[0,0,305,244]},board,[]),[]);
 });
 
 test('live readings use the open TrueNAS connection and never reuse an old answer', async () => {
@@ -700,19 +757,19 @@ test('each panel lives only on its own page and stops when it leaves', () => {
   assert.deepEqual(counts('/ui/signin'),[4,4,3,3]);
 });
 
-// Runs the Dashboard panel in a page with only the parts that it uses.
-function dashboardPanel(layout, bindings = {}) {
-  let active = null;
-  class Node {
+// The parts of a page that the panels and the configurator use.
+function fakeNode() {
+  return class Node {
     constructor(tag) { Object.assign(this,{tag,kids:[],style:{setProperty(){}},dataset:{},attributes:{},className:'',textContent:'',classList:{add(){},toggle(){}}}); }
     append(...nodes) { for (const n of nodes) n.parent = this; this.kids.push(...nodes); }
     insertBefore(node,next) { node.parent = this; this.kids.splice(next ? this.kids.indexOf(next) : this.kids.length,0,node); }
     replaceChildren() { this.kids = []; }
+    get firstChild() { return this.kids[0]; }
     get lastChild() { return this.kids.at(-1); }
     remove() { this.parent.kids = this.parent.kids.filter(k=>k !== this); }
     insertAdjacentHTML() {}
     setAttribute(name,value) { this.attributes[name] = value; }
-    focus() { active = this; }
+    focus() { Node.active = this; }
     scrollIntoView() {}
     matches(selector) {
       return selector === '[data-key]' ? !!this.dataset.key : selector[0] === '.' ? this.className.split(' ').includes(selector.slice(1)) : this.tag === selector;
@@ -724,15 +781,19 @@ function dashboardPanel(layout, bindings = {}) {
       return this.all.filter(n=>n.matches(selector));
     }
     querySelector(selector) { return this.querySelectorAll(selector)[0] ?? null; }
-  }
+  };
+}
+// Runs the Dashboard panel in a page with only the parts that it uses.
+function dashboardPanel(layout, bindings = {}) {
+  const Node = fakeNode();
   const fixed = {}, at = selector => fixed[selector] ??= new Node(selector);
-  const shadow = {set innerHTML(value) {},get activeElement() { return [...at('.view').all,...at('.tabs').all].includes(active) ? active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
+  const shadow = {set innerHTML(value) {},get activeElement() { return [...at('.view').all,...at('.tabs').all].includes(Node.active) ? Node.active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
   let answer;
   const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
     .map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
   runInNewContext(source + '\nwatchDrives = hook; dashboardMap(host,storage,()=>{});',{library,
     document:{createElement:tag=>new Node(tag)},host:{attachShadow:()=>shadow},hook:run=>{ answer = run; },
-    storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings})}});
+    storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings}),cables:()=>({})}});
   const view = at('.view');
   return {view,focused:()=>shadow.activeElement,title:()=>at('h2').textContent,detail:()=>view.querySelector('.detail')?.text,list:()=>view.querySelector('.faults')?.text,
     answer:(data,once = null)=>answer(data && {drives:driveHealth(data),at:0,alerts:true,once}),
@@ -741,7 +802,7 @@ function dashboardPanel(layout, bindings = {}) {
     side:()=>at('.view').kids.at(-1).text,
     press:key=>view.querySelectorAll('[data-key]').find(n=>n.dataset.key === key).onclick()};
 }
-const bound = {M2M_32G:'TEST-A',M2_1:'TEST-B',M2_2:'TEST-C'};
+const bound = {M2M_32G:'TEST-A','PCIEX16_1/M2_1':'TEST-B','PCIEX16_1/M2_2':'TEST-C'};
 test('the Dashboard panel waits, fills and turns grey without calling a drive missing', () => {
   const panel = dashboardPanel(sample,bound);
   assert.equal(panel.title(),'Waiting for TrueNAS');
@@ -767,9 +828,24 @@ test('a front view shows its board apart, and a complete machine has no board to
   machine.answer(nas());
   assert.deepEqual(machine.tabs(),[]);
 });
+test('two cards have their own drawings, and a card without drives has none', () => {
+  const cards = [hyper,{slot:'PCIEX8_1',id:'hba-8-port'},{slot:'PCIEX16_2',id:hyper.id}];
+  const panel = dashboardPanel({...layout,cards,occupied:[]},{'PCIEX16_1/M2_1':'TEST-B','PCIEX16_2/M2_1':'TEST-A'});
+  const failed = nas({a:{status:'FAULTED'}});
+  panel.answer(failed);
+  assert.deepEqual(panel.tabs(),['Case','Card PCIEX16_1','⚠ Card PCIEX16_2*']);
+  assert.match(panel.list(),/a in M2_1 \(PCIEX16_2\) Faulted/);
+  assert.doesNotMatch(panel.view.querySelector('.facts').text,/HBA/,'a card without a reading takes no line');
+  panel.tab('Case');
+  panel.press('card:PCIEX8_1');
+  assert.match(panel.detail(),/HBA, 8 ports in PCIEX8_1/);
+});
 test('each position has a name of its own in every case with every board that fits', () => {
   for (const c of library.filter(p => p.kind === 'case')) for (const b of library.filter(p => p.kind === 'board' && c.formFactors.includes(p.formFactor))) {
-    const slots = positions(c,b,library.find(p => p.id === 'asus-hyper-m2-x16-v2'),library.find(p => p.kind === 'kvm'));
+    const kvm = b.connectors.findLast(s => s.lanes);
+    const cards = b.connectors.filter(s => s === kvm || s.lanes >= 16).map(s => ({slot:s.id,id:s === kvm ? nano.id : hyper.id}));
+    const parts = hardware(library,configuration(library,{version:2,chassis:c.id,board:b.id,cards,occupied:[]}));
+    const slots = positions(parts.chassis,parts.board,...parts.cards);
     assert.equal(new Set(slots).size,slots.length,c.id + ' ' + b.id);
   }
 });
@@ -794,7 +870,7 @@ test('the widget shows one drawing, and opens the one with the choice or the wor
   const drawings = p => p.view.all.filter(n=>n.tag === 'figure').map(n=>n.kids.at(-1).textContent);
   panel.answer(nas());
   assert.deepEqual([drawings(panel),panel.tabs()],[['Sliger CX4150a'],['Case*','Card']]);
-  panel.press('part:card');
+  panel.press('card:PCIEX16_1');
   assert.deepEqual([drawings(panel),panel.tabs()],[['ASUS Hyper M.2 X16 V2 in PCIEX16_1'],['Case','Card*']]);
   panel.tab('Case');
   assert.deepEqual(panel.tabs(),['Case*','Card']);
@@ -803,10 +879,10 @@ test('the widget shows one drawing, and opens the one with the choice or the wor
   assert.deepEqual([panel.tabs(),panel.focused()?.textContent],[['Case*','Card'],'Case'],'a new reading keeps drawing and focus');
   const failed = dashboardPanel(sample,bound);
   failed.answer({...nas(),boot:{name:'boot-pool',topology:{data:[{disk:'c',status:'OFFLINE',children:[]}]}}});
-  assert.match(failed.list(),/c in M2_2 Offline/);
+  assert.match(failed.list(),/c in M2_2 \(PCIEX16_1\) Offline/);
   assert.deepEqual(failed.tabs(),['Case','⚠ Card*']);
   failed.tab('Case');
-  assert.match(failed.view.all.find(n=>n.dataset.key === 'part:card').text,/⚠/);
+  assert.match(failed.view.all.find(n=>n.dataset.key === 'card:PCIEX16_1').text,/⚠/);
   const plain = dashboardPanel({...sample,carrier:null,connector:null,occupied:[]});
   assert.deepEqual(plain.tabs(),[],'one drawing needs no buttons');
 });
@@ -863,11 +939,11 @@ test('every state in the drawing of the case has a sign besides its colour', () 
 test('an unassigned socket or card is never called empty, and the card has its own row', () => {
   const panel = dashboardPanel({...sample,occupied:[]});
   panel.answer(nas());
-  const row = panel.view.all.find(n=>n.dataset.row && n.dataset.key === 'part:card');
+  const row = panel.view.all.find(n=>n.dataset.row && n.dataset.key === 'card:PCIEX16_1');
   assert.match(row.text,/^Card No drives placed/);
   row.onclick();
   assert.match(panel.detail(),/No drives placed/);
-  panel.press('M2_1');
+  panel.press('PCIEX16_1/M2_1');
   assert.match(panel.detail(),/No drive is assigned to this socket/);
   assert.doesNotMatch(panel.view.text,/No drives found|has no drive/);
 });
@@ -885,7 +961,7 @@ test('a new reading keeps the keyboard focus in the details', () => {
 test('a fault in another drawing marks its button while details are open', () => {
   const panel = dashboardPanel(sample,bound);
   panel.answer(nas());
-  panel.press('part:card');
+  panel.press('card:PCIEX16_1');
   panel.answer(nas({a:{status:'FAULTED'}}));
   assert.deepEqual(panel.tabs(),['⚠ Case','Card*']);
 });
@@ -893,7 +969,7 @@ test('the keyboard focus stays in the widget when its button is gone', () => {
   const panel = dashboardPanel(sample,{...bound,'Rear-USB-1':'TEST-D'});
   panel.answer(nas());
   panel.tab('Card');
-  panel.press('M2_1');
+  panel.press('PCIEX16_1/M2_1');
   panel.view.querySelector('.back').onclick();
   assert.ok(panel.focused()?.matches('.row'),'the case has no button for a drive on the card');
   panel.press('Rear-USB-1 in slot');
@@ -911,4 +987,205 @@ test('a drive without a socket and without a reading is named, and a new reading
   panel.view.querySelector('.facts').scrollTop = 40;
   panel.answer({...nas(),boot:null,temps:{a:44}});
   assert.equal(panel.view.querySelector('.facts').scrollTop,40);
+});
+
+// The configurator, used by the texts and names that a person sees.
+function wizard(storage, watched) {
+  const Node = fakeNode(), root = new Node('main'), asked = [];
+  let shadow, answer, stopped = 0;
+  globalThis.document = {createElement:tag=>new Node(tag)};
+  globalThis.confirm = text => { asked.push(text); return page.approve; };
+  root.attachShadow = () => {
+    shadow = new Node('shadow');
+    Object.defineProperty(shadow,'activeElement',{get:()=>shadow.all.includes(Node.active) ? Node.active : null});
+    return shadow;
+  };
+  const watch = watched && (run=>{ answer = run; return ()=>stopped++; });
+  const control = mount(root,library,storage,watch);
+  const byKey = key => shadow.all.find(n=>n.dataset.key === key);
+  const buttons = () => shadow.all.filter(n=>n.tag === 'button');
+  const page = {control,asked,field:shadow.all.find(n=>n.type === 'file'),approve:true,byKey,
+    press(name) {
+      const found = buttons().filter(b=>[b.attributes['aria-label'],b.dataset.key,b.textContent].includes(name));
+      assert.equal(found.length,1,name + ': ' + found.length + ' buttons');
+      assert(!found[0].disabled,name + ' is disabled');
+      found[0].onclick();
+    },
+    choose(key,value) { const field = byKey(key); field.value = value; field.onchange(); },
+    get title() { return shadow.all.find(n=>n.tag === 'h3').textContent; },
+    get text() { return shadow.kids[1].text; },
+    get step() { return shadow.all.find(n=>n.attributes['aria-current'] === 'step').attributes['aria-label']; },
+    get focused() { return shadow.activeElement; },
+    get stopped() { return stopped; },
+    answer:(drives,product)=>answer(drives && {drives,once:{system_product:product}})};
+  return page;
+}
+const browser = text => ({text,get() { return this.text; },set(value) { this.text = value; }});
+const drive = (id,name,extra) => ({name,serial:'TEST-' + id,usb:false,model:'Demo',size:'1.0 TiB',listed:true,...extra});
+test('the configurator goes from the case to a saved layout with several cards', () => {
+  const store = browser(''), page = wizard(store);
+  assert.equal(page.step,'Case');
+  assert.equal(page.byKey('step Motherboard').disabled,true,'a step needs the one before it');
+  page.byKey('search').value = 'p100 antec';
+  page.byKey('search').oninput();
+  assert.equal(page.byKey('sliger-cx4150a'),undefined);
+  page.press('antec-p100');
+  page.press('Next: Motherboard');
+  assert.equal(page.focused.textContent,page.title,'a new step starts at its title');
+  page.press(sample.board);
+  assert.match(page.text,/Processor socket TR4 Memory slots 8 × DDR4 PCIe slots 2 × x16, 2 × x8, 1 × x4 M\.2 sockets 3 SATA ports 8 Rear USB ports 10 Front USB ports 4/);
+  page.press('Next: Cards');
+  page.press('Add a card to PCIEX8_1');
+  assert.equal(page.byKey('card ' + hyper.id).disabled,true);
+  assert.match(page.byKey('card ' + hyper.id).text,/Needs 16 lanes/);
+  page.press('card hba-8-port');
+  page.press('PCIEX4, empty');
+  assert.match(page.byKey('card graphics-card').text,/Made for 16 lanes, so check that it fits/);
+  page.press('card other-card');
+  assert.equal(page.focused.dataset.key,'name PCIEX4');
+  Object.assign(page.byKey('name PCIEX4'),{value:' Sound card '}).oninput();
+  for (const slot of ['PCIEX16_1','PCIEX16_2']) {
+    page.press('Add a card to ' + slot);
+    page.press('card ' + hyper.id);
+  }
+  page.press('Next: Check');
+  assert.equal(store.text,'','nothing is saved before Save');
+  assert.equal(page.control.changed(),true);
+  page.press('Card PCIEX16_2');
+  page.press('M2_3 (PCIEX16_2), not marked');
+  page.press('Save layout');
+  assert.equal(page.control.changed(),false);
+  const saved = JSON.parse(store.text);
+  assert.deepEqual(saved,{version:2,chassis:'antec-p100',board:sample.board,occupied:['PCIEX16_2/M2_3'],
+    cards:[hyper,{slot:'PCIEX8_1',id:'hba-8-port'},{slot:'PCIEX4',id:'other-card',name:'Sound card'},{slot:'PCIEX16_2',id:hyper.id}]});
+  assert.deepEqual(configuration(library,saved),saved);
+  assert.doesNotMatch(page.text,/Drives|serials \(/);
+});
+test('a complete system has its own board, and TrueNAS can suggest the parts', () => {
+  const page = wizard(browser(''),true);
+  page.press('hpe-microserver-n54l');
+  page.press('Next: Motherboard');
+  assert.equal(page.title,'This system has its own motherboard');
+  const known = wizard(browser(''),true);
+  known.answer([],'X399 AORUS PRO');
+  assert.equal(known.control.changed(),false);
+  known.press(sample.chassis);
+  known.press('Next: Motherboard');
+  assert.match(known.text,/TrueNAS reports: X399 AORUS PRO/);
+  assert.equal(known.byKey(sample.board).attributes['aria-pressed'],'true');
+  known.control.stop();
+  assert.equal(known.stopped,1);
+});
+test('a drive gets a place and a cable, and a card that goes takes both after a question', () => {
+  const nas = nasStorage(), {storage} = nas;
+  storage.save({...layout,chassis:'antec-p100',cards:[hyper,{slot:'PCIEX8_1',id:'hba-8-port'}],occupied:[]},{drives:{'Tray-7':'TEST-GONE'},cables:{}});
+  const page = wizard(storage,true);
+  assert.equal(page.step,'Check','a saved layout opens at the end');
+  assert.match(page.text,/Waiting for TrueNAS|0 of|1 of 1/);
+  page.press('Change Drives');
+  page.answer([drive('A','sda'),drive('N','nvme0n1'),drive('U','sdb',{usb:true}),drive('X','sdc',{serial:''})]);
+  assert.match(page.text,/3 of 4 have no place/);
+  assert.match(page.text,/1 drive without a serial/);
+  assert.match(page.text,/Not connected serial TEST-GONE In Tray-7/);
+  page.press('Tray-1, free');
+  assert.match(page.text,/serial TEST-A In Tray-1/);
+  assert.match(page.byKey('cable').text,/Any port|SATA 8/);
+  page.choose('cable','PCIEX8_1/Port-3');
+  assert.match(page.text,/cable to port 3 of the card in PCIEX8_1/);
+  page.press('drive TEST-N');
+  assert.equal(page.byKey('cable'),undefined,'an NVMe drive has no cable');
+  page.choose('place','PCIEX16_1/M2_2');
+  assert.match(page.text,/serial TEST-N In M2_2 \(PCIEX16_1\)/);
+  page.press('drive TEST-U');
+  assert.equal(page.byKey('pin Tray-2').disabled,true,'a USB disk is not in a tray');
+  page.press('step Cards');
+  for (const [slot,question] of [['PCIEX8_1',/1 drive loses its place or cable/],['PCIEX16_1',/1 drive loses/]]) {
+    page.approve = false;
+    page.press('slot ' + slot);
+    assert.match(page.asked.at(-1),question);
+    assert.equal(page.byKey('slot ' + slot).textContent,'Remove');
+    page.approve = true;
+    page.press('slot ' + slot);
+    assert.equal(page.byKey('slot ' + slot).textContent,'Add card');
+  }
+  page.press('step Check');
+  page.press('Save layout');
+  const now = {...JSON.parse(storage.get())};
+  assert.deepEqual(now.cards,[]);
+  assert.deepEqual(plain(storage.assignments(now,slotsOf(now))),{'Tray-7':'TEST-GONE','Tray-1':'TEST-A'},'an absent drive keeps its place');
+  assert.deepEqual(plain(storage.cables(now,['Board'])),{});
+});
+test('a layout of version 1 keeps its drives and is written only on Save', () => {
+  const old = 'bindings:https://one.invalid:' + JSON.stringify([sample.chassis,sample.board,sample.carrier,sample.connector]);
+  const nas = nasStorage(new Map([['layout:https://one.invalid',JSON.stringify(sample)],[old,JSON.stringify({M2_1:'TEST-A'})]])), {storage} = nas;
+  const page = wizard(storage,true);
+  assert.equal(page.control.changed(),false);
+  page.press('Change Case');
+  page.press('antec-p100');
+  assert.equal(page.control.changed(),true);
+  page.press(sample.chassis);
+  assert.equal(page.control.changed(),false,'back to the saved parts');
+  page.press('Next: Motherboard');
+  page.press('step Check');
+  assert.equal(nas.saved.size,2);
+  page.press('Save layout');
+  assert.deepEqual(JSON.parse(storage.get()),layout);
+  assert.deepEqual(plain(storage.assignments(layout,slotsOf(layout))),{'PCIEX16_1/M2_1':'TEST-A'});
+  assert.equal(nas.saved.get(old),JSON.stringify({M2_1:'TEST-A'}));
+});
+test('damaged data is replaced only after a question', () => {
+  const store = browser('{"version":9}'), page = wizard(store);
+  assert.match(page.text,/could not be read/);
+  page.press('manual-case');
+  page.press('Next: Motherboard');
+  page.press('manual-board');
+  page.press('step Check');
+  page.approve = false;
+  page.press('Save layout');
+  assert.equal(store.text,'{"version":9}');
+  page.approve = true;
+  page.press('Save layout');
+  assert.equal(JSON.parse(store.text).board,'manual-board');
+  const nas = nasStorage(new Map([['layout:https://one.invalid',JSON.stringify(layout)],['bindings:https://one.invalid:' + JSON.stringify([layout.chassis,layout.board]),'broken']]));
+  const other = wizard(nas.storage,true);
+  assert.match(other.text,/drive positions could not be read/);
+  other.approve = false;
+  other.press('Save layout');
+  assert.equal(nas.writes,0);
+});
+test('a file without serials waits for Save, and one with serials asks and restores', async () => {
+  const load = async (page,data) => {
+    const text = JSON.stringify(data);
+    page.field.files = [{size:text.length,text:async()=>text}];
+    await page.field.onchange();
+  };
+  const store = browser(''), site = wizard(store);
+  await load(site,{...sample,assignments:{M2_1:'TEST-A'}});
+  assert.match(site.text,/This file has serials/);
+  assert.equal(site.step,'Case');
+  await load(site,sample);
+  assert.equal(site.step,'Check');
+  assert.equal(store.text,'');
+  await load(site,{version:2});
+  assert.match(site.text,/not a valid layout/);
+  const nas = nasStorage(), page = wizard(nas.storage,true);
+  nas.approve = false;
+  await load(page,{...sample,assignments:{M2_1:'TEST-A'}});
+  assert.match(page.text,/Not restored/);
+  nas.approve = true;
+  await load(page,{...sample,assignments:{unknown:'TEST-A'}});
+  assert.match(page.text,/places in the file are not valid/);
+  await load(page,{...sample,assignments:{M2_1:'TEST-A'},cables:{}});
+  assert.deepEqual(plain(nas.storage.assignments(layout,slotsOf(layout))),{'PCIEX16_1/M2_1':'TEST-A'});
+});
+
+test('a board has the processor socket and the memory slots of its drawing', () => {
+  for (const {id,socket,memorySlots} of json('web/catalog.json').components.filter(p => p.kind === 'board')) {
+    const drawing = readFileSync('hardware/' + id + '/view.svg','utf8');
+    const group = title => drawing.split('<title>' + title + '</title>')[1]?.split('</g>')[0] ?? '';
+    const name = group('Processor socket').match(/<text[^>]*>([^<]+)/)?.[1];
+    assert.equal(socket,name === 'CPU' ? undefined : name,id);
+    // Each slot in a drawing is one bar with two clips.
+    assert.equal(memorySlots?.count ?? 0,group('Memory slots').split('<rect').slice(1).length / 3,id);
+  }
 });

@@ -1,4 +1,5 @@
-import { mount, usbOnly, validId } from './map.js';
+import { usbOnly, validId } from './map.js';
+import { mount } from './wizard.js';
 import bundled from './catalog.json' with {type:'json'};
 
 const root = document.querySelector('main');
@@ -59,7 +60,14 @@ function validate({version,components}) {
     const isCase = p.kind === 'case' && Array.isArray(p.formFactors) && (p.mount === undefined || Array.isArray(p.mount) &&
         p.mount.length === 4 && p.mount.every(Number.isFinite) && p.mount.slice(2).every(positive));
     if (p.panel && !validPanel(p,new Set())) throw new Error('Invalid port panel');
-    if (isCase && !p.sockets) continue;
+    const count = n => Number.isInteger(n) && n > 0 && n <= 64;
+    const text = value => typeof value === 'string' && value.trim() && value.length <= 40;
+    if (p.kind === 'card' ? !positive(p.lanes) || !text(p.short) || p.sockets || p.ports !== undefined && !count(p.ports) :
+        p.kind === 'board' && (p.socket !== undefined && !text(p.socket) || p.memorySlots && !(count(p.memorySlots.count) && (p.memorySlots.type === undefined || text(p.memorySlots.type))) ||
+          p.sata && !(count(p.sata.count) && (!p.sata.area || p.sata.area.length === 4 && p.sata.area.every(Number.isFinite))))) {
+      throw new Error('Invalid part data');
+    }
+    if (p.kind === 'card' || isCase && !p.sockets) continue;
     if (!isCase && !(p.kind === 'board' && typeof p.formFactor === 'string' && Array.isArray(p.connectors)) &&
         !(['carrier','kvm'].includes(p.kind) && positive(p.lanes))) throw new Error('Invalid part');
     const names = new Set();

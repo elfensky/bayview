@@ -72,5 +72,9 @@
       140.9,
       32.8
     ]
-  ]
+  ],
+  "socket": "LGA1700",
+  "memorySlots": {
+    "count": 4
+  }
 }

@@ -1,7 +1,7 @@
 const samples = new Map();
 const vdevSamples = new Map();
 const staleAfter = 5 * 60 * 1000;
-let current, refresh, controls, hints;
+let current, controls, hints;
 const active = () => {
   const root = document.querySelector('ix-root');
   return root && isSignedIn(root, location.pathname) ? root : null;
@@ -12,141 +12,35 @@ function saveLocal(key, value) {
   GM_setValue(key, value);
 }
 
-function bindingKey({chassis,board,carrier,connector}) {
-  return 'bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]);
+// The cards are not in the key, so that another card keeps the drives elsewhere.
+function recordKey(kind, {chassis,board}) {
+  return kind + ':' + location.origin + ':' + JSON.stringify([chassis,board]);
 }
 
-// The KVM is not in the key, so that adding or removing it keeps the other assignments. Its own can stay behind.
-function savedBindings(key, slots) {
-  const bindings = JSON.parse(GM_getValue(key,'{}'));
-  if (!slots.includes('KVM')) delete bindings?.KVM;
-  return checkedAssignments(bindings,slots);
+function savedRecord(key) {
+  const text = GM_getValue(key,'');
+  if (!text) return;
+  const record = JSON.parse(text);
+  if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error('Damaged record');
+  return record;
 }
 
-function showMonitor(container, config, slots) {
-  const key = bindingKey(config);
-  const slot = document.createElement('select');
-  const drive = document.createElement('select');
-  const bind = document.createElement('button');
-  const clear = document.createElement('button');
-  const status = document.createElement('output');
-  const details = document.createElement('pre');
-  details.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 system-ui';
-  status.setAttribute('aria-live','polite');
-  slot.setAttribute('aria-label','Physical socket');
-  drive.setAttribute('aria-label','Observed drive');
-  bind.textContent = 'Assign drive';
-  clear.textContent = 'Unassign';
-  slot.append(new Option('Choose a socket',''),...slots.map(id => new Option(id,id)));
-  const heading = document.createElement('h3');
-  heading.textContent = 'Drive assignments';
-  const help = document.createElement('p');
-  help.textContent = 'Open Storage > Disks. Check the physical socket and serial on the drive label. Manual marks are separate.';
-  const bar = document.createElement('div');
-  bar.className = 'assign';
-  for (const field of [slot,drive]) {
-    const label = document.createElement('label');
-    label.append(field.getAttribute('aria-label'),field);
-    bar.append(label);
+// Version 1 had the card with drives and its slot in the key. That record stays, for an older script.
+function savedBindings(config) {
+  const saved = savedRecord(recordKey('bindings',config));
+  if (saved) return saved;
+  const {chassis,board} = config;
+  const carriers = config.cards.filter(c => find(library,'carrier',c.id));
+  for (const {id:carrier,slot:connector} of carriers.length ? carriers : [{id:null,slot:null}]) {
+    const old = savedRecord('bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]));
+    if (old) return upgrade(library,{version:1,chassis,board,carrier,connector,assignments:old}).assignments;
   }
-  bar.append(bind,clear);
-  const observations = document.createElement('details');
-  const summary = document.createElement('summary');
-  summary.textContent = 'Visible TrueNAS data';
-  const assigned = document.createElement('div');
-  assigned.style.whiteSpace = 'pre-line';
-  observations.append(summary,details);
-  container.replaceChildren(heading,help,bar,status,assigned,observations);
+  return {};
+}
 
-  function assignments() {
-    try { return savedBindings(key,slots); }
-    catch { return null; }
-  }
-  let choices = [];
-  let displayed;
-  function update() {
-    const bindings = assignments();
-    displayed = bindings;
-    const sample = samples.get('Disks');
-    const disks = sample?.data ?? [];
-    const stale = observation => Date.now() - observation.at >= staleAfter;
-    const available = current === 'Disks' && !stale(sample) ? disks.filter(d => resolveDisk(disks,d.serial)) : [];
-    if (JSON.stringify(choices) !== JSON.stringify(available) || !drive.length) {
-      choices = available;
-      drive.replaceChildren(new Option('Select a serial',''),
-        ...choices.map(d => new Option(d.name + ' · ' + d.serial,d.serial)));
-    }
-    bind.disabled = !bindings || !slot.value || !drive.value || !!bindings[slot.value];
-    clear.disabled = !bindings?.[slot.value];
-    const lines = ['Local assignments'];
-    if (!bindings) lines.push('Storage unavailable');
-    for (const id of slots) {
-      const serial = bindings?.[id];
-      if (!serial) continue;
-      const disk = resolveDisk(disks,serial);
-      const note = !disk ? 'unverified · absent from view or ambiguous' :
-        (stale(sample) ? 'stale' : current === 'Disks' ? 'visible' : 'last seen') + ' · ' + disk.name;
-      lines.push(id + ' → ' + serial + ' · ' + note);
-    }
-    if (lines.length === 1) lines.push('No assignments yet.');
-    const summaryText = lines.join('\n');
-    if (assigned.textContent !== summaryText) assigned.textContent = summaryText;
-    lines.length = 0;
-    lines.push('Partial views only. A filter or collapsed row can hide a healthy drive.');
-    lines.push('Device names can change. Reports and storage excerpts are independent of assignments.');
-    for (const [source, observation] of samples) {
-      const {at,data} = observation;
-      const state = stale(observation) ? 'stale' : current === source ? 'visible' : 'last seen';
-      lines.push('\n' + source + ' · ' + state + ' · ' + new Date(at).toLocaleString());
-      if (!data.length) lines.push('Unavailable or filtered');
-      else if (source !== 'Disks') lines.push(data);
-      else for (const d of disks) lines.push([d.name,d.serial,d.model,d.size,d.pool,
-        resolveDisk(disks,d.serial) ? '' : 'Identity unavailable or ambiguous'].filter(Boolean).join(' · '));
-    }
-    const text = lines.join('\n');
-    if (details.textContent !== text) details.textContent = text;
-  }
-  function change(serial) {
-    const bindings = assignments();
-    if (!bindings || !slots.includes(slot.value) || !active()) return;
-    if (serial) {
-      const page = readPage(active(),location.pathname);
-      if (page?.[0] !== 'Disks' || !choices.some(d => d.serial === serial) ||
-          !resolveDisk(page[1],serial) || Date.now() - samples.get('Disks').at >= staleAfter) {
-        status.textContent = ' Verify the drive again on Disks.';
-        return;
-      }
-      if (bindings[slot.value] || Object.values(bindings).includes(serial)) {
-        status.textContent = ' Unassign the previous binding first.';
-        return;
-      }
-      bindings[slot.value] = serial;
-    } else {
-      if (!displayed?.[slot.value] || displayed[slot.value] !== bindings[slot.value]) {
-        status.textContent = ' Assignment changed. Verify the serial again.';
-        update();
-        return;
-      }
-      delete bindings[slot.value];
-    }
-    try {
-      const layoutKey = 'layout:' + location.origin;
-      if (serial && !GM_getValue(layoutKey,'')) saveLocal(layoutKey,JSON.stringify(config));
-      saveLocal(key,JSON.stringify(bindings));
-      status.textContent = ' Saved locally.';
-    } catch { status.textContent = ' Storage unavailable.'; }
-    update();
-  }
-  bind.onclick = () => { if (drive.value) change(drive.value); };
-  clear.onclick = () => change(null);
-  slot.onchange = drive.onchange = refresh = update;
-  update();
-  return id => {
-    slot.value = id;
-    drive.value = '';
-    status.textContent = '';
-    update();
-  };
+// A record can have positions on a card that is not in this layout.
+function within(record, ids, key = 0) {
+  return Object.fromEntries(Object.entries(record).filter(entry => ids.includes(entry[key])));
 }
 
 const bayIcon = '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">' +
@@ -201,12 +95,12 @@ function launcher() {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', 'Bayview');
-  dialog.style.cssText = 'background:#202020;color:#eee;width:min(820px,94vw);max-height:90vh;padding:8px;border:1px solid #444';
+  dialog.style.cssText = 'background:#202020;color:#eee;width:min(1080px,96vw);max-width:none;max-height:92vh;padding:8px;border:1px solid #444';
   const close = document.createElement('button');
   close.type = 'button';
   close.textContent = 'Close configurator';
   close.style.cssText = 'min-height:44px;background:#333;color:white;padding:8px;border:1px solid #666;margin:0 0 8px;cursor:pointer';
-  close.onclick = () => dialog.close();
+  close.onclick = () => { if (mayClose()) dialog.close(); };
   const launch = document.createElement('button');
   launch.type = 'button';
   launch.title = 'Bayview';
@@ -219,38 +113,48 @@ function launcher() {
   };
   const storage = {
     get: () => GM_getValue(key, ''),
-    set: value => saveLocal(key, value),
     assignments(config, slots) {
       if (!active()) throw new Error('Signed out');
-      return savedBindings(bindingKey(config),slots);
+      return checkedAssignments(within(savedBindings(config),slots),slots);
+    },
+    cables(config, ends) {
+      if (!active()) throw new Error('Signed out');
+      return checkedCables(within(savedRecord(recordKey('cables',config)) ?? {},ends,1),ends);
     },
     assign(config, slots, slot, serial) {
       const bindings = storage.assignments(config,slots);
       if (serial && bindings[slot]) throw new Error('This socket already has a drive.');
       if (serial && Object.values(bindings).includes(serial)) throw new Error('This drive is already in another socket.');
-      if (serial) bindings[slot] = serial;
-      else delete bindings[slot];
-      saveLocal(bindingKey(config),JSON.stringify(checkedAssignments(bindings,slots)));
+      if (serial) checkedAssignments({...bindings,[slot]:serial},slots);
+      const record = Object.fromEntries(Object.entries(savedBindings(config)).filter(([id,value]) => id !== slot && value !== serial));
+      if (serial) record[slot] = serial;
+      saveLocal(recordKey('bindings',config),JSON.stringify(record));
     },
-    restore(config, slots, input) {
-      const bindings = checkedAssignments(input, slots);
-      const count = Object.keys(bindings).length;
-      if (!count) throw new Error('Empty assignments');
-      if (!active() || !confirm('Restore ' + count + ' drive assignments on ' + location.host +
+    save(config, {drives,cables}) {
+      if (!active()) throw new Error('Signed out');
+      const {chassis,board,cards} = hardware(library,config);
+      checkedAssignments(drives,positions(chassis,board,...cards));
+      checkedCables(cables,ports(board,cards));
+      // All at once, so that a failure cannot leave a new layout with old positions.
+      GM_setValues({[recordKey('bindings',config)]:JSON.stringify(drives),[recordKey('cables',config)]:JSON.stringify(cables),[key]:JSON.stringify(config)});
+    },
+    restore(config, records) {
+      if (!active() || !confirm('Restore ' + Object.keys(records.drives).length + ' drive assignments on ' + location.host +
           '? This replaces the layout and all assignments for the imported hardware.')) return false;
       if (!active()) return false;
-      GM_setValues({[key]:JSON.stringify(config), [bindingKey(config)]:JSON.stringify(bindings)});
+      storage.save(config,records);
       return true;
     },
   };
+  let editor;
+  const mayClose = () => !editor?.changed() || confirm('Close without saving your changes?');
+  dialog.oncancel = event => { if (!mayClose()) event.preventDefault(); };
   function configure() {
     if (!active()) return;
     scan();
     const box = document.createElement('section');
     dialog.replaceChildren(close, box);
-    const diskSummary = samples.has('Disks') ?
-      'Last Disks view: ' + samples.get('Disks').data.length + ' rows. Filters can hide drives.' : '';
-    mount(box, library, {...storage,hints,diskSummary}, showMonitor);
+    editor = mount(box, library, {...storage,hints}, answer => watchDrives(answer,machine));
     dialog.showModal();
   }
   let page;
@@ -274,7 +178,8 @@ function launcher() {
     return true;
   }
   dialog.onclose = () => {
-    refresh = undefined;
+    editor?.stop();
+    editor = undefined;
     if (active()) page?.view.render();
     panel?.render();
   };
@@ -344,7 +249,7 @@ function scan() {
     controls?.leave();
     controls?.dialog.remove();
     controls?.launch.remove();
-    controls = refresh = undefined;
+    controls = undefined;
     samples.clear();
     vdevSamples.clear();
     hints = undefined;
@@ -353,10 +258,7 @@ function scan() {
   controls ??= launcher();
   placeLauncher(root, controls.launch);
   pagePanel(root);
-  if (controls.sync()) {
-    if (controls.dialog.open) refresh?.();
-    return;
-  }
+  if (controls.sync()) return;
   const previous = current;
   current = undefined;
   if (/^\/ui\/dashboard\/?$/.test(location.pathname) && root.querySelectorAll) {
@@ -378,7 +280,6 @@ function scan() {
       }
     }
   }
-  if (controls.dialog.open) refresh?.();
 }
 
 if (document.querySelector('ix-root')) {

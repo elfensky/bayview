@@ -1,0 +1,8 @@
+{
+  "id": "graphics-card",
+  "kind": "card",
+  "name": "Graphics card",
+  "short": "GPU",
+  "lanes": 16,
+  "size": [430, 212]
+}

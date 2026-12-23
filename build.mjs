@@ -20,7 +20,7 @@ const all = data('hardware/index.json').components.map(({id, name, kind}) => {
   assert.equal(p.id, id);
   assert.equal(p.kind, kind);
   assert.equal(p.name, name);
-  assert(['case','board','carrier','kvm','socket'].includes(kind));
+  assert(['case','board','carrier','kvm','card','socket'].includes(kind));
   assert(p.size.length === 2 && p.size.every(n => Number.isFinite(n) && n > 0));
   const slots = new Set();
   for (const s of [...(p.sockets ?? []), ...(p.connectors ?? [])]) {
@@ -50,6 +50,11 @@ const all = data('hardware/index.json').components.map(({id, name, kind}) => {
     assert(r.length === 4 && r.every(Number.isFinite) && r[2] > 0 && r[3] > 0);
     assert(r[0] >= 0 && r[1] >= 0 && r[0] + r[2] <= p.size[0] && r[1] + r[3] <= p.size[1]);
   }
+  const count = n => Number.isInteger(n) && n > 0 && n <= 64;
+  if (kind === 'card') assert(p.lanes > 0 && p.short && !p.sockets && (p.ports === undefined || count(p.ports)));
+  if (p.socket !== undefined) assert(typeof p.socket === 'string' && p.socket);
+  if (p.memorySlots) assert(count(p.memorySlots.count) && p.memorySlots.type !== '');
+  if (p.sata) assert(count(p.sata.count) && (!p.sata.area || p.sata.area.length === 4 && p.sata.area.every(Number.isFinite)));
   if (kind === 'kvm') {
     assert(p.lanes > 0 && p.sockets.length === 1 && p.sockets[0].id === 'KVM');
     assert(p.installed.length === 2 && p.installed.every(n => Number.isFinite(n) && n > 0));
@@ -74,7 +79,7 @@ const url = 'https://raw.githubusercontent.com/elfensky/bayview/main/' + slug + 
 const header = `// ==UserScript==
 // @name         Bayview
 // @namespace    https://github.com/elfensky/bayview
-// @version      0.10.0
+// @version      0.11.0
 // @description  Map drive bays, PCIe cards, M.2 sockets and USB ports of TrueNAS SCALE.
 // @author       elfensky
 // @license      LicenseRef-MITNC-1.0
@@ -89,7 +94,7 @@ const header = `// ==UserScript==
 // @downloadURL  ${url}
 // ==/UserScript==`;
 const license = read('LICENSE').trim().split('\n').map(line => line ? '// ' + line : '//').join('\n');
-const code = ['web/map.js','src/monitor.js','src/overview.js','src/panel.js','src/storage.js','src/dashboard.js'].map(file => read(file).replace(/^export |^import .*\n/gm, '')).join('\n');
+const code = ['web/map.js','web/wizard.js','src/monitor.js','src/overview.js','src/panel.js','src/storage.js','src/dashboard.js'].map(file => read(file).replace(/^export |^import .*\n/gm, '')).join('\n');
 const script = [header,license,"(() => {\n'use strict';",code,
   'const library = '+JSON.stringify(library)+';',read('src/userscript.js'), '})();',''].join('\n');
 const target = slug + '.user.js';

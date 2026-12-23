@@ -79,5 +79,9 @@
       29.8,
       142.9
     ]
-  ]
+  ],
+  "socket": "SP3",
+  "memorySlots": {
+    "count": 8
+  }
 }

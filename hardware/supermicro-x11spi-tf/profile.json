@@ -64,5 +64,9 @@
       33.5,
       147.4
     ]
-  ]
+  ],
+  "socket": "LGA3647",
+  "memorySlots": {
+    "count": 8
+  }
 }
