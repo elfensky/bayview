@@ -1222,3 +1222,14 @@ test('Check can mark a small drive position from the list', () => {
   page.press('Save layout');
   assert(JSON.parse(store.text).occupied.includes('M2Q_32G'));
 });
+
+test('selecting an installed card closes the other picker and focuses the card name', () => {
+  const page = wizard(browser(JSON.stringify(layout)));
+  page.press('Change Cards');
+  page.press('Add a card to PCIEX8_1');
+  assert(page.byKey('card graphics-card'));
+  page.press('pin PCIEX16_1');
+  assert.equal(page.byKey('card graphics-card'),undefined);
+  assert.equal(page.byKey('slot PCIEX8_1').attributes['aria-expanded'],'false');
+  assert.match(page.focused.text,/ASUS Hyper M.2 X16 V2/);
+});
