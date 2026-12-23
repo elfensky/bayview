@@ -39,10 +39,16 @@ figcaption {position:absolute;top:100%;left:0;right:0;padding-top:8px;text-align
 .pin {position:absolute;transform:translate(-50%,-50%);min-height:24px;min-width:24px;padding:2px 6px;font-size:12px;line-height:1.2;border-radius:14px;
   background:#101d28;box-shadow:0 1px 4px #000;white-space:nowrap}
 .pin.tall {writing-mode:vertical-rl;min-width:0;padding:6px 0}
-.pin.bay {min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:3px;box-shadow:none;font-size:clamp(9px,2.4cqw,12px)}
+.pin.bay {container-type:size;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:3px;box-shadow:none;font-size:clamp(9px,2.4cqw,12px)}
 .pin.bay span {display:block;max-inline-size:100%;text-overflow:ellipsis;overflow:hidden}
+@container (height < 12px) or (width < 12px) {.pin.bay span {visibility:hidden}}
 .pin.bay:focus-visible {outline-offset:-3px}
-.pin.slot:not(:hover,:focus-visible,.now) {color:transparent;box-shadow:none;background:#83d9ff22;border:1px solid #83d9ff77}
+.pin.slot:not(:hover,:focus-visible,.now) {color:transparent;box-shadow:none}
+.pin.slot.used {background:#38708c;border:1px solid #9de1ff}
+.pin.slot.free {background:#101d2888;border:1px dashed #83d9ff}
+.pin.slot:focus-visible {outline-offset:0}
+summary {cursor:pointer;padding:10px 0;color:#9be2ff}
+.positions {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px}
 .pin.slot {padding:2px;min-width:0;min-height:0;border-radius:3px;z-index:1}
 .pin.slot:is(:hover,:focus-visible,.now) {z-index:2}
 figure {container-type:inline-size}
@@ -118,6 +124,7 @@ export function mount(root, library, storage, watch) {
 
   const steps = ['Case','Motherboard','Cards',...watch ? ['Drives'] : [],'Check'];
   let draft = {version:2,chassis:null,board:null,cards:[],occupied:[]}, drives = {}, cables = {};
+  let showPositions = false;
   let activeDimm, saved, last, latest, damaged = false, step = 0, view, slot, chosen, marked, search = '', serials = false;
 
   const parts = () => hardware(library,draft);
@@ -280,6 +287,22 @@ export function mount(root, library, storage, watch) {
       }
     }
     drawing(base,{pin});
+    if (steps[step] !== 'Check') return;
+    const {chassis,board} = parts();
+    const ids = [...(base.sockets ?? []),...(base === chassis && chassis.mount ? board.sockets : [])].map(s => s.id);
+    if (!ids.some(id => !drives[id])) return;
+    const list = node(aside,'details');
+    list.open = showPositions;
+    list.ontoggle = () => { if (list.isConnected) showPositions = list.open; };
+    node(list,'summary','Mark positions from a list');
+    const choices = node(list,'div',null,'positions');
+    for (const id of ids) {
+      const {run,note} = pin(id);
+      if (!run) continue;
+      const control = button(choices,'mark ' + id,socketName(id),'',run);
+      control.setAttribute('aria-pressed',String(draft.occupied.includes(id)));
+      control.title = note;
+    }
   }
 
   function heading(title, text) {
@@ -355,12 +378,14 @@ export function mount(root, library, storage, watch) {
     },
     Cards() {
       const {board,cards} = parts();
-      heading('Which cards are in the PCIe slots?',board.connectors.length ? 'Add a card to each slot that you use. The board has the slot names in print.' :
+      heading('Which cards are in the PCIe slots?',board.connectors.length ? 'Select a dashed slot to add a card. Filled slots already have cards.' :
         'The catalog has no PCIe slots for this motherboard. Go to the next step.');
       const list = node(aside,'div',null,'list');
+      const rows = new Map();
       for (const c of board.connectors) {
         const card = cards.find(k => k.slot === c.id), isOpen = slot === c.id && !card;
         const item = node(list,'div',null,'item' + (isOpen ? ' open' : ''));
+        rows.set(c.id,item);
         const text = node(item,'div');
         node(text,'b',card ? card.title : 'Empty');
         node(text,'small',[c.id,plural(c.lanes,'lane'),card && gives(card)].filter(Boolean).join(', '));
@@ -380,7 +405,10 @@ export function mount(root, library, storage, watch) {
       }
       drawing(board,{slots:id => {
         const card = cards.find(k => k.slot === id);
-        return card ? {className:'used',note:card.title} : {className:slot === id ? 'now' : 'free',note:'empty',run:() => toggle(id)};
+        return card ? {className:'used',note:card.title,run:() => {
+          rows.get(id).scrollIntoView({block:'nearest'});
+          for (const [slot,item] of rows) item.classList.toggle('open',slot === id);
+        }} : {className:slot === id ? 'now' : 'free',note:'empty',run:() => toggle(id)};
       }});
     },
     Drives() {
@@ -415,7 +443,7 @@ export function mount(root, library, storage, watch) {
         const item = node(list,'div',null,'item'), text = node(item,'div');
         node(text,'small',name);
         for (const t of texts) node(node(text,'div'),'b',t);
-        if (note) node(text,'small',note,'note');
+        if (note) node(text,'small',note,name === 'Drives' ? 'note' : '');
         button(item,'change ' + name,'Change','',() => go(steps.indexOf(name))).setAttribute('aria-label','Change ' + name);
       }
       line('Case',[chassis.name]);
@@ -430,6 +458,14 @@ export function mount(root, library, storage, watch) {
         node(aside,'p',watch ? 'Select a free position in the drawing to mark it as used, when you do not know its drive.' :
           'Select a position in the drawing to mark it as used. This site cannot see your NAS.');
       }
+      drawViews(id => {
+        if (drives[id]) return {className:'used',note:'has a drive'};
+        const on = draft.occupied.includes(id);
+        return {className:on ? 'now' : 'free',note:on ? 'marked as used' : 'not marked',run() {
+          draft.occupied = on ? draft.occupied.filter(other => other !== id) : [...draft.occupied,id];
+          render();
+        }};
+      });
       node(aside,'h4','File');
       node(aside,'p',watch ? 'The file has your layout. With serials, it also has the place and the cable of each drive. Keep that file private.' :
         'Import this file on your NAS to place your drives. It has no serials.');
@@ -442,14 +478,6 @@ export function mount(root, library, storage, watch) {
       const files = node(aside,'div',null,'files');
       button(files,'download','Download JSON','',download);
       importer(files);
-      drawViews(id => {
-        if (drives[id]) return {className:'used',note:'has a drive'};
-        const on = draft.occupied.includes(id);
-        return {className:on ? 'now' : 'free',note:on ? 'marked as used' : 'not marked',run() {
-          draft.occupied = on ? draft.occupied.filter(other => other !== id) : [...draft.occupied,id];
-          render();
-        }};
-      });
     },
   };
   const importer = parent => button(parent,'import','Import JSON','',() => file.click());
@@ -585,7 +613,7 @@ export function mount(root, library, storage, watch) {
     if (latest?.once?.model) node(aside,'p','CPU reported by TrueNAS: ' + latest.once.model);
     if (board.memorySlots) {
       if (marked === 'Memory slots') memoryEditor(board);
-      else button(aside,'memory','Edit memory slots','',() => { marked = 'Memory slots'; render(); });
+      else button(aside,'memory','Edit memory slots','',() => { marked = 'Memory slots'; render('dimm 0'); });
     }
   }
 
@@ -621,6 +649,7 @@ export function mount(root, library, storage, watch) {
     if (!ready(i)) return;
     step = i;
     search = '';
+    showPositions = false;
     slot = marked = view = undefined;
     render('heading');
     section.scrollIntoView({block:'start'});

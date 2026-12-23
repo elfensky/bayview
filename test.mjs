@@ -622,14 +622,14 @@ function fakeNode() {
   };
 }
 // Runs the Dashboard panel in a page with only the parts that it uses.
-function dashboardPanel(layout, bindings = {}) {
+function dashboardPanel(layout, bindings = {}, mode = 'dashboardMap') {
   const Node = fakeNode();
   const fixed = {}, at = selector => fixed[selector] ??= new Node(selector);
   const shadow = {set innerHTML(value) {},get activeElement() { return [...at('.view').all,...at('.tabs').all].includes(Node.active) ? Node.active : null; },querySelector:selector=>selector === '.detail' ? at('.view').querySelector(selector) : at(selector)};
   let answer;
   const source = ['web/map.js','src/monitor.js','src/panel.js','src/storage.js','src/dashboard.js']
     .map(file=>readFileSync(file,'utf8').replace(/^export |^import .*\n/gm,'')).join('\n');
-  runInNewContext(source + '\nwatchDrives = hook; dashboardMap(host,storage,()=>{});',{library,
+  runInNewContext(source + '\nwatchDrives = hook; ' + mode + '(host,storage,()=>{});',{library,
     document:{createElement:tag=>new Node(tag)},host:{attachShadow:()=>shadow},hook:run=>{ answer = run; },
     storage:{get:()=>layout && JSON.stringify(layout),assignments:()=>({...bindings}),cables:()=>({})}});
   const view = at('.view');
@@ -1140,6 +1140,9 @@ test('the full front matches the side height or rack width, including space for 
 
 test('the NanoKVM overlay fits only the microSD rectangle, in every state', () => {
   const panel = dashboardPanel(withKvm,{KVM:'TEST-A'});
+  const marker = panel.view.querySelector('.kvm-slot');
+  assert.equal(marker.attributes['aria-pressed'],'false');
+  assert.match(marker.title,/Sipeed NanoKVM PCIe/);
   const disk = () => panel.view.querySelectorAll('.drive').find(n => n.dataset.key === 'KVM');
   panel.answer(nas());
   panel.tab('KVM');
@@ -1171,6 +1174,7 @@ test('the motherboard editor saves slot sizes and clears them for another board'
   const store = browser(JSON.stringify(layout)), page = wizard(store);
   page.press('Change Motherboard');
   page.press('Edit memory slots');
+  assert.equal(page.focused.dataset.key,'dimm 0');
   page.choose('dimm 1','32');
   page.choose('dimm 2','0');
   page.press('step Check');
@@ -1191,4 +1195,30 @@ test('each memory position matches a drawn slot, in drawing order', () => {
       assert(svg.includes('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"'),board.id);
     }
   }
+});
+
+test('Storage keeps the drive list, report and removal controls usable across readings', () => {
+  const panel = dashboardPanel(sample,bound,'storageMap');
+  const reading = temp => panel.answer(nas({nas:{temps:{a:temp}}}));
+  reading(35);
+  const table = panel.view.querySelector('.drive-list');
+  assert.match(table.text,/a 1.0 TiB 35 °C/);
+  table.scrollTop = 42;
+  panel.press('reading M2M_32G');
+  assert.match(panel.detail(),/a in M2M_32G/);
+  reading(36);
+  assert(panel.focused()?.matches('.detail'));
+  assert.equal(panel.view.querySelector('.drive-list').scrollTop,42);
+  for (const [i,key] of ['report M2M_32G','remove M2M_32G'].entries()) {
+    panel.view.all.find(n=>n.dataset.key === key).focus();
+    reading(37+i);
+    assert.equal(panel.focused()?.dataset.key,key);
+  }
+});
+test('Check can mark a small drive position from the list', () => {
+  const store = browser(JSON.stringify(layout)), page = wizard(store);
+  page.press('mark M2Q_32G');
+  assert.equal(page.byKey('mark M2Q_32G').attributes['aria-pressed'],'true');
+  page.press('Save layout');
+  assert(JSON.parse(store.text).occupied.includes('M2Q_32G'));
 });

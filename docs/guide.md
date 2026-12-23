@@ -103,7 +103,7 @@ The numbers of lanes are electrical. A long slot can have few lanes, so a genera
 
 Choose the unlisted motherboard with the size of your board to map only the drive trays of a listed case. With **Unlisted case**, you can also select a board with up to eight numbered positions. Assign your own numbers and keep them consistent for that NAS.
 
-In the step **Check**, select a free position in the drawing to mark it as used if you do not know its drive.
+In **Check**, select a free position to mark it as used. On a phone, use **Mark positions from a list** for larger buttons.
 
 If you change the case, the drives on the board keep their places. If you change the board, the drives in the case keep theirs. If you remove a card, its drives lose their places and cables. Bayview asks first. Nothing changes on the NAS or in the saved layout until you select **Save layout**.
 

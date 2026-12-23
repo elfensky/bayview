@@ -122,6 +122,7 @@ function storageMap(host, storage, configure) {
     if (next === drawn) return;
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
+    const inDetail = ui.activeElement?.closest('.detail');
     const scroll = view.querySelector('.drive-list')?.scrollTop;
     view.replaceChildren();
     const map = node(view,'div',null,'map');
@@ -157,7 +158,7 @@ function storageMap(host, storage, configure) {
         node(line,'b',label);
         node(line,'span',fact.text);
       }
-      if (config.dimms) node(info,'small','Manual · ' + memorySummary(config.dimms));
+      if (config.dimms) node(info,'small','Memory slots (manual) · ' + memorySummary(config.dimms));
     }
     for (const [items,text] of [
       [loose.filter(d => !d.usb),slots.some(id => !usbOnly(id)) ? 'Not placed. Select a free socket to say where a drive sits.' :
@@ -195,7 +196,8 @@ function storageMap(host, storage, configure) {
       if (scroll) table.scrollTop = scroll;
     }
     details(sidebar,[...placed,...loose].find(d => d.key === selected),loose,config,slots,cables);
-    [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
+    const target = focused && [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused);
+    (target || inDetail && view.querySelector('.detail'))?.focus({preventScroll:true});
   }
 
   function details(sidebar, item, loose, config, slots, cables) {
@@ -223,13 +225,18 @@ function storageMap(host, storage, configure) {
       const row = node(box,'div',null,'actions');
       for (const d of known) {
         const button = node(row,'button',[d.name,isPort && d.model,d.size,d.serial].filter(Boolean).join(', '),'plain');
+        button.dataset.key = 'assign ' + d.serial;
         button.title = [d.model,d.size].filter(Boolean).join(', ');
         button.onclick = () => place(d.serial);
       }
       return;
     }
     const actions = readings(box,item,cables[item.serial]);
-    if (item.socket) node(actions,'button','Remove from ' + socketName(item.socket),'plain').onclick = () => place(null);
+    if (item.socket) {
+      const remove = node(actions,'button','Remove from ' + socketName(item.socket),'plain');
+      remove.dataset.key = 'remove ' + item.key;
+      remove.onclick = () => place(null);
+    }
   }
 
   render();
