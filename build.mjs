@@ -8,6 +8,7 @@ const data = file => JSON.parse(read(file));
 const ids = new Set();
 function drawing(file, size, svg = read(file)) {
   assert(svg.includes('viewBox="0 0 ' + size.join(' ') + '"'));
+  assert(!/<[!?]|&|\\/.test(svg), file + ': the website refuses entities, comments and declarations');
   assert(!/<script|foreignObject|\son\w+\s*=|href\s*=|<style|@import/i.test(svg));
   return 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
 }
