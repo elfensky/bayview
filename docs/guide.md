@@ -24,8 +24,8 @@ The layout does not move with the script. Do these steps for each NAS address.
 
 Violentmonkey looks for a new version once a day and installs it. You do not have to do anything. Your layout stays. An open NAS page keeps the old version until you reload it.
 
-- **Update now:** open the Violentmonkey dashboard and select **Check for updates** at Bayview. Then reload the NAS page.
-- **Get a message:** select **Notify script updates** in the Violentmonkey settings. It is off by default and applies to all your scripts.
+- **Update now:** open the Violentmonkey dashboard and select the update icon (a circular arrow) at Bayview. Then reload the NAS page.
+- **Get a message:** select **Notify script updates** in the Violentmonkey settings. It is off by default. It applies to each script without a setting of its own. To get messages only for Bayview, use the choice beside **Allow update** in the settings of the script.
 - **Stop automatic updates:** clear **Allow update** in the settings of the script.
 
 Bayview itself does not look for updates, because it contacts no server except your NAS.
