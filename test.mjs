@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { frontView, memorySummary, configuration, upgrade, hardware, ports, socketName, matchPart, positions, onBoard, seat, marks, spread, usbOnly } from './web/map.js';
 import { mount } from './web/wizard.js';
@@ -1253,7 +1253,10 @@ test('a changed userscript has a higher version, because managers ignore the sam
   const file = 'truenas-enclosure-map.user.js';
   const git = (...args) => spawnSync('git',args,{encoding:'utf8',maxBuffer:Infinity});
   const base = git('merge-base','origin/main','HEAD');
-  if (base.status !== 0) return t.skip('no common commit with origin/main');
+  if (base.status !== 0) {
+    assert(!process.env.CI,'CI needs the full history');
+    return t.skip('no common commit with origin/main');
+  }
   const [before,published] = [base.stdout.trim(),'origin/main'].map(ref => git('show',ref + ':' + file).stdout);
   const script = readFileSync(file,'utf8');
   if (script === before || script === published) return;
@@ -1265,4 +1268,11 @@ test('a changed userscript has a higher version, because managers ignore the sam
 test('each hardware folder is in the catalog, except the fan illustrations', () => {
   const folders = readdirSync('hardware',{withFileTypes:true}).filter(f => f.isDirectory() && f.name !== 'fans').map(f => f.name);
   assert.deepEqual(folders.sort(),json('hardware/index.json').components.map(p => p.id).sort());
+});
+
+test('each remote action in a workflow has a full commit SHA, because a tag can move', () => {
+  const folder = '.github/workflows/';
+  const uses = readdirSync(folder).flatMap(f => [...readFileSync(folder + f,'utf8').matchAll(/^\s*(?:- )?uses:\s*(\S+)/gm)].map(m => m[1]));
+  assert(uses.length);
+  for (const action of uses) if (!action.startsWith('./')) assert.match(action,/@[0-9a-f]{40}$/);
 });
