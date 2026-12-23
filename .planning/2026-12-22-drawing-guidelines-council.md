@@ -1,6 +1,6 @@
 # Council: drawing guidelines for hardware pictures (2026-12-22)
 
-State: **decided**. The owner adopted the recommendation on 2026-12-22. The rules are in the README. Seats: Claude Opus 5.6, GPT-6.2 Sol, Mistral 5 Flash (Preview), Gemini 4 Neon. Two rounds.
+State: **decided**. The owner adopted the recommendation on 2026-12-22. The rules are in [docs/contributing.md](../docs/contributing.md#drawing-rules). Seats: Claude Opus 5.6, GPT-6.2 Sol, Mistral 5 Flash (Preview), Gemini 4 Neon. Two rounds.
 
 ## Recommendation
 
