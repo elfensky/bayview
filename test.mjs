@@ -366,7 +366,7 @@ test('VDEV errors stay within their selected panel and require one visible seria
 
 test('sidebar opens a read-only page and restores TrueNAS on exit or route changes', () => {
   const location = {href:'https://demo.invalid/ui/dashboard',pathname:'/ui/dashboard'};
-  let launch, tick, page, navigate, editor = 0, submenu = true;
+  let launch, tick, page, navigate, editor = 0, submenu = true, signedIn = true, stopped = 0;
   const main = {isConnected:true,inert:false,after(host){host.isConnected=true;}};
   const root = {querySelector:s=>s==='mat-sidenav-content main' ? main :
     s==='.overlay.isdark' && submenu ? {click(){submenu=false;}} : null,
@@ -381,7 +381,7 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
   };
   runInNewContext(readFileSync('src/userscript.js','utf8'),{
     shareConnection(){},document,location,library,AbortController,window:{addEventListener(){}},
-    setInterval:fn=>{tick=fn;},isSignedIn:()=>true,readPage(){},mount(){},
+    setInterval:fn=>{tick=fn;},isSignedIn:()=>signedIn,readPage(){},mount:()=>({changed:()=>false,stop(){stopped++;}}),pagePanel(){},
     overview(host,storage,configure,back){
       page={host,configure,back};
       return {age(){}};
@@ -408,6 +408,9 @@ test('sidebar opens a read-only page and restores TrueNAS on exit or route chang
   launch.onclick();
   page.configure();
   assert.equal(editor,1);
+  signedIn = false;
+  tick();
+  assert.equal(stopped,1,'the configurator reads nothing after the sign-out');
 });
 
 test('only unique exact model labels suggest parts and never a physical slot', () => {
@@ -1148,7 +1151,10 @@ test('damaged data is replaced only after a question', () => {
   assert.equal(JSON.parse(store.text).board,'manual-board');
   const nas = nasStorage(new Map([['layout:https://one.invalid',JSON.stringify(layout)],['bindings:https://one.invalid:' + JSON.stringify([layout.chassis,layout.board]),'broken']]));
   const other = wizard(nas.storage,true);
-  assert.match(other.text,/drive positions could not be read/);
+  assert.match(other.text,/drive data could not be read/);
+  Object.assign(other.byKey('serials'),{checked:true}).onchange();
+  other.press('Download JSON');
+  assert.match(other.text,/No file/);
   other.approve = false;
   other.press('Save layout');
   assert.equal(nas.writes,0);
@@ -1188,4 +1194,102 @@ test('a board has the processor socket and the memory slots of its drawing', () 
     // Each slot in a drawing is one bar with two clips.
     assert.equal(memorySlots?.count ?? 0,group('Memory slots').split('<rect').slice(1).length / 3,id);
   }
+});
+
+const load = async (page,data) => {
+  const text = JSON.stringify(data);
+  page.field.files = [{size:text.length,text:async()=>text}];
+  await page.field.onchange();
+};
+const p100 = {version:2,chassis:'antec-p100',board:sample.board,cards:[],occupied:[]};
+const kept = (storage,config) => plain(storage.assignments(config,slotsOf(config)));
+test('drives of version 1 stay when another card comes in', async () => {
+  const old = {version:1,chassis:p100.chassis,board:p100.board,carrier:null,connector:null,occupied:[]};
+  const key = 'bindings:https://one.invalid:' + JSON.stringify([old.chassis,old.board,null,null]);
+  const nas = nasStorage(new Map([['layout:https://one.invalid',JSON.stringify(old)],[key,JSON.stringify({'Tray-1':'TEST-A'})]]));
+  const page = wizard(nas.storage,true), config = {...p100,cards:[hyper]};
+  await load(page,config);
+  page.press('Save layout');
+  assert.deepEqual(kept(nas.storage,config),{'Tray-1':'TEST-A'});
+});
+test('a record of version 1 for another slot is found, but not for a layout that had none', () => {
+  const key = 'bindings:https://one.invalid:' + JSON.stringify([p100.chassis,p100.board,hyper.id,'PCIEX16_2']), record = JSON.stringify({'Tray-1':'TEST-A',M2_1:'TEST-B'});
+  assert.deepEqual(kept(nasStorage(new Map([[key,record]])).storage,p100),{'Tray-1':'TEST-A'});
+  const now = {version:1,chassis:p100.chassis,board:p100.board,carrier:null,connector:null,occupied:[]};
+  assert.deepEqual(kept(nasStorage(new Map([[key,record],['layout:https://one.invalid',JSON.stringify(now)]])).storage,p100),{});
+});
+test('drives on a card that is not in an imported file wait for that card', async () => {
+  const nas = nasStorage(), {storage} = nas, full = {...p100,cards:[hyper]};
+  storage.save(full,{drives:{'Tray-1':'TEST-A','PCIEX16_1/M2_1':'TEST-B'},cables:{'TEST-A':'SATA-1'}});
+  const page = wizard(storage,true);
+  await load(page,p100);
+  page.answer([drive('A','sda'),drive('B','nvme0n1')]);
+  assert.match(page.text,/1 of 2 have a place/);
+  page.press('Save layout');
+  assert.deepEqual(kept(storage,p100),{'Tray-1':'TEST-A'});
+  page.press('Change Cards');
+  page.press('Add a card to PCIEX16_1');
+  page.press('card ' + hyper.id);
+  page.press('step Check');
+  assert.match(page.text,/2 of 2 have a place/);
+  page.press('Save layout');
+  assert.deepEqual(kept(storage,full),{'Tray-1':'TEST-A','PCIEX16_1/M2_1':'TEST-B'});
+  assert.deepEqual(plain(storage.cables(full,['SATA-1'])),{'TEST-A':'SATA-1'});
+});
+test('a press on the same part changes nothing', () => {
+  const {storage} = nasStorage();
+  storage.save(p100,{drives:{},cables:{}});
+  const page = wizard(storage,true);
+  page.press('Change Cards');
+  page.press('Add a card to PCIEX16_1');
+  page.press('card ' + hyper.id);
+  page.press('step Motherboard');
+  page.press(sample.board);
+  page.press('step Cards');
+  assert.equal(page.byKey('slot PCIEX16_1').textContent,'Remove');
+  assert.equal(page.control.changed(),true);
+});
+test('a drive that leaves its tray leaves its cable', () => {
+  const {storage} = nasStorage(), slots = slotsOf(p100), cables = () => plain(storage.cables(p100,['SATA-1','SATA-2']));
+  storage.save(p100,{drives:{'Tray-1':'TEST-A','Tray-2':'TEST-GONE'},cables:{'TEST-A':'SATA-1','TEST-GONE':'SATA-2'}});
+  storage.assign(p100,slots,'Tray-1',null);
+  assert.deepEqual(cables(),{'TEST-GONE':'SATA-2'});
+  const page = wizard(storage,true);
+  page.answer([drive('A','sda')]);
+  page.press('Change Drives');
+  assert.equal(page.byKey('cable'),undefined,'a cable needs a place in the case');
+  page.press('drive TEST-GONE');
+  page.choose('place','');
+  page.press('Tray-1, free');
+  page.choose('cable','SATA-2');
+  page.press('step Check');
+  page.press('Save layout');
+  assert.deepEqual(cables(),{'TEST-A':'SATA-2'});
+  page.press('Change Cards');
+  page.press('Add a card to PCIEX4');
+  page.press('card graphics-card');
+  assert.doesNotMatch(page.text,/Saved for/,'only an unchanged layout is saved');
+});
+test('current places win from an older layout of the new case', () => {
+  const {storage} = nasStorage(), other = {...p100,chassis:'manual-case'};
+  storage.save(p100,{drives:{'Tray-1':'TEST-B','Tray-2':'TEST-OLD'},cables:{'TEST-B':'SATA-1','TEST-OLD':'SATA-2'}});
+  storage.save(other,{drives:{M2M_32G:'TEST-B'},cables:{}});
+  const page = wizard(storage,true);
+  page.press('Change Case');
+  page.press(p100.chassis);
+  page.press('step Check');
+  page.press('Save layout');
+  assert.deepEqual(kept(storage,p100),{M2M_32G:'TEST-B','Tray-2':'TEST-OLD'});
+  assert.deepEqual(plain(storage.cables(p100,['SATA-1','SATA-2'])),{'TEST-OLD':'SATA-2'});
+});
+test('a damaged record of cables does not take the places', async () => {
+  const pair = JSON.stringify([p100.chassis,p100.board]);
+  const nas = nasStorage(new Map([['layout:https://one.invalid',JSON.stringify(p100)],['bindings:https://one.invalid:' + pair,JSON.stringify({'Tray-1':'TEST-A'})],['cables:https://one.invalid:' + pair,'broken']]));
+  const page = wizard(nas.storage,true);
+  page.answer([drive('A','sda')]);
+  assert.match(page.text,/1 of 1 have a place/);
+  nas.storage.assign(p100,slotsOf(p100),'Tray-1',null);
+  nas.storage.assign(p100,slotsOf(p100),'Tray-1','TEST-A');
+  await load(page,p100);
+  assert.doesNotMatch(page.text,/not a valid layout/);
 });

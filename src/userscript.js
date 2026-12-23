@@ -30,8 +30,13 @@ function savedBindings(config) {
   const saved = savedRecord(recordKey('bindings',config));
   if (saved) return saved;
   const {chassis,board} = config;
-  const carriers = config.cards.filter(c => find(library,'carrier',c.id));
-  for (const {id:carrier,slot:connector} of carriers.length ? carriers : [{id:null,slot:null}]) {
+  let now;
+  try { now = JSON.parse(GM_getValue('layout:' + location.origin,'')); } catch { /* No layout, or a damaged one. */ }
+  const isCarrier = c => find(library,'carrier',c.id), slots = find(library,'board',board)?.connectors ?? [];
+  // The layout in use has the record that counts. Else the nearest one: with these cards, without a card, with a card elsewhere.
+  const tries = now?.version === 1 && now.chassis === chassis && now.board === board ? [{id:now.carrier ?? null,slot:now.connector ?? null}] :
+    [...config.cards.filter(isCarrier),{id:null,slot:null},...library.filter(isCarrier).flatMap(p => slots.map(s => ({id:p.id,slot:s.id})))];
+  for (const {id:carrier,slot:connector} of tries) {
     const old = savedRecord('bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]));
     if (old) return upgrade(library,{version:1,chassis,board,carrier,connector,assignments:old}).assignments;
   }
@@ -113,13 +118,16 @@ function launcher() {
   };
   const storage = {
     get: () => GM_getValue(key, ''),
+    // Without a list of positions, the answer also has the drives on cards that are not in the layout.
     assignments(config, slots) {
       if (!active()) throw new Error('Signed out');
-      return checkedAssignments(within(savedBindings(config),slots),slots);
+      const record = savedBindings(config);
+      return checkedAssignments(slots ? within(record,slots) : record,slots ?? Object.keys(record));
     },
     cables(config, ends) {
       if (!active()) throw new Error('Signed out');
-      return checkedCables(within(savedRecord(recordKey('cables',config)) ?? {},ends,1),ends);
+      const record = savedRecord(recordKey('cables',config)) ?? {};
+      return checkedCables(ends ? within(record,ends,1) : record,ends ?? Object.values(record));
     },
     assign(config, slots, slot, serial) {
       const bindings = storage.assignments(config,slots);
@@ -129,16 +137,26 @@ function launcher() {
       const record = Object.fromEntries(Object.entries(savedBindings(config)).filter(([id,value]) => id !== slot && value !== serial));
       if (serial) record[slot] = serial;
       saveLocal(recordKey('bindings',config),JSON.stringify(record));
+      // A cable goes to a drive in the case.
+      if (serial && positions(find(library,'case',config.chassis)).includes(slot)) return;
+      const key = recordKey('cables',config), moved = serial || bindings[slot];
+      let cables;
+      try { cables = savedRecord(key); } catch { /* A damaged record stays as it is. */ }
+      if (!cables || !Object.hasOwn(cables,moved)) return;
+      delete cables[moved];
+      saveLocal(key,JSON.stringify(cables));
     },
     save(config, {drives,cables}) {
       if (!active()) throw new Error('Signed out');
-      const {chassis,board,cards} = hardware(library,config);
-      checkedAssignments(drives,positions(chassis,board,...cards));
-      checkedCables(cables,ports(board,cards));
+      checkedAssignments(drives,Object.keys(drives));
+      checkedCables(cables,Object.values(cables));
       // All at once, so that a failure cannot leave a new layout with old positions.
       GM_setValues({[recordKey('bindings',config)]:JSON.stringify(drives),[recordKey('cables',config)]:JSON.stringify(cables),[key]:JSON.stringify(config)});
     },
     restore(config, records) {
+      const {chassis,board,cards} = hardware(library,config);
+      checkedAssignments(records.drives,positions(chassis,board,...cards));
+      checkedCables(records.cables,ports(board,cards));
       if (!active() || !confirm('Restore ' + Object.keys(records.drives).length + ' drive assignments on ' + location.host +
           '? This replaces the layout and all assignments for the imported hardware.')) return false;
       if (!active()) return false;
@@ -218,7 +236,7 @@ function launcher() {
       ?.closest('mat-sidenav-container')?.querySelector('.mat-drawer-backdrop.mat-drawer-shown')?.click();
   };
   document.body.append(dialog, launch);
-  return {dialog,launch,leave,sync,storage,configure};
+  return {dialog,launch,leave,sync,storage,configure,stop:() => editor?.stop()};
 }
 
 let panel;
@@ -247,6 +265,7 @@ function scan() {
     pagePanel();
     current = undefined;
     controls?.leave();
+    controls?.stop();
     controls?.dialog.remove();
     controls?.launch.remove();
     controls = undefined;

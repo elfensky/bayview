@@ -368,10 +368,17 @@ function mount(root, library, storage, watch) {
     return library.filter(p => p.kind === 'board' && chassis?.formFactors.includes(p.formFactor));
   };
 
+  // All that is saved for this case and board. Drives on a card that is not in the layout stay out of sight until the card is there.
   function records(config) {
-    if (!watch) return {drives:{},cables:{}};
-    const {chassis,board,cards} = hardware(library,config);
-    return {drives:{...storage.assignments(config,positions(chassis,board,...cards))},cables:{...storage.cables(config,ports(board,cards))}};
+    const read = kind => {
+      try { return watch ? {...storage[kind](config)} : {}; }
+      catch {
+        damaged = true;
+        message.textContent = 'Some saved drive data could not be read. It stays as it is until you save.';
+        return {};
+      }
+    };
+    return {drives:read('assignments'),cables:read('cables')};
   }
   function use(config, found) {
     draft = structuredClone(config);
@@ -389,12 +396,7 @@ function mount(root, library, storage, watch) {
       if (!text) return;
       const config = configuration(library,JSON.parse(text));
       step = steps.length - 1;
-      try { keep(config,records(config)); }
-      catch {
-        keep(config,{});
-        damaged = true;
-        message.textContent = 'The saved drive positions could not be read. They stay as they are until you save.';
-      }
+      keep(config,records(config));
     } catch {
       damaged = true;
       message.textContent = 'The saved layout could not be read. It stays as it is until you save.';
@@ -403,6 +405,7 @@ function mount(root, library, storage, watch) {
 
   // Drives keep their place only in the part that stays.
   function change(kind, id) {
+    if (id === draft[kind === 'case' ? 'chassis' : 'board']) return;
     const before = parts();
     const setBoard = value => {
       if (value === draft.board) return;
@@ -420,12 +423,15 @@ function mount(root, library, storage, watch) {
     const ids = positions(before.chassis === chassis && chassis,...before.board === board && board ? [board,...cards] : []);
     draft.occupied = draft.occupied.filter(id => ids.includes(id));
     drives = without(drives,id => !ids.includes(id));
+    cables = without(cables,serial => !Object.values(drives).includes(serial));
     if (!board) return;
-    // These parts can have drives from an earlier layout.
-    try {
-      const found = records(clean());
-      if (Object.keys(found.drives).length) ({drives,cables} = found);
-    } catch { damaged = true; }
+    // These parts can have drives from an earlier layout. They get only the places that are free.
+    const found = records(clean());
+    for (const [id,serial] of Object.entries(found.drives)) {
+      if (!drives[id] && !Object.values(drives).includes(serial)) drives[id] = serial;
+      const end = found.cables[serial];
+      if (end && drives[id] === serial && !cables[serial] && (end === 'Board' || !Object.values(cables).includes(end))) cables[serial] = end;
+    }
   }
   const told = kind => [...storage?.hints?.[kind] ?? [],latest?.once?.system_product].filter(Boolean);
   // A suggestion is not a change of the user.
@@ -597,7 +603,7 @@ function mount(root, library, storage, watch) {
       }});
     },
     Drives() {
-      const all = known(), left = all.filter(d => !placeOf(d.serial));
+      const all = known(), left = all.filter(d => !placeOf(d.serial)), ends = shown().cables;
       if (!all.some(d => d.serial === chosen)) chosen = (left[0] ?? all[0])?.serial;
       heading('Where is each drive?',!all.length ? latest ? 'TrueNAS shows no drive with a serial.' : 'Waiting for TrueNAS.' : !left.length ? 'Each drive has a place.' :
         'Select a drive, then its place in the drawing or in the list. ' + left.length + ' of ' + all.length + (left.length === 1 ? ' has' : ' have') + ' no place.');
@@ -610,7 +616,7 @@ function mount(root, library, storage, watch) {
         const row = button(item,'drive ' + d.serial,d.name,'row',() => select(d.serial));
         row.setAttribute('aria-expanded',String(isOpen));
         node(row,'small',[d.model,d.size,'serial ' + d.serial].filter(Boolean).join(', '));
-        node(row,'small',place ? 'In ' + socketName(place) + (cables[d.serial] ? ', cable to ' + endName(cables[d.serial]) : '') : 'No place yet',place ? '' : 'note');
+        node(row,'small',place ? 'In ' + socketName(place) + (ends[d.serial] ? ', cable to ' + endName(ends[d.serial]) : '') : 'No place yet',place ? '' : 'note');
         if (isOpen) form(node(item,'div',null,'form'),d,place);
       }
       const current = all.find(d => d.serial === chosen);
@@ -700,12 +706,16 @@ function mount(root, library, storage, watch) {
     render('slot ' + card.slot);
   }
 
-  const placeOf = serial => Object.keys(drives).find(id => drives[id] === serial);
+  function shown() {
+    const {chassis,board,cards} = parts(), places = positions(chassis,board,...cards), ends = ports(board,cards);
+    return {drives:without(drives,id => !places.includes(id)),cables:without(cables,(serial,end) => !ends.includes(end))};
+  }
+  const placeOf = serial => Object.entries(shown().drives).find(([,other]) => other === serial)?.[0];
   const endName = end => end === 'Board' ? 'the motherboard' : end.includes('/') ? 'port ' + end.split('-').at(-1) + ' of the card in ' + end.split('/')[0] : end + ' on the motherboard';
   // A drive that is not connected now keeps its place, so it stays in the list.
   function known() {
     const found = (latest?.drives ?? []).filter(d => d.serial);
-    const lost = Object.entries(drives).filter(([,serial]) => !found.some(d => d.serial === serial));
+    const lost = Object.entries(shown().drives).filter(([,serial]) => !found.some(d => d.serial === serial));
     return [...found,...lost.map(([id,serial]) => ({serial,usb:usbOnly(id),name:latest ? 'Not connected' : 'Drive'}))];
   }
   function select(serial) {
@@ -717,7 +727,7 @@ function mount(root, library, storage, watch) {
     render('drive ' + serial);
   }
   // Only a drive in the case has a cable to choose. An NVMe or USB drive never has.
-  const cabled = (drive, id) => !drive.usb && !/^nvme/.test(drive.name) && (!id || positions(parts().chassis).includes(id));
+  const cabled = (drive, id) => !drive.usb && !/^nvme/.test(drive.name) && positions(parts().chassis).includes(id);
   function put(drive, id, inDrawing) {
     const {serial} = drive;
     drives = without(drives,(place,other) => other === serial);
@@ -803,6 +813,7 @@ function mount(root, library, storage, watch) {
   }
   // `focus` is the key of the part that gets the keyboard. Without it, the same part keeps it.
   function render(focus = ui.activeElement?.dataset.key) {
+    if (state() !== last && message.textContent.startsWith('Saved')) message.textContent = '';
     const scrolled = aside.querySelector('.scroll')?.scrollTop;
     article.replaceChildren();
     aside.replaceChildren();
@@ -846,8 +857,9 @@ function mount(root, library, storage, watch) {
   }
   function download() {
     const full = watch && serials;
+    if (full && damaged) return void (message.textContent = 'No file. Bayview could not read all saved drive data.');
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([JSON.stringify({...clean(),...full && {assignments:drives,cables}},null,2)],{type:'application/json'}));
+    link.href = URL.createObjectURL(new Blob([JSON.stringify({...clean(),...full && {assignments:shown().drives,cables:shown().cables}},null,2)],{type:'application/json'}));
     link.download = full ? 'bayview-private.json' : 'enclosure.json';
     link.click();
     message.textContent = full ? 'The file has serials in plain text.' : 'The file has no serials.';
@@ -864,8 +876,8 @@ function mount(root, library, storage, watch) {
       const input = upgrade(library,JSON.parse(await chosenFile.text()));
       const config = configuration(library,input);
       if (!Object.hasOwn(input,'assignments')) {
-        use(config,records(config));
         message.textContent = 'Imported. Select Save layout to keep it.';
+        use(config,records(config));
       } else if (!watch) {
         message.textContent = 'This file has serials. Import it in Bayview on your NAS.';
         return;
@@ -2164,8 +2176,13 @@ function savedBindings(config) {
   const saved = savedRecord(recordKey('bindings',config));
   if (saved) return saved;
   const {chassis,board} = config;
-  const carriers = config.cards.filter(c => find(library,'carrier',c.id));
-  for (const {id:carrier,slot:connector} of carriers.length ? carriers : [{id:null,slot:null}]) {
+  let now;
+  try { now = JSON.parse(GM_getValue('layout:' + location.origin,'')); } catch { /* No layout, or a damaged one. */ }
+  const isCarrier = c => find(library,'carrier',c.id), slots = find(library,'board',board)?.connectors ?? [];
+  // The layout in use has the record that counts. Else the nearest one: with these cards, without a card, with a card elsewhere.
+  const tries = now?.version === 1 && now.chassis === chassis && now.board === board ? [{id:now.carrier ?? null,slot:now.connector ?? null}] :
+    [...config.cards.filter(isCarrier),{id:null,slot:null},...library.filter(isCarrier).flatMap(p => slots.map(s => ({id:p.id,slot:s.id})))];
+  for (const {id:carrier,slot:connector} of tries) {
     const old = savedRecord('bindings:' + location.origin + ':' + JSON.stringify([chassis,board,carrier,connector]));
     if (old) return upgrade(library,{version:1,chassis,board,carrier,connector,assignments:old}).assignments;
   }
@@ -2247,13 +2264,16 @@ function launcher() {
   };
   const storage = {
     get: () => GM_getValue(key, ''),
+    // Without a list of positions, the answer also has the drives on cards that are not in the layout.
     assignments(config, slots) {
       if (!active()) throw new Error('Signed out');
-      return checkedAssignments(within(savedBindings(config),slots),slots);
+      const record = savedBindings(config);
+      return checkedAssignments(slots ? within(record,slots) : record,slots ?? Object.keys(record));
     },
     cables(config, ends) {
       if (!active()) throw new Error('Signed out');
-      return checkedCables(within(savedRecord(recordKey('cables',config)) ?? {},ends,1),ends);
+      const record = savedRecord(recordKey('cables',config)) ?? {};
+      return checkedCables(ends ? within(record,ends,1) : record,ends ?? Object.values(record));
     },
     assign(config, slots, slot, serial) {
       const bindings = storage.assignments(config,slots);
@@ -2263,16 +2283,26 @@ function launcher() {
       const record = Object.fromEntries(Object.entries(savedBindings(config)).filter(([id,value]) => id !== slot && value !== serial));
       if (serial) record[slot] = serial;
       saveLocal(recordKey('bindings',config),JSON.stringify(record));
+      // A cable goes to a drive in the case.
+      if (serial && positions(find(library,'case',config.chassis)).includes(slot)) return;
+      const key = recordKey('cables',config), moved = serial || bindings[slot];
+      let cables;
+      try { cables = savedRecord(key); } catch { /* A damaged record stays as it is. */ }
+      if (!cables || !Object.hasOwn(cables,moved)) return;
+      delete cables[moved];
+      saveLocal(key,JSON.stringify(cables));
     },
     save(config, {drives,cables}) {
       if (!active()) throw new Error('Signed out');
-      const {chassis,board,cards} = hardware(library,config);
-      checkedAssignments(drives,positions(chassis,board,...cards));
-      checkedCables(cables,ports(board,cards));
+      checkedAssignments(drives,Object.keys(drives));
+      checkedCables(cables,Object.values(cables));
       // All at once, so that a failure cannot leave a new layout with old positions.
       GM_setValues({[recordKey('bindings',config)]:JSON.stringify(drives),[recordKey('cables',config)]:JSON.stringify(cables),[key]:JSON.stringify(config)});
     },
     restore(config, records) {
+      const {chassis,board,cards} = hardware(library,config);
+      checkedAssignments(records.drives,positions(chassis,board,...cards));
+      checkedCables(records.cables,ports(board,cards));
       if (!active() || !confirm('Restore ' + Object.keys(records.drives).length + ' drive assignments on ' + location.host +
           '? This replaces the layout and all assignments for the imported hardware.')) return false;
       if (!active()) return false;
@@ -2352,7 +2382,7 @@ function launcher() {
       ?.closest('mat-sidenav-container')?.querySelector('.mat-drawer-backdrop.mat-drawer-shown')?.click();
   };
   document.body.append(dialog, launch);
-  return {dialog,launch,leave,sync,storage,configure};
+  return {dialog,launch,leave,sync,storage,configure,stop:() => editor?.stop()};
 }
 
 let panel;
@@ -2381,6 +2411,7 @@ function scan() {
     pagePanel();
     current = undefined;
     controls?.leave();
+    controls?.stop();
     controls?.dialog.remove();
     controls?.launch.remove();
     controls = undefined;
