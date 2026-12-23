@@ -6,7 +6,7 @@ header {margin:0}
 h2 {font-size:16px;line-height:1.35}
 .view {flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
 .drawing {width:var(--wide);align-self:center}
-.drawing .kvm-slot {color:transparent}
+.drawing .kvm-slot:not(:hover,:focus-visible,[aria-pressed=true]) {color:transparent}
 .drawing .drive[aria-pressed=true] {outline-width:1px}
 .drawing figure {width:auto!important}
 :is(.case,.board) .drive {line-height:1}
@@ -31,7 +31,7 @@ h2 {font-size:16px;line-height:1.35}
 .mark.card {background:#14191c}
 .mark.card:not(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--led,#8a9094);background:#14191c99}
 .mark.card:is(.bad,.warn):not(:hover,:focus-visible,[aria-pressed=true]) {color:white}
-.art .module {z-index:1}
+.art .mark:not(.card):is(:hover,:focus-visible,[aria-pressed=true]) {z-index:1}
 
 .mark.bad,.mark.warn {border-width:3px;font-weight:600}
 .mark.tall {writing-mode:vertical-rl}
@@ -48,7 +48,7 @@ h2 {font-size:16px;line-height:1.35}
 .back {justify-self:start;min-height:24px;padding:0;border:0;background:none;font-size:13px;text-decoration:underline;cursor:pointer}
 footer {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 footer small {flex:1;text-align:right;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
-.tabs {display:flex;gap:4px}
+.tabs {display:flex;flex-wrap:wrap;gap:4px;max-width:100%}
 footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
 .tabs .plain[aria-pressed=true] {background:var(--fg1,#fff);color:var(--bg2,#282828)}
 @media(max-width:600px) {
@@ -152,7 +152,7 @@ function dashboardMap(host, storage, configure) {
     function drawing() {
       const inMain = placed.filter(p => p !== disk && !others.some(o => o.items.includes(p)));
       // A front view does not show the board, so a board with drives has its own drawing.
-      const apart = !chassis.mount && !!board.sockets.length;
+      const apart = !chassis.mount && !!(board.sockets.length || board.cpu || board.memorySlots);
       const onBoardOnly = p => apart && board.sockets.some(s => s.id === p.socket);
       const parts = [['Case',chassis,inMain.filter(p => !onBoardOnly(p))],['Board',apart && board,inMain.filter(onBoardOnly)],
         ...others.map(o => [o.name,o.items.length && o.card,o.items,o.key]),['KVM',kvm,[disk]]].filter(([,part]) => part);

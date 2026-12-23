@@ -340,10 +340,16 @@ figcaption {position:absolute;top:100%;left:0;right:0;padding-top:8px;text-align
 .pin {position:absolute;transform:translate(-50%,-50%);min-height:24px;min-width:24px;padding:2px 6px;font-size:12px;line-height:1.2;border-radius:14px;
   background:#101d28;box-shadow:0 1px 4px #000;white-space:nowrap}
 .pin.tall {writing-mode:vertical-rl;min-width:0;padding:6px 0}
-.pin.bay {min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:3px;box-shadow:none;font-size:clamp(9px,2.4cqw,12px)}
+.pin.bay {container-type:size;min-width:0;min-height:0;padding:0;overflow:hidden;border-radius:3px;box-shadow:none;font-size:clamp(9px,2.4cqw,12px)}
 .pin.bay span {display:block;max-inline-size:100%;text-overflow:ellipsis;overflow:hidden}
+@container (height < 12px) or (width < 12px) {.pin.bay span {visibility:hidden}}
 .pin.bay:focus-visible {outline-offset:-3px}
-.pin.slot:not(:hover,:focus-visible,.now) {color:transparent;box-shadow:none;background:#83d9ff22;border:1px solid #83d9ff77}
+.pin.slot:not(:hover,:focus-visible,.now) {color:transparent;box-shadow:none}
+.pin.slot.used {background:#38708c;border:1px solid #9de1ff}
+.pin.slot.free {background:#101d2888;border:1px dashed #83d9ff}
+.pin.slot:focus-visible {outline-offset:0}
+summary {cursor:pointer;padding:10px 0;color:#9be2ff}
+.positions {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px}
 .pin.slot {padding:2px;min-width:0;min-height:0;border-radius:3px;z-index:1}
 .pin.slot:is(:hover,:focus-visible,.now) {z-index:2}
 figure {container-type:inline-size}
@@ -419,6 +425,7 @@ function mount(root, library, storage, watch) {
 
   const steps = ['Case','Motherboard','Cards',...watch ? ['Drives'] : [],'Check'];
   let draft = {version:2,chassis:null,board:null,cards:[],occupied:[]}, drives = {}, cables = {};
+  let showPositions = false;
   let activeDimm, saved, last, latest, damaged = false, step = 0, view, slot, chosen, marked, search = '', serials = false;
 
   const parts = () => hardware(library,draft);
@@ -581,6 +588,22 @@ function mount(root, library, storage, watch) {
       }
     }
     drawing(base,{pin});
+    if (steps[step] !== 'Check') return;
+    const {chassis,board} = parts();
+    const ids = [...(base.sockets ?? []),...(base === chassis && chassis.mount ? board.sockets : [])].map(s => s.id);
+    if (!ids.some(id => !drives[id])) return;
+    const list = node(aside,'details');
+    list.open = showPositions;
+    list.ontoggle = () => { if (list.isConnected) showPositions = list.open; };
+    node(list,'summary','Mark positions from a list');
+    const choices = node(list,'div',null,'positions');
+    for (const id of ids) {
+      const {run,note} = pin(id);
+      if (!run) continue;
+      const control = button(choices,'mark ' + id,socketName(id),'',run);
+      control.setAttribute('aria-pressed',String(draft.occupied.includes(id)));
+      control.title = note;
+    }
   }
 
   function heading(title, text) {
@@ -656,12 +679,14 @@ function mount(root, library, storage, watch) {
     },
     Cards() {
       const {board,cards} = parts();
-      heading('Which cards are in the PCIe slots?',board.connectors.length ? 'Add a card to each slot that you use. The board has the slot names in print.' :
+      heading('Which cards are in the PCIe slots?',board.connectors.length ? 'Select a dashed slot to add a card. Filled slots already have cards.' :
         'The catalog has no PCIe slots for this motherboard. Go to the next step.');
       const list = node(aside,'div',null,'list');
+      const rows = new Map();
       for (const c of board.connectors) {
         const card = cards.find(k => k.slot === c.id), isOpen = slot === c.id && !card;
         const item = node(list,'div',null,'item' + (isOpen ? ' open' : ''));
+        rows.set(c.id,item);
         const text = node(item,'div');
         node(text,'b',card ? card.title : 'Empty');
         node(text,'small',[c.id,plural(c.lanes,'lane'),card && gives(card)].filter(Boolean).join(', '));
@@ -681,7 +706,10 @@ function mount(root, library, storage, watch) {
       }
       drawing(board,{slots:id => {
         const card = cards.find(k => k.slot === id);
-        return card ? {className:'used',note:card.title} : {className:slot === id ? 'now' : 'free',note:'empty',run:() => toggle(id)};
+        return card ? {className:'used',note:card.title,run:() => {
+          rows.get(id).scrollIntoView({block:'nearest'});
+          for (const [slot,item] of rows) item.classList.toggle('open',slot === id);
+        }} : {className:slot === id ? 'now' : 'free',note:'empty',run:() => toggle(id)};
       }});
     },
     Drives() {
@@ -716,7 +744,7 @@ function mount(root, library, storage, watch) {
         const item = node(list,'div',null,'item'), text = node(item,'div');
         node(text,'small',name);
         for (const t of texts) node(node(text,'div'),'b',t);
-        if (note) node(text,'small',note,'note');
+        if (note) node(text,'small',note,name === 'Drives' ? 'note' : '');
         button(item,'change ' + name,'Change','',() => go(steps.indexOf(name))).setAttribute('aria-label','Change ' + name);
       }
       line('Case',[chassis.name]);
@@ -731,6 +759,14 @@ function mount(root, library, storage, watch) {
         node(aside,'p',watch ? 'Select a free position in the drawing to mark it as used, when you do not know its drive.' :
           'Select a position in the drawing to mark it as used. This site cannot see your NAS.');
       }
+      drawViews(id => {
+        if (drives[id]) return {className:'used',note:'has a drive'};
+        const on = draft.occupied.includes(id);
+        return {className:on ? 'now' : 'free',note:on ? 'marked as used' : 'not marked',run() {
+          draft.occupied = on ? draft.occupied.filter(other => other !== id) : [...draft.occupied,id];
+          render();
+        }};
+      });
       node(aside,'h4','File');
       node(aside,'p',watch ? 'The file has your layout. With serials, it also has the place and the cable of each drive. Keep that file private.' :
         'Import this file on your NAS to place your drives. It has no serials.');
@@ -743,14 +779,6 @@ function mount(root, library, storage, watch) {
       const files = node(aside,'div',null,'files');
       button(files,'download','Download JSON','',download);
       importer(files);
-      drawViews(id => {
-        if (drives[id]) return {className:'used',note:'has a drive'};
-        const on = draft.occupied.includes(id);
-        return {className:on ? 'now' : 'free',note:on ? 'marked as used' : 'not marked',run() {
-          draft.occupied = on ? draft.occupied.filter(other => other !== id) : [...draft.occupied,id];
-          render();
-        }};
-      });
     },
   };
   const importer = parent => button(parent,'import','Import JSON','',() => file.click());
@@ -886,7 +914,7 @@ function mount(root, library, storage, watch) {
     if (latest?.once?.model) node(aside,'p','CPU reported by TrueNAS: ' + latest.once.model);
     if (board.memorySlots) {
       if (marked === 'Memory slots') memoryEditor(board);
-      else button(aside,'memory','Edit memory slots','',() => { marked = 'Memory slots'; render(); });
+      else button(aside,'memory','Edit memory slots','',() => { marked = 'Memory slots'; render('dimm 0'); });
     }
   }
 
@@ -922,6 +950,7 @@ function mount(root, library, storage, watch) {
     if (!ready(i)) return;
     step = i;
     search = '';
+    showPositions = false;
     slot = marked = view = undefined;
     render('heading');
     section.scrollIntoView({block:'start'});
@@ -1224,6 +1253,7 @@ button,a {font:inherit;color:inherit}
 .parts {display:flex;gap:20px;align-items:flex-start}
 .cards {display:grid;gap:18px;min-width:0}
 .kvm-slot {position:absolute;transform:translate(-50%,-50%);padding:0;font-size:clamp(8px,2cqw,12px);background:#12191f;color:#ade1f6;border:1px solid #749bad;border-radius:2px;cursor:pointer;overflow:hidden}
+.kvm-slot[aria-pressed=true],.kvm-slot:focus-visible {outline:1px solid white;outline-offset:-1px}
 .kvm-slot.tall {writing-mode:vertical-rl}
 .ports-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .link {min-height:30px;padding:4px 10px;border:1px solid #7fd0f2;border-radius:3px;
@@ -1387,7 +1417,9 @@ function mainDrawing(parent, base, {chassis,board,cards,placed,dimms,cpu}, pen, 
     const [w,h] = kvm.installed;
     const marker = node(art,'button','KVM','kvm-slot');
     marker.dataset.key = 'KVM in slot';
-    marker.title = kvm.title + ' · ' + kvm.slot;
+    const disk = placed.find(p => p.socket === 'KVM');
+    marker.title = [kvm.title,kvm.slot,disk.note].join(' · ');
+    marker.setAttribute('aria-pressed',String(pen.selected === 'KVM'));
     marker.setAttribute('aria-label',marker.title);
     marker.onclick = () => pen.choose('KVM');
     put(marker,onBase({x:slotX(kvm)+3.5-w/2,y:h/2}),turned ? [h,w] : [w,h]);
@@ -1465,7 +1497,10 @@ function readings(box, item, cable) {
   }
   const actions = node(box,'div',null,'actions');
   // A lost drive keeps its old name in the pool, but another disk can have that name now.
-  if (item.listed) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+  if (item.listed) {
+    reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+    actions.lastChild.dataset.key = 'report ' + item.key;
+  }
   return actions;
 }
 
@@ -1593,6 +1628,7 @@ function storageMap(host, storage, configure) {
     if (next === drawn) return;
     drawn = next;
     const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
+    const inDetail = ui.activeElement?.closest('.detail');
     const scroll = view.querySelector('.drive-list')?.scrollTop;
     view.replaceChildren();
     const map = node(view,'div',null,'map');
@@ -1628,7 +1664,7 @@ function storageMap(host, storage, configure) {
         node(line,'b',label);
         node(line,'span',fact.text);
       }
-      if (config.dimms) node(info,'small','Manual · ' + memorySummary(config.dimms));
+      if (config.dimms) node(info,'small','Memory slots (manual) · ' + memorySummary(config.dimms));
     }
     for (const [items,text] of [
       [loose.filter(d => !d.usb),slots.some(id => !usbOnly(id)) ? 'Not placed. Select a free socket to say where a drive sits.' :
@@ -1666,7 +1702,8 @@ function storageMap(host, storage, configure) {
       if (scroll) table.scrollTop = scroll;
     }
     details(sidebar,[...placed,...loose].find(d => d.key === selected),loose,config,slots,cables);
-    [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
+    const target = focused && [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused);
+    (target || inDetail && view.querySelector('.detail'))?.focus({preventScroll:true});
   }
 
   function details(sidebar, item, loose, config, slots, cables) {
@@ -1694,13 +1731,18 @@ function storageMap(host, storage, configure) {
       const row = node(box,'div',null,'actions');
       for (const d of known) {
         const button = node(row,'button',[d.name,isPort && d.model,d.size,d.serial].filter(Boolean).join(', '),'plain');
+        button.dataset.key = 'assign ' + d.serial;
         button.title = [d.model,d.size].filter(Boolean).join(', ');
         button.onclick = () => place(d.serial);
       }
       return;
     }
     const actions = readings(box,item,cables[item.serial]);
-    if (item.socket) node(actions,'button','Remove from ' + socketName(item.socket),'plain').onclick = () => place(null);
+    if (item.socket) {
+      const remove = node(actions,'button','Remove from ' + socketName(item.socket),'plain');
+      remove.dataset.key = 'remove ' + item.key;
+      remove.onclick = () => place(null);
+    }
   }
 
   render();
@@ -1720,7 +1762,7 @@ header {margin:0}
 h2 {font-size:16px;line-height:1.35}
 .view {flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
 .drawing {width:var(--wide);align-self:center}
-.drawing .kvm-slot {color:transparent}
+.drawing .kvm-slot:not(:hover,:focus-visible,[aria-pressed=true]) {color:transparent}
 .drawing .drive[aria-pressed=true] {outline-width:1px}
 .drawing figure {width:auto!important}
 :is(.case,.board) .drive {line-height:1}
@@ -1745,7 +1787,7 @@ h2 {font-size:16px;line-height:1.35}
 .mark.card {background:#14191c}
 .mark.card:not(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--led,#8a9094);background:#14191c99}
 .mark.card:is(.bad,.warn):not(:hover,:focus-visible,[aria-pressed=true]) {color:white}
-.art .module {z-index:1}
+.art .mark:not(.card):is(:hover,:focus-visible,[aria-pressed=true]) {z-index:1}
 
 .mark.bad,.mark.warn {border-width:3px;font-weight:600}
 .mark.tall {writing-mode:vertical-rl}
@@ -1762,7 +1804,7 @@ h2 {font-size:16px;line-height:1.35}
 .back {justify-self:start;min-height:24px;padding:0;border:0;background:none;font-size:13px;text-decoration:underline;cursor:pointer}
 footer {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 footer small {flex:1;text-align:right;white-space:nowrap;font-size:12px;font-variant-numeric:tabular-nums}
-.tabs {display:flex;gap:4px}
+.tabs {display:flex;flex-wrap:wrap;gap:4px;max-width:100%}
 footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
 .tabs .plain[aria-pressed=true] {background:var(--fg1,#fff);color:var(--bg2,#282828)}
 @media(max-width:600px) {
@@ -1866,7 +1908,7 @@ function dashboardMap(host, storage, configure) {
     function drawing() {
       const inMain = placed.filter(p => p !== disk && !others.some(o => o.items.includes(p)));
       // A front view does not show the board, so a board with drives has its own drawing.
-      const apart = !chassis.mount && !!board.sockets.length;
+      const apart = !chassis.mount && !!(board.sockets.length || board.cpu || board.memorySlots);
       const onBoardOnly = p => apart && board.sockets.some(s => s.id === p.socket);
       const parts = [['Case',chassis,inMain.filter(p => !onBoardOnly(p))],['Board',apart && board,inMain.filter(onBoardOnly)],
         ...others.map(o => [o.name,o.items.length && o.card,o.items,o.key]),['KVM',kvm,[disk]]].filter(([,part]) => part);

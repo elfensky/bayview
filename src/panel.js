@@ -48,6 +48,7 @@ button,a {font:inherit;color:inherit}
 .parts {display:flex;gap:20px;align-items:flex-start}
 .cards {display:grid;gap:18px;min-width:0}
 .kvm-slot {position:absolute;transform:translate(-50%,-50%);padding:0;font-size:clamp(8px,2cqw,12px);background:#12191f;color:#ade1f6;border:1px solid #749bad;border-radius:2px;cursor:pointer;overflow:hidden}
+.kvm-slot[aria-pressed=true],.kvm-slot:focus-visible {outline:1px solid white;outline-offset:-1px}
 .kvm-slot.tall {writing-mode:vertical-rl}
 .ports-links {display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .link {min-height:30px;padding:4px 10px;border:1px solid #7fd0f2;border-radius:3px;
@@ -211,7 +212,9 @@ function mainDrawing(parent, base, {chassis,board,cards,placed,dimms,cpu}, pen, 
     const [w,h] = kvm.installed;
     const marker = node(art,'button','KVM','kvm-slot');
     marker.dataset.key = 'KVM in slot';
-    marker.title = kvm.title + ' · ' + kvm.slot;
+    const disk = placed.find(p => p.socket === 'KVM');
+    marker.title = [kvm.title,kvm.slot,disk.note].join(' · ');
+    marker.setAttribute('aria-pressed',String(pen.selected === 'KVM'));
     marker.setAttribute('aria-label',marker.title);
     marker.onclick = () => pen.choose('KVM');
     put(marker,onBase({x:slotX(kvm)+3.5-w/2,y:h/2}),turned ? [h,w] : [w,h]);
@@ -289,6 +292,9 @@ function readings(box, item, cable) {
   }
   const actions = node(box,'div',null,'actions');
   // A lost drive keeps its old name in the pool, but another disk can have that name now.
-  if (item.listed) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+  if (item.listed) {
+    reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+    actions.lastChild.dataset.key = 'report ' + item.key;
+  }
   return actions;
 }
