@@ -77,7 +77,7 @@ Bayview opens a read-only page in the TrueNAS content area. Select a hardware it
 
 Select **Configurator** to set up hardware, assign drives or import a backup. Close the configurator to see your changes. Select **Back to TrueNAS**, press **Esc** or choose another sidebar destination to leave Bayview. The page uses the current TrueNAS URL and keeps the original page in place.
 
-The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage and Dashboard panels on 25.10.10, with temporary in-memory storage. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
+The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage and Dashboard panels on 25.10.10, with temporary in-memory storage. The configurator was tested on 25.10.10 in the same way. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
 
 ## Configure hardware
 
