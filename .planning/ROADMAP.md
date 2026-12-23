@@ -1,7 +1,8 @@
 # Bayview roadmap
 
 This file gives the order of the work and the reason for it. The [issues](https://github.com/elfensky/bayview/issues)
-hold the details. An entry without a note can start today. Verification for each item: `npm test`.
+hold the details. An entry without a note can start today. Verification for a code change:
+`npm test`. An issue can name its own check.
 
 ## Decisions needed first
 
@@ -12,12 +13,17 @@ hold the details. An entry without a note can start today. Verification for each
 ## Releases
 
 - ✅ **0.6 Drive health on the Storage page** — Each socket shows the state of its drive. (shipped 2026-12-22)
-- ✅ **0.8 KVM cards and USB sticks** — The disk of a KVM card and each USB stick have a place. (shipped 2026-12-22)
+- ✅ **0.7 KVM cards** — The disk of a KVM card has a place. (shipped 2026-12-22)
+- ✅ **0.8 USB sticks** — Each USB stick has a place in a rear or front port. (shipped 2026-12-22)
 - ✅ **0.9 The whole system on the Dashboard** — One tile shows the case, the board, the cards and the drives. (shipped 2026-12-22)
-- ✅ **0.10 The parts catalog** — About 260 cases, boards, systems and sockets have a drawing. (shipped 2026-12-23)
-- ✅ **0.11 Setup in five steps** — A wizard records several cards and the cable of each drive. (shipped 2026-12-23)
+- ✅ **0.10 The parts catalog** — About 270 cases, boards, systems and sockets have a drawing. (shipped 2026-12-23)
+- ✅ **0.11 Setup in five steps** — A wizard records several cards and the cable of each drive in the case. (shipped 2026-12-23)
 - ✅ **0.12 Drives that fit their sockets** — Drives fill their real place, and memory slots have a record. (shipped 2026-12-23)
 - 📋 **0.13 Checked on a real NAS** — Each main function has a result on a real server with Violentmonkey.
+
+### Eras
+
+- **0.1–0.5 · A page of its own.** Bayview mapped the hardware and read the drives from the TrueNAS pages that the user opened.
 
 ### Why this order
 
@@ -25,7 +31,8 @@ hold the details. An entry without a note can start today. Verification for each
 
 ## Checked on a real NAS
 
-- [ ] [#24](https://github.com/elfensky/bayview/issues/24) — installation, updates and real drives have no check yet. Needs access to a NAS.
+- [ ] [#24](https://github.com/elfensky/bayview/issues/24) — the installation and updates in Violentmonkey, a layout from 0.10.0, version
+  0.12.0 with real drives, a SATA cable and the light theme have no check on a real NAS. Needs access to a NAS.
 
 ## Not planned
 
