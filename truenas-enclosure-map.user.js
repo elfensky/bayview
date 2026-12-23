@@ -2246,7 +2246,7 @@ function launcher() {
   const key = 'layout:' + location.origin;
   const dialog = document.createElement('dialog');
   dialog.setAttribute('aria-label', 'Bayview');
-  dialog.style.cssText = 'background:#202020;color:#eee;width:min(1080px,96vw);max-width:none;max-height:92vh;padding:8px;border:1px solid #444';
+  dialog.style.cssText = 'background:#202020;color:#eee;width:min(1080px,96vw);max-width:none;max-height:92vh;padding:8px 8px 0;border:1px solid #444';
   const close = document.createElement('button');
   close.type = 'button';
   close.textContent = 'Close configurator';
