@@ -27,8 +27,8 @@ This file holds only what is true of this repo. Personal project: commits as `el
 ## Branches
 
 `main` integrates and releases. There is no `develop`: a merge into `main` is a release when it changes the script.
-Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge. On
-2026-12-23, GitHub does not delete merged branches here, and no ruleset protects `main`.
+Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge.
+On 2026-12-23, GitHub does not delete merged branches here, and no ruleset protects `main`.
 
 ## This repo's own rules
 
@@ -45,9 +45,9 @@ Merge a PR with `gh pr merge --rebase`. Delete no branch by hand after a merge. 
 - Never use the session token (2026-12-22). TrueNAS destroys it when a second connection closes, and the next reload
   signs the user out.
 - Keep the script free of account data. Never copy a private machine snapshot into a profile.
-- Saved layouts and exported files of older versions stay readable. Write a new layout
-  format only on **Save layout** or after a confirmed import with serials. A drive that gets a place on the Storage page is
-  saved at once. Never change or delete a record of version 1.
+- Saved layouts and exported files of older versions stay readable. Write a new layout format only on **Save layout** or
+  after a confirmed import with serials: both replace the version 1 layout. A drive that gets a place on the Storage page
+  is saved at once. Never change or delete the drive assignments that version 1 saved, because an older script reads them.
 - Socket IDs in `hardware/` stay stable, because saved layouts use them.
 
 ## Docs
