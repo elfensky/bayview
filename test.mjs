@@ -1232,6 +1232,9 @@ test('selecting an installed card closes the other picker and focuses the card n
   assert.equal(page.byKey('card graphics-card'),undefined);
   assert.equal(page.byKey('slot PCIEX8_1').attributes['aria-expanded'],'false');
   assert.match(page.focused.text,/ASUS Hyper M.2 X16 V2/);
+  page.press('Remove ASUS Hyper M.2 X16 V2 from PCIEX16_1');
+  assert.equal(page.focused.text,'Add card');
+  assert.equal(page.byKey('card graphics-card'),undefined);
 });
 
 test('the compact Dashboard reserves a full front for a mapped front stick', () => {

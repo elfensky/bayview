@@ -511,6 +511,7 @@ export function mount(root, library, storage, watch) {
     const ids = positions(card), ends = ports({sata:{count:0}},[card]);
     const count = new Set([...ids.map(id => drives[id]).filter(Boolean),...Object.keys(cables).filter(serial => ends.includes(cables[serial]))]).size;
     if (count && !confirm('Remove ' + card.title + '? ' + plural(count,'drive') + (count === 1 ? ' loses its' : ' lose their') + ' place or cable.')) return;
+    if (slot === card.slot) slot = undefined;
     draft.cards = draft.cards.filter(c => c.slot !== card.slot);
     draft.occupied = draft.occupied.filter(id => !ids.includes(id));
     drives = without(drives,id => ids.includes(id));
