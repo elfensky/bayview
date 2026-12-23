@@ -71,6 +71,7 @@ figcaption {margin-top:8px;line-height:1.4;overflow-wrap:anywhere}
   background:color-mix(in srgb,var(--led,#8a9094) 27%,#14191c)}
 .drive > * {max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;flex:none}
 .drive small {font-size:11px;opacity:.95}
+.art .drive,.art .kvm-slot {z-index:1}
 .art .drive:not(.stick) {container-type:size;padding:0}
 @container (width < 44px) and (height < 32px) {
   .art .drive:not(.stick,.sd) span {font-size:0;padding:0}
@@ -147,6 +148,7 @@ function readingNotes(latest, failed, problem) {
 }
 
 // `signs` go before the name, so that colour is not the only signal.
+const driveSigns = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– ',away:'– '};
 function driveButton(parent, item, {selected,choose,signs = {bad:'⚠ ',warn:'⚠ '}}, caption) {
   const {key,socket,state,name,note,temp} = item;
   const button = node(parent,'button',null,'drive ' + state);
@@ -185,7 +187,8 @@ function mainDrawing(parent, base, {chassis,board,cards,placed,dimms,cpu}, pen, 
   const space = edge => panels.some(p => p.away === edge && p.used.length) ? 42 : 0;
   const [left,top] = [space('left'),space('top')];
   const gap = turned ? space('right') : space('bottom');
-  const {size,front} = frontView(base,gap + 12);
+  // In the small Dashboard tile the front matters only when a stick is attached there.
+  const {size,front} = sides || gap ? frontView(base,gap + 12) : {size:base.size};
   const total = [left + size[0],top + size[1]];
   if (!front) total[turned ? 0 : 1] += gap;
   const figure = node(parent,'figure');
@@ -201,7 +204,6 @@ function mainDrawing(parent, base, {chassis,board,cards,placed,dimms,cpu}, pen, 
     hidden = s => s.x > x && s.x < x + w && s.y > y && s.y < y + h;
     placeImage(art,total,board,[x + left,y + top,w,h],turned);
   }
-  if (onBoardView && sides) boardDetails(art,board,mounted && chassis,put,{dimms,cpu});
   // A drive place behind the board is larger than an M.2 socket on it. The smaller target comes last, so both can be selected.
   const own = (inCase ? chassis.sockets ?? [] : []).map(s => [s.id,s,s.drive ?? chassis.drive]);
   const spots = onBoardView ? board.sockets.map(s => [s.id,s,s.drive ?? board.drive]) : [];
@@ -251,6 +253,7 @@ function mainDrawing(parent, base, {chassis,board,cards,placed,dimms,cpu}, pen, 
     link.setAttribute('aria-expanded',String(sides.side === panel.side));
     link.onclick = () => sides.toggle(panel.side);
   }
+  if (onBoardView && sides) boardDetails(art,board,mounted && chassis,put,{dimms,cpu});
   return {share,size:total,art,put};
 }
 function cardDrawing(parent, part, placed, pen) {

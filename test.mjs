@@ -1233,3 +1233,14 @@ test('selecting an installed card closes the other picker and focuses the card n
   assert.equal(page.byKey('slot PCIEX8_1').attributes['aria-expanded'],'false');
   assert.match(page.focused.text,/ASUS Hyper M.2 X16 V2/);
 });
+
+test('the compact Dashboard reserves a full front for a mapped front stick', () => {
+  const panel = dashboardPanel(layout,bound);
+  const withStick = dashboardPanel(layout,{...bound,'Front-USB-1':'TEST-D'});
+  const storage = dashboardPanel(layout,bound,'storageMap');
+  const fronts = p => p.view.querySelectorAll('img').filter(i => i.alt === 'Sliger CX4150a front').length;
+  assert.equal(fronts(panel),0);
+  assert.equal(fronts(withStick),1);
+  assert.equal(fronts(storage),1);
+  assert.match(storage.view.querySelector('.drive-list').text,/\? Drive/);
+});

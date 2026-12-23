@@ -188,8 +188,7 @@ function storageMap(host, storage, configure) {
         row.setAttribute('aria-label',[d.name,row.title,d.size,d.temp != null && d.temp + ' °C'].filter(Boolean).join(', '));
         row.setAttribute('aria-pressed',String(selected === d.key));
         row.onclick = () => choose(d.key);
-        const warning = ['bad','warn'].includes(d.state) ? '⚠ ' : '';
-        node(row,'span',warning + d.name);
+        node(row,'span',(driveSigns[d.state] ?? '') + d.name);
         node(row,'span',d.size || '—');
         node(row,'span',d.temp == null ? '—' : d.temp + ' °C');
       }
