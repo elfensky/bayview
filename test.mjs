@@ -213,7 +213,7 @@ test('one launcher follows the Storage menu, falls back and disappears at logout
   assert.equal(button.parentElement,null);
 });
 
-// The storage of the script on a NAS, with a map in place of Tampermonkey.
+// The storage of the script on a NAS, with a map in place of Violentmonkey.
 function nasStorage(saved = new Map()) {
   let launch, storage;
   const nas = {saved,approve:false,writes:0,location:{pathname:'/ui/dashboard',origin:'https://one.invalid',host:'one.invalid'}};

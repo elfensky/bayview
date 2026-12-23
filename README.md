@@ -1,14 +1,16 @@
 # Bayview
 
-[![Install userscript with Tampermonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
+[![Install userscript with Violentmonkey](docs/install.svg)](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js)
 
 See each drive in its physical socket on the TrueNAS SCALE **Storage** page. A healthy drive is green. A drive with an alert is orange. A failed drive is red and pulses. The **Dashboard** shows the case and its cards beside the TrueNAS widgets. Open **Bayview** from the sidebar for the full system.
 
 ## Install
 
-1. Install [Tampermonkey](https://www.tampermonkey.net/) and enable userscripts in your browser.
-2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Tampermonkey.
+1. Install [Violentmonkey](https://violentmonkey.github.io/get-it/), an open-source userscript manager. If Chrome or Edge asks, allow user scripts in the details of the extension.
+2. [Install Bayview](https://raw.githubusercontent.com/elfensky/bayview/main/truenas-enclosure-map.user.js) and confirm in Violentmonkey.
 3. Reload your TrueNAS HTTPS page under `/ui/`. Select **Bayview** below **Storage** in the sidebar.
+
+**Moving from Tampermonkey:** the layout does not move with the script. In the configurator, select **Include serials** and download the JSON. Disable the script in Tampermonkey, install it in Violentmonkey, then select **Import JSON**.
 
 The collapsed sidebar shows a server icon. Hover over it to see **Bayview**. If the sidebar is hidden, use the button in the lower right.
 
@@ -77,7 +79,7 @@ Bayview opens a read-only page in the TrueNAS content area. Select a hardware it
 
 Select **Configurator** to set up hardware, assign drives or import a backup. Close the configurator to see your changes. Select **Back to TrueNAS**, press **Esc** or choose another sidebar destination to leave Bayview. The page uses the current TrueNAS URL and keeps the original page in place.
 
-The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage and Dashboard panels on 25.10.10, with temporary in-memory storage. The configurator was tested on 25.10.10 in the same way. Tampermonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Tampermonkey if desired. The launcher checks for TrueNAS page elements. Tampermonkey handles updates.
+The launcher and page readers were tested on TrueNAS SCALE 25.10.8, and the Storage and Dashboard panels on 25.10.10, with temporary in-memory storage. The configurator was tested on 25.10.10 in the same way. Violentmonkey installation and persistence across browser restarts remain unverified. The URL pattern covers HTTPS hosts under `/ui/` because NAS names vary. Restrict it to your NAS in Violentmonkey if desired. The launcher checks for TrueNAS page elements. Violentmonkey handles updates.
 
 ## Configure hardware
 
@@ -109,7 +111,7 @@ To back up the drives, select **Include serials** before downloading. The same f
 
 Select **Import JSON** on the destination NAS. For a file without serials, Bayview shows the layout. Select **Save layout** to keep it. The drives that Bayview already knows for this case and board keep their places. For a file with serials, confirm the replacement of all places and cables for the imported hardware. Cancel to leave everything unchanged. Verify the physical labels before servicing any drive.
 
-Use a current Tampermonkey version. Allow the Tampermonkey storage permission when prompted. The public configurator accepts only files without serials.
+Use Violentmonkey 2.19.1 or later. The public configurator accepts only files without serials.
 
 ## Monitor drives
 
@@ -123,7 +125,7 @@ The script checks rendered TrueNAS pages every two seconds. Bayview pauses colle
 
 A filter, pagination, a collapsed row or an unsupported page can hide data. Absence does not indicate drive loss or failure. A new device name with the same serial retains the assignment. A different serial requires manual verification. Bayview never matches reports to sockets by device name.
 
-Tampermonkey stores assignments separately for each HTTPS origin, case and motherboard. Use a distinct origin for each NAS. Accounts in the same browser profile share these local settings. Manual occupancy remains independent. The public configurator has no monitor.
+Violentmonkey stores assignments separately for each HTTPS origin, case and motherboard. Use a distinct origin for each NAS. Accounts in the same browser profile share these local settings. Manual occupancy remains independent. The public configurator has no monitor.
 
 The readers target English TrueNAS SCALE 25.10 pages. Hidden columns, different labels or custom chart markup can leave readings unavailable. Verify the source page and physical drive label before servicing hardware.
 
@@ -133,9 +135,9 @@ Serve [web/](web/) as a static HTTPS site with JavaScript MIME types. Serve JSON
 
 The userscript bundles its own library and contacts no other server. If an import needs newer hardware, update the script.
 
-On the Storage page, on the Dashboard and in the configurator, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. The Dashboard and the configurator also read `system.info` for memory, CPU and the name of the board, until they have one answer. The script opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the Tampermonkey permission `unsafeWindow`.
+On the Storage page, on the Dashboard and in the configurator, the script sends five read calls over the connection that TrueNAS already has open: `disk.query`, `pool.query`, `boot.get_state`, `disk.temperatures` and `alert.list`. The Dashboard and the configurator also read `system.info` for memory, CPU and the name of the board, until they have one answer. The script opens no connection of its own, changes nothing on the NAS and does not store the answers. It does not use the TrueNAS session token or request NAS credentials. For this, it needs the userscript permission `unsafeWindow`.
 
-If you installed version 0.1.0, export your layout before updating. If Tampermonkey lists both names, disable the old script and import the layout into Bayview.
+If you installed version 0.1.0, export your layout before updating. If your userscript manager lists both names, disable the old script and import the layout into Bayview.
 
 ## How it works
 
