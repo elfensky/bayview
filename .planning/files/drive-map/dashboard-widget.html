@@ -1,0 +1,1374 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Hardware widget</title>
+<style>h4{margin:22px 0 8px;font:500 14px var(--font-sans,system-ui)}h4:first-child{margin-top:0}
+.dash{--fg1:#fff;--bg2:#282828;--lines:#555;background:#1e1e1e;color:#fff;font-family:system-ui;padding:14px;border-radius:6px}
+.grid{display:flex;flex-wrap:wrap;gap:10px}.w{width:540px;height:400px;background:#282828;padding:16px;box-sizing:border-box;font-size:20px;color:#aaa}
+.zoom{zoom:.62;width:1090px}.phone{width:362px;padding:8px}.top{display:flex;justify-content:space-between;font-size:26px;margin-bottom:14px}.top span{font-size:15px;border:1px solid #555;padding:8px 14px}</style><body><script>
+const library=[{"id":"sliger-cx4150a","kind":"case","name":"Sliger CX4150a","size":[432,381],"mount":[27,18,305,244],"formFactors":["ATX","manual"],"panel":{"name":"Sliger CX4150a front ports, right side","side":"Front","size":[180,276],"sockets":[{"id":"Front-USB-1","x":96,"y":139,"along":404},{"id":"Front-USB-2","x":96,"y":185.5,"along":404},{"id":"Front-USB-3","x":96,"y":231,"along":404}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMjc2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxNzgiIGhlaWdodD0iMjc0IiBmaWxsPSIjMmMzMDMzIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIzIi8+CjxnPgo8dGl0bGU+UG93ZXIgYnV0dG9uPC90aXRsZT4KPGNpcmNsZSBjeD0iOTYiIGN5PSIzNCIgcj0iMjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIvPgo8Y2lyY2xlIGN4PSI5NiIgY3k9IjM0IiByPSIxNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5Ii8+CjwvZz4KPGc+Cjx0aXRsZT5VU0IgcG9ydHM8L3RpdGxlPgo8cmVjdCB4PSI2NCIgeT0iMTExIiB3aWR0aD0iNjQiIGhlaWdodD0iMTQ5IiBmaWxsPSIjMjIyNzJhIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSI0Ii8+CjxyZWN0IHg9Ijc1LjUiIHk9IjEyOSIgd2lkdGg9IjQxIiBoZWlnaHQ9IjIwIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIxIi8+CjxyZWN0IHg9Ijc1LjUiIHk9IjE3NS41IiB3aWR0aD0iNDEiIGhlaWdodD0iMjAiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjEiLz4KPHJlY3QgeD0iODMiIHk9IjIyNi41IiB3aWR0aD0iMjYiIGhlaWdodD0iOSIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iNCIvPgo8L2c+Cjwvc3ZnPgo="},"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzIgMzgxIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI0MzAiIGhlaWdodD0iMzY2IiBmaWxsPSIjMmMzMDMzIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIzIi8+CjxyZWN0IHg9IjEwIiB5PSIxNCIgd2lkdGg9IjQxMiIgaGVpZ2h0PSIzNTIiIGZpbGw9IiMxNTE5MWMiIHN0cm9rZT0iIzBmMTIxMyIgcng9IjEiLz4KPGc+Cjx0aXRsZT5FeHBhbnNpb24gc2xvdHM8L3RpdGxlPgo8cmVjdCB4PSIyMS41IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iNDEuOCIgeT0iMyIgd2lkdGg9IjE3IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiMxNTE5MWMiIHJ4PSIxIi8+CjxyZWN0IHg9IjYyLjEiIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSI4Mi40IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPHJlY3QgeD0iMTAyLjciIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSIxMjMiIHk9IjMiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjMTUxOTFjIiByeD0iMSIvPgo8cmVjdCB4PSIxNDMuMyIgeT0iMyIgd2lkdGg9IjE3IiBoZWlnaHQ9IjExIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiMxNTE5MWMiIHJ4PSIxIi8+CjxyZWN0IHg9IjE2My42IiB5PSIzIiB3aWR0aD0iMTciIGhlaWdodD0iMTEiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzE1MTkxYyIgcng9IjEiLz4KPC9nPgo8cmVjdCB4PSIyNyIgeT0iMTgiIHdpZHRoPSIzMDUiIGhlaWdodD0iMjQ0IiBmaWxsPSIjMWIyMDI0IiBzdHJva2U9IiM1MzViNjAiIHJ4PSIyIiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz4KPGc+Cjx0aXRsZT5BVFggcG93ZXIgc3VwcGx5PC90aXRsZT4KPHJlY3QgeD0iMzQwIiB5PSIxNSIgd2lkdGg9IjgyIiBoZWlnaHQ9IjE0MiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMiIvPgo8dGV4dCB4PSIzODEiIHk9IjkwIiBmb250LXNpemU9IjEwIiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5BVFggUFNVPC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+Q2FibGUgYmFyPC90aXRsZT4KPHJlY3QgeD0iMTAiIHk9IjI5OCIgd2lkdGg9IjQxMiIgaGVpZ2h0PSIxNSIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIzMSIgeT0iMzAzIiB3aWR0aD0iMjYiIGhlaWdodD0iNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSJub25lIiByeD0iMi41Ii8+CjxyZWN0IHg9Ijc0IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTE3IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMTYwIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjAzIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjQ2IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMjg5IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMzMyIiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPHJlY3QgeD0iMzc1IiB5PSIzMDMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9Im5vbmUiIHJ4PSIyLjUiLz4KPC9nPgo8Zz4KPHRpdGxlPkZyb250IGZhbnM8L3RpdGxlPgo8cmVjdCB4PSIyMi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iNjQiIHk9IjM0NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjE3IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9Im5vbmUiIHJ4PSIxIi8+CjxyZWN0IHg9IjIyLjUiIHk9IjM0MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjIyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjE0Mi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMTg0IiB5PSIzNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIxNDIuNSIgeT0iMzQxIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMTQyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+CjxyZWN0IHg9IjI2Mi41IiB5PSIzNDEiIHdpZHRoPSIxMTkiIGhlaWdodD0iMjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMzA0IiB5PSIzNDUiIHdpZHRoPSIzNiIgaGVpZ2h0PSIxNyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIyNjIuNSIgeT0iMzQxIiB3aWR0aD0iMTE5IiBoZWlnaHQ9IjUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHJlY3QgeD0iMjYyLjUiIHk9IjM2MSIgd2lkdGg9IjExOSIgaGVpZ2h0PSI1IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjgyIiB5PSIzNTYuNSIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5GQU48L3RleHQ+Cjx0ZXh0IHg9IjIwMiIgeT0iMzU2LjUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+RkFOPC90ZXh0Pgo8dGV4dCB4PSIzMjIiIHk9IjM1Ni41IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPkZBTjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPkZyb250IHBhbmVsPC90aXRsZT4KPHJlY3QgeD0iMSIgeT0iMzY2IiB3aWR0aD0iNDMwIiBoZWlnaHQ9IjE0IiBmaWxsPSIjMjIyNzJhIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjIxNiIgeT0iMzc2LjUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+U0xJR0VSIENYNDE1MGE8L3RleHQ+CjwvZz4KPC9zdmc+Cg=="},{"id":"gigabyte-x399-aorus-pro","kind":"board","name":"Gigabyte X399 AORUS PRO","size":[305,244],"formFactor":"ATX","connectors":[{"id":"PCIEX16_1","x":141,"lanes":16},{"id":"PCIEX8_1","x":104,"lanes":8},{"id":"PCIEX4","x":85,"lanes":4},{"id":"PCIEX16_2","x":65,"lanes":16},{"id":"PCIEX8_2","x":24,"lanes":8}],"cpu":[160,102,120,77],"memory":[[150,62,142,33],[150,188,142,32]],"drive":[22,80],"sockets":[{"id":"M2M_32G","x":124,"y":105},{"id":"M2Q_32G","x":45,"y":105},{"id":"M2P_32G","x":38,"y":198}],"panel":{"name":"Gigabyte X399 AORUS PRO rear ports","side":"Rear","size":[453.5,110],"sockets":[{"id":"Rear-USB-1","x":29.5,"y":70,"along":289.5},{"id":"Rear-USB-2","x":29.5,"y":95,"along":289.5},{"id":"Rear-USB-3","x":94.5,"y":69,"along":266},{"id":"Rear-USB-4","x":94.5,"y":92.5,"along":266},{"id":"Rear-USB-5","x":160.5,"y":69,"along":243.5},{"id":"Rear-USB-6","x":160.5,"y":92.5,"along":243.5},{"id":"Rear-USB-7","x":231.5,"y":70.5,"along":217.5},{"id":"Rear-USB-8","x":231.5,"y":93,"along":217.5},{"id":"Rear-USB-9","x":340.5,"y":71.5,"along":186},{"id":"Rear-USB-10","x":340,"y":95.5,"along":186}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NTMuNSAxMTAiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIj4KPGc+Cjx0aXRsZT5Db25uZWN0b3IgYmxvY2tzPC90aXRsZT4KPHJlY3QgeD0iOC41IiB5PSIyMyIgd2lkdGg9IjQxLjUiIGhlaWdodD0iODMiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iNzMuNSIgeT0iNTcuNSIgd2lkdGg9IjQxLjUiIGhlaWdodD0iNDguNSIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxMzkiIHk9IjU3LjUiIHdpZHRoPSI0Mi41IiBoZWlnaHQ9IjQ4LjUiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjA0IiB5PSIyMCIgd2lkdGg9IjU0LjUiIGhlaWdodD0iODUuNSIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIzMTkiIHk9IjU4LjUiIHdpZHRoPSI0Mi41IiBoZWlnaHQ9IjQ3IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjM3OSIgeT0iNCIgd2lkdGg9IjcwLjUiIGhlaWdodD0iMTAyIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5LZXlib2FyZCBwb3J0PC90aXRsZT4KPGNpcmNsZSBjeD0iMjkuNSIgY3k9IjQyIiByPSIxMyIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5Ii8+CjwvZz4KPGc+Cjx0aXRsZT5OZXR3b3JrIHBvcnQ8L3RpdGxlPgo8cmVjdCB4PSIyMTQuNSIgeT0iMjciIHdpZHRoPSIzNCIgaGVpZ2h0PSIyNy41IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjIzMSIgeT0iNDUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPkxBTjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPkF1ZGlvIHBvcnRzPC90aXRsZT4KPGNpcmNsZSBjeD0iMzk2LjUiIGN5PSIyMi41IiByPSIxMCIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5Ii8+CjxjaXJjbGUgY3g9IjQzMSIgY3k9IjIyLjUiIHI9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiLz4KPGNpcmNsZSBjeD0iMzk2LjUiIGN5PSI1NC41IiByPSIxMCIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5Ii8+CjxjaXJjbGUgY3g9IjQzMSIgY3k9IjU0LjUiIHI9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiLz4KPGNpcmNsZSBjeD0iNDMxIiBjeT0iODYiIHI9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiLz4KPHJlY3QgeD0iMzgzIiB5PSI3MiIgd2lkdGg9IjI5LjUiIGhlaWdodD0iMjciIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlVTQiBwb3J0czwvdGl0bGU+CjxyZWN0IHg9IjEwLjUiIHk9IjYxLjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxNi41IiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIxIi8+CjxyZWN0IHg9IjEwLjUiIHk9Ijg2IiB3aWR0aD0iMzgiIGhlaWdodD0iMTcuNSIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMSIvPgo8cmVjdCB4PSI3NiIgeT0iNjEuNSIgd2lkdGg9IjM2LjUiIGhlaWdodD0iMTUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjEiLz4KPHJlY3QgeD0iNzYiIHk9Ijg0LjUiIHdpZHRoPSIzNi41IiBoZWlnaHQ9IjE1LjUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjEiLz4KPHJlY3QgeD0iMTQxLjUiIHk9IjYxLjUiIHdpZHRoPSIzOCIgaGVpZ2h0PSIxNSIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMSIvPgo8cmVjdCB4PSIxNDEuNSIgeT0iODQuNSIgd2lkdGg9IjM4IiBoZWlnaHQ9IjE1LjUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjEiLz4KPHJlY3QgeD0iMjEyIiB5PSI2MS41IiB3aWR0aD0iMzguNSIgaGVpZ2h0PSIxOCIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMSIvPgo8cmVjdCB4PSIyMTIiIHk9Ijg0IiB3aWR0aD0iMzguNSIgaGVpZ2h0PSIxNy41IiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIxIi8+CjxyZWN0IHg9IjMyMS41IiB5PSI2Mi41IiB3aWR0aD0iMzgiIGhlaWdodD0iMTgiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjEiLz4KPHJlY3QgeD0iMzI2LjUiIHk9Ijg5LjUiIHdpZHRoPSIyNi41IiBoZWlnaHQ9IjExLjUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjUiLz4KPC9nPgo8L3N2Zz4K"},"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDUgMjQ0IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIzMDMiIGhlaWdodD0iMjQyIiBmaWxsPSIjMWYyODJjIiBzdHJva2U9IiM4MTg4OGEiIHJ4PSIyIi8+CjxnPgo8dGl0bGU+UmVhciBwb3J0czwvdGl0bGU+CjxyZWN0IHg9IjE0OSIgeT0iMSIgd2lkdGg9IjI1IiBoZWlnaHQ9IjIwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE3OCIgeT0iMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjIwNyIgeT0iMSIgd2lkdGg9IjIxIiBoZWlnaHQ9IjI3IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjIzNiIgeT0iMSIgd2lkdGg9IjE1IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI1OCIgeT0iMSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4MSIgeT0iMSIgd2lkdGg9IjE3IiBoZWlnaHQ9IjIwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5NZW1vcnkgc2xvdHM8L3RpdGxlPgo8cmVjdCB4PSIxNTAiIHk9IjYyIiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI2MiIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9IjYyIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iNzEiIHdpZHRoPSIxNDIiIGhlaWdodD0iNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjcxIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4NCIgeT0iNzEiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI4MCIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI2IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iODAiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSI4MCIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9Ijg5IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSI4OSIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9Ijg5IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMTg4IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxODgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSIxODgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIxOTciIHdpZHRoPSIxNDIiIGhlaWdodD0iNiIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjE5NyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIyODQiIHk9IjE5NyIgd2lkdGg9IjgiIGhlaWdodD0iNiIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTAiIHk9IjIwNSIgd2lkdGg9IjE0MiIgaGVpZ2h0PSI2IiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMjA1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjI4NCIgeT0iMjA1IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjE1MCIgeT0iMjE0IiB3aWR0aD0iMTQyIiBoZWlnaHQ9IjYiIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTUwIiB5PSIyMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMjg0IiB5PSIyMTQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlByb2Nlc3NvciBzb2NrZXQ8L3RpdGxlPgo8cmVjdCB4PSIxNjAiIHk9IjEwMiIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3NyIgZmlsbD0iIzMwMzczYiIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8cmVjdCB4PSIxODUiIHk9IjExNSIgd2lkdGg9IjY5IiBoZWlnaHQ9IjUxIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIyIi8+Cjx0ZXh0IHg9IjIxOS41IiB5PSIxNDQuNSIgZm9udC1zaXplPSIxMSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+VFI0PC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+UENJZSBzbG90czwvdGl0bGU+CjxyZWN0IHg9IjEzNi41IiB5PSI0MiIgd2lkdGg9IjkiIGhlaWdodD0iODgiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTM2LjUiIHk9IjEzMCIgd2lkdGg9IjkiIGhlaWdodD0iMTAiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iMTM3LjkiIHk9Ijg2IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRyYW5zZm9ybT0icm90YXRlKDkwIDEzNy45IDg2KSI+WDE2XzE8L3RleHQ+CjxyZWN0IHg9Ijk5LjUiIHk9IjQyIiB3aWR0aD0iOSIgaGVpZ2h0PSI4OCIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI5OS41IiB5PSIxMzAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjEwMC45IiB5PSI4NiIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAxMDAuOSA4NikiPlg4XzE8L3RleHQ+CjxyZWN0IHg9IjgwLjUiIHk9IjQyIiB3aWR0aD0iOSIgaGVpZ2h0PSI4OCIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI4MC41IiB5PSIxMzAiIHdpZHRoPSI5IiBoZWlnaHQ9IjEwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+Cjx0ZXh0IHg9IjgxLjkiIHk9Ijg2IiBmb250LXNpemU9IjkiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiIHRyYW5zZm9ybT0icm90YXRlKDkwIDgxLjkgODYpIj5YNDwvdGV4dD4KPHJlY3QgeD0iNjAuNSIgeT0iNDIiIHdpZHRoPSI5IiBoZWlnaHQ9Ijg4IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjYwLjUiIHk9IjEzMCIgd2lkdGg9IjkiIGhlaWdodD0iMTAiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iNjEuOSIgeT0iODYiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCIgdHJhbnNmb3JtPSJyb3RhdGUoOTAgNjEuOSA4NikiPlgxNl8yPC90ZXh0Pgo8cmVjdCB4PSIxOS41IiB5PSI0MiIgd2lkdGg9IjkiIGhlaWdodD0iODgiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTkuNSIgeT0iMTMwIiB3aWR0aD0iOSIgaGVpZ2h0PSIxMCIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8dGV4dCB4PSIyMC45IiB5PSI4NiIgZm9udC1zaXplPSI5IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg5MCAyMC45IDg2KSI+WDhfMjwvdGV4dD4KPC9nPgo8Zz4KPHRpdGxlPk0uMiBzb2NrZXRzPC90aXRsZT4KPHJlY3QgeD0iMTEzIiB5PSI2OC40IiB3aWR0aD0iMjIiIGhlaWdodD0iNzcuNiIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiByeD0iMiIvPgo8cmVjdCB4PSIxMTIiIHk9IjE0MyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjciIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPGNpcmNsZSBjeD0iMTI0IiBjeT0iNjguNCIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPHJlY3QgeD0iMzQiIHk9IjY4LjQiIHdpZHRoPSIyMiIgaGVpZ2h0PSI3Ny42IiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxyZWN0IHg9IjMzIiB5PSIxNDMiIHdpZHRoPSIyNCIgaGVpZ2h0PSI3IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxjaXJjbGUgY3g9IjQ1IiBjeT0iNjguNCIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPHJlY3QgeD0iMjciIHk9IjE1NiIgd2lkdGg9IjIyIiBoZWlnaHQ9Ijc4LjUiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPHJlY3QgeD0iMjYiIHk9IjE1MyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjciIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPGNpcmNsZSBjeD0iMzgiIGN5PSIyMzQuNSIgcj0iMy41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM5M2ExYTgiLz4KPC9nPgo8Zz4KPHRpdGxlPkNoaXBzZXQ8L3RpdGxlPgo8cmVjdCB4PSI3MCIgeT0iMTc0IiB3aWR0aD0iMjUiIGhlaWdodD0iMjciIGZpbGw9IiMzMDM3M2IiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPHRleHQgeD0iODIuNSIgeT0iMTkwIiBmb250LXNpemU9IjgiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPlgzOTk8L3RleHQ+CjwvZz4KPGc+Cjx0aXRsZT5TQVRBIHBvcnRzPC90aXRsZT4KPHJlY3QgeD0iNTguNSIgeT0iMjI4IiB3aWR0aD0iMTEuNyIgaGVpZ2h0PSIxNC41IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjczLjIiIHk9IjIyOCIgd2lkdGg9IjExLjciIGhlaWdodD0iMTQuNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSI4Ny45IiB5PSIyMjgiIHdpZHRoPSIxMS43IiBoZWlnaHQ9IjE0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTAyLjYiIHk9IjIyOCIgd2lkdGg9IjExLjciIGhlaWdodD0iMTQuNSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+QVRYIHBvd2VyIGNvbm5lY3RvcjwvdGl0bGU+CjxyZWN0IHg9IjE2NiIgeT0iMjMxIiB3aWR0aD0iNTMiIGhlaWdodD0iMTEiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8dGV4dCB4PSIyNjIiIHk9IjIzOCIgZm9udC1zaXplPSI4IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5YMzk5IEFPUlVTIFBSTzwvdGV4dD4KPC9zdmc+Cg=="},{"id":"asus-hyper-m2-x16-v2","kind":"carrier","name":"ASUS Hyper M.2 X16 V2","size":[430,212],"lanes":16,"drive":[120,33],"sockets":[{"id":"M2_1","x":180,"y":33},{"id":"M2_2","x":180,"y":77},{"id":"M2_3","x":180,"y":121},{"id":"M2_4","x":180,"y":165}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MzAgMjEyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxyZWN0IHg9IjE0IiB5PSI2IiB3aWR0aD0iNDA0IiBoZWlnaHQ9IjE4OSIgZmlsbD0iIzFmMjgyYyIgc3Ryb2tlPSIjODE4ODhhIiByeD0iMiIvPgo8Zz4KPHRpdGxlPkJyYWNrZXQ8L3RpdGxlPgo8cmVjdCB4PSI4IiB5PSIyIiB3aWR0aD0iNiIgaGVpZ2h0PSIyMDYiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPlBDSWUgY29ubmVjdG9yPC90aXRsZT4KPHJlY3QgeD0iMTIwIiB5PSIxOTUiIHdpZHRoPSIxNyIgaGVpZ2h0PSIxMSIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8cmVjdCB4PSIxNDAiIHk9IjE5NSIgd2lkdGg9IjExNCIgaGVpZ2h0PSIxMSIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8L2c+CjxnPgo8dGl0bGU+TS4yIHNvY2tldHM8L3RpdGxlPgo8cmVjdCB4PSIxMDgiIHk9IjE1IiB3aWR0aD0iMTIiIGhlaWdodD0iMzYiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTIwIiB5PSIxNi41IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxjaXJjbGUgY3g9IjI0MCIgY3k9IjMzIiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjU5IiB3aWR0aD0iMTIiIGhlaWdodD0iMzYiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHJlY3QgeD0iMTIwIiB5PSI2MC41IiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjMzIiBmaWxsPSIjM2Q0YTUxIiBzdHJva2U9IiM5M2ExYTgiIHJ4PSIyIi8+CjxjaXJjbGUgY3g9IjI0MCIgY3k9Ijc3IiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjEwMyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjEyMCIgeT0iMTA0LjUiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTIxIiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8cmVjdCB4PSIxMDgiIHk9IjE0NyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjM2IiBmaWxsPSIjMGMwZjExIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjxyZWN0IHg9IjEyMCIgeT0iMTQ4LjUiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzMiIGZpbGw9IiMzZDRhNTEiIHN0cm9rZT0iIzkzYTFhOCIgcng9IjIiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTY1IiByPSI0LjUiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzkzYTFhOCIvPgo8L2c+CjxnPgo8dGl0bGU+RmFuPC90aXRsZT4KPGNpcmNsZSBjeD0iMzYyIiBjeT0iOTAiIHI9IjQwIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiLz4KPHBhdGggZD0iTTM3NSA5MFEzODguOCA5My4yIDM5My40IDExMS41TTM3MC4xIDEwMC4yUTM3Ni4yIDExMyAzNjQuOCAxMjcuOU0zNTkuMSAxMDIuN1EzNTIuOSAxMTUuNCAzMzQuMSAxMTUuOE0zNTAuMyA5NS42UTMzNi40IDk4LjcgMzI0LjQgODQuM00zNTAuMyA4NC40UTMzOS4zIDc1LjUgMzQzLjEgNTcuMU0zNTkuMSA3Ny4zUTM1OS4yIDYzLjEgMzc1LjkgNTQuNk0zNzAuMSA3OS44UTM4MS4yIDcxLjEgMzk4LjMgNzguOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ3NTc5IiBzdHJva2Utd2lkdGg9IjMiLz4KPGNpcmNsZSBjeD0iMzYyIiBjeT0iOTAiIHI9IjEzIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiLz4KPC9nPgo8dGV4dCB4PSIzNDAiIHk9IjE4MiIgZm9udC1zaXplPSI4IiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5BU1VTIEhZUEVSIE0uMiBYMTYgVjI8L3RleHQ+Cjwvc3ZnPgo="},{"id":"sipeed-nanokvm-pcie","kind":"kvm","name":"Sipeed NanoKVM PCIe","size":[195,202],"lanes":1,"installed":[18,57],"drive":[171,193],"sockets":[{"id":"KVM","x":97.5,"y":100.5}],"image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTUgMjAyIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiI+CjxwYXRoIGQ9Ik0xMiA0SDE4M1YxODFIMTUwVjE2MEgxNDBWMTg0SDExOFYxNjBIMTJaIiBmaWxsPSIjMWYyODJjIiBzdHJva2U9IiM4MTg4OGEiLz4KPGc+Cjx0aXRsZT5VU0IgaW50ZXJmYWNlIGJvYXJkPC90aXRsZT4KPHJlY3QgeD0iMTIiIHk9IjcwIiB3aWR0aD0iNDciIGhlaWdodD0iMTIwIiBmaWxsPSIjMzAzNzNiIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5CcmFja2V0PC90aXRsZT4KPHJlY3QgeD0iNiIgeT0iMSIgd2lkdGg9IjYiIGhlaWdodD0iMjAwIiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIxIi8+CjwvZz4KPGc+Cjx0aXRsZT5FdGhlcm5ldCBwb3J0PC90aXRsZT4KPHJlY3QgeD0iMTIiIHk9IjIwIiB3aWR0aD0iNjYiIGhlaWdodD0iNDgiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPHRleHQgeD0iNDUiIHk9IjQ4IiBmb250LXNpemU9IjExIiBmaWxsPSIjZTNlN2U5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0iNjAwIj5MQU48L3RleHQ+CjwvZz4KPGc+Cjx0aXRsZT5VU0ItQyBwb3J0czwvdGl0bGU+CjxyZWN0IHg9IjEyIiB5PSI5NyIgd2lkdGg9IjIzIiBoZWlnaHQ9IjI4IiBmaWxsPSIjNTI1YjYwIiBzdHJva2U9IiM2ZDc1NzkiIHJ4PSIzIi8+CjxyZWN0IHg9IjEyIiB5PSIxNTIiIHdpZHRoPSIyMyIgaGVpZ2h0PSIyOCIgZmlsbD0iIzUyNWI2MCIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMyIvPgo8L2c+CjxnPgo8dGl0bGU+UG93ZXIgYnV0dG9uIGhlYWRlcnM8L3RpdGxlPgo8cmVjdCB4PSIxNTciIHk9IjUiIHdpZHRoPSIyNiIgaGVpZ2h0PSIzOSIgZmlsbD0iIzBjMGYxMSIgc3Ryb2tlPSIjNmQ3NTc5IiByeD0iMSIvPgo8cmVjdCB4PSIxNTciIHk9IjU0IiB3aWR0aD0iMjYiIGhlaWdodD0iMzAiIGZpbGw9IiMwYzBmMTEiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjEiLz4KPC9nPgo8Zz4KPHRpdGxlPldpcmVsZXNzIG1vZHVsZTwvdGl0bGU+CjxyZWN0IHg9IjEwOCIgeT0iMTA0IiB3aWR0aD0iMzQiIGhlaWdodD0iMzUiIGZpbGw9IiM1MjViNjAiIHN0cm9rZT0iIzZkNzU3OSIgcng9IjIiLz4KPC9nPgo8Zz4KPHRpdGxlPm1pY3JvU0QgY2FyZCwgYmVoaW5kIHRoZSBib2FyZDwvdGl0bGU+CjxyZWN0IHg9IjU5IiB5PSIxMjciIHdpZHRoPSI0NSIgaGVpZ2h0PSIzMyIgZmlsbD0iIzNkNGE1MSIgc3Ryb2tlPSIjOTNhMWE4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjQgNCIgcng9IjIiLz4KPHRleHQgeD0iODEuNSIgeT0iMTQ3LjUiIGZvbnQtc2l6ZT0iMTEiIGZpbGw9IiNlM2U3ZTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSI2MDAiPlNEPC90ZXh0Pgo8L2c+CjxnPgo8dGl0bGU+UENJZSBwb3dlciBjb250YWN0PC90aXRsZT4KPHJlY3QgeD0iMTUwIiB5PSIxODEiIHdpZHRoPSIzMyIgaGVpZ2h0PSIxNiIgZmlsbD0iI2IwOTg2YSIgc3Ryb2tlPSJub25lIiByeD0iMSIvPgo8L2c+Cjx0ZXh0IHg9IjExOCIgeT0iMjIiIGZvbnQtc2l6ZT0iOSIgZmlsbD0iI2UzZTdlOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC13ZWlnaHQ9IjYwMCI+TkFOT0tWTTwvdGV4dD4KPC9zdmc+Cg=="}];
+function validId(id) {
+  return typeof id === 'string' && /^[a-z0-9][a-z0-9-]{0,80}$/.test(id);
+}
+
+function find(library, kind, id) {
+  return library.find(p => p.kind === kind && p.id === id);
+}
+
+function positions(...parts) {
+  return parts.flatMap(p => [...p?.sockets ?? [],...p?.panel?.sockets ?? []]).map(s => s.id);
+}
+
+function usbOnly(id) {
+  return id === 'KVM' || id.includes('-USB-');
+}
+
+// Ports above each other have the same place in the main drawing. Their sticks move next to each other.
+function spread(places, step, end) {
+  const order = places.map((_,i) => i).sort((a,b) => places[a] - places[b]);
+  const result = [];
+  let last = -Infinity;
+  for (const i of order) last = result[i] = Math.max(places[i],last + step);
+  for (const i of order.reverse()) {
+    result[i] = Math.min(result[i],end);
+    end = result[i] - step;
+  }
+  return result;
+}
+
+const middle = panel => panel.sockets.reduce((sum,s) => sum + s.along,0) / panel.sockets.length;
+
+// Board drawings have the rear edge at the top. A turned mount puts it on the left, for tower side views.
+function onBoard({mount:[x,y,w,h],turned}, [width,height], s) {
+  return turned ? {x:x + s.y*w/height, y:y + (width-s.x)*h/width} : {x:x + s.x*w/width, y:y + s.y*h/height};
+}
+
+// Where memory, processor and card sit in a drawing of the case. The card strip shows the slot, not the size of the card.
+function marks(chassis, board, connector) {
+  const slot = board.connectors.find(c => c.id === connector);
+  const parts = [...(board.memory ?? []).map(r => ['part:memory',r]),...(board.cpu ? [['part:cpu',board.cpu]] : []),
+    ...(slot ? [['part:card',[slot.x-10,0,20,board.size[1]]]] : [])];
+  return parts.map(([key,[x,y,w,h]]) => {
+    const [a,b] = [{x,y},{x:x+w,y:y+h}].map(p => onBoard(chassis,board.size,p));
+    return {key,x:(a.x+b.x)/2,y:(a.y+b.y)/2,w:Math.abs(a.x-b.x),h:Math.abs(a.y-b.y)};
+  });
+}
+
+function configuration(library, input) {
+  const { version, chassis, board, carrier, connector, kvm = null, kvmSlot = null, occupied } = input;
+  const c = find(library, 'case', chassis);
+  const b = find(library, 'board', board);
+  const a = find(library, 'carrier', carrier);
+  const k = find(library, 'kvm', kvm);
+  if (version !== 1 || !c || !b || !c.formFactors.includes(b.formFactor)) {
+    throw new Error('Unsupported case or board');
+  }
+  if (carrier !== null && !validId(carrier)) throw new Error('Invalid card');
+  if (carrier === null ? connector !== null :
+      !a || !b.connectors.some(s => s.id === connector && s.lanes >= a.lanes)) {
+    throw new Error('Unsupported card or connector');
+  }
+  if (kvm === null ? kvmSlot !== null :
+      !k || kvmSlot === connector || !b.connectors.some(s => s.id === kvmSlot && s.lanes >= k.lanes)) {
+    throw new Error('Unsupported KVM card or slot');
+  }
+  const slots = positions(c, b, a, k);
+  if (!Array.isArray(occupied) || new Set(occupied).size !== occupied.length ||
+      !occupied.every(id => slots.includes(id))) throw new Error('Unknown or repeated socket');
+  return { version, chassis, board, carrier, connector, ...k && { kvm, kvmSlot }, occupied };
+}
+
+function matchPart(library, kind, labels = []) {
+  const clean = text => text.trim().replace(/\s+/g,' ').toLowerCase();
+  const values = new Set(labels.map(clean).filter(Boolean));
+  const matches = library.filter(p => p.kind === kind && !p.id.startsWith('manual-') && values.has(clean(p.name)));
+  if (values.size > 1 || matches.length > 1) return {message:'Multiple possible models. Choose manually.'};
+  if (!matches.length) return {message:values.size ? 'Model not in catalog. Choose manually.' : ''};
+  return {id:matches[0].id, message:'Exact label match. Check the model.'};
+}
+
+const css = `
+:host {display:block;container-type:inline-size;color:#eff6fa;background:#172734;font:15px/1.45 system-ui;color-scheme:dark;overflow-wrap:anywhere}
+* {box-sizing:border-box;min-width:0}
+[hidden] {display:none!important}
+section {border:1px solid #425766;border-radius:10px;overflow:hidden}
+header,footer,.tabs,.actions,.chips,.assign {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header {justify-content:space-between;padding:15px 20px;border-bottom:1px solid #425766}
+h2,h3,p {margin:0}
+h2 {font-size:24px;letter-spacing:-.7px}
+h3 {font-size:18px}
+p,small,summary,.meta {color:#bcd0dd}
+p {margin:6px 0 14px}
+small:empty {display:none}
+label {display:grid;gap:5px;font-size:14px;color:#d9e7ef}
+button,select {font:inherit;color:#eff6fa;background:#243c4d;border:1px solid #617c8f;padding:8px 12px;border-radius:6px;cursor:pointer;max-width:100%;min-height:44px}
+button:hover,select:hover {border-color:#91ddff}
+button:disabled,select:disabled {opacity:.55;cursor:default}
+button[aria-pressed=true],.primary {background:#83d9ff;color:#092334;border-color:#83d9ff;font-weight:650}
+:focus-visible {outline:3px solid #ffc977;outline-offset:3px}
+.workspace {display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,34%)}
+aside,article,.monitor {padding:clamp(12px,2.2cqw,24px)}
+aside {border-left:1px solid #425766}
+.parts {display:grid;gap:12px;margin:12px 0 18px}
+article {background:#101d28}
+.tabs {gap:6px}
+.tabs label,footer label {display:flex;align-items:center;min-height:44px}
+.tabs label {margin-left:auto}
+input[type=checkbox] {width:19px;height:19px;accent-color:#83d9ff}
+figure {position:relative;margin:20px auto;width:100%;max-width:590px}
+img {position:absolute;display:block}
+.dim img {filter:brightness(.5)}
+.panel button {min-width:24px;padding:0 5px}
+figure button {position:absolute;transform:translate(-50%,-50%);border-radius:16px;padding:3px 6px;font-size:12px;min-height:24px;white-space:nowrap;box-shadow:0 1px 5px #000;background:#101d28}
+.chips button {flex:1 1 105px;font-size:14px}
+.chips button[aria-pressed=true]::before {content:'✓ '}
+footer,.monitor {border-top:1px solid #425766}
+footer {padding-top:16px;margin-top:18px}
+.actions {margin-top:12px}
+footer small,output {flex-basis:100%}
+output {display:block;color:#9be2ff}
+output:empty {display:none}
+.assign {align-items:end;margin:12px 0}
+.assign label {flex:1 1 180px}
+summary {cursor:pointer;padding:10px 0}
+@container(max-width:759px) {
+  .workspace {grid-template-columns:100%}
+  aside {border:0;border-bottom:1px solid #425766}
+  .editing aside {grid-row:1}
+  header {padding:12px}
+  .tabs button {padding:6px 9px}
+}
+`;
+
+function shell(root, monitor) {
+  const ui = root.attachShadow({ mode: monitor ? 'closed' : 'open' });
+  ui.innerHTML = '<style>' + css + `</style><section>
+    <header><h2>Bayview</h2><span class="meta"></span><button class="open">Import JSON</button></header>
+    <div class="workspace editing">
+      <article><h3 class="caption"></h3><p class="guide"></p>
+        <div class="tabs"></div><figure></figure><div class="chips"></div></article>
+      <aside><h3>Choose hardware</h3><p class="intro"></p>
+        <div class="parts"></div>
+        <div class="actions"><button class="primary apply">Use layout</button>
+        <button class="manual">Use numbered positions</button><button class="cancel">Cancel</button></div>
+        <p class="note"></p>
+        <footer><button class="download">Download JSON</button>
+          <label hidden><input type="checkbox" autocomplete="off">Include serials (plain text)</label>
+          <small></small><input type="file" accept=".json" hidden></footer>
+      </aside>
+    </div>
+    <div class="monitor" hidden></div>
+    </section>`;
+  const get = selector => ui.querySelector(selector);
+  get('.intro').textContent = monitor ?
+    'Check the labels on your parts. TrueNAS may show model names. It cannot confirm physical positions.' :
+    'This site cannot see your NAS. Choose parts or import a layout. Your map stays in this browser.';
+  get('footer label').hidden = !monitor;
+  get('footer small').textContent = monitor ?
+    'Layout only by default. Include serials to restore drive assignments. Keep that file private.' :
+    'Import the layout on your NAS to assign drives. This file contains no serials.';
+  const message = document.createElement('output');
+  message.setAttribute('aria-live','polite');
+  get('header').append(message);
+  return {get, message};
+}
+
+function setupFields(get, library, hints) {
+  const fields = {};
+  const kinds = {chassis:'case',board:'board',carrier:'carrier',kvm:'kvm'};
+  const matches = {};
+  for (const [key, title] of Object.entries({chassis:'Case',board:'Motherboard',carrier:'Expansion card',connector:'PCIe slot',
+    kvm:'KVM card',kvmSlot:'KVM PCIe slot'})) {
+    const label = document.createElement('label');
+    label.textContent = title;
+    const field = document.createElement('select');
+    fields[key] = field;
+    field.name = key;
+    label.append(field, document.createElement('small'));
+    get('.parts').append(label);
+    if (kinds[key]) matches[key] = matchPart(library,kinds[key],hints?.[kinds[key]]);
+  }
+  function options(key, list, selected, placeholder) {
+    const field = fields[key];
+    field.replaceChildren(new Option(placeholder,''), ...list.map(p => new Option(p.name || p.id,p.id)));
+    if (list.some(p => p.id === selected)) field.value = selected;
+    field.disabled = !list.length;
+    const match = matches[key];
+    field.nextSibling.textContent = match && (match.id ? field.value === match.id : !field.value) ? match.message : '';
+  }
+  const values = () => Object.fromEntries(Object.entries(fields).map(([k,f]) => [k,f.value || null]));
+  function populate(saved) {
+    const data = saved ?? {chassis:matches.chassis.id, board:matches.board.id, carrier:matches.carrier.id};
+    const byKind = kind => library.filter(p => p.kind === kind);
+    options('chassis', byKind('case'), data.chassis, 'Choose case');
+    const chassis = find(library,'case',fields.chassis.value);
+    options('board',byKind('board').filter(p => !chassis || chassis.formFactors.includes(p.formFactor)),
+      data.board, 'Choose motherboard');
+    const board = find(library,'board',fields.board.value);
+    options('carrier',byKind('carrier').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)),
+      data.carrier, 'No card');
+    const card = find(library,'carrier',fields.carrier.value);
+    fields.connector.parentElement.hidden = !card;
+    options('connector',card && board ? board.connectors.filter(s => s.lanes >= card.lanes) : [],
+      data.connector, 'Choose physical slot');
+    options('kvm',byKind('kvm').filter(p => !board || board.connectors.some(c => c.lanes >= p.lanes)), data.kvm, 'No KVM card');
+    const kvm = find(library,'kvm',fields.kvm.value);
+    fields.kvmSlot.parentElement.hidden = !kvm;
+    options('kvmSlot',kvm && board ? board.connectors.filter(s => s.lanes >= kvm.lanes && s.id !== fields.connector.value) : [],
+      data.kvmSlot, 'Choose physical slot');
+    return values();
+  }
+  return {populate,values};
+}
+function mapView(get, library) {
+  let focus = true;
+  function show(config, toggle, view) {
+    const board = find(library,'board',config.board);
+    const chassis = find(library,'case',config.chassis);
+    const card = find(library,'carrier',config.carrier);
+    const kvm = find(library,'kvm',config.kvm);
+    const tabs = get('.tabs');
+    const chips = get('.chips');
+    const figure = get('figure');
+    tabs.replaceChildren();
+    chips.replaceChildren();
+    figure.replaceChildren();
+    const parts = {Case:chassis,Board:board,Card:card,KVM:kvm,Rear:board?.panel,Front:chassis?.panel};
+    const own = name => (name === 'Case' ? [chassis,board] : [parts[name]]).flatMap(p => p?.sockets ?? []).map(s => s.id);
+    view = parts[view] ? view : board?.sockets.length ? 'Board' : chassis ? 'Case' : board ? 'Board' : 'Card';
+    const example = !parts[view];
+    const part = parts[view] ?? library.find(p => p.kind === 'board');
+    get('.caption').textContent = (example ? 'Example · ' : toggle ? '' : 'Preview · ') + part.name;
+    get('.guide').textContent = example ? 'Choose a part to see its drawing here.' :
+      board?.id === 'manual-board' ? 'Use your own numbering. The drawing does not show real locations.' :
+      toggle && !own(view).length ? 'This drawing has no drive positions.' :
+      toggle ? 'Select a socket to mark it occupied. Blue indicates a manual mark.' : 'Check the drawing before you use this layout.';
+    for (const [name,profile] of Object.entries(parts)) {
+      if (!profile) continue;
+      const button = document.createElement('button');
+      button.textContent = name;
+      button.setAttribute('aria-pressed',String(view === name));
+      button.onclick = () => {
+        show(config,toggle,name);
+        tabs.querySelector('[aria-pressed=true]').focus();
+      };
+      tabs.append(button);
+    }
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = focus;
+    label.append(input, 'Focus');
+    label.hidden = !toggle;
+    tabs.append(label);
+    input.onchange = () => figure.classList.toggle('dim', (focus = input.checked) && !!toggle);
+    input.onchange();
+    const buttons = new Map();
+    function select(id, name) {
+      if (id === null) {
+        show(config,toggle,name);
+        tabs.querySelector('[aria-pressed=true]').focus();
+        return;
+      }
+      const pressed = toggle(id);
+      for (const button of buttons.get(id)) button.setAttribute('aria-pressed',String(pressed));
+    }
+    if (example) {
+      figure.style.aspectRatio = part.size.join('/');
+      const image = document.createElement('img');
+      image.src = part.image;
+      image.alt = part.name;
+      image.style.width = '100%';
+      figure.append(image);
+      return;
+    }
+    figure.classList.toggle('panel',['Rear','Front'].includes(view));
+    draw(figure,view,parts,config,select,buttons);
+    for (const id of own(view)) {
+      const pin = buttons.get(id)[0];
+      if (!toggle) { pin.disabled = true; continue; }
+      const chip = document.createElement('button');
+      chip.textContent = id;
+      chip.setAttribute('aria-pressed',String(config.occupied.includes(id)));
+      chip.onclick = () => select(id);
+      buttons.get(id).push(chip);
+      chips.append(chip);
+    }
+  }
+  return show;
+}
+
+function mount(root, library, storage, monitor) {
+  const {get,message} = shell(root,monitor);
+  const fields = setupFields(get, library, storage?.hints);
+  const show = mapView(get,library);
+  if (monitor) get('.intro').textContent += ' ' + (storage.diskSummary || 'Visit Storage > Disks to see drives.');
+  const include = get('footer input[type=checkbox]');
+  const observations = get('.monitor');
+  const sockets = config => positions(find(library,'case',config.chassis), find(library,'board',config.board),
+    find(library,'carrier',config.carrier), find(library,'kvm',config.kvm));
+  let layout, draft, protectedSave = false;
+  function save() {
+    try {
+      storage?.set(JSON.stringify(layout));
+      message.textContent = storage ? monitor ? 'Saved for this NAS' : 'Saved in this browser' : 'Layout updated';
+    } catch { message.textContent = 'Storage unavailable. Download a copy.'; }
+  }
+  function display(editing) {
+    include.checked = false;
+    get('.workspace').classList.toggle('editing',editing);
+    get('.parts').hidden = get('.manual').hidden = !editing;
+    get('.cancel').hidden = !editing || !layout;
+    get('footer').hidden = editing;
+    get('.meta').textContent = editing ? 'Hardware setup' : 'Drive map';
+    observations.hidden = !monitor || editing;
+    get('aside h3').textContent = editing ? 'Choose hardware' : 'Your hardware';
+    get('.intro').hidden = !editing;
+    if (editing) {
+      get('.actions').after(get('.note'));
+      return preview(layout);
+    }
+    get('.actions').before(get('.note'));
+    get('.apply').disabled = false;
+    get('.apply').textContent = 'Change hardware';
+    get('.note').textContent = [layout.chassis,layout.board,layout.carrier,layout.connector,layout.kvm,layout.kvmSlot].filter(Boolean)
+      .map(id => library.find(p => p.id === id)?.name ?? id).join(' · ');
+    const choose = monitor?.(observations, layout, sockets(layout));
+    show(layout, id => {
+      const occupied = new Set(layout.occupied);
+      if (!occupied.delete(id)) occupied.add(id);
+      layout.occupied = [...occupied];
+      choose?.(id);
+      save();
+      return occupied.has(id);
+    });
+  }
+  function preview(values, view) {
+    draft = fields.populate(values);
+    get('.apply').disabled = !draft.chassis || !draft.board || (!!draft.carrier && !draft.connector) ||
+      (!!draft.kvm && !draft.kvmSlot);
+    get('.apply').textContent = layout || protectedSave ? 'Replace layout' : 'Use layout';
+    get('.note').textContent = draft.carrier && !draft.connector || draft.kvm && !draft.kvmSlot ? 'Check the printed PCIe slot label. Bayview cannot locate the card.' :
+      'Hardware missing? Use eight numbered positions and choose your own numbering.';
+    show({...draft,occupied:[]}, null, view);
+  }
+  get('.parts').onchange = e => {
+    const values = fields.values();
+    if (['board','carrier'].includes(e.target.name)) values.connector = null;
+    if (['board','kvm'].includes(e.target.name)) values.kvmSlot = null;
+    preview(values, {chassis:'Case',board:'Board',carrier:'Card',connector:'Board',kvm:'KVM',kvmSlot:'Board'}[e.target.name]);
+  };
+  get('.manual').onclick = () => {
+    const chassis = find(library,'case',draft.chassis);
+    preview({chassis:chassis?.formFactors.includes('manual') ? chassis.id : 'manual-case',board:'manual-board'});
+  };
+  get('.cancel').onclick = () => {
+    display(false);
+    get('.apply').focus();
+  };
+  const replace = () => !(layout || protectedSave) || confirm('Replace the saved layout and its manual marks? Assignments stay with their original hardware.');
+  get('.apply').onclick = () => {
+    if (!get('.workspace').classList.contains('editing')) return display(true);
+    if (!replace()) return;
+    const same = key => layout?.[key] === draft[key] ? draft[key] : null;
+    const kept = sockets({chassis:same('chassis'),board:same('board'),carrier:same('board') && same('carrier'),
+      kvm:same('board') && same('kvm')});
+    const occupied = layout?.occupied.filter(id => kept.includes(id)) ?? [];
+    layout = configuration(library,{version:1,...draft,occupied});
+    display(false);
+    save();
+  };
+  backups({get,include,message,monitor,library,storage,sockets,replace,state:()=>layout,
+    restore(value,privateFile) {
+      layout = value;
+      display(false);
+      if (!privateFile) save();
+    }});
+  try {
+    const saved = storage?.get();
+    if (saved) {
+      layout = configuration(library,JSON.parse(saved));
+      message.textContent = monitor ? 'Loaded from this NAS' : 'Loaded from this browser';
+    }
+  } catch {
+    protectedSave = true;
+    message.textContent = 'Saved layout unavailable. Import a backup or confirm replacement. Your saved data is unchanged.';
+  }
+  display(!layout);
+}
+
+function backups({get,include,message,monitor,library,storage,sockets,replace,state,restore}) {
+  const download = get('.download');
+  const open = get('.open');
+  const file = get('footer input[type=file]');
+  download.onclick = () => {
+    const layout = state();
+    let data = layout;
+    if (monitor && include.checked) {
+      include.checked = false;
+      try {
+        const assignments = storage.assignments(layout, sockets(layout));
+        if (Object.keys(assignments).length) data = {...layout, assignments};
+      } catch {
+        message.textContent = 'Could not read assignments. No file downloaded.';
+        return;
+      }
+    }
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:'application/json'}));
+    link.download = data.assignments ? 'bayview-private.json' : 'enclosure.json';
+    link.click();
+    message.textContent = data.assignments ? 'Includes assigned serials in plain text.' : 'Layout only. No serials included.';
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  };
+  open.onclick = () => file.click();
+  file.onchange = async () => {
+    const selected = file.files[0];
+    file.value = '';
+    if (!selected) return;
+    try {
+      if (selected.size > 65536) throw new Error('Oversized file');
+      const input = JSON.parse(await selected.text());
+      const layout = configuration(library, input);
+      if (Object.hasOwn(input,'assignments')) {
+        if (!monitor) {
+          message.textContent = 'Open this private backup in Bayview on your NAS.';
+          return;
+        }
+        try {
+          if (!storage.restore(layout, sockets(layout), input.assignments)) {
+            message.textContent = 'Restore cancelled.';
+            return;
+          }
+        } catch {
+          message.textContent = 'Restore failed. Check assignments and Tampermonkey storage support.';
+          return;
+        }
+        restore(layout,true);
+        message.textContent = 'Layout and assignments restored. Verify the drives on Disks.';
+        return;
+      }
+      if (replace()) restore(layout,false);
+    } catch { message.textContent = 'Invalid layout or missing hardware. Check your script version.'; }
+  };
+}
+
+const percent = (v, max) => (100*v/max) + '%';
+
+function placeImage(figure, [width,height], profile, [x,y,w,h], turned) {
+  if (turned) [x,y,w,h] = [x+(w-h)/2,y+(h-w)/2,h,w];
+  const img = document.createElement('img');
+  img.src = profile.image;
+  img.alt = profile.name;
+  Object.assign(img.style, {left:percent(x,width),top:percent(y,height),width:percent(w,width),height:percent(h,height),
+    transform:turned ? 'rotate(-90deg)' : ''});
+  figure.append(img);
+}
+
+function draw(figure, view, parts, config, select, buttons) {
+  const {Case:chassis,Board:board} = parts;
+  const base = parts[view];
+  const [width,height] = base.size;
+  figure.style.aspectRatio = width + '/' + height;
+  placeImage(figure,base.size,base,[0,0,width,height]);
+  if (view === 'Case' && board) placeImage(figure,base.size,board,chassis.mount,chassis.turned);
+  function marker(slot, text, id, name) {
+    const el = document.createElement('button');
+    el.textContent = text;
+    el.style.left = percent(slot.x,width);
+    el.style.top = percent(slot.y,height);
+    if (id !== null) el.setAttribute('aria-pressed', String(config.occupied.includes(id)));
+    if (id !== null) {
+      el.setAttribute('aria-label',id);
+      buttons.set(id,[el]);
+    }
+    el.onclick = () => select(id,name);
+    figure.append(el);
+  }
+  const place = s => view === 'Case' ? onBoard(chassis,board.size,s) : s;
+  const pin = (s,at) => marker(at, s.id.replace('_32G','').replace(/^.+-USB-/,''), s.id);
+  base.sockets?.forEach(s => pin(s,s));
+  if (view === 'Case') board?.sockets.forEach(s => pin(s,place(s)));
+  for (const [name,id] of [['Card',config.connector],['KVM',config.kvmSlot]]) {
+    if (!parts[name] || !id || !['Case','Board'].includes(view)) continue;
+    const connector = board.connectors.find(c => c.id === id);
+    marker(place({x:connector.x,y:board.size[1]*(name === 'Card' ? 0.1 : 0.2)}), name + ' ›', null, name);
+  }
+  if (parts.Rear && ['Case','Board'].includes(view)) marker(place({x:middle(parts.Rear),y:14}), 'Rear ›', null, 'Rear');
+  if (parts.Front && view === 'Case') {
+    const along = middle(parts.Front);
+    marker(chassis.turned ? {x:width - 30,y:along} : {x:along,y:height - 14}, 'Front ›', null, 'Front');
+  }
+}
+
+
+function visible(node) {
+  return node?.checkVisibility({visibilityProperty:true, opacityProperty:true}) ?? false;
+}
+
+function isSignedIn(root, path) {
+  return /^\/ui\//.test(path) && !/\/(sessions?|signin|signout|login|logout|auth|unlock)(\/|$)/i.test(path)
+    && visible(root.querySelector('ix-page-header h1'))
+    && !shown(root,'ix-signin, ix-login, input[type=password]').length;
+}
+
+function inventory(headers, rows) {
+  const keys = headers.map(h => h.trim().toLowerCase());
+  if (!['name','serial','disk size','pool'].every(k => keys.filter(h => h === k).length === 1)) return [];
+  if (rows.some(row => row.length !== keys.length)) return [];
+  return rows.map(row => {
+    const value = key => row[keys.indexOf(key)]?.trim() ?? '';
+    return {name:value('name'),serial:value('serial'),size:value('disk size'),pool:value('pool'),model:value('model')};
+  });
+}
+
+function validSerial(serial) {
+  return typeof serial === 'string' && serial.length > 0 && serial.length <= 256 && serial.trim() === serial
+    && !/^(?:[-–—?]+|0+|n\/?a|none|null|unknown|unavailable|not available)$/i.test(serial)
+    && !/[\x00-\x1f\x7f]|…|\.\.\./.test(serial);
+}
+
+function checkedAssignments(bindings, slots) {
+  if (!bindings || typeof bindings !== 'object' || Array.isArray(bindings)) throw new Error('Invalid assignments');
+  const serials = new Set();
+  for (const [slot,serial] of Object.entries(bindings)) {
+    if (!slots.includes(slot) || !validSerial(serial) || serials.has(serial)) throw new Error('Invalid assignment');
+    serials.add(serial);
+  }
+  return bindings;
+}
+
+function resolveDisk(disks, serial) {
+  if (!validSerial(serial)) return;
+  const matches = disks.filter(d => d.serial === serial);
+  const disk = matches[0];
+  if (matches.length === 1 && disk.name && disks.filter(d => d.name === disk.name).length === 1) return disk;
+}
+
+function observe(previous, data, at) {
+  return previous && JSON.stringify(previous.data) === JSON.stringify(data) ? previous : {data,at};
+}
+
+function shown(root, selector) {
+  return [...root.querySelectorAll(selector)].filter(visible);
+}
+
+function readDisks(list) {
+  const cells = (root, selector) => shown(root,selector)
+    .filter(cell => !cell.classList.contains('toggle-cell')).map(cell => cell.innerText.trim());
+  const headers = cells(list,'th, [role=columnheader]');
+  const rows = shown(list,'tr.row').map(row => cells(row,'td, [role=cell], [role=gridcell]'));
+  return inventory(headers, rows);
+}
+
+function report(heading, table, range) {
+  if (!['Max','Mean','Min'].every(key => new RegExp('\\b'+key+'\\b','i').test(table))) return null;
+  if (!/reads?|writes?|temperature|°[CF]/i.test(heading + ' ' + table)) return null;
+  return [range || 'Range unavailable', heading || 'Heading unavailable', table].join('\n');
+}
+
+function serialReports(cards, serial) {
+  if (!validSerial(serial)) return [];
+  return cards.filter(({heading}) => {
+    const labels = heading.split(/(?:^|\|)\s*serial\s*:/i);
+    return labels.length === 2 && labels[1].trim() === serial;
+  });
+}
+
+function readVdevs(root) {
+  const devices = [];
+  for (const panel of shown(root,'ix-disk-details-panel')) {
+    const fields = new Map();
+    for (const item of shown(panel,'ix-disk-info-card .details-item, ix-zfs-info-card .details-item')) {
+      const label = shown(item,'.label')[0]?.innerText.trim().replace(/:$/,'');
+      if (!['Serial','Model','Read Errors','Write Errors','Checksum Errors'].includes(label)) continue;
+      const value = shown(item,'.value')[0]?.innerText.trim();
+      fields.set(label,fields.has(label) ? undefined : value);
+    }
+    const serial = fields.get('Serial');
+    if (!validSerial(serial)) continue;
+    const errors = ['Read Errors','Write Errors','Checksum Errors'].map(key => fields.get(key));
+    if (errors.some(value => /^\d+$/.test(value))) devices.push({serial,model:fields.get('Model'),errors});
+  }
+  return devices;
+}
+
+const reportSource = 'Disk report · interval statistics';
+const storageSource = 'Storage · visible excerpts';
+
+function readReports(root) {
+  const text = root.innerText.trim();
+  const range = text.split('\n').find(line =>
+    /\blast (?:\d+ )?(hour|day|week|month|year)|\b\d{1,2}:\d{2}\b.*\b\d{1,2}:\d{2}\b|\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b.*\b\d{1,4}[-/]\d{1,2}[-/]\d{1,4}\b/i.test(line));
+  const tables = shown(root,'table, [role=table], mat-table');
+  const reports = [];
+  function record(heading, table, range) {
+    const text = report(heading,table,range);
+    if (text) reports.push({heading,table,range,text});
+  }
+  for (const table of tables) {
+    const card = table.closest('ix-report');
+    if (card) {
+      const titles = shown(card,'h3');
+      const lines = card.innerText.split('\n').map(line => line.trim());
+      const start = lines.filter(line => /^Start:\s*\S/i.test(line));
+      const end = lines.filter(line => /^End:\s*\S/i.test(line));
+      const interval = start.length === 1 && end.length === 1 ? start[0] + '\n' + end[0] : '';
+      record(titles.length === 1 ? titles[0].innerText : '', table.innerText, interval);
+      continue;
+    }
+    const headings = new Set();
+    for (let box = table.parentElement; box; box = box.parentElement) {
+      const titles = shown(box,'h1,h2,h3,h4,h5,h6,mat-card-title,[role=heading],.title');
+      const devices = titles.filter(title => /\b(sd[a-z]+|nvme\d+n\d+)\b/i.test(title.innerText));
+      if (devices.length > 1) break;
+      if (devices.length === 1) {
+        const title = devices[0];
+        if (title.parentElement === box || !tables.some(other => other !== table && box.contains(other))) {
+          headings.add(title.innerText);
+        }
+        break;
+      }
+      if (titles.length === 1 && !tables.some(other => other !== table && box.contains(other))) {
+        headings.add(titles[0].innerText);
+      }
+      if (box === root) break;
+    }
+    record([...headings].reverse().join('\n'), table.innerText, range);
+  }
+  return reports;
+}
+
+function storageLines(text) {
+  const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
+  const label = /\b(?:health|status|temperature|temperatures|model|serial|read|write|checksum|errors|cksum|pool|vdevs?)\b/i;
+  const relevant = line => label.test(line) ||
+    /°[CF]|\b(?:sd[a-z]+|nvme\d+n\d+|online|offline|degraded|faulted|unavail|removed|healthy)\b/i.test(line);
+  const result = [];
+  let gap = false;
+  for (const [i,line] of lines.entries()) {
+    if (relevant(line) || label.test(lines[i-1]) || /^(pool health|health|online|degraded|faulted|healthy)\b/i.test(lines[i+1]) ||
+        /^\d+(?:\s+\d+){0,2}$/.test(line)) {
+      if (gap && result.length) result.push('…');
+      result.push(line);
+      gap = false;
+    } else gap = true;
+  }
+  return result.join('\n');
+}
+
+function readPage(root, path) {
+  const list = root.querySelector('ix-disk-list');
+  if (visible(list) && /^\/ui\/storage\/disks\/?$/.test(path)) return ['Disks',readDisks(list)];
+  const page = shown(root,'main, [role=main], #page-content')[0] ?? root;
+  if (/^\/ui\/reportsdashboard\/disk\/?$/.test(path)) {
+    const cards = readReports(page);
+    return [reportSource,cards.map(card => card.text).join('\n\n'),cards];
+  }
+  if (/^\/ui\/storage(?:\/|$)/.test(path) && !path.includes('/disks')) {
+    return [storageSource,storageLines(page.innerText)];
+  }
+}
+
+function hardwareLabels(root) {
+  const hints = {case:[], board:[], carrier:[]};
+  const kinds = new Map([
+    ['chassis model','case'], ['case model','case'], ['motherboard','board'],
+    ['motherboard model','board'], ['baseboard product','board'], ['expansion card model','carrier'],
+  ]);
+  const add = (label,value) => {
+    const kind = kinds.get(label.trim().replace(/:$/, '').toLowerCase());
+    if (kind && value.trim() && value.length <= 160) hints[kind].push(value.trim());
+  };
+  for (const label of shown(root,'dt, th')) {
+    const value = label.nextElementSibling;
+    if (value?.matches(label.matches('dt') ? 'dd' : 'td') && visible(value)) add(label.innerText,value.innerText);
+  }
+  for (const card of shown(root,'ix-system-info, ix-widget-system-info, ix-system-information')) {
+    for (const line of card.innerText.split('\n')) {
+      const pair = line.split(':');
+      if (pair.length === 2) add(...pair);
+    }
+  }
+  return hints;
+}
+
+const badStates = ['DEGRADED','FAULTED','OFFLINE','UNAVAIL','REMOVED'];
+
+// Input is what TrueNAS answers. A missing answer (null) must never look healthy.
+function driveHealth({disks,pools,boot,temps,alerts}) {
+  const leaves = [...pools,...(boot ? [boot] : [])].flatMap(pool => {
+    const flat = item => item.children?.length ? item.children.flatMap(flat) : [{...item,pool:pool.name}];
+    return Object.values(pool.topology ?? {}).flat().flatMap(flat);
+  });
+  const used = new Set();
+  function drive(disk, found) {
+    const serial = validSerial(disk.serial) && disks.filter(d => d.serial === disk.serial).length < 2 ? disk.serial : '';
+    const counts = found.map(l => l.stats && [l.stats.read_errors,l.stats.write_errors,l.stats.checksum_errors]);
+    const errors = counts.length && counts.every(c => c?.every(Number.isFinite)) ?
+      counts.reduce((sum,c) => sum.map((n,i) => n + c[i])) : null;
+    const total = errors?.reduce((a,b) => a + b);
+    const failed = found.find(l => badStates.includes(l.status));
+    const alert = serial && alerts?.find(a => ['WARNING','ERROR','CRITICAL','ALERT','EMERGENCY'].includes(a.level) && a.args?.serial === serial);
+    const pool = found[0]?.pool ?? disk.pool ?? '';
+    const [state,note] = failed ? ['bad',failed.status[0] + failed.status.slice(1).toLowerCase()] :
+      total ? ['bad',total + (total === 1 ? ' error' : ' errors')] :
+      alert ? ['warn',(alert.formatted || 'TrueNAS alert').replace(/<[^>]*>/g,'')] :
+      !pool ? ['unused','Not in a pool'] :
+      errors && found.every(l => ['ONLINE','AVAIL','INUSE'].includes(l.status)) ? ['ok','Online, no errors'] : ['unknown','No reading'];
+    const temp = temps?.[disk.name];
+    const unit = Math.min(4,Math.floor(Math.log2(disk.size || 1) / 10));
+    return {name:disk.name || 'Unidentified drive',serial,usb:disk.bus === 'USB',model:disk.model || '',pool,state,note,errors,
+      size:disk.size ? (disk.size / 1024**unit).toFixed(1) + ' ' + ['B','KiB','MiB','GiB','TiB'][unit] : '',
+      temp:Number.isFinite(temp) ? Math.round(temp) : null};
+  }
+  const byName = (a,b) => String(a.name).localeCompare(b.name,undefined,{numeric:true});
+  const drives = [...disks].sort(byName).map(disk => {
+    const found = leaves.filter(l => l.disk ? l.disk === disk.name : l.unavail_disk?.serial && l.unavail_disk.serial === disk.serial);
+    for (const l of found) used.add(l);
+    return {...drive(disk,found),listed:true};
+  });
+  return drives.concat(leaves.filter(l => !used.has(l)).map(l => drive(l.unavail_disk ?? {},[l])));
+}
+
+// `live` is false without a current reading. Then nothing looks healthy, and no drive counts as missing.
+function placeDrives({slots,bindings,occupied,drives,live}) {
+  const known = drives.map((d,i) => ({...d,key:d.serial || d.name + i,...!live && {state:'unknown',note:'No reading'}}));
+  const placed = slots.map(socket => {
+    const serial = bindings[socket];
+    if (!serial) return {key:socket,socket,state:'empty',name:'',temp:null,note:occupied.includes(socket) ? 'Choose drive' : 'Empty'};
+    // A stick can be pulled out and a KVM can turn its virtual disk off, so an absent one is not a problem.
+    const away = live && usbOnly(socket) && {serial,name:socket === 'KVM' ? 'Virtual disk' : 'USB stick',temp:null,errors:null,state:'away',note:'Not connected'};
+    return {...known.find(d => d.serial === serial) ?? (away || {serial,name:live ? 'Missing' : 'Drive',temp:null,errors:null,
+      state:live ? 'bad' : 'unknown',note:live ? 'Not detected' : 'No reading'}),key:socket,socket};
+  });
+  return {placed,loose:known.filter(d => !d.serial || !Object.values(bindings).includes(d.serial))};
+}
+
+function faults(items) {
+  return ['bad','warn'].flatMap(state => items.filter(i => i.state === state));
+}
+
+// A USB disk outside a pool, such as an installer stick, is not a drive of the NAS.
+function driveFact(placed, loose) {
+  const counts = d => !['empty','away'].includes(d.state) && !(d.usb && d.state === 'unused');
+  loose = loose.filter(counts);
+  const all = [...placed.filter(counts),...loose];
+  if (!all.length) return {state:'unknown',text:'No drives found'};
+  const count = state => all.filter(d => d.state === state).length;
+  const [ok,unused] = ['ok','unused'].map(count);
+  const worst = ['bad','warn','unknown'].find(count);
+  if (worst) {
+    const n = count(worst);
+    return {state:worst,text:n + ' of ' + all.length + (n === 1 ? ' has ' : ' have ') +
+      {bad:'a problem',warn:'a warning',unknown:'no reading'}[worst]};
+  }
+  return {state:ok ? 'ok' : 'unused',text:[ok + ' of ' + all.length + ' online, no errors',
+    unused && '. ' + unused + ' not in a pool',loose.length && '. ' + loose.length + ' not placed'].filter(Boolean).join('') +
+    (unused || loose.length ? '.' : '')};
+}
+
+// TrueNAS reports no health for memory and processor, so `found` never looks healthy.
+function machineFacts(info) {
+  const fact = text => text ? {state:'found',text,note:'No health reading'} : {state:'unknown',text:'No reading',note:''};
+  const {physmem,ecc_memory,model,physical_cores} = info ?? {};
+  return {memory:fact(physmem > 0 && Math.round(physmem / 1024**3) + ' GiB found' + (ecc_memory ? ', ECC' : '')),
+    cpu:fact(model && model + (physical_cores > 0 ? ', ' + physical_cores + ' cores' : ''))};
+}
+
+// What the Storage and Dashboard panels share.
+const panelStyle = `
+:host {display:block;margin-bottom:30px;container-type:inline-size;color:var(--fg1,#fff);
+  --ok:var(--green,#71bf44);--warn:var(--orange,#e68d37);--bad:var(--red,#ce2929);--unused:var(--blue,#0095d5)}
+* {box-sizing:border-box}
+section {background:var(--bg2,#282828);padding:20px 24px 24px}
+header {display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:20px}
+h2,h3,p,dl,dd,figure {margin:0}
+h2 {font-size:20px;font-weight:500}
+h2::before {content:'';display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:11px;background:var(--led,#8a9094)}
+h3 {font-size:16px;font-weight:500}
+header small {flex:1;font-variant-numeric:tabular-nums}
+small,p,dt,figcaption {font-size:13px;opacity:.8}
+button,a {font:inherit;color:inherit}
+.plain {display:inline-block;min-height:36px;padding:7px 14px;border:1px solid var(--lines,#8886);border-radius:3px;
+  background:transparent;cursor:pointer;text-decoration:none;font-size:14px}
+.plain:hover {background:#8882}
+:focus-visible {outline:2px solid var(--fg1,#fff);outline-offset:2px}
+.ok {--led:var(--ok)} .warn {--led:var(--warn)} .bad {--led:var(--bad)} .unused {--led:var(--unused)}
+.view {display:flex;flex-wrap:wrap;gap:24px 40px}
+.map {display:grid;gap:22px;align-content:start;min-width:0;width:980px;max-width:100%}
+.parts {display:flex;gap:28px;align-items:flex-start}
+.cards {display:grid;gap:22px;min-width:0}
+.link {position:absolute;transform:translate(-50%,-50%);min-height:24px;padding:2px 7px;border:1px solid #7fd0f2;border-radius:3px;
+  background:#14191ce6;color:#7fd0f2;font-size:11px;white-space:nowrap;cursor:pointer}
+.link:hover,.link[aria-expanded=true] {background:#7fd0f2;color:#14191c}
+.scroll {overflow-x:auto;padding:4px}
+.ports .drive {padding:0;font-size:13px;min-width:24px;min-height:18px}
+.stick svg {display:block;width:100%;height:100%}
+.stick .body {fill:color-mix(in srgb,var(--led,#8a9094) 45%,#14191c);stroke:var(--led,#8a9094)}
+.art .drive.stick {background:none;padding:0}
+.art .stick svg {position:absolute;inset:0}
+.art .stick span {position:absolute;display:flex;align-items:center;justify-content:center;color:#fff;text-shadow:0 0 3px #000}
+figure {min-width:0}
+.art {position:relative;container-type:inline-size}
+.art img {position:absolute;display:block;filter:saturate(.5) brightness(.82)}
+figcaption {margin-top:9px}
+.port {position:absolute;transform:translate(-50%,-100%);font-size:11px;line-height:1.3;color:#7fd0f2;border-bottom:2px solid #7fd0f2}
+.drive {position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow:hidden;padding:0 4px 0 8px;border:0;border-radius:3px;cursor:pointer;color:#fff;line-height:1.25;white-space:nowrap;
+  font-size:clamp(9.5px,3.3cqw,14px);
+  background:linear-gradient(90deg,var(--led,#8a9094) 5px,transparent 5px),color-mix(in srgb,var(--led,#8a9094) 34%,#14191c)}
+.drive small {font-size:.86em;opacity:.9}
+.drive.tall {writing-mode:vertical-rl;padding:0 0 6px;font-size:clamp(9px,3cqw,12px);
+  background:linear-gradient(0deg,var(--led,#8a9094) 5px,transparent 5px),color-mix(in srgb,var(--led,#8a9094) 34%,#14191c)}
+.drive.tall span {transform:rotate(180deg)}
+.drive.tall small {display:none}
+.drive:hover {filter:brightness(1.2)}
+.drive.empty {background:#14191ccc;color:#c3cacd;box-shadow:inset 0 0 0 1px #6d777c}
+.drive.warn {background:var(--warn);color:#1c1206;font-weight:600}
+.drive.bad {background:var(--bad);font-weight:600;overflow:visible;z-index:1}
+.drive.bad::after {content:'';position:absolute;inset:0;border-radius:3px;box-shadow:0 0 0 3px var(--bad),0 0 20px 6px var(--bad);
+  animation:alarm 1.6s ease-in-out infinite}
+@keyframes alarm {50% {opacity:.12}}
+@media(prefers-reduced-motion:reduce) {.drive.bad::after {animation:none}}
+.art .drive.whole {background:color-mix(in srgb,var(--led,#8a9094) 26%,transparent);box-shadow:inset 0 0 0 3px var(--led,#8a9094);
+  padding:0;gap:3px;color:#fff;font-size:14px;white-space:normal}
+.drive.whole > * {background:#14191ce6;padding:1px 8px;border-radius:3px;opacity:1}
+.art .drive:focus-visible,.drive[aria-pressed=true] {outline:2px solid #fff;outline-offset:2px}
+.loose {display:flex;flex-wrap:wrap;gap:10px;margin-top:9px}
+.loose .drive {position:relative;transform:none;font-size:14px;min-height:46px;padding:5px 14px 5px 18px;align-items:flex-start;outline-color:var(--fg1,#fff)}
+.loose .drive.stick {padding-left:68px}
+.loose .stick svg {position:absolute;left:15px;width:42px;height:15px}
+.detail {flex:1 1 320px;min-width:0;display:grid;gap:14px;align-content:start}
+.detail:focus {outline:none}
+dl {display:flex;flex-wrap:wrap;gap:12px 34px}
+dd {font-size:15px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.actions {display:flex;flex-wrap:wrap;gap:10px}
+@container(max-width:640px) {
+  section {padding:16px}
+  .parts {flex-direction:column;align-items:stretch}
+  header small {flex-basis:100%;order:1}
+  h2 {flex:1}
+}
+`;
+
+// The same drawing for each stick, in mm: 18 x 50 with the plug at the top. It turns to point away from the port.
+const stickTurn = {bottom:'',top:'translate(18 50) rotate(180)',right:'translate(0 18) rotate(-90)',left:'translate(50 0) rotate(90)'};
+const stickEnd = [54,24];
+function stickArt(away) {
+  const upright = ['top','bottom'].includes(away);
+  return '<svg viewBox="0 0 ' + (upright ? '18 50' : '50 18') + '" aria-hidden="true"><g transform="' + stickTurn[away] + '">' +
+    '<rect x="3" y=".5" width="12" height="13" rx=".5" fill="#aab4b9"/><path d="M5.5 4h2.5v3H5.5zM10 4h2.5v3H10z" fill="#30373b"/>' +
+    '<rect class="body" x=".75" y="13" width="16.5" height="36.25" rx="3" stroke-width="1.5"/></g></svg>';
+}
+
+function node(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+function savedLayout(storage) {
+  let config, bindings = {}, problem = '';
+  try {
+    const saved = storage.get();
+    if (saved) config = configuration(library,JSON.parse(saved));
+  } catch { problem = 'The saved hardware could not be read.'; }
+  const [chassis,board,card,kvm] = [config?.chassis,config?.board,config?.carrier,config?.kvm].map(id => library.find(p => p.id === id));
+  const slots = positions(chassis,board,card,kvm);
+  if (config) {
+    try { bindings = storage.assignments(config,slots); }
+    catch { problem = 'The saved drive positions could not be read.'; }
+  }
+  return {config,chassis,board,card,kvm,slots,bindings,problem};
+}
+
+function readingNote(latest, failed, problem) {
+  return [problem,latest && (failed ? 'Last reading ' : 'Updated ') + new Date(latest.at).toLocaleTimeString(),
+    latest && !latest.alerts && 'SMART and temperature warnings are not available to this account.'].filter(Boolean).join(' ');
+}
+
+// `signs` go before the name, so that colour is not the only signal.
+function driveButton(parent, item, {selected,choose,signs = {bad:'⚠ '}}, caption) {
+  const {key,socket,state,name,note,temp} = item;
+  const button = node(parent,'button',null,'drive ' + state);
+  button.dataset.key = key;
+  button.setAttribute('aria-pressed',String(selected === key));
+  button.setAttribute('aria-label',[socket,name,note,temp !== null && state !== 'empty' && temp + ' °C'].filter(Boolean).join(', '));
+  const label = node(button,'span',(signs[state] ?? '') + (caption ?? (state === 'empty' ? socket : name)));
+  label.title = socket || name;
+  node(button,'small',state === 'warn' ? 'Warning' : state === 'ok' && temp !== null ? temp + ' °C' : note);
+  button.onclick = () => choose(key);
+  return button;
+}
+
+// Gives a function that puts a node on the drawing. The size includes the space for sticks outside the case.
+function surface(parent, [width,height]) {
+  const art = node(parent,'div',null,'art');
+  art.style.aspectRatio = width + '/' + height;
+  return [art,(element,{x,y},size) => {
+    Object.assign(element.style,{left:100 * x / width + '%',top:100 * y / height + '%'});
+    if (size) Object.assign(element.style,{width:100 * size[0] / width + '%',height:100 * size[1] / height + '%'});
+  }];
+}
+// The case with its board, or only the board. `ports` opens the view of the USB ports.
+function mainDrawing(parent, base, {config,chassis,board,card,kvm,placed}, pen, ports) {
+  const inCase = base === chassis, turned = inCase && chassis.turned;
+  const onBase = s => inCase ? onBoard(chassis,board.size,s) : s;
+  const [width,height] = base.size;
+  const panels = [board.panel,inCase && chassis.panel].filter(Boolean).map(panel => ({panel,
+    away:panel.side === 'Rear' ? turned ? 'left' : 'top' : turned ? 'right' : 'bottom',
+    along:s => panel.side === 'Rear' ? onBase({x:s.along,y:0})[turned ? 'y' : 'x'] : s.along,
+    used:panel.sockets.filter(s => placed.some(p => p.socket === s.id && p.state !== 'empty'))}));
+  const space = edge => panels.some(p => p.away === edge && p.used.length) ? 42 : 0;
+  const [left,top] = [space('left'),space('top')];
+  const total = [left + width + space('right'),top + height + space('bottom')];
+  const figure = node(parent,'figure');
+  const share = total[0] / height;
+  figure.style.flex = share + ' 1 0';
+  const [art,at] = surface(figure,total);
+  const put = (element,{x,y},size) => at(element,{x:x + left,y:y + top},size);
+  placeImage(art,total,base,[left,top,width,height]);
+  if (inCase) {
+    const [x,y,w,h] = chassis.mount;
+    placeImage(art,total,board,[x + left,y + top,w,h],turned);
+  }
+  const scale = inCase ? chassis.mount[2] / board.size[turned ? 1 : 0] : 1;
+  const spots = board.sockets.map(s => [s.id,s,board.drive]);
+  if (kvm) {
+    // The circuit board is in the slot. The parts are on the side away from the processor.
+    const [w,h] = kvm.installed;
+    spots.push(['KVM',{x:board.connectors.find(c => c.id === config.kvmSlot).x + 3.5 - w / 2,y:h / 2},[w,h],'KVM']);
+  }
+  for (const [socket,spot,size,caption] of spots) tile(socket,onBase(spot),(turned ? [...size].reverse() : size).map(n => n * scale),caption);
+  if (inCase) for (const s of chassis.sockets ?? []) tile(s.id,s,chassis.drive);
+  function tile(socket, spot, [w,h], caption) {
+    const button = driveButton(art,placed.find(p => p.socket === socket),pen,caption);
+    if (caption) {
+      button.dataset.key += ' in slot';
+      button.lastChild.remove();
+    }
+    put(button,spot,[w,h]);
+    if (h > w) button.classList.add('tall');
+  }
+  if (card) put(node(art,'span','Card','port'),onBase({x:board.connectors.find(c => c.id === config.connector).x,y:board.size[1] * .165}));
+  for (const {panel,away,along,used} of panels) {
+    const places = spread(used.map(along),21,(turned ? height : width) - 11);
+    // Of the 50 mm, 13 are the plug, which is in the port.
+    const across = {top:-12,left:-12,bottom:height + 12,right:width + 12}[away];
+    used.forEach((s,i) => {
+      const item = placed.find(p => p.socket === s.id);
+      const button = driveButton(art,item,pen,item.state === 'away' ? 'USB' : item.name);
+      button.dataset.key += ' in slot';
+      button.lastChild.remove();
+      button.classList.add('stick');
+      button.insertAdjacentHTML('afterbegin',stickArt(away));
+      button.querySelector('span').style.inset = {top:'0 0 26%',bottom:'26% 0 0',left:'0 26% 0 0',right:'0 0 0 26%'}[away];
+      put(button,turned ? {x:across,y:places[i]} : {x:places[i],y:across},turned ? [50,18] : [18,50]);
+      if (!turned) button.classList.add('tall');
+    });
+    if (!ports) continue;
+    const link = node(art,'button',panel.side + ' USB ›','link');
+    link.dataset.key = panel.side + ' ports';
+    link.setAttribute('aria-expanded',String(ports.side === panel.side));
+    link.onclick = () => ports.toggle(panel.side);
+    const centre = panel.sockets.reduce((sum,s) => sum + along(s),0) / panel.sockets.length;
+    put(link,turned ? {x:away === 'left' ? 61 : width - 60,y:centre} : {x:centre,y:away === 'top' ? onBase({x:0,y:14}).y : height - 29});
+    link.style.left = 'min(' + link.style.left + ',100% - 36px)';
+  }
+  node(figure,'figcaption',base.name);
+  return {share,art,put};
+}
+function cardDrawing(parent, part, config, placed, pen) {
+  const isKvm = part.kind === 'kvm';
+  const figure = node(parent,'figure');
+  // The KVM is one large target, so it leaves room for the others.
+  if (isKvm) figure.style.width = '50%';
+  const [art,at] = surface(figure,part.size);
+  placeImage(art,part.size,part,[0,0,...part.size]);
+  for (const s of part.sockets) {
+    const button = driveButton(art,placed.find(p => p.socket === s.id),pen);
+    at(button,s,part.drive);
+    if (isKvm) button.classList.add('whole');
+  }
+  node(figure,'figcaption',part.name + ' in ' + (isKvm ? config.kvmSlot : config.connector));
+}
+function reportLink(parent, text, href) {
+  const link = node(parent,'a',text,'plain');
+  link.href = href;
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    history.pushState(null,'',link.href);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+  };
+}
+
+function readings(box, item) {
+  node(box,'h3',item.name + (item.socket ? ' in ' + item.socket : ''));
+  node(box,'p',item.note);
+  if (item.socket === 'KVM' && !item.pool) node(box,'p','This is the virtual disk of the KVM. Do not add it to a pool.');
+  const list = node(box,'dl');
+  const [read,write,checksum] = item.errors ?? [];
+  for (const [label,value] of [['Pool',item.pool],['Temperature',item.temp !== null && item.temp + ' °C'],
+    ['Read errors',read],['Write errors',write],['Checksum errors',checksum],['Connection',item.usb && 'USB'],['Model',item.model],['Size',item.size],['Serial',item.serial]]) {
+    if (value === undefined || value === '' || value === false) continue;
+    const pair = node(list,'div');
+    node(pair,'dt',label);
+    node(pair,'dd',String(value));
+  }
+  const actions = node(box,'div',null,'actions');
+  // A lost drive keeps its old name in the pool, but another disk can have that name now.
+  if (item.listed) reportLink(actions,'Open disk report','/ui/reportsdashboard/disk?disks=' + encodeURIComponent(item.name));
+  return actions;
+}
+
+const reads = {
+  disks:['disk.query',[[],{extra:{pools:true}}]], pools:['pool.query',[]],
+  boot:['boot.get_state',[]], temps:['disk.temperatures',[]], alerts:['alert.list',[]],
+};
+const machine = ['system.info',[]];
+
+// Reads travel over the connection that TrueNAS already has open. Opening a second one with the page's
+// token would sign the user out: TrueNAS destroys a token when a connection that used it closes.
+let connection, asked = 0;
+function shareConnection(page) {
+  const socket = page.WebSocket?.prototype;
+  if (!socket) return;
+  const send = socket.send;
+  socket.send = function (...data) {
+    if (this.url === 'wss://' + location.host + '/api/current') connection = this;
+    return send.apply(this,data);
+  };
+}
+
+// Gives null without an answer. A rejection would fill the console, because TrueNAS logs each one.
+function ask([method,params]) {
+  return new Promise(resolve => {
+    const socket = connection;
+    if (socket?.readyState !== 1) return resolve(null);
+    const id = 'bayview-' + ++asked;
+    const late = setTimeout(() => done(null),8000);
+    function done(value) {
+      clearTimeout(late);
+      socket.removeEventListener('message',hear);
+      resolve(value);
+    }
+    function hear({data}) {
+      if (typeof data !== 'string' || !data.includes(id)) return;
+      const answer = JSON.parse(data);
+      if (answer.id === id) done(answer.result ?? null);
+    }
+    socket.addEventListener('message',hear);
+    socket.send(JSON.stringify({jsonrpc:'2.0',id,method,params}));
+  });
+}
+
+// `once` is one more read. It follows the drives until it has an answer.
+function watchDrives(answer, once) {
+  let timer, stopped, found = null;
+  async function read() {
+    let result = null;
+    try {
+      const data = {};
+      // One at a time: the page shares a limit on simultaneous calls.
+      for (const key of Object.keys(reads)) {
+        data[key] = await ask(reads[key]);
+        if (stopped) return;
+        if (!data.disks || key === 'pools' && !data.pools) throw new Error('No reading');
+      }
+      if (once) found ??= await ask(once);
+      result = {drives:driveHealth(data),at:Date.now(),alerts:!!data.alerts,once:found};
+    } catch { /* The panel shows that there is no reading. */ }
+    if (stopped) return;
+    answer(result);
+    timer = setTimeout(read,result ? 10000 : 2000);
+  }
+  read();
+  return () => {
+    stopped = true;
+    clearTimeout(timer);
+  };
+}
+
+function storageMap(host, storage, configure) {
+  const ui = host.attachShadow({mode:'closed'});
+  ui.innerHTML = '<style>' + panelStyle + '</style><section aria-label="Drives in this NAS"><header><h2 role="status"></h2>' +
+    '<small></small><button class="plain"></button></header><div class="view"></div></section>';
+  const [title,seen,setup,view] = ['h2','header small','header button','.view'].map(s => ui.querySelector(s));
+  setup.onclick = configure;
+  let latest, failed = false, selected, side, message = '', drawn;
+
+  function choose(key) {
+    selected = key;
+    side = key.match(/^(Rear|Front)-USB-/)?.[1] ?? side;
+    message = '';
+    render();
+    ui.querySelector('.detail').focus({preventScroll:true});
+    ui.querySelector('.detail').scrollIntoView({block:'nearest'});
+  }
+  // An empty port shows its number. A stick is seen from its end and is larger than its port.
+  function portView(parent, panel, placed, pen) {
+    const figure = node(parent,'figure',null,'ports');
+    const [art,at] = surface(node(figure,'div',null,'scroll'),panel.size);
+    art.style.width = panel.size[0] * 1.3 + 'px';
+    art.style.maxWidth = '100%';
+    art.style.minWidth = panel.size[0] * .95 + 'px';
+    placeImage(art,panel.size,panel,[0,0,...panel.size]);
+    for (const s of panel.sockets) {
+      const item = placed.find(p => p.socket === s.id);
+      const button = driveButton(art,item,pen,item.state === 'empty' ? s.id.split('-').at(-1) : item.name);
+      button.lastChild.remove();
+      at(button,s,panel.upright ? [...stickEnd].reverse() : stickEnd);
+    }
+    node(figure,'figcaption',panel.name + (panel.side === 'Rear' ? ', seen from behind' : ''));
+  }
+
+  function render() {
+    const {config,chassis,board,card,kvm,slots,bindings,problem} = savedLayout(storage);
+    const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live:!!latest && !failed});
+    const all = [...placed.filter(p => p.state !== 'empty'),...loose];
+    const count = state => all.filter(d => d.state === state).length;
+    const worst = ['bad','warn','unknown'].find(count) ?? 'ok';
+    const n = count(worst);
+    const text = !latest ? 'Waiting for TrueNAS' : failed ? 'No current reading' :
+      !all.length ? 'No drives found' : worst === 'ok' ? 'All pool drives are healthy' :
+      n + (n === 1 ? ' drive ' : ' drives ') + {bad:n === 1 ? 'has a problem' : 'have a problem',
+        warn:n === 1 ? 'has a warning' : 'have a warning',unknown:n === 1 ? 'has no reading' : 'have no reading'}[worst];
+    if (title.textContent !== text) title.textContent = text;
+    title.className = latest && !failed && all.length ? worst : '';
+    seen.textContent = readingNote(latest,failed,problem);
+    setup.textContent = config ? 'Edit hardware' : 'Set up hardware';
+
+    selected ??= (all.find(d => d.state === 'bad') ?? all.find(d => d.state === 'warn'))?.key;
+    const next = JSON.stringify([config,placed,loose,selected,side,message]);
+    if (next === drawn) return;
+    drawn = next;
+    const focused = ui.activeElement?.closest('[data-key]')?.dataset.key;
+    view.replaceChildren();
+    const map = node(view,'div',null,'map');
+    const pen = {selected,choose};
+    const ports = {side,toggle(name) {
+      side = side === name ? null : name;
+      render();
+      ui.querySelector('.ports')?.scrollIntoView({block:'nearest'});
+    }};
+
+    if (config) {
+      const inCase = !!(chassis.sockets?.length || chassis.panel);
+      const base = inCase ? chassis : (board.sockets.length || kvm || board.panel) && board;
+      const parts = node(map,'div',null,'parts');
+      const share = base ? mainDrawing(parts,base,{config,chassis,board,card,kvm,placed},pen,ports).share : 0;
+      if (card || kvm) {
+        const cards = node(parts,'div',null,'cards');
+        cards.style.flex = '.85 1 0';
+        for (const part of [card,kvm]) if (part) cardDrawing(cards,part,config,placed,pen);
+      }
+      map.style.width = (share + (card || kvm ? .85 : 0)) * 480 + 'px';
+      const panel = [board.panel,chassis.panel].find(p => p?.side === side);
+      if (panel) portView(map,panel,placed,pen);
+    }
+    for (const [items,text] of [
+      [loose.filter(d => !d.usb),slots.some(id => !usbOnly(id)) ? 'Not placed. Select a free socket to say where a drive sits.' :
+        'Set up your hardware to see where each drive sits.'],
+      [loose.filter(d => d.usb),'USB devices' + (slots.some(usbOnly) ? '. Select the KVM or a USB port to say where a disk sits.' : '')]]) {
+      if (!items.length) continue;
+      const rest = node(map,'div');
+      node(rest,'p',text);
+      const row = node(rest,'div',null,'loose');
+      for (const item of items) {
+        const button = driveButton(row,item,pen);
+        if (!item.usb) continue;
+        button.classList.add('stick');
+        button.insertAdjacentHTML('afterbegin',stickArt('right'));
+      }
+    }
+    details([...placed,...loose].find(d => d.key === selected),loose,config,slots);
+    [...view.querySelectorAll('[data-key]')].find(b => b.dataset.key === focused)?.focus({preventScroll:true});
+  }
+
+  function details(item, loose, config, slots) {
+    const box = node(view,'div',null,'detail');
+    box.tabIndex = -1;
+    if (message) node(box,'p',message).setAttribute('role','alert');
+    if (!item) return void node(box,'p','Select a drive to see its readings.');
+    function place(serial) {
+      try {
+        storage.assign(config,slots,item.socket,serial);
+        message = '';
+      } catch (error) { message = error.message; }
+      render();
+      ui.querySelector('.detail').focus({preventScroll:true});
+    }
+    if (item.state === 'empty') {
+      const isKvm = item.socket === 'KVM';
+      const isPort = usbOnly(item.socket) && !isKvm;
+      const known = loose.filter(d => d.serial && !failed && (d.usb || !usbOnly(item.socket)));
+      node(box,'h3',isKvm ? 'Which disk belongs to the KVM?' : 'Which ' + (isPort ? 'USB disk' : 'drive') + ' is in ' + item.socket + '?');
+      node(box,'p',isKvm ? known.length ? 'Select the USB disk that disappears when you turn off the virtual disk in the KVM.' :
+        'There is no USB disk with a unique serial. Turn on the virtual disk in the KVM.' :
+        isPort ? known.length ? 'Compare the model and size with the stick.' : 'There is no USB disk with a unique serial left to place.' :
+        known.length ? 'Compare the serial with the label on the drive.' : 'There is no drive left to place.');
+      const row = node(box,'div',null,'actions');
+      for (const d of known) {
+        const button = node(row,'button',[d.name,...isPort ? [d.model,d.size] : [],d.serial].filter(Boolean).join(', '),'plain');
+        button.title = [d.model,d.size].filter(Boolean).join(', ');
+        button.onclick = () => place(d.serial);
+      }
+      return;
+    }
+    const actions = readings(box,item);
+    if (item.socket) node(actions,'button','Remove from ' + item.socket,'plain').onclick = () => place(null);
+  }
+
+  render();
+  const stop = watchDrives(result => {
+    failed = !result;
+    if (result) latest = result;
+    render();
+  });
+  return {host,render,stop};
+}
+
+const dashboardStyle = `
+:host {margin:0;width:540px;height:400px;max-width:100%}
+section {display:flex;flex-direction:column;gap:10px;height:100%;padding:16px}
+header {margin:0;gap:0}
+h2 {font-size:16px;line-height:1.35}
+.view {flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px}
+.view > figure {align-self:center;width:var(--wide)}
+figcaption {display:none}
+.found {--led:var(--unused)}
+.main .drive {line-height:1}
+.main .drive small {display:none}
+.side {min-height:0;overflow-y:auto;display:grid;gap:2px;align-content:start}
+.row {display:grid;grid-template-columns:11px minmax(0,1fr);gap:0 9px;align-items:center;width:100%;min-height:40px;padding:5px 8px;
+  border:0;border-radius:3px;background:transparent;text-align:left;line-height:1.3}
+button.row {cursor:pointer}
+button.row:hover {background:#8882}
+.row::before {content:'';width:11px;height:11px;border-radius:50%;background:var(--led,#8a9094)}
+.row b {font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.row span {grid-column:2;font-size:12.5px;opacity:.8;overflow-wrap:anywhere}
+.row.fault {background:color-mix(in srgb,var(--led) 22%,transparent)}
+.row.fault::before {content:'⚠';width:auto;height:auto;border-radius:0;background:none;line-height:1}
+.mark {position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;overflow:hidden;border-radius:3px;cursor:pointer;
+  border:1.5px solid var(--led,#8a9094);background:color-mix(in srgb,var(--led,#8a9094) 20%,#14191c);color:#fff;
+  font-size:clamp(9px,3cqw,12px);line-height:1.1;white-space:nowrap}
+.mark.card {background:#14191c}
+.mark.bad,.mark.warn {border-width:3px;font-weight:600}
+.mark.tall {writing-mode:vertical-rl}
+.mark:hover {filter:brightness(1.2)}
+.art .mark:focus-visible,.mark[aria-pressed=true],.row[aria-pressed=true] {outline:2px solid var(--fg1,#fff);outline-offset:-2px}
+.art .mark:focus-visible,.mark[aria-pressed=true] {outline-color:#fff}
+.detail {gap:8px;padding-left:4px}
+.detail dl {gap:6px 16px} .detail dd {font-size:13px} .detail dt,.detail p {font-size:12px}
+footer {display:flex;align-items:center;gap:4px}
+footer small {flex:1;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+footer .plain {min-height:28px;padding:3px 10px;font-size:13px}
+footer .plain[aria-pressed=true] {background:var(--fg1,#fff);color:var(--bg2,#282828)}
+.back {justify-self:start;border:0;padding:0;background:none;font-size:13px;text-decoration:underline;cursor:pointer;min-height:24px}
+@container(max-width:480px) {.view {grid-template-columns:minmax(0,1fr)} .view > figure {width:100%} section {height:auto}}
+`;
+
+// The drawing of the case has no room for words, so each state has a sign besides its colour.
+const signs = {bad:'⚠ ',warn:'⚠ ',unknown:'? ',unused:'– ',away:'– '};
+const machineParts = {'part:memory':['Memory','memory'],'part:cpu':['CPU','cpu']};
+
+function dashboardMap(host, storage, configure) {
+  const ui = host.attachShadow({mode:'open'});
+  ui.innerHTML = '<style>' + panelStyle + dashboardStyle + '</style><section aria-label="Hardware in this NAS"><header><h2 role="status"></h2></header>' +
+    '<div class="view"></div><footer><small></small></footer></section>';
+  const [title,view,foot] = ['h2','.view','footer'].map(s => ui.querySelector(s));
+  let latest, failed = false, chosen, tab;
+  const choose = key => { chosen = chosen === key ? undefined : key; tab = undefined; render(); };
+  function row(parent,key,{state,text},name,cls='') {
+    const line = node(parent,'button',null,'row ' + state + cls);
+    line.dataset.key = key; line.onclick = () => choose(key);
+    node(line,'b',name); node(line,'span',text);
+  }
+  function render() {
+    const {config,chassis,board,card,kvm,slots,bindings,problem} = savedLayout(storage);
+    const live = !!latest && !failed;
+    const {placed,loose} = placeDrives({slots,bindings,occupied:config?.occupied,drives:latest?.drives ?? [],live});
+    const all = [...placed,...loose], wrong = faults(all), facts = machineFacts(latest?.once);
+    const drives = live ? driveFact(placed,loose) : {state:'unknown',text:'No reading'};
+    title.textContent = !latest ? 'Waiting for TrueNAS' : failed ? 'No current reading' : 'Drives: ' + drives.text;
+    title.className = drives.state;
+    const selected = chosen ?? wrong[0]?.key;
+    const onCard = placed.filter(p => card?.sockets.some(s => s.id === p.socket));
+    const cardFact = onCard.some(p => p.state !== 'empty') ? driveFact(onCard,[]) : {state:'empty',text:'No drives placed'};
+    const kvmDisk = placed.find(p => p.socket === 'KVM');
+    view.replaceChildren(); foot.replaceChildren();
+    if (config) {
+      const shown = tab ?? (selected === 'KVM' ? 'KVM' : selected === 'part:card' || onCard.some(p => p.key === selected) ? 'Card' : 'Case');
+      const pen = {selected,choose,signs};
+      if (shown === 'Case') {
+        const {share,art,put} = mainDrawing(view,chassis,{config,chassis,board,kvm,placed},pen);
+        art.parentElement.className = 'main';
+        const [w0,h0] = art.style.aspectRatio.split('/').map(Number);
+        art.parentElement.style.setProperty('--wide',Math.min(300,286 * w0 / h0) + 'px');
+        const drive = art.querySelector('.drive');
+        for (const {key,x,y,w,h} of marks(chassis,board,config.connector)) {
+          const {state,text} = key === 'part:card' ? cardFact : facts[machineParts[key][1]];
+          const name = machineParts[key]?.[0] ?? 'Card';
+          const button = document.createElement('button');
+          button.className = 'mark ' + state + (h > w ? ' tall' : '') + (key === 'part:card' ? ' card' : '');
+          button.textContent = (signs[state] ?? '') + name; button.dataset.key = key;
+          button.setAttribute('aria-pressed',String(selected === key));
+          put(button,{x,y},[w,h]); button.onclick = () => choose(key);
+          art.insertBefore(button,drive);
+        }
+      } else {
+        const part = shown === 'KVM' ? kvm : card;
+        cardDrawing(view,part,config,placed,pen);
+        const f = view.lastChild; f.style.width = ''; f.style.setProperty('--wide',Math.min(300,286 * part.size[0] / part.size[1]) + 'px');
+      }
+      if (card || kvm) for (const [name,part,bad] of [['Case',chassis],['Card',card,onCard],['KVM',kvm,[kvmDisk]]]) if (part) {
+        const b = node(foot,'button',(bad && faults(bad).length ? '⚠ ' : '') + name,'plain');
+        b.setAttribute('aria-pressed',String(shown === name));
+        b.onclick = () => { tab = name; render(); };
+      }
+    }
+    node(foot,'small',readingNote(latest,failed,problem));
+    node(foot,'button',config ? 'Edit hardware' : 'Set up hardware','plain').onclick = configure;
+    const side = node(view,'div',null,'side');
+    if (chosen) return details(side,chosen,all.find(d => d.key === chosen),facts,config,card,cardFact);
+    for (const d of wrong) row(side,d.key,{state:d.state,text:d.note},d.name + (d.socket ? ' in ' + d.socket : ''),' fault');
+    if (card) row(side,'part:card',cardFact,'Card');
+    if (kvmDisk) row(side,'KVM',{state:kvmDisk.state,text:{empty:'No disk assigned',away:'Virtual disk not connected',unused:'Virtual disk connected'}[kvmDisk.state] ?? kvmDisk.note},'KVM');
+    for (const [key,[name,fact]] of Object.entries(machineParts)) row(side,key,facts[fact],name);
+  }
+  function details(side,key,item,facts,config,card,cardFact) {
+    const box = node(side,'div',null,'detail');
+    node(box,'button','Back to overview','back').onclick = () => choose(key);
+    if (item && item.state !== 'empty') return void readings(box,item);
+    if (item) { node(box,'h3',item.socket); return void node(box,'p','No drive is assigned to this socket.'); }
+    if (key === 'part:card') { node(box,'h3',card.name + ' in ' + config.connector); return void node(box,'p',cardFact.text); }
+    const [name,fact] = machineParts[key];
+    node(box,'h3',name);
+    for (const line of [facts[fact].text,facts[fact].note]) if (line) node(box,'p',line);
+    reportLink(node(box,'div',null,'actions'),'Open ' + name + ' report','/ui/reportsdashboard/' + fact);
+  }
+  render();
+  const stop = watchDrives(result => { failed = !result; if (result) latest = result; render(); },machine);
+  return {host,render,stop};
+}
+
+let hook;watchDrives=cb=>{hook=cb;return()=>{}};
+const leaf=(disk,st='ONLINE')=>({disk,status:st,stats:{read_errors:0,write_errors:0,checksum_errors:0},children:[]});
+const names=['nvme0n1','nvme1n1','nvme2n1','nvme3n1','nvme4n1','nvme5n1'];
+const nas=(bad={})=>({drives:driveHealth({disks:[...names.map((name,i)=>({name,serial:'TEST-'+i,model:'Demo SSD',size:2**41,pool:'tank'})),{name:'sda',serial:'TEST-K',model:'Demo',size:2**35,bus:'USB',pool:null},{name:'sdb',serial:'TEST-S',model:'Demo',size:2**35,bus:'USB',pool:null}],
+ pools:[{name:'tank',topology:{data:names.map(n=>leaf(n,bad[n]))}}],boot:null,temps:Object.fromEntries(names.map((n,i)=>[n,30+i])),alerts:[]}),
+ at:new Date('2026-01-01T20:31:02').getTime(),alerts:true,once:{physmem:134.9e9,ecc_memory:true,model:'Demo Processor',physical_cores:12}});
+const x={version:1,chassis:'sliger-cx4150a',board:'gigabyte-x399-aorus-pro',carrier:'asus-hyper-m2-x16-v2',connector:'PCIEX16_2',kvm:'sipeed-nanokvm-pcie',kvmSlot:'PCIEX4',occupied:[]};
+const bind={M2Q_32G:'TEST-0',M2P_32G:'TEST-1',M2_1:'TEST-2',M2_2:'TEST-3',M2_3:'TEST-4',M2_4:'TEST-5',KVM:'TEST-K','Rear-USB-3':'TEST-S'};
+function tile(parent,data,press){const host=document.createElement('section');parent.append(host);
+ dashboardMap(host,{get:()=>JSON.stringify(x),assignments:()=>({...bind})},()=>{});hook(data);
+ if(press)[...host.shadowRoot.querySelectorAll('[data-key]')].find(b=>b.dataset.key===press).click();}
+function scene(name,cls){const h=document.createElement('h4');h.textContent=name;const d=document.createElement('div');d.className='dash '+cls;document.body.append(h,d);return d;}
+const page=scene('1. Place: the first tile of the Dashboard, the size of a TrueNAS widget','zoom');
+page.innerHTML='<div class="top">Dashboard<span>Configure</span></div><div class="grid"></div>';
+const grid=page.querySelector('.grid');tile(grid,nas());for(const n of ['System Information','CPU','Memory'])grid.insertAdjacentHTML('beforeend','<div class="w">'+n+'<br><small>(TrueNAS widget)</small></div>');
+tile(scene('2. Normal day, real size',''),nas());
+tile(scene('3. A drive on the card fails: the tile shows the card and names the drive',''),nas({nvme3n1:'OFFLINE'}));
+tile(scene('4. A drive selected',''),nas(),'M2Q_32G');
+</script></body></html>
